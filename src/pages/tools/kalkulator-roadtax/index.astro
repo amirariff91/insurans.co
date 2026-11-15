@@ -70,6 +70,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
   canonical={canonicalUrl}
   schema={schema}
   pageType="tool"
+  alternates={{ ms: '/tools/kalkulator-roadtax/', en: '/en/tools/road-tax-calculator/' }}
 >
   <ToolOpening title={h1}>
     <Breadcrumbs
@@ -81,6 +82,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
       ]}
     />
     <p class="et-lede">{lede}</p>
+    <p class="mt-1 text-sm"><a href="/en/tools/road-tax-calculator/" hreflang="en" lang="en" class={`inline-flex min-h-11 items-center ${link}`}>English version</a></p>
   </ToolOpening>
 
   <div class="container-wide py-10 sm:py-14 et">

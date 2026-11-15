@@ -1,15 +1,23 @@
 ---
+interface Props {
+  /** 'en' on the /en/ pages: labels in English; every link still goes to the Malay page. */
+  lang?: string;
+}
+const en = Astro.props.lang === 'en';
 const navLinks = [
-  { href: '/car-insurance/', label: 'Kereta' },
-  { href: '/medical-cards/', label: 'Medical Card' },
-  { href: '/travel-insurance/', label: 'Travel' },
-  { href: '/tools/ncd-calculator/', label: 'Kalkulator NCD' },
-  { href: '/perbandingan/', label: 'Bandingkan' },
-  { href: '/companies/', label: 'Syarikat' },
-  { href: '/takaful/', label: 'Takaful' },
-  { href: '/panduan/renew-insurans-roadtax/', label: 'Renew Online' },
-  { href: '/bantuan-insurans/', label: 'Bantuan & i-Lindung' },
-];
+  { href: '/car-insurance/', label: 'Kereta', en: 'Car' },
+  { href: '/medical-cards/', label: 'Medical Card', en: 'Medical card' },
+  { href: '/travel-insurance/', label: 'Travel', en: 'Travel' },
+  { href: '/tools/ncd-calculator/', label: 'Kalkulator NCD', en: 'NCD calculator' },
+  { href: '/perbandingan/', label: 'Bandingkan', en: 'Compare' },
+  { href: '/companies/', label: 'Syarikat', en: 'Insurers' },
+  { href: '/takaful/', label: 'Takaful', en: 'Takaful' },
+  { href: '/panduan/renew-insurans-roadtax/', label: 'Renew Online', en: 'Renew online' },
+  { href: '/bantuan-insurans/', label: 'Bantuan & i-Lindung', en: 'Help & i-Lindung' },
+].map((l) => ({ href: l.href, label: en ? l.en : l.label }));
+const t = en
+  ? { home: 'Insurans.co — Home', tag: 'Not an agent. Not a broker.', open: 'Open menu', close: 'Close menu', nav: 'Main navigation', navMobile: 'Main navigation (mobile)' }
+  : { home: 'Insurans.co — Utama', tag: 'Bukan ejen. Bukan broker.', open: 'Buka menu', close: 'Tutup menu', nav: 'Navigasi utama', navMobile: 'Navigasi utama mudah alih' };
 
 const currentPath = Astro.url.pathname;
 // The masthead tag shows on every page from 48rem, so the header (and the logo position) is identical site-wide.
@@ -25,7 +33,7 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
 <header class="mast">
   <div class="mast-in">
     <div class="wm">
-    <a class="wm-a" href="/" aria-label="Insurans.co — Utama">
+    <a class="wm-a" href="/" aria-label={t.home}>
       <svg class="wm-svg" viewBox="0 -400 4637 1201" width="170" height="44" aria-hidden="true" focusable="false">
           <path class="ins-ghost ins-ride" d="M33 285.75A12 12 0 0 1 49.63 274.68A172 172 0 0 0 182.37 274.68A12 12 0 0 1 199 285.75V700H33Z"/>
           <path class="ins-word" d="M33 285.75A12 12 0 0 1 49.63 274.68A172 172 0 0 0 182.37 274.68A12 12 0 0 1 199 285.75V718A83 83 0 0 1 33 718Z"/>
@@ -48,19 +56,29 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
          Hidden until a step has been chosen; never shown without JavaScript. -->
     <p class="wm-ncd" data-wm-ncd hidden><span aria-hidden="true">NCD <b data-wm-ncd-v></b></span><span class="sr-only" data-wm-ncd-sr></span></p>
     </div>
+    {en ? (
+    <script is:inline>
+      // Before first paint: seat the knob at the remembered NCD step (no storage: the resting logo) and label it.
+      try { var k = localStorage.getItem('edisi.ncd'), i = ['55', '45', '38', '30', '25', '0'].indexOf(k); if (i > 0) document.documentElement.style.setProperty('--ins-stop', String(i));
+        if (i >= 0) { var p = (k === '38' ? '38.33' : k) + '%', l = document.querySelector('[data-wm-ncd]'); l.querySelector('[data-wm-ncd-v]').textContent = p; l.querySelector('[data-wm-ncd-sr]').textContent = 'Your chosen NCD: ' + p; l.hidden = false; } } catch (e) {}
+    </script>
+    ) : (
     <script is:inline>
       // Before first paint: seat the knob at the remembered NCD step (no storage: the resting logo) and label it.
       try { var k = localStorage.getItem('edisi.ncd'), i = ['55', '45', '38', '30', '25', '0'].indexOf(k); if (i > 0) document.documentElement.style.setProperty('--ins-stop', String(i));
         if (i >= 0) { var p = (k === '38' ? '38.33' : k) + '%', l = document.querySelector('[data-wm-ncd]'); l.querySelector('[data-wm-ncd-v]').textContent = p; l.querySelector('[data-wm-ncd-sr]').textContent = 'NCD pilihan anda: ' + p; l.hidden = false; } } catch (e) {}
     </script>
-    <p class="mast-tag">Bukan ejen. Bukan broker.</p>
+    )}
+    <p class="mast-tag">{t.tag}</p>
     <button
       id="mobile-menu-btn"
       type="button"
       class="menu-btn"
-      aria-label="Buka menu"
+      aria-label={t.open}
       aria-controls="mobile-menu"
       aria-expanded="false"
+      data-label-open={en ? t.open : undefined}
+      data-label-close={en ? t.close : undefined}
     >
       <svg class="menu-i" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true" focusable="false">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -71,13 +89,13 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
       <!-- Without JavaScript the button above cannot open the panel: a native disclosure takes its place, closed by default. -->
       <style is:inline>#mobile-menu-btn { display: none !important; } .mast-in > noscript { display: contents; }</style>
       <details class="menu-nojs">
-        <summary class="menu-btn" aria-label="Buka menu">
+        <summary class="menu-btn" aria-label={t.open}>
           <svg class="menu-i" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
           <span aria-hidden="true">Menu</span>
         </summary>
-        <nav aria-label="Navigasi utama mudah alih" class="menu-panel">
+        <nav aria-label={t.navMobile} class="menu-panel">
           <ul>
             {navLinks.map((link) => (
               <li>
@@ -90,7 +108,7 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
     </noscript>
   </div>
 
-  <nav class="tabs" aria-label="Navigasi utama">
+  <nav class="tabs" aria-label={t.nav}>
     <ul>
       {navLinks.map((link) => (
         <li>
@@ -101,7 +119,7 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
   </nav>
 
   <div id="mobile-menu" hidden class="menu-panel">
-    <nav aria-label="Navigasi utama mudah alih">
+    <nav aria-label={t.navMobile}>
       <ul>
         {navLinks.map((link) => (
           <li>
@@ -249,7 +267,8 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
     const setMenuState = (open: boolean) => {
       mobileMenu.hidden = !open;
       menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      // English pages carry their labels on the button (data-label-*); Malay is the default.
+      menuButton.setAttribute('aria-label', open ? (menuButton.dataset.labelClose ?? 'Tutup menu') : (menuButton.dataset.labelOpen ?? 'Buka menu'));
     };
 
     menuButton.addEventListener('click', () => {
