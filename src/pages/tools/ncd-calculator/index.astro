@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import carModels from '../../../data/car-models.json';
 import { NCD_TIERS, rm, simulate } from '../../../lib/ncd';
+import { NCD_EXAMPLE, ncdTableRows as exampleRows, rmPlain } from '../../../lib/ncd-calculator';
 import '../../../styles/edisi-answer.css';
 import Ikon from '../../../components/Ikon.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
@@ -9,17 +10,16 @@ import Dock from '../../../components/edisi/Dock.astro';
 import '../../../components/edisi-tools/edisi-tools.css';
 
 // The result panel shows this worked example (the table's premium) until the reader enters a premium.
-const EXAMPLE = 2000;
+const EXAMPLE = NCD_EXAMPLE;
 
-// The worked example in the NCD table (premium asas RM2,000). Copy and numbers unchanged from the previous table.
-const ncdTableRows = [
-  { years: 'Tiada NCD yang layak', pct: 0, label: '0%', discount: 'Tiada diskaun', after: 'RM2,000' },
-  { years: '1 tahun tanpa claim', pct: 25, label: '25%', discount: 'Diskaun RM500', after: 'RM1,500' },
-  { years: '2 tahun tanpa claim', pct: 30, label: '30%', discount: 'Diskaun RM600', after: 'RM1,400' },
-  { years: '3 tahun tanpa claim', pct: 38.33, label: '38.33%', discount: 'Diskaun RM767', after: 'RM1,233' },
-  { years: '4 tahun tanpa claim', pct: 45, label: '45%', discount: 'Diskaun RM900', after: 'RM1,100' },
-  { years: '5+ tahun tanpa claim', pct: 55, label: '55% (Max)', discount: 'Diskaun RM1,100', after: 'RM900' },
-];
+// The worked example in the NCD table (premium asas RM2,000), computed from the shared NCD steps (src/lib/ncd-calculator.ts).
+const ncdTableRows = exampleRows(EXAMPLE).map(({ tier, pct, discount, after }) => ({
+  years: pct === 0 ? 'Tiada NCD yang layak' : `${tier.yearsShort} tahun tanpa claim`,
+  pct,
+  label: pct === 55 ? '55% (Max)' : tier.label,
+  discount: discount > 0 ? `Diskaun ${rmPlain(discount)}` : 'Tiada diskaun',
+  after: rmPlain(after),
+}));
 
 const schema = {
   "@context": "https://schema.org",
@@ -422,14 +422,15 @@ const modelReferences = Object.fromEntries(
 </Base>
 
 <script>
-  import { basePremiumFromCurrent, isNcdTier, NCD_TIERS, rm, simulate } from '../../../lib/ncd';
+  import { isNcdTier, NCD_TIERS, rm, simulate } from '../../../lib/ncd';
+  import { claimCheck, NCD_EXAMPLE } from '../../../lib/ncd-calculator';
   import { track } from '../../../lib/track';
   import { seatLogo } from '../../../scripts/edisi-logo';
 
   let selectedNCD: number | null = null;
 
   // Until the reader enters a premium, the result shows the worked example from the NCD table (RM2,000).
-  const EXAMPLE = 2000;
+  const EXAMPLE = NCD_EXAMPLE;
   // Same key as the model page's NCD control: '0', '25', '30', '38', '45' or '55'.
   const KEY = 'edisi.ncd';
   const keyOf = (v: number): string => String(Math.floor(v));
@@ -614,21 +615,9 @@ const modelReferences = Object.fromEntries(
       return;
     }
 
-    // Base premium (before NCD)
-    const basePremium = basePremiumFromCurrent(currentPremium, ncdPct);
-
-    // After claim: NCD resets to 0%
-    const premiumAfterClaim = basePremium; // 0% NCD = full base
-    const premiumExtraPerYear = premiumAfterClaim - currentPremium;
-
-    // Net repair payout (repair cost minus excess)
-    const netPayout = Math.max(0, repairCost - excess);
-
-    // How many years to recover? (premium extra vs net payout)
-    const yearsToRecover = premiumExtraPerYear > 0 ? netPayout / premiumExtraPerYear : 0;
-
-    // Verdict
-    const shouldClaim = netPayout > premiumExtraPerYear * 2; // worth it if savings > 2 years of extra premium
+    // Shared arithmetic (src/lib/ncd-calculator.ts): NCD resets to 0% after the claim, the base premium stays the same,
+    // and the net payout is compared with two years of the first year's extra premium.
+    const { extraPerYear: premiumExtraPerYear, netPayout, shouldClaim } = claimCheck(currentPremium, ncdPct, repairCost, excess);
     track('ncd_claim_check', {
       repair_cost: repairCost,
       excess,
