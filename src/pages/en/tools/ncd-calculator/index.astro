@@ -1,0 +1,684 @@
+---
+// English twin of /tools/ncd-calculator/ (the second English test page; docs/english-style.md). Same NCD steps
+// (src/lib/ncd.ts) and the same arithmetic (src/lib/ncd-calculator.ts) as the Malay page, the same ids, so the site
+// checks run the same cases on both: every figure here is computed, never typed.
+import Base from '../../../../layouts/Base.astro';
+import carModels from '../../../../data/car-models.json';
+import { NCD_TIERS, rm, simulate } from '../../../../lib/ncd';
+import { NCD_EXAMPLE, NCD_MAX, claimCheck, ncdTableRows, rmPlain } from '../../../../lib/ncd-calculator';
+import '../../../../styles/edisi-answer.css';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import '../../../../components/edisi-tools/edisi-tools.css';
+
+const msPath = '/tools/ncd-calculator/';
+const enPath = '/en/tools/ncd-calculator/';
+const canonicalUrl = `https://insurans.co${enPath}`;
+
+const EXAMPLE = NCD_EXAMPLE;
+const pcts = NCD_TIERS.map((t) => t.label);
+const pctList = `${pcts.slice(0, -1).join(', ')} and ${pcts[pcts.length - 1]}`;
+const maxTier = NCD_TIERS[NCD_TIERS.length - 1];
+
+const title = 'NCD Calculator Malaysia: Car Insurance NCD Table 0–55% (2026)';
+const h1 = 'NCD calculator and NCD table for car insurance, 2026';
+const description = `Car insurance NCD (no-claim discount) in Malaysia: ${pctList} after ${maxTier.yearsShort.replace('+', '')} claim-free years. Work out your premium after NCD and whether a claim is worth it.`;
+
+// Reader labels for the steps (the Malay page has its own).
+const yearsEn = (t: (typeof NCD_TIERS)[number]) =>
+  t.value === 0 ? 'No eligible NCD' : `${t.yearsShort} ${t.yearsShort === '1' ? 'year' : 'years'} without a claim`;
+
+// The worked example: RM2,000 base premium at the top step.
+const exAfterMax = simulate(EXAMPLE, EXAMPLE, NCD_MAX).min;
+const exCutMax = EXAMPLE - exAfterMax;
+
+const tableRows = ncdTableRows(EXAMPLE).map(({ tier, pct, discount, after }) => ({
+  years: yearsEn(tier),
+  pct,
+  label: pct === NCD_MAX ? `${tier.label} (max)` : tier.label,
+  discount: discount > 0 ? `${rmPlain(discount)} off` : 'No discount',
+  after: rmPlain(after),
+}));
+
+// The own-damage example in "What happens to my NCD if I claim?": RM600 repair, RM0 excess, NCD 55%, RM2,000 base.
+const odRepair = 600;
+const od = claimCheck(exAfterMax, NCD_MAX, odRepair, 0);
+
+const sources = {
+  zurich: 'https://www.zurich.com.my/knowledge-hub/articles/2023/getting-to-know-ncd-no-claim-discount',
+  mycarinfo: 'https://www.mycarinfo.com.my/ncdcheck/online',
+  etiqaPds: 'https://www.etiqa.com.my/pdfs/en/insurance/Product+Disclosure+Sheet+Private+Car+Insurance.pdf',
+  etiqaContract: 'https://www.etiqa.com.my/pdfs/en/insurance/Private+Car+Insurance+Policy+Contract.pdf',
+  piamTransfer: 'https://piam.org.my/news-media/stay-ahead/articles/page/how-to-transfer-your-ncd-when-buying-a-new-car-in-malaysia/',
+  piamMotor: 'https://piam.org.my/insurance-101/individual/motor/',
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'NCD Calculator for Car Insurance in Malaysia',
+  description,
+  url: canonicalUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'MYR' },
+  inLanguage: 'en',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Insurans.co',
+    url: 'https://insurans.co',
+  },
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://insurans.co/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://insurans.co/tools/' },
+      { '@type': 'ListItem', position: 3, name: 'NCD Calculator', item: canonicalUrl },
+    ],
+  },
+};
+
+const modelReferences = Object.fromEntries(
+  carModels.map((car) => [
+    car.slug,
+    {
+      fullName: car.fullName,
+      premiumNCD0Min: car.premiumNCD0Min,
+      premiumNCD0Max: car.premiumNCD0Max,
+    },
+  ]),
+);
+
+const link = 'underline underline-offset-2';
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+<Base
+  title={title}
+  description={description}
+  siteSuffix={false}
+  canonical={canonicalUrl}
+  schema={schema}
+  pageType="tool"
+  lang="en"
+  alternates={{ ms: msPath, en: enPath }}
+>
+  <div class="et">
+  <noscript><style is:inline>.et .et-wait, #claim-calc-btn { display: none; }</style></noscript>
+  <div class="container-wide et-open">
+    <Breadcrumbs
+      lang="en"
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Tools', href: '/tools/' },
+        { label: 'NCD calculator' },
+      ]}
+    />
+    <h1 class="et-h1">{h1}</h1>
+    <p class="mt-1 text-sm"><a href={msPath} hreflang="ms" lang="ms" class={`inline-flex min-h-11 items-center ${link}`}>Versi Bahasa Melayu</a></p>
+  </div>
+
+  <div class="container-wide pb-10 sm:pb-14">
+    <div class="grid lg:grid-cols-3 gap-10 lg:gap-14">
+      <div class="lg:col-span-3 space-y-8 min-w-0 et-main">
+
+        <section class="et-panel et-calc" id="kalkulator" aria-labelledby="kalk-h">
+          <div class="et-bar"><h2 id="kalk-h" class="et-bar-t">How NCD works out: {NCD_MAX}% takes {rmPlain(exCutMax)} off a {rmPlain(EXAMPLE)} base premium</h2></div>
+          <p class="et-hint"><span class="sr-only">How to use it: </span>1. Enter the <strong>base premium before NCD</strong> from your quote's breakdown. 2. Pick your <strong>current NCD</strong>. 3. See the base premium after NCD and <strong>how much you save</strong>.</p>
+          <fieldset class="ea-ncd et-ncd" id="ncd-selector" data-ex>
+            <legend><span>Your current NCD</span><span class="ea-mark" aria-hidden="true"><span class="mk-c">Example</span></span></legend>
+            <div class="ea-bars">
+              {NCD_TIERS.map((tier) => (
+                <label class="ea-bar" style={`--h:${100 - tier.value}`}>
+                  <input type="radio" name="ncd" id={`ncd-${Math.floor(tier.value)}`} value={tier.value} checked={tier.value === NCD_MAX} aria-label={`${yearsEn(tier)}, NCD ${tier.label}`} />
+                  <span class="ea-col" aria-hidden="true"></span>
+                  <span class="ea-y" aria-hidden="true">{tier.yearsShort}</span>
+                  <span class="ea-p" aria-hidden="true">{tier.label}</span>
+                </label>
+              ))}
+              <span class="ea-track" aria-hidden="true"><span class="ea-knob"></span></span>
+            </div>
+          </fieldset>
+          <noscript><p class="note-warn et-noscript">This calculator needs JavaScript. Turn on JavaScript in your browser, or use the NCD table on this page.</p></noscript>
+
+          <div class="et-pair">
+            <div>
+              <label for="base-premium" class="block text-base font-semibold text-stone-900 mb-1.5">
+                Base premium (before NCD): RM
+              </label>
+              <p id="base-premium-hint" class="et-hint">e.g. {EXAMPLE}</p>
+              <div class="rm">
+                <span aria-hidden="true">RM</span>
+                <input
+                  type="number"
+                  id="base-premium"
+                  inputmode="decimal"
+                  min="100"
+                  max="50000"
+                  aria-describedby="base-premium-hint base-premium-help ncd-msg"
+                />
+              </div>
+              <p id="base-premium-help" class="text-sm text-stone-700 mt-1.5">Use the base premium before NCD, without add-on cover, tax, stamp duty or road tax.</p>
+              <p id="ncd-msg" class="et-msg" aria-live="polite"></p>
+            </div>
+
+            <div id="ncd-result" class="et-price" aria-live="polite">
+              <p id="result-example" class="et-ex">Example: base premium {rmPlain(EXAMPLE)}</p>
+              <div class="flex items-end justify-between flex-wrap gap-3">
+                <div>
+                  <p class="text-sm text-stone-900">Estimated base premium after NCD</p>
+                  <p id="result-premium" class="big mt-1 text-stone-900">{rm(exAfterMax)}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm text-stone-900">You save, compared with 0% NCD</p>
+                  <p id="result-saving" class="mt-1 text-2xl font-bold text-stone-900">{rm(exCutMax)}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="result-breakdown" class="et-break">
+            <p class="et-break-h">Every NCD step compared</p>
+            {NCD_TIERS.map((rate) => {
+              const premium = simulate(EXAMPLE, EXAMPLE, rate.value).min;
+              const tierSaving = EXAMPLE - premium;
+              return (
+                <div class:list={['flex justify-between items-center py-1.5 text-sm border-b border-stone-300 last:border-0', rate.value === NCD_MAX ? 'font-bold text-stone-900' : 'text-stone-700']}>
+                  <span>{rate.label} NCD <span class="font-normal text-stone-700">({yearsEn(rate)})</span></span>
+                  <span>{rm(premium)} {tierSaving > 0 && <span class="text-stone-700">(save {rm(tierSaving)})</span>}</span>
+                </div>
+              );
+            })}
+          </div>
+          <p class="text-stone-900 text-base mt-4">An estimate of the base premium after the NCD discount, at the step picked above.</p>
+          <p id="model-reference" hidden class="mt-4 border-t border-stone-400 pt-4 text-sm leading-5 text-stone-900">
+            <span class="font-semibold text-stone-900">Reference range for</span>
+            <span id="model-reference-name"></span>:
+            <span id="model-reference-range" class="numeric"></span> (NCD 0%)
+          </p>
+          <p id="handoff-note" hidden class="et-note mt-3"></p>
+          <p class="et-src mt-4">Discount = base premium × NCD ÷ 100. Shown rounded to the nearest ringgit.</p>
+        </section>
+        <script id="model-reference-data" type="application/json" set:html={JSON.stringify(modelReferences)}></script>
+
+        <p class="text-base leading-7 text-stone-900 max-w-2xl">
+          Enter your base premium and pick your NCD (no-claim discount) to see what it saves you on car insurance.
+          Further down, a "should I claim?" calculator weighs the repair cost and excess against what a claim does to your NCD.
+        </p>
+
+        <section class="et-panel" data-tint="sky" aria-labelledby="jadual-h">
+          <div class="et-bar"><h2 id="jadual-h" class="et-bar-t">NCD table: up to {NCD_MAX}% for private cars</h2></div>
+          <p class="text-base leading-6 text-stone-900 max-w-[60ch]">Your NCD goes up with each policy year without a claim, to a maximum of {NCD_MAX}% for a private car. Source: <a href={sources.zurich} {...ext} class={link}>Zurich Malaysia's NCD table</a>.</p>
+          <div class="overflow-x-auto mt-4">
+            <table class="tg-table">
+              <caption class="sr-only">NCD table for private cars in Malaysia, 2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span class="tg-long">Years without a claim</span><span class="tg-short" aria-hidden="true">Years</span></th>
+                  <th scope="col">NCD</th>
+                  <th scope="col" class="num"><span class="tg-long">Example: base premium {rmPlain(EXAMPLE)}</span><span class="tg-short" aria-hidden="true">Base {rmPlain(EXAMPLE)}</span></th>
+                  <th scope="col" class="num"><span class="tg-long">Base premium left</span><span class="tg-short" aria-hidden="true">Left</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {tableRows.map((row) => (
+                  <tr class:list={[{ 'tg-max': row.pct === NCD_MAX }]}>
+                    <th scope="row">{row.years}</th>
+                    <td><span class="tg-mid"><span class="tg-bar" style={`--p:${row.pct === 0 ? 4 : row.pct / NCD_MAX * 100}`} aria-hidden="true"></span><span class="tg-pct">{row.label}</span></span></td>
+                    <td class="num tg-disc">{row.discount}</td>
+                    <td class="num"><strong>{row.after}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="et-panel" aria-labelledby="tangga-h">
+          <div class="et-bar"><h2 id="tangga-h" class="et-bar-t">Each year without a claim moves your NCD up one step, to {NCD_MAX}%</h2></div>
+          <p class="et-next" id="ncd-next" aria-live="polite">Pick how many years you have gone without a claim. Each claim-free year moves your NCD up one step, to {NCD_MAX}%. A usual own damage claim can take your NCD to 0% at the next renewal. An eligible OD-KfK claim, and a windscreen claim under that add-on cover, can keep your NCD.</p>
+          <p class="text-sm leading-5 text-stone-700">
+            Not sure what your NCD is? Check it on <a href={sources.mycarinfo} {...ext} class={link}>MyCarInfo</a> or ask your insurer. <a href={sources.zurich} {...ext} class={link}>Zurich reference</a>.
+          </p>
+        </section>
+
+        <section class="et-panel" aria-labelledby="claim-h">
+          <div class="et-bar"><h2 id="claim-h" class="et-bar-t">A small accident? Paying for the repair yourself can cost less than a claim</h2></div>
+          <p class="text-stone-900 text-base">Enter your current premium, NCD, repair cost and excess to compare the claim payout with the extra premium you pay if you lose your NCD.</p>
+          <noscript><p class="note-warn et-noscript">This calculator needs JavaScript. Turn on JavaScript in your browser.</p></noscript>
+
+          <div class="space-y-5 mt-5">
+            <div>
+              <label for="current-premium" class="block text-base font-semibold text-stone-900 mb-1.5">
+                Current base premium (after NCD): RM
+              </label>
+              <p id="current-premium-hint" class="et-hint">e.g. {Math.round(exAfterMax)}</p>
+              <div class="rm">
+                <span aria-hidden="true">RM</span>
+                <input type="number" id="current-premium" inputmode="decimal" min="100" max="50000" aria-describedby="current-premium-hint current-premium-help" />
+              </div>
+              <p id="current-premium-help" class="text-sm text-stone-700 mt-1.5">Take add-on cover and other charges out of the bill total before you enter this figure.</p>
+            </div>
+
+            <div>
+              <label for="current-ncd-pct" class="block text-base font-semibold text-stone-900 mb-1.5">
+                Current NCD (%)
+              </label>
+              <select id="current-ncd-pct" class="w-full max-w-[24rem] px-3 text-base font-medium">
+                {[...NCD_TIERS].reverse().map((tier) => (
+                  <option value={tier.value}>{tier.label} ({yearsEn(tier)})</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label for="repair-cost" class="block text-base font-semibold text-stone-900 mb-1.5">
+                Estimated repair cost: RM
+              </label>
+              <p id="repair-cost-hint" class="et-hint">e.g. 800</p>
+              <div class="rm">
+                <span aria-hidden="true">RM</span>
+                <input type="number" id="repair-cost" inputmode="decimal" min="0" max="100000" aria-describedby="repair-cost-hint" />
+              </div>
+            </div>
+
+            <div>
+              <label for="excess" class="block text-base font-semibold text-stone-900 mb-1.5">
+                Your policy excess: RM
+              </label>
+              <div class="rm">
+                <span aria-hidden="true">RM</span>
+                <input type="number" id="excess" inputmode="decimal" value="400" min="0" max="5000" />
+              </div>
+            </div>
+
+            <button id="claim-calc-btn" type="button" class="et-btn sm:max-w-[24rem]">
+              Work it out: should I claim?
+            </button>
+          </div>
+
+          <div class="et-out">
+            <p class="et-wait" aria-hidden="true">Your result will appear here.</p>
+            <div id="claim-result" class="hidden" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="et-panel" aria-labelledby="cara-kiraan">
+          <div class="et-bar"><h2 id="cara-kiraan" class="et-bar-t">How we work it out</h2></div>
+          <div class="prose-editorial et-prose">
+          <p>
+            The calculator takes your base premium before NCD and the step you pick. Take the base premium from your quote's breakdown, then pick the NCD that applies to you. The discount is <strong>base premium × NCD ÷ 100</strong>. What you pay is <strong>base premium × (1 − NCD ÷ 100)</strong>. <a href={sources.etiqaPds} {...ext}>Etiqa's product disclosure sheet</a> shows NCD coming off the base premium before add-on cover and other charges.
+          </p>
+          <p>
+            As a worked example, a {rmPlain(EXAMPLE)} base premium with {NCD_MAX}% NCD gives a {rmPlain(exCutMax)} discount, leaving {rmPlain(exAfterMax)}. That does not include add-on cover, tax, stamp duty or road tax. Ringgit amounts are rounded to the nearest ringgit. The 38.33% step uses that decimal. Your insurer may round differently on the final quote, especially if the contract states the rate as 38⅓%.
+          </p>
+          <p>
+            This table is for private cars. <a href={sources.zurich} {...ext}>Zurich Malaysia</a> publishes a separate scale for motorcycles and links to the MyCarInfo check. This calculator does not look up your policy record or decide what NCD you are entitled to. Confirm the rate with your insurer before you renew. Your base premium can also change with the sum insured, the model, your age, your claims history and underwriting, as Etiqa's product disclosure sheet explains.
+          </p>
+          <p>
+            The "should I claim?" calculator works out your premium before NCD as <strong>base premium after NCD ÷ (1 − NCD ÷ 100)</strong>. The estimated net payout is the repair cost minus the excess, and never below RM0. It assumes a usual own damage claim takes your NCD to 0% at the next renewal and that the base premium stays the same. It then compares the net payout with twice the first year's extra base premium. This two-year threshold is how this tool compares the two, not an insurer's rule for claims.
+          </p>
+          <p>
+            It does not forecast how your NCD climbs back after the first year, price changes or the outcome of a claim. An eligible OD-KfK claim, and a windscreen claim under that add-on cover, can keep your NCD. Check the exceptions in <a href={sources.etiqaContract} {...ext}>Etiqa's policy contract</a> and read our <a href="/guides/ncd-explained/" hreflang="ms">full NCD guide (in Malay)</a> before you rely on the result.
+          </p>
+          </div>
+        </section>
+
+        <section class="et-panel" aria-labelledby="claim-apa">
+          <div class="et-bar"><h2 id="claim-apa" class="et-bar-t">What happens to my NCD if I claim?</h2></div>
+          <div class="prose-editorial et-prose">
+          <p>
+            A usual own damage claim can take your NCD to 0% at the next renewal.
+            An eligible OD-KfK (Own Damage Knock-for-Knock) claim, and a windscreen claim under that add-on cover, can keep your NCD. See <a href={sources.etiqaContract} {...ext}>Section C and Endorsement 89 of Etiqa's policy contract</a>.
+          </p>
+          <p>
+            Compare the repair cost, the excess and the effect on your NCD before you decide how to claim. A third-party claim made against your policy can also affect your NCD, even if you pay for your own repairs, under <a href={sources.etiqaContract} {...ext}>Section C of Etiqa's policy contract</a>.
+          </p>
+
+          <h3>A worked example for a usual own damage claim</h3>
+          <p>
+            Say the repair costs {rmPlain(odRepair)}, the excess is RM0, your NCD is {NCD_MAX}% and your {rmPlain(od.basePremium)} base premium stays the same at the next renewal.
+          </p>
+          <ul>
+            <li>If you claim and your NCD drops to 0%, the repair is paid, but next year's base premium is {rmPlain(od.basePremium)} instead of {rmPlain(exAfterMax)} if you had kept your NCD. That is <strong>{rmPlain(od.extraPerYear)}</strong> more in base premium.</li>
+            <li>If you pay the {rmPlain(odRepair)} yourself and keep your {NCD_MAX}% NCD, this first-year comparison puts you <strong>{rmPlain(od.extraPerYear - odRepair)} better off</strong> than the {rmPlain(od.extraPerYear)} extra base premium.</li>
+          </ul>
+          <p>
+            This example looks at the NCD effect only. Use your real repair cost and excess, and confirm the type of claim with your insurer.
+          </p>
+          </div>
+        </section>
+
+        <section class="et-panel" aria-labelledby="soalan-ncd">
+          <div class="et-bar"><h2 id="soalan-ncd" class="et-bar-t">Common questions about NCD</h2></div>
+        <div class="et-faq">
+          <details class="faq-item" open>
+            <summary>Can I move my NCD to another car?</summary>
+            <p>
+              Yes, but only between cars insured in the same policyholder's name, not to a spouse, a child or anyone else. Each car has its own NCD record, and one record cannot be used on two cars at the same time.
+              Tell your insurer so they can withdraw the NCD from the old policy first. See <a href={sources.piamTransfer} {...ext}>PIAM's guide to transferring NCD</a>.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>If another driver hits my car and it is not my fault, do I still lose my NCD?</summary>
+            <p>
+              An eligible OD-KfK claim can keep your NCD when the third party is at fault and the police confirm you were not at fault.
+              <a href={sources.piamMotor} {...ext}>PIAM sets out the OD-KfK conditions</a>. A third-party claim made against your policy can still affect your NCD, under <a href={sources.etiqaContract} {...ext}>Section C of Etiqa's policy contract</a>. Confirm the type of claim and your policy terms with your insurer.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How long does my NCD last if I do not renew?</summary>
+            <p>
+              Etiqa's private car contract says your NCD steps down the scale for each year it goes unused.
+              Check the unused period and the actual rate with your insurer. Your cover itself runs only for the dates in your policy schedule. See <a href={sources.etiqaContract} {...ext}>Section C of Etiqa's policy contract</a>.
+            </p>
+          </details>
+        </div>
+        </section>
+
+        <details class="et-more">
+          <summary>Next steps</summary>
+          <div class="et-more-in">
+        <div class="et-more-g">
+          <p class="text-sm text-stone-700 mb-3">These guides and model pages are in Malay.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <a href="/car-insurance/" hreflang="ms" class="block p-4 bg-white border border-stone-200 hover:border-hijau-500 transition-colors group">
+              <p class="font-semibold text-sm text-stone-900 group-hover:text-hijau-700">Car insurance guide →</p>
+              <p class="text-sm text-stone-700 mt-0.5">Prices, types of cover, how to renew</p>
+            </a>
+            <a href="/guides/ncd-explained/" hreflang="ms" class="block p-4 bg-white border border-stone-200 hover:border-hijau-500 transition-colors group">
+              <p class="font-semibold text-sm text-stone-900 group-hover:text-hijau-700">Full NCD guide →</p>
+              <p class="text-sm text-stone-700 mt-0.5">NCD explained in full</p>
+            </a>
+            <a href="/companies/" hreflang="ms" class="block p-4 bg-white border border-stone-200 hover:border-hijau-500 transition-colors group">
+              <p class="font-semibold text-sm text-stone-900 group-hover:text-hijau-700">Compare insurers →</p>
+              <p class="text-sm text-stone-700 mt-0.5">Profiles of each insurance company</p>
+            </a>
+            <a href="/guides/how-to-claim/" hreflang="ms" class="block p-4 bg-white border border-stone-200 hover:border-hijau-500 transition-colors group">
+              <p class="font-semibold text-sm text-stone-900 group-hover:text-hijau-700">How to make a claim →</p>
+              <p class="text-sm text-stone-700 mt-0.5">The steps for an insurance claim</p>
+            </a>
+          </div>
+        </div>
+
+        <div class="et-more-g">
+          <h3 class="et-more-h">Check the premium for your car</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <a href="/car-insurance/perodua-myvi/" hreflang="ms" class="text-sm text-hijau-700 hover:text-hijau-600 font-medium p-2 border border-stone-100 hover:border-hijau-300 transition-colors">Perodua Myvi</a>
+            <a href="/car-insurance/honda-city/" hreflang="ms" class="text-sm text-hijau-700 hover:text-hijau-600 font-medium p-2 border border-stone-100 hover:border-hijau-300 transition-colors">Honda City</a>
+            <a href="/car-insurance/honda-jazz/" hreflang="ms" class="text-sm text-hijau-700 hover:text-hijau-600 font-medium p-2 border border-stone-100 hover:border-hijau-300 transition-colors">Honda Jazz</a>
+            <a href="/car-insurance/toyota-vios/" hreflang="ms" class="text-sm text-hijau-700 hover:text-hijau-600 font-medium p-2 border border-stone-100 hover:border-hijau-300 transition-colors">Toyota Vios</a>
+            <a href="/car-insurance/toyota-corolla-cross/" hreflang="ms" class="text-sm text-hijau-700 hover:text-hijau-600 font-medium p-2 border border-stone-100 hover:border-hijau-300 transition-colors">Toyota Corolla Cross</a>
+            <a href="/car-insurance/honda-civic/" hreflang="ms" class="text-sm text-hijau-700 hover:text-hijau-600 font-medium p-2 border border-stone-100 hover:border-hijau-300 transition-colors">Honda Civic</a>
+          </div>
+          <a href="/car-insurance/" hreflang="ms" class="block mt-3 text-sm text-stone-700 hover:text-hijau-700 font-medium">See every car model →</a>
+        </div>
+          <div class="et-more-g">
+            <h3 class="et-more-h">Want to know your NCD?</h3>
+            <p class="text-sm text-stone-600 mb-3">You can check your NCD online at:</p>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href={sources.mycarinfo} {...ext} class="text-hijau-700 font-medium hover:text-hijau-600">MyCarInfo NCD check</a>
+                <span class="text-stone-500"> (<a href={sources.zurich} {...ext} class="text-hijau-700 underline">Zurich reference</a>)</span>
+              </li>
+              <li class="text-stone-600">Or ask your agent or insurer directly</li>
+            </ul>
+          </div>
+
+          <div class="et-more-g">
+            <h3 class="et-more-h">Before you claim</h3>
+            <p class="text-sm text-stone-600">
+              Go through the repair cost, the excess and the effect on your NCD with your insurer before you claim.
+              The <a href="/guides/ncd-explained/" hreflang="ms" class="text-hijau-700 underline">NCD guide</a> covers the types of claim.
+            </p>
+          </div>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </div>
+  </div>
+</Base>
+
+<script>
+  import { isNcdTier, NCD_TIERS, rm, simulate } from '../../../../lib/ncd';
+  import { claimCheck, nextNcdStep, NCD_EXAMPLE, NCD_MAX } from '../../../../lib/ncd-calculator';
+  import { track } from '../../../../lib/track';
+  import { seatLogo } from '../../../../scripts/edisi-logo';
+
+  // The arithmetic is the Malay page's (src/lib/ncd-calculator.ts); this script words the result in English.
+  let selectedNCD: number | null = null;
+  const EXAMPLE = NCD_EXAMPLE;
+  // Same key as the Malay page and the model pages: '0', '25', '30', '38', '45' or '55'.
+  const KEY = 'edisi.ncd';
+  const keyOf = (v: number): string => String(Math.floor(v));
+  const yearsEn = (t: (typeof NCD_TIERS)[number]) =>
+    t.value === 0 ? 'No eligible NCD' : `${t.yearsShort} ${t.yearsShort === '1' ? 'year' : 'years'} without a claim`;
+  const CLAIM_RULE = 'A usual own damage claim can take your NCD to 0% at the next renewal. An eligible OD-KfK claim, and a windscreen claim under that add-on cover, can keep your NCD.';
+
+  function setMessage(text: string): void {
+    const msgEl = document.getElementById('ncd-msg');
+    if (msgEl) msgEl.textContent = text;
+  }
+
+  function renderBreakdown(base: number): void {
+    const breakdownEl = document.getElementById('result-breakdown');
+    if (!breakdownEl) return;
+    breakdownEl.innerHTML = '<p class="et-break-h">Every NCD step compared</p>';
+    NCD_TIERS.forEach((rate) => {
+      const isActive = rate.value === selectedNCD;
+      const premium = simulate(base, base, rate.value).min;
+      const tierSaving = base - premium;
+      const value = `${rm(premium)} ${tierSaving > 0 ? '<span class="text-stone-700">(save ' + rm(tierSaving) + ')</span>' : ''}`;
+      breakdownEl.innerHTML += `
+        <div class="flex justify-between items-center py-1.5 ${isActive ? 'font-bold text-stone-900' : 'text-stone-700'} text-sm border-b border-stone-300 last:border-0">
+          <span>${rate.label} NCD <span class="font-normal text-stone-700">(${yearsEn(rate)})</span></span>
+          <span>${value}</span>
+        </div>`;
+    });
+  }
+
+  function showFigures(base: number, example: boolean): number {
+    const afterNCD = simulate(base, base, selectedNCD ?? NCD_MAX).min;
+    const resultPremiumEl = document.getElementById('result-premium');
+    const resultSavingEl = document.getElementById('result-saving');
+    if (resultPremiumEl) resultPremiumEl.textContent = rm(afterNCD);
+    if (resultSavingEl) resultSavingEl.textContent = rm(base - afterNCD);
+    const exampleEl = document.getElementById('result-example');
+    if (exampleEl) exampleEl.hidden = !example;
+    renderBreakdown(base);
+    return afterNCD;
+  }
+
+  // The worked example at the chosen step (labelled "Example"), instead of empty placeholders.
+  function clearResult(): void {
+    showFigures(EXAMPLE, true);
+  }
+
+  function updateNCDResult(): void {
+    const baseInput = document.getElementById('base-premium') as HTMLInputElement | null;
+    const base = baseInput ? parseFloat(baseInput.value) : Number.NaN;
+    if (!base || base < 100 || selectedNCD === null) {
+      clearResult();
+      if (!base) {
+        setMessage(selectedNCD === null
+          ? 'Enter your base premium before NCD (at least RM100), then pick your NCD on the steps above.'
+          : 'Enter your base premium before NCD (at least RM100).');
+      } else if (base < 100) {
+        setMessage('The base premium must be at least RM100. Check the base premium on your quote.');
+      } else {
+        setMessage('Pick your current NCD on the steps above to see the estimate.');
+      }
+      return;
+    }
+    setMessage('');
+
+    const afterNCD = showFigures(base, false);
+    track('ncd_calculate', {
+      base_premium: base,
+      ncd_pct: selectedNCD,
+      premium_after: afterNCD,
+      saving: base - afterNCD,
+      page_lang: 'en',
+    });
+  }
+
+  function nextStepText(value: number): string {
+    const next = nextNcdStep(value);
+    const label = NCD_TIERS.find((t) => t.value === value)?.label ?? `${value}%`;
+    if (next === null) return `NCD ${label}, the maximum. No more claims: it stays at ${label}.`;
+    const nextLabel = NCD_TIERS.find((t) => t.value === next)?.label ?? `${next}%`;
+    if (value === 0) return `NCD ${label}: your first year, or after a claim. One more year without a claim: up to ${nextLabel}.`;
+    return `NCD ${label}. One more year without a claim: up to ${nextLabel}.`;
+  }
+
+  function notExample(): void {
+    document.getElementById('ncd-selector')?.removeAttribute('data-ex');
+  }
+
+  // chosen: the reader, the URL or an earlier visit picked this step (not the 55% example).
+  function selectNCD(value: number, chosen = true): void {
+    seatLogo(keyOf(value), chosen);
+    document.querySelectorAll<HTMLInputElement>('#ncd-selector input[name="ncd"]').forEach((radio) => {
+      radio.checked = Number(radio.value) === value;
+    });
+    selectedNCD = value;
+    const nextEl = document.getElementById('ncd-next');
+    if (nextEl) nextEl.textContent = `${nextStepText(value)} ${CLAIM_RULE}`;
+  }
+
+  document.querySelectorAll<HTMLInputElement>('#ncd-selector input[name="ncd"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      const value = Number(radio.value);
+      if (!isNcdTier(value)) return;
+      selectNCD(value);
+      notExample();
+      try { localStorage.setItem(KEY, keyOf(value)); } catch { /* storage blocked */ }
+      updateNCDResult();
+    });
+  });
+
+  let ncdInputDebounce: number | undefined;
+
+  document.getElementById('base-premium')?.addEventListener('input', () => {
+    // A typed premium means the reader's own case, so the "Example" mark goes.
+    notExample();
+    window.clearTimeout(ncdInputDebounce);
+    ncdInputDebounce = window.setTimeout(updateNCDResult, 500);
+  });
+
+  const modelReferenceData = document.getElementById('model-reference-data');
+  const modelReferences = modelReferenceData
+    ? JSON.parse(modelReferenceData.textContent || '{}') as Record<string, { fullName: string; premiumNCD0Min: number; premiumNCD0Max: number }>
+    : {};
+  // The same query parameters as the Malay page (?model=, ?ncd=), so a hand-off link works on both.
+  const params = new URLSearchParams(window.location.search);
+  const invalidParams: string[] = [];
+  const modelParam = params.get('model');
+  const modelReference = modelParam ? modelReferences[modelParam] : undefined;
+  if (params.has('model') && !modelReference) invalidParams.push('model');
+
+  if (params.has('ncd')) {
+    const ncdParam = params.get('ncd');
+    const parsedTier = ncdParam && ncdParam.trim() !== '' ? Number(ncdParam) : Number.NaN;
+    if (isNcdTier(parsedTier)) {
+      selectNCD(parsedTier);
+    } else {
+      invalidParams.push('NCD');
+    }
+  }
+
+  // Order: a valid ?ncd= (above); a step the browser restored or the reader clicked before the module ran;
+  // the step remembered by a model page or an earlier visit; the 55% example checked in the HTML.
+  // The "Example" mark stays only in the last case.
+  if (selectedNCD !== null) notExample();
+  else {
+    const checked = document.querySelector<HTMLInputElement>('#ncd-selector input[name="ncd"]:checked');
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(KEY); } catch { /* storage blocked */ }
+    const remembered = saved ? document.querySelector<HTMLInputElement>(`#ncd-selector input[id="ncd-${CSS.escape(saved)}"]`) : null;
+    const pick = checked && !checked.defaultChecked ? checked : (remembered ?? checked);
+    const pickValue = pick ? Number(pick.value) : Number.NaN;
+    if (isNcdTier(pickValue)) selectNCD(pickValue, Boolean(pick && (pick !== checked || !pick.defaultChecked)));
+    if (pick && pick !== checked) notExample();
+    else if (pick && !pick.defaultChecked) notExample();
+  }
+  if ((document.getElementById('base-premium') as HTMLInputElement | null)?.value) { notExample(); updateNCDResult(); }
+  else clearResult();
+
+  const referenceEl = document.getElementById('model-reference');
+  const referenceNameEl = document.getElementById('model-reference-name');
+  const referenceRangeEl = document.getElementById('model-reference-range');
+  if (modelReference && referenceEl && referenceNameEl && referenceRangeEl) {
+    referenceNameEl.textContent = modelReference.fullName;
+    referenceRangeEl.textContent = `${rm(modelReference.premiumNCD0Min)}–${rm(modelReference.premiumNCD0Max)}`;
+    referenceEl.hidden = false;
+  }
+
+  const handoffNote = document.getElementById('handoff-note');
+  if (invalidParams.length > 0 && handoffNote) {
+    handoffNote.textContent = `The ${invalidParams.join(' and ')} ${invalidParams.length > 1 ? 'parameters are' : 'parameter is'} not valid and ${invalidParams.length > 1 ? 'were' : 'was'} ignored.`;
+    handoffNote.hidden = false;
+  }
+
+  // ── Should I claim? ──
+  document.getElementById('claim-calc-btn')?.addEventListener('click', () => {
+    const currentPremium = parseFloat((document.getElementById('current-premium') as HTMLInputElement).value);
+    const ncdPct = parseFloat((document.getElementById('current-ncd-pct') as HTMLSelectElement).value);
+    const repairCost = parseFloat((document.getElementById('repair-cost') as HTMLInputElement).value);
+    const excess = parseFloat((document.getElementById('excess') as HTMLInputElement).value) || 0;
+
+    const resultEl = document.getElementById('claim-result')!;
+
+    if (!currentPremium || isNaN(ncdPct) || !repairCost) {
+      resultEl.classList.remove('hidden');
+      resultEl.innerHTML = '<p class="text-base font-semibold text-stone-900 p-4 bg-white border-[1.5px] border-stone-900">Please fill in all the details above.</p>';
+      return;
+    }
+
+    const { extraPerYear, netPayout, shouldClaim } = claimCheck(currentPremium, ncdPct, repairCost, excess);
+    track('ncd_claim_check', {
+      repair_cost: repairCost,
+      excess,
+      ncd_pct: ncdPct,
+      should_claim: shouldClaim,
+      page_lang: 'en',
+    });
+
+    const verdictBg = shouldClaim ? 'note-info' : 'note-warn';
+    const verdictTitle = shouldClaim ? '✓ The net payout is above the two-year threshold' : '⚠ The net payout is not above the two-year threshold';
+    const compare = `If your NCD drops to 0%, the estimated net payout (${rm(Math.round(netPayout))}) is ${shouldClaim ? 'more' : 'not more'} than twice the first year's extra base premium (${rm(Math.round(extraPerYear * 2))}).`;
+    const verdictDesc = `${compare} Confirm the type of claim with your insurer before you decide.`;
+
+    resultEl.classList.remove('hidden');
+    resultEl.innerHTML = `
+      <div class="${verdictBg}">
+        <p class="font-bold text-lg text-stone-900 mb-2">${verdictTitle}</p>
+        <p class="text-sm text-stone-900 mb-4">${verdictDesc}</p>
+        <div class="space-y-2 text-sm border-t border-stone-300 pt-4">
+          <div class="flex justify-between">
+            <span class="text-stone-600">Repair cost</span>
+            <strong>${rm(Math.round(repairCost))}</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-600">Less your policy excess</span>
+            <strong class="text-red-700">− ${rm(Math.round(excess))}</strong>
+          </div>
+          <div class="flex justify-between border-t border-stone-200 pt-2">
+            <span class="text-stone-600">Net payout from the insurer</span>
+            <strong>${rm(Math.round(netPayout))}</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-600">Extra base premium in the first year (NCD 0%)</span>
+            <strong class="text-red-700">+ ${rm(Math.round(extraPerYear))}</strong>
+          </div>
+          ${!shouldClaim ? `
+          <div class="flex justify-between border-t border-stone-200 pt-2">
+            <span class="text-stone-600 font-semibold">Extra base premium minus the net payout</span>
+            <strong class="text-red-700">${rm(Math.round(extraPerYear - netPayout))} (first year)</strong>
+          </div>` : ''}
+        </div>
+      </div>
+    `;
+  });
+</script>
