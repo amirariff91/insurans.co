@@ -872,7 +872,178 @@
       "kind": "changed",
       "field": "jsonld",
       "url": "^/tools/kalkulator-roadtax/$",
-      "path": "^FAQPage\\.",
+      "path": "^FAQPage\\.@context$",
+      "old": "https://schema.org",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.@type$",
+      "old": "FAQPage",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[0\\]\\.@type$",
+      "old": "Question",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[0\\]\\.acceptedAnswer\\.@type$",
+      "old": "Answer",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[0\\]\\.acceptedAnswer\\.text$",
+      "old": "Kalkulator ini untuk kereta persendirian sahaja: saloon seperti sedan dan hatchback, atau non-saloon seperti MPV, SUV dan pikap. Kenderaan syarikat, EV dan motosikal menggunakan jadual berasingan.",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[0\\]\\.name$",
+      "old": "Roadtax ini untuk kereta apa?",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[1\\]\\.@type$",
+      "old": "Question",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[1\\]\\.acceptedAnswer\\.@type$",
+      "old": "Answer",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[1\\]\\.acceptedAnswer\\.text$",
+      "old": "Kami pilih band cc mengikut wilayah dan jenis badan, kemudian gunakan formula kadar asas + kadar per-cc × (cc − (min cc − 1)). Nilai sen dikekalkan dan tidak dibundarkan ke RM penuh.",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[1\\]\\.name$",
+      "old": "Macam mana kadar roadtax dikira?",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[2\\]\\.@type$",
+      "old": "Question",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[2\\]\\.acceptedAnswer\\.@type$",
+      "old": "Answer",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[2\\]\\.acceptedAnswer\\.text$",
+      "old": "Jadual kadar JPJ berbeza mengikut wilayah. Pilih wilayah pendaftaran kereta anda untuk menggunakan jadual yang sepadan.",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[2\\]\\.name$",
+      "old": "Kenapa kadar Semenanjung berbeza daripada Sabah & Sarawak?",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[3\\]\\.@type$",
+      "old": "Question",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[3\\]\\.acceptedAnswer\\.@type$",
+      "old": "Answer",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[3\\]\\.acceptedAnswer\\.text$",
+      "old": "Tidak. Wilayah duty-free bukan cabang kiraan dalam alat ini. Langkawi, Pangkor dan Labuan mempunyai aturan kadar khas; semak portal JPJ untuk pengesahan sebelum renew.",
+      "new": null,
+      "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
+    },
+    {
+      "check": "contract",
+      "kind": "changed",
+      "field": "jsonld",
+      "url": "^/tools/kalkulator-roadtax/$",
+      "path": "^FAQPage\\.mainEntity\\[3\\]\\.name$",
+      "old": "Adakah Langkawi, Pangkor dan Labuan dikira di sini?",
       "new": null,
       "reason": "FAQ block removed from the rebuilt road tax calculator: its four answers (who it is for, how the rate is worked out, Semenanjung vs Sabah and Sarawak, Langkawi/Pangkor/Labuan) are now sections of the page and the calculator itself, so its FAQPage JSON-LD goes too."
     },

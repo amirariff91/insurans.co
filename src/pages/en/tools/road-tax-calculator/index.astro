@@ -215,9 +215,9 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
         </div>
 
         <article class="prose-editorial mt-10">
-          <h2 id="how-it-works">Road tax is the band's base rate, plus a rate for each cc above the band's lower limit</h2>
-          <p>JPJ splits engine capacity into bands. Up to {cc(perCcFrom.minCc - 1)}cc, each band is a flat rate. From {cc(perCcFrom.minCc)}cc, each band has a base rate and a rate for every cc above the band's lower limit.</p>
-          <p>For example, a {cc(exBand.maxCc)}cc saloon in Peninsular Malaysia is in the {cc(exBand.minCc)}–{cc(exBand.maxCc)}cc band. It is {exExtra}cc above {cc(exFloor)}cc, so its road tax is RM{exBand.base} + RM{exBand.perCc.toFixed(2)} × {exExtra}cc = RM{exRate.toFixed(2)}. We keep the sen and do not round to the whole ringgit.</p>
+          <h2 id="how-it-works">Road tax is the band's base rate, plus a rate for each cc above the top of the band below</h2>
+          <p>JPJ splits engine capacity into bands. Up to {cc(perCcFrom.minCc - 1)}cc, each band is a flat rate. From {cc(perCcFrom.minCc)}cc, each band has a base rate and a rate for every cc above the top of the band below it. For the {cc(exBand.minCc)}–{cc(exBand.maxCc)}cc band, that is every cc above {cc(exFloor)}cc.</p>
+          <p>For example, a {cc(exBand.maxCc)}cc saloon in Peninsular Malaysia is in the {cc(exBand.minCc)}–{cc(exBand.maxCc)}cc band. It is {exExtra}cc above {cc(exFloor)}cc, the top of the band below, so its road tax is RM{exBand.base} + RM{exBand.perCc.toFixed(2)} × {exExtra}cc = RM{exRate.toFixed(2)}. We keep the sen and do not round to the whole ringgit.</p>
 
           <h2 id="rates">Road tax price by engine cc</h2>
           <p>This table shows the yearly rate for a private car. One cc can change the band: {cc(perCcFrom.minCc - 1)}cc and {cc(perCcFrom.minCc)}cc fall in different bands.</p>
@@ -287,12 +287,12 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
             <li>Above {cc(over3000.minCc - 1)}cc, a private saloon in Peninsular Malaysia pays {rm(over3000.base)} plus {rm(over3000.perCc)} for each cc over {cc(over3000.minCc - 1)}cc, as the official JPJ table sets out.</li>
           </ul>
 
-          <h2 id="renew">Renew your insurance first, then your road tax</h2>
-          <p>JPJ needs insurance that covers the whole road tax period you apply for. So sort out the new policy before you pay road tax (<a href={renewGuideSource} target="_blank" rel="noopener" hreflang="ms">source: JPJ, LKM renewal guide, in Malay</a>). Our <a href="/guides/renew-car-insurance/" hreflang="ms">car insurance renewal guide</a> has the full steps, and the <a href="/tools/ncd-calculator/" hreflang="ms">NCD calculator</a> shows what your NCD (no-claim discount) does to the premium. Both are in Malay.</p>
+          <h2 id="renew">Check your insurance period before you renew road tax</h2>
+          <p>Before you pay road tax, make sure your insurance covers the whole road tax period you apply for. JPJ requires it (<a href={renewGuideSource} target="_blank" rel="noopener" hreflang="ms">source: JPJ, LKM renewal guide, in Malay</a>). Check when your current policy ends. If it ends sooner, renew the insurance first. Our <a href="/guides/renew-car-insurance/" hreflang="ms">car insurance renewal guide</a> has the full steps, and the <a href="/tools/ncd-calculator/" hreflang="ms">NCD calculator</a> shows what your NCD (no-claim discount) does to the premium. Both are in Malay.</p>
 
           <div class="info-box mt-8">
             <p class="mb-0 text-sm leading-5 text-stone-700">
-              <strong>Disclaimer:</strong> An estimate from the public JPJ rate table (checked {readerDateEn(rates.asAt)}). Road tax only, not the insurance premium. JPJ and MyEG set the final amount. We are not an agent or a broker.
+              <strong>Disclaimer:</strong> An estimate from the public JPJ rate table (checked {readerDateEn(rates.asAt)}). Road tax only, not the insurance premium. Confirm the final road tax amount with JPJ or MyEG. We are not an agent or a broker.
             </p>
             <div class="mt-3 text-sm leading-5 text-stone-700">
               <strong>Sources:</strong>
@@ -399,7 +399,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
     renderSteps([]);
   }
 
-  /** The reader's working: band, base rate, rate per cc times the cc above the band floor, total, then the island rule. */
+  /** The reader's working: band, base rate, rate per cc times the cc above the previous band's top, total, then the island rule. */
   function workingSteps(place: RoadtaxPlace, body: RoadtaxBody, cc: number) {
     const w = calcCarRoadtax(place, body, cc);
     const { band, home } = w;
@@ -410,7 +410,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
       steps.push(`This band is a flat ${formatRate(band.base)}, with nothing added per cc.`);
     } else {
       steps.push(`Band base rate: ${formatRate(band.base)}.`);
-      steps.push(`Extra: ${formatRate(band.perCc)} × ${formatCc(w.extraCc)}cc (the cc above ${formatCc(floor)}cc) = ${formatRate(w.extra)}.`);
+      steps.push(`Extra: ${formatRate(band.perCc)} × ${formatCc(w.extraCc)}cc (the cc above ${formatCc(floor)}cc, the top of the band below) = ${formatRate(w.extra)}.`);
       steps.push(`Total: ${formatRate(band.base)} + ${formatRate(w.extra)} = ${formatRate(w.homeRate)}.`);
     }
     if (w.island === 'flat') {
