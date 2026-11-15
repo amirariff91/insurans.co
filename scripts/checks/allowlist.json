@@ -954,6 +954,16 @@
         "/en/tools/road-tax-calculator/"
       ],
       "reason": "First English page, a ranking test (expansion plan, site-structure.md 'English versions'): the English twin of /tools/kalkulator-roadtax/, same rate data and arithmetic (src/lib/roadtax.ts)."
+    },
+    {
+      "check": "contract",
+      "kind": "pageAdded",
+      "field": "page",
+      "url": "^/en/tools/ncd-calculator/$",
+      "values": [
+        "/en/tools/ncd-calculator/"
+      ],
+      "reason": "Second English test page (expansion plan, site-structure.md 'English versions'): the English twin of /tools/ncd-calculator/, same NCD steps (src/lib/ncd.ts) and arithmetic (src/lib/ncd-calculator.ts)."
     }
   ]
 }
