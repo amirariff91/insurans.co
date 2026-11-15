@@ -16,12 +16,11 @@ const canonicalUrl = `https://insurans.co${enPath}`;
 
 const EXAMPLE = NCD_EXAMPLE;
 const pcts = NCD_TIERS.map((t) => t.label);
-const pctList = `${pcts.slice(0, -1).join(', ')} and ${pcts[pcts.length - 1]}`;
 const maxTier = NCD_TIERS[NCD_TIERS.length - 1];
 
 const title = 'NCD Calculator Malaysia: Car Insurance NCD Table 0–55% (2026)';
 const h1 = 'NCD calculator and NCD table for car insurance, 2026';
-const description = `Car insurance NCD (no-claim discount) in Malaysia: ${pctList} after ${maxTier.yearsShort.replace('+', '')} claim-free years. Work out your premium after NCD and whether a claim is worth it.`;
+const description = `NCD (no-claim discount) for car insurance in Malaysia: 0% to ${NCD_MAX}%, reached after ${maxTier.yearsShort.replace('+', '')} claim-free years. Work out your premium after NCD and whether to claim.`;
 
 // Reader labels for the steps (the Malay page has its own).
 const yearsEn = (t: (typeof NCD_TIERS)[number]) =>
@@ -122,7 +121,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       <div class="lg:col-span-3 space-y-8 min-w-0 et-main">
 
         <section class="et-panel et-calc" id="kalkulator" aria-labelledby="kalk-h">
-          <div class="et-bar"><h2 id="kalk-h" class="et-bar-t">How NCD works out: {NCD_MAX}% takes {rmPlain(exCutMax)} off a {rmPlain(EXAMPLE)} base premium</h2></div>
+          <div class="et-bar"><h2 id="kalk-h" class="et-bar-t">How NCD is calculated: {NCD_MAX}% takes {rmPlain(exCutMax)} off a {rmPlain(EXAMPLE)} base premium</h2></div>
           <p class="et-hint"><span class="sr-only">How to use it: </span>1. Enter the <strong>base premium before NCD</strong> from your quote's breakdown. 2. Pick your <strong>current NCD</strong>. 3. See the base premium after NCD and <strong>how much you save</strong>.</p>
           <fieldset class="ea-ncd et-ncd" id="ncd-selector" data-ex>
             <legend><span>Your current NCD</span><span class="ea-mark" aria-hidden="true"><span class="mk-c">Example</span></span></legend>
@@ -306,10 +305,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           <div class="et-bar"><h2 id="cara-kiraan" class="et-bar-t">How we work it out</h2></div>
           <div class="prose-editorial et-prose">
           <p>
-            The calculator takes your base premium before NCD and the step you pick. Take the base premium from your quote's breakdown, then pick the NCD that applies to you. The discount is <strong>base premium × NCD ÷ 100</strong>. What you pay is <strong>base premium × (1 − NCD ÷ 100)</strong>. <a href={sources.etiqaPds} {...ext}>Etiqa's product disclosure sheet</a> shows NCD coming off the base premium before add-on cover and other charges.
+            The calculator takes your base premium before NCD and the step you pick. Take the base premium from your quote's breakdown, then pick the NCD that applies to you. The discount is <strong>base premium × NCD ÷ 100</strong>. The base premium after NCD is <strong>base premium × (1 − NCD ÷ 100)</strong>. <a href={sources.etiqaPds} {...ext}>Etiqa's product disclosure sheet</a> shows NCD coming off the base premium before add-on cover and other charges.
           </p>
           <p>
-            As a worked example, a {rmPlain(EXAMPLE)} base premium with {NCD_MAX}% NCD gives a {rmPlain(exCutMax)} discount, leaving {rmPlain(exAfterMax)}. That does not include add-on cover, tax, stamp duty or road tax. Ringgit amounts are rounded to the nearest ringgit. The 38.33% step uses that decimal. Your insurer may round differently on the final quote, especially if the contract states the rate as 38⅓%.
+            As a worked example, a {rmPlain(EXAMPLE)} base premium with {NCD_MAX}% NCD gives a {rmPlain(exCutMax)} discount, leaving {rmPlain(exAfterMax)}. That does not include add-on cover, tax, stamp duty or road tax (the <a href="/en/tools/road-tax-calculator/">road tax calculator</a> works that part out). Ringgit amounts are rounded to the nearest ringgit. The 38.33% step uses that decimal. Your insurer may round differently on the final quote, especially if the contract states the rate as 38⅓%.
           </p>
           <p>
             This table is for private cars. <a href={sources.zurich} {...ext}>Zurich Malaysia</a> publishes a separate scale for motorcycles and links to the MyCarInfo check. This calculator does not look up your policy record or decide what NCD you are entitled to. Confirm the rate with your insurer before you renew. Your base premium can also change with the sum insured, the model, your age, your claims history and underwriting, as Etiqa's product disclosure sheet explains.
