@@ -944,6 +944,16 @@
         "RM90–379.5"
       ],
       "reason": "Rate tables (Semenanjung; Sabah dan Sarawak; saloon and non-saloon) rendered at build time from src/data/roadtax-rates.json (JPJ Garis Panduan Pengiraan LKM, read 2026-09-12), and the per-model table rendered from roadtaxMin/roadtaxMax in src/data/car-models.json (ranges are a model's lowest and highest variant). No figure is typed by hand."
+    },
+    {
+      "check": "contract",
+      "kind": "pageAdded",
+      "field": "page",
+      "url": "^/en/tools/road-tax-calculator/$",
+      "values": [
+        "/en/tools/road-tax-calculator/"
+      ],
+      "reason": "First English page, a ranking test (expansion plan, site-structure.md 'English versions'): the English twin of /tools/kalkulator-roadtax/, same rate data and arithmetic (src/lib/roadtax.ts)."
     }
   ]
 }

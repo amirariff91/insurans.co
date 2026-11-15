@@ -178,10 +178,15 @@ const CALC = [
     ['1200', 'RM20,000'], ['130 kW', 'RM120'], ['10000 kW', 'RM20,000']].map(([kw, rm]) => ({ tool: 'ev', in: [kw, 'semenanjung'], expect: [`Roadtax setahun: ${rm}|`] })),
   { tool: 'ev', in: ['130', 'langkawi'], expect: ['Roadtax setahun: RM60|'] },
 ];
+// The English road tax calculator (/en/tools/road-tax-calculator/) shares the Malay page's arithmetic: the same nine
+// inputs must give the same amounts, read from the same #roadtax-value element.
+CALC.push(...CALC.filter((c) => c.tool === 'roadtax').map((c) => ({ ...c, tool: 'roadtax-en' })));
 // EV inputs the calculator must refuse: no amount shown, a message under the input.
 const EV_REJECT = ['0', '-5', 'abc', ''];
 const CC = [['1.5', '1,500cc'], ['1496', '1,496cc'], ['2', '2,000cc'], ['0.66', '660cc'], ['15', null], ['15cc', null]];
-const TOOLS = { 'ncd-calculator/': '#kalkulator, form', 'kalkulator-roadtax/': '#roadtax-form', 'kalkulator-roadtax-motosikal/': '#motor-roadtax-form', 'kalkulator-insurans-rumah/': '#fire-form', 'kalkulator-coverage-nyawa/': '#coverage-form', 'kalkulator-roadtax-ev/': '#ev-form' };
+const TOOLS = { '/tools/ncd-calculator/': '#kalkulator, form', '/tools/kalkulator-roadtax/': '#roadtax-form', '/en/tools/road-tax-calculator/': '#roadtax-form', '/tools/kalkulator-roadtax-motosikal/': '#motor-roadtax-form', '/tools/kalkulator-insurans-rumah/': '#fire-form', '/tools/kalkulator-coverage-nyawa/': '#coverage-form', '/tools/kalkulator-roadtax-ev/': '#ev-form' };
+// Car road tax pages whose engine-size parser is tested (CC above), with the words each prints for an understood input.
+const RT_PAGES = ['/tools/kalkulator-roadtax/', '/en/tools/road-tax-calculator/'];
 
 async function runCalc(page, base, c) {
   const T = base + '/tools/';
@@ -191,7 +196,7 @@ async function runCalc(page, base, c) {
   const e0 = c.expect[0];
   if (c.tool === 'ncd') { await page.goto(T + 'ncd-calculator/'); await page.fill('#base-premium', String(c.in[0])); await page.check(`#ncd-selector input[value="${c.in[1]}"]`, { force: true }); await until('#result-premium', e0); await until('#result-saving', c.expect[1]); return (await txt('#result-premium')) + ' / jimat ' + (await txt('#result-saving')); }
   if (c.tool === 'claim') { await page.goto(T + 'ncd-calculator/'); await page.fill('#current-premium', String(c.in[0])); await page.selectOption('#current-ncd-pct', String(c.in[1])); await page.fill('#repair-cost', String(c.in[2])); await page.fill('#excess', String(c.in[3])); await page.click('#claim-calc-btn'); await until('#claim-result', e0); return txt('#claim-result'); }
-  if (c.tool === 'roadtax') { await page.goto(T + 'kalkulator-roadtax/'); await page.fill('#engine-cc', c.in[0]); await page.check(`input[name=region][value=${c.in[1]}]`, { force: true }); await page.check(`input[name=body][value=${c.in[2]}]`, { force: true }); await page.click('#roadtax-form button[type=submit]'); await until('#roadtax-value', e0); return txt('#roadtax-value'); }
+  if (c.tool === 'roadtax' || c.tool === 'roadtax-en') { await page.goto(c.tool === 'roadtax' ? T + 'kalkulator-roadtax/' : base + '/en/tools/road-tax-calculator/'); await page.fill('#engine-cc', c.in[0]); await page.check(`input[name=region][value=${c.in[1]}]`, { force: true }); await page.check(`input[name=body][value=${c.in[2]}]`, { force: true }); await page.click('#roadtax-form button[type=submit]'); await until('#roadtax-value', e0); return txt('#roadtax-value'); }
   if (c.tool === 'motor') { await page.goto(T + 'kalkulator-roadtax-motosikal/'); await (await page.$('#motor-roadtax-form input:not([type=radio])')).fill(c.in[0]); await page.check(`input[name=region][value=${c.in[1]}]`, { force: true }); await page.click('#motor-roadtax-form button[type=submit]'); await until('#motor-result', e0); return txt('#motor-result'); }
   if (c.tool === 'ev') { await page.goto(T + 'kalkulator-roadtax-ev/'); await page.fill('#ev-kw', c.in[0]); await page.selectOption('#ev-region', c.in[1]); await page.click('#ev-form button[type=submit]'); await until('#ev-value', e0.slice(0, -1)); return (await txt('#ev-value')) + '|'; }
   if (c.tool === 'rumah') { await page.goto(T + 'kalkulator-insurans-rumah/'); await page.check(`input[name=propertyType][value="${c.in[0]}"]`, { force: true }); await page.check(`input[name=constructionClass][value="${c.in[1]}"]`, { force: true }); const ins = await page.$$('#fire-form input:not([type=radio])'); await ins[0].fill(c.in[2]); await ins[1].fill(c.in[3]); await page.click('#fire-form button[type=submit]'); await until('#fire-result', e0); return txt('#fire-result'); }
@@ -348,16 +353,16 @@ export async function browserChecks({ DIST, REPO, pages, want }) {
       await page.goto(base + '/tools/ncd-calculator/');
       const ncd0 = await page.evaluate(() => ({ checked: document.querySelector('#ncd-selector input:checked')?.value, ex: [...document.querySelectorAll('#ncd-selector .mk-c, #ncd-selector [data-ex]')].some((e) => e.getBoundingClientRect().width && /Contoh/.test(e.textContent)) }));
       if (ncd0.checked === '55' && ncd0.ex) R[9].passes++; else R[9].fails.push({ page: '/tools/ncd-calculator/', check: 'opens at 55% with a labelled example', value: JSON.stringify(ncd0), source: 'src/pages/tools/ncd-calculator/index.astro' });
-      for (const [v, exp] of CC) {
-        await page.goto(base + '/tools/kalkulator-roadtax/');
+      for (const rtPage of RT_PAGES) for (const [v, exp] of CC) {
+        await page.goto(base + rtPage);
         await page.fill('#engine-cc', v);
         await page.click('#roadtax-form button[type=submit]');
         await page.waitForFunction(() => (document.querySelector('#engine-cc-understood')?.textContent || '').trim() || (document.querySelector('#roadtax-value')?.textContent || '').trim(), null, { timeout: 2000 }).catch(() => {});
         const und = clean(await page.textContent('#engine-cc-understood').catch(() => ''));
         const val = clean(await page.textContent('#roadtax-value').catch(() => ''));
         const ok = exp ? und.includes(exp) && /RM\s?\d/.test(val) : !/RM\s?\d/.test(val);
-        if (ok) R[9].passes++; else R[9].fails.push({ page: '/tools/kalkulator-roadtax/', check: `engine-size parser "${v}"`, value: `expected ${exp || 'rejected'}; understood "${und}" value "${val}"`, source: 'src/pages/tools/kalkulator-roadtax/index.astro' });
-        R[9].cases.push({ tool: 'cc-parser', in: [v], ok, got: `${und} | ${val}`.slice(0, 160) });
+        if (ok) R[9].passes++; else R[9].fails.push({ page: rtPage, check: `engine-size parser "${v}"`, value: `expected ${exp || 'rejected'}; understood "${und}" value "${val}"`, source: `src/pages${rtPage}index.astro, src/lib/roadtax.ts` });
+        R[9].cases.push({ tool: rtPage.startsWith('/en/') ? 'cc-parser-en' : 'cc-parser', in: [v], ok, got: `${und} | ${val}`.slice(0, 160) });
       }
       // EV: rejected inputs (no amount, a message under the input), and a result that clears when the input changes.
       const evState = () => page.evaluate(() => ({ val: document.querySelector('#ev-value')?.textContent ?? '', hidden: !!document.querySelector('#ev-result')?.classList.contains('hidden'), msg: document.querySelector('#ev-kw-msg')?.textContent?.trim() ?? '' }));
@@ -389,14 +394,14 @@ export async function browserChecks({ DIST, REPO, pages, want }) {
       const np = await nctx.newPage();
       let navs = 0; np.on('framenavigated', (f) => { if (f === np.mainFrame()) navs++; });
       for (const [slug, form] of Object.entries(TOOLS)) {
-        await np.goto(base + '/tools/' + slug);
+        await np.goto(base + slug);
         navs = 0;
         const notice = await np.evaluate(() => /JavaScript/i.test(document.body.innerText));
         const btn = await np.$(`${form.split(',')[0]} button[type=submit], ${form.split(',').pop().trim()} button[type=submit]`);
         if (btn && (await btn.isVisible())) { await btn.click({ timeout: 2000 }).catch(() => {}); await np.waitForEvent('framenavigated', { timeout: 600 }).catch(() => {}); /* a navigation would be the failure */ }
         const url = np.url();
-        if (notice && navs === 0 && url === base + '/tools/' + slug) R[9].passes++;
-        else R[9].fails.push({ page: '/tools/' + slug, check: 'JS off: notice shown and submit does not navigate', value: `notice=${notice} navigations=${navs} url=${url.replace(base, '')}`, source: `src/pages/tools/${slug}index.astro` });
+        if (notice && navs === 0 && url === base + slug) R[9].passes++;
+        else R[9].fails.push({ page: slug, check: 'JS off: notice shown and submit does not navigate', value: `notice=${notice} navigations=${navs} url=${url.replace(base, '')}`, source: `src/pages${slug}index.astro` });
       }
       // EV with JavaScript off: the full table (97 bands + the open top band) is the fallback.
       await np.goto(base + '/tools/kalkulator-roadtax-ev/');
