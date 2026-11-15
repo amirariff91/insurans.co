@@ -190,9 +190,9 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
         </div>
 
         <article class="prose-editorial mt-10">
-          <h2 id="cara-kira">Roadtax ialah kadar asas band, ditambah kadar bagi setiap cc di atas had bawah band</h2>
-          <p>JPJ membahagikan kapasiti enjin kepada band. Hingga 1,600cc, setiap band dikenakan kadar rata. Mulai 1,601cc, setiap band ada kadar asas dan kadar bagi setiap cc yang melebihi had bawah band itu.</p>
-          <p>Contoh: saloon {cc(exBand.maxCc)}cc di Semenanjung berada dalam band {cc(exBand.minCc)}–{cc(exBand.maxCc)}cc. Ia melebihi {cc(exBand.minCc - 1)}cc sebanyak {exBand.maxCc - (exBand.minCc - 1)}cc, jadi roadtaxnya RM{exBand.base} + RM{exBand.perCc.toFixed(2)} × {exBand.maxCc - (exBand.minCc - 1)}cc = RM{exRate.toFixed(2)}. Kami kekalkan nilai sen dan tidak membundarkannya ke ringgit penuh.</p>
+          <h2 id="cara-kira">Roadtax ialah kadar asas band, ditambah kadar bagi setiap cc di atas had atas band sebelumnya</h2>
+          <p>JPJ membahagikan kapasiti enjin kepada band. Hingga 1,600cc, setiap band dikenakan kadar rata. Mulai 1,601cc, setiap band ada kadar asas dan kadar bagi setiap cc yang melebihi had atas band sebelumnya. Bagi band {cc(exBand.minCc)}–{cc(exBand.maxCc)}cc, itu cc yang melebihi {cc(exBand.minCc - 1)}cc.</p>
+          <p>Contoh: saloon {cc(exBand.maxCc)}cc di Semenanjung berada dalam band {cc(exBand.minCc)}–{cc(exBand.maxCc)}cc. Ia melebihi {cc(exBand.minCc - 1)}cc, had atas band sebelumnya, sebanyak {exBand.maxCc - (exBand.minCc - 1)}cc, jadi roadtaxnya RM{exBand.base} + RM{exBand.perCc.toFixed(2)} × {exBand.maxCc - (exBand.minCc - 1)}cc = RM{exRate.toFixed(2)}. Kami kekalkan nilai sen dan tidak membundarkannya ke ringgit penuh.</p>
 
           <h2 id="jadual">Jadual harga roadtax ikut cc</h2>
           <p>Jadual ini memaparkan kadar setahun bagi kereta persendirian. Satu cc boleh mengubah band: 1,600cc dan 1,601cc jatuh dalam band yang berlainan.</p>
@@ -262,8 +262,8 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
             <li>{rates.displayNotes['>3000cc']}</li>
           </ul>
 
-          <h2 id="renew">Renew insurans dahulu, kemudian roadtax</h2>
-          <p>JPJ memerlukan insurans yang meliputi seluruh tempoh roadtax yang dipohon. Jadi, urus polisi baharu sebelum membayar roadtax (<a href={renewGuideSource} target="_blank" rel="noopener">sumber: JPJ, panduan pembaharuan LKM</a>). Langkah penuh ada dalam <a href="/guides/renew-car-insurance/">panduan renew insurans kereta</a>. <a href="/tools/ncd-calculator/">Kalkulator NCD</a> pula menunjukkan kesan NCD (diskaun tanpa tuntutan) pada premium.</p>
+          <h2 id="renew">Semak tempoh insurans sebelum renew roadtax</h2>
+          <p>Pastikan insurans anda meliputi seluruh tempoh roadtax yang dipohon sebelum membayar roadtax. JPJ mensyaratkannya (<a href={renewGuideSource} target="_blank" rel="noopener">sumber: JPJ, panduan pembaharuan LKM</a>). Semak tarikh tamat polisi semasa. Jika polisi tamat lebih awal, renew insurans dahulu. Langkah penuh ada dalam <a href="/guides/renew-car-insurance/">panduan renew insurans kereta</a>. <a href="/tools/ncd-calculator/">Kalkulator NCD</a> pula menunjukkan kesan NCD (diskaun tanpa tuntutan) pada premium.</p>
 
           <div class="info-box mt-8">
             <p class="mb-0 text-sm leading-5 text-stone-700">
@@ -396,7 +396,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
     );
   }
 
-  /** The reader's working: band, base rate, rate per cc times the cc above the band floor, total, then the island rule. */
+  /** The reader's working: band, base rate, rate per cc times the cc above the previous band's top, total, then the island rule. */
   function workingSteps(region: Region, body: RoadtaxBody, cc: number): { rate: number; steps: string[]; band: { minCc: number; maxCc: number }; rounded: boolean } {
     const w = calcCarRoadtax(region, body, cc);
     const { band, home } = w;
@@ -407,7 +407,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
       steps.push(`Band ini kadar rata ${formatRate(band.base)}, tanpa tambahan ikut cc.`);
     } else {
       steps.push(`Kadar asas band: ${formatRate(band.base)}.`);
-      steps.push(`Tambahan: ${formatRate(band.perCc)} × ${formatCc(w.extraCc)}cc (cc melebihi ${formatCc(floor)}cc) = ${formatRate(w.extra)}.`);
+      steps.push(`Tambahan: ${formatRate(band.perCc)} × ${formatCc(w.extraCc)}cc (cc melebihi ${formatCc(floor)}cc, had atas band sebelumnya) = ${formatRate(w.extra)}.`);
       steps.push(`Jumlah: ${formatRate(band.base)} + ${formatRate(w.extra)} = ${formatRate(w.homeRate)}.`);
     }
     if (w.island === 'flat') {
