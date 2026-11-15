@@ -145,7 +145,7 @@ function probePx() {
   };
 }
 
-// 26 calculator fixtures (from the fx-tools review run of the merged build, 2026-11; EV cases from JPJ Pekeliling Bil.01/2026).
+// 31 calculator fixtures (from the fx-tools review run of the merged build, 2026-11; EV cases from JPJ Pekeliling Bil.01/2026; five more car roadtax cases from roadtax-rates.json, 2026-11-15).
 const CALC = [
   // Typed premium at the unchanged default tier (55%), different from the pre-rendered RM2,000 example.
   { tool: 'ncd', in: [2400, 55], expect: ['RM 1,080', 'RM 1,320'] },
@@ -156,6 +156,14 @@ const CALC = [
   { tool: 'roadtax', in: ['1498', 'semenanjung', 'saloon'], expect: ['RM 90.00'] },
   { tool: 'roadtax', in: ['2500', 'sabahSarawak', 'nonSaloon'], expect: ['RM 463.00'] },
   { tool: 'roadtax', in: ['1800', 'semenanjung', 'nonSaloon'], expect: ['RM 360.00'] },
+  // roadtax-rates.json testCases: Sabah/Sarawak saloon 2354cc = 274 + 0.50 × 354 = 451; Semenanjung non-saloon 2398cc = 440 + 0.80 × 398 = 758.40.
+  { tool: 'roadtax', in: ['2354', 'sabahSarawak', 'saloon'], expect: ['RM 451.00'] },
+  { tool: 'roadtax', in: ['2398', 'semenanjung', 'nonSaloon'], expect: ['RM 758.40'] },
+  // Band edge, Semenanjung saloon: 1600cc is the top of the flat RM90 band; 1601cc opens the next band, 200 + 0.40 × 1 = 200.40.
+  { tool: 'roadtax', in: ['1600', 'semenanjung', 'saloon'], expect: ['RM 90.00'] },
+  { tool: 'roadtax', in: ['1601', 'semenanjung', 'saloon'], expect: ['RM 200.40'] },
+  // Langkawi/Pangkor (displayNotes.dutyFree): 50% of the Semenanjung rate, 2354cc saloon 734 × 0.5 = 367.
+  { tool: 'roadtax', in: ['2354', 'langkawi', 'saloon'], expect: ['RM 367.00'] },
   { tool: 'motor', in: ['150', 'semenanjung'], expect: ['Kadar sedia ada'] },
   { tool: 'motor', in: ['250', 'sabahSarawak'], expect: ['RM 12.00'] },
   { tool: 'motor', in: ['600', 'semenanjung'], expect: ['RM 250.00'] },
