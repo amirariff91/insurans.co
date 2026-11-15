@@ -145,7 +145,7 @@ function probePx() {
   };
 }
 
-// 31 calculator fixtures (from the fx-tools review run of the merged build, 2026-11; EV cases from JPJ Pekeliling Bil.01/2026; five more car roadtax cases from roadtax-rates.json, 2026-11-15).
+// 32 calculator fixtures (from the fx-tools review run of the merged build, 2026-11; EV cases from JPJ Pekeliling Bil.01/2026; six more car roadtax cases from roadtax-rates.json, 2026-11-15).
 const CALC = [
   // Typed premium at the unchanged default tier (55%), different from the pre-rendered RM2,000 example.
   { tool: 'ncd', in: [2400, 55], expect: ['RM 1,080', 'RM 1,320'] },
@@ -164,6 +164,8 @@ const CALC = [
   { tool: 'roadtax', in: ['1601', 'semenanjung', 'saloon'], expect: ['RM 200.40'] },
   // Langkawi/Pangkor (displayNotes.dutyFree): 50% of the Semenanjung rate, 2354cc saloon 734 × 0.5 = 367.
   { tool: 'roadtax', in: ['2354', 'langkawi', 'saloon'], expect: ['RM 367.00'] },
+  // Labuan (50% of Sabah): non-saloon 1799cc, Sabah 165 + 0.17 × 199 = 198.83; half = 99.415, rounded half up to 99.42.
+  { tool: 'roadtax', in: ['1799', 'labuan', 'nonSaloon'], expect: ['RM 99.42'] },
   { tool: 'motor', in: ['150', 'semenanjung'], expect: ['Kadar sedia ada'] },
   { tool: 'motor', in: ['250', 'sabahSarawak'], expect: ['RM 12.00'] },
   { tool: 'motor', in: ['600', 'semenanjung'], expect: ['RM 250.00'] },

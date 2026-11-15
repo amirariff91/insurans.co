@@ -7,7 +7,7 @@ import { docName, readerDate } from '../../../components/edisi-tools/labels';
 import ToolOpening from '../../../components/edisi-tools/ToolOpening.astro';
 import rates from '../../../data/roadtax-rates.json';
 import carModels from '../../../data/car-models.json';
-import { calcRoadtax, type RoadtaxBand, type RoadtaxBody, type RoadtaxRegion } from '../../../lib/roadtax';
+import type { RoadtaxBand, RoadtaxRegion } from '../../../lib/roadtax';
 
 const canonicalUrl = 'https://insurans.co/tools/kalkulator-roadtax/';
 const title = 'Kalkulator Roadtax Kereta (Road Tax Calculator): Harga Ikut CC';
@@ -58,29 +58,25 @@ const regionTables: { key: RoadtaxRegion; label: string }[] = [
 const tableRows = (region: RoadtaxRegion) =>
   rates.rates[region].saloon.map((b, i) => ({ band: bandLabel(b), saloon: bandRule(b), nonSaloon: bandRule(rates.rates[region].nonSaloon[i]) }));
 
-// Common engine sizes: the distinct litre sizes in car-models.json, priced with calcRoadtax.
-// A litre size is a rounded figure, so a progressive band shows its whole range (the exact amount needs the cc in the geran).
-const sizes = new Map<string, string[]>();
-for (const m of carModels) {
-  for (const litre of new Set(String(m.engineCC).match(/\d\.\d(?=L)/g) || [])) {
-    const names = sizes.get(litre) || [];
-    if (names.length < 2) names.push(m.fullName);
-    sizes.set(litre, names);
-  }
-}
-const priceFor = (body: RoadtaxBody, nominal: number) => {
-  const { band } = calcRoadtax('semenanjung', body, nominal);
-  if (band.perCc === 0) return { text: rm(band.base), band };
-  const top = band.maxCc === 99999 ? nominal : band.maxCc;
-  return { text: `${rm(calcRoadtax('semenanjung', body, band.minCc).rate)}–${rm(calcRoadtax('semenanjung', body, top).rate)}`, band };
-};
-const sizeRows = [...sizes.entries()]
-  .sort((a, b) => Number(a[0]) - Number(b[0]))
-  .map(([litre, names]) => {
-    const nominal = Math.round(Number(litre) * 1000);
-    const saloon = priceFor('saloon', nominal);
-    return { litre, names, band: bandLabel(saloon.band), saloon: saloon.text, nonSaloon: priceFor('nonSaloon', nominal).text };
-  });
+// Road tax per model, from the checked fields in car-models.json (roadtaxMin, roadtaxMax, roadtaxNote).
+// The engine column is the note's own variant text with its RM amounts taken out; no figure is derived from prose.
+const modelRows = carModels
+  .filter((m) => typeof m.roadtaxMin === 'number' && typeof m.roadtaxMax === 'number' && typeof m.roadtaxNote === 'string')
+  .map((m) => {
+    const [, variants = ''] = m.roadtaxNote.match(/:\s*(.*?)\s*setahun, ikut jadual JPJ\s*$/) || [];
+    return {
+      slug: m.slug,
+      name: m.fullName,
+      brand: m.brand,
+      model: m.model,
+      engines: variants.split(/;\s*/).map((v) => v.replace(/\s*RM[\d,.]+$/, '')).filter(Boolean),
+      body: /bukan salun/.test(m.roadtaxNote) ? 'Non-saloon' : 'Saloon',
+      roadtax: m.roadtaxMin === m.roadtaxMax ? rm(m.roadtaxMin) : `${rm(m.roadtaxMin)}–${rm(m.roadtaxMax)}`,
+    };
+  })
+  .sort((a, b) => a.brand.localeCompare(b.brand, 'ms') || a.model.localeCompare(b.model, 'ms'));
+const modelsLeftOut = carModels.filter((m) => !modelRows.some((r) => r.slug === m.slug)).map((m) => m.slug);
+if (modelsLeftOut.length) console.warn(`kalkulator-roadtax: no roadtax fields for ${modelsLeftOut.join(', ')}`);
 
 // The renewal guide (/guides/renew-car-insurance/) states the insurance rule with this JPJ page as its source.
 const renewGuideSource = 'https://www.jpj.gov.my/pusat-media-3/informasi-perkhidmatan-jpj/kenderaan/panduan-pembaharuan-lesen-kenderaan-motor-lkm/';
@@ -191,6 +187,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
           >
             <p id="roadtax-error" hidden role="alert" class="border border-red-200 bg-red-50 p-4 text-sm text-red-700"></p>
             <p id="roadtax-value" class="font-serif text-4xl font-bold text-hijau-700"></p>
+            <p id="roadtax-rounded" hidden class="mt-2 text-sm leading-5 text-stone-700">Separuh kadar ini berakhir dengan setengah sen. Kami bundarkan ke sen terdekat; amaun muktamad ditentukan JPJ.</p>
             <div id="roadtax-breakdown" class="et-break border-t border-hijau-200 pt-4">
               <p class="et-break-h">Cara kiraan</p>
               <ol id="roadtax-steps" class="list-decimal space-y-1 pl-5 text-sm leading-5 text-stone-700"></ol>
@@ -206,7 +203,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
         </section>
 
         <div class="et-after">
-          <Byline dateModified={rates.asAt} />
+          <Byline dateModified="2026-11-15" />
           <p>Roadtax sahaja, belum termasuk premium insurans. Kadar ini untuk kereta persendirian dan ikut jadual awam JPJ (Jabatan Pengangkutan Jalan).</p>
         </div>
 
@@ -241,27 +238,27 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
         <p class="mt-2 text-sm leading-5 text-stone-600">Sumber: <a href={rates.sources[0]} target="_blank" rel="noopener" class={link}>{docName(rates.sources[0])}</a>, disemak {readerDate(rates.asAt)}.</p>
 
         <article class="prose-editorial mt-10">
-          <h2 id="saiz-enjin">Roadtax di Semenanjung bagi saiz enjin kereta yang biasa</h2>
-          <p>Saiz enjin dan model di bawah diambil daripada senarai model kereta di laman ini. Saiz dalam liter ialah angka bundar. Untuk band 1,601cc ke atas, amaun tepat bergantung pada cc dalam geran, jadi kami tunjukkan julat band itu.</p>
+          <h2 id="model">Roadtax bagi model kereta di laman ini</h2>
+          <p>Angka di bawah ialah roadtax Semenanjung bagi kereta persendirian, ikut cc setiap varian. Halaman setiap model menunjukkan anggaran insurans di sebelahnya.</p>
         </article>
         <div class="mt-4 overflow-x-auto">
           <table class="table-editorial">
-            <caption class="sr-only">Anggaran roadtax setahun di Semenanjung mengikut saiz enjin, dengan contoh model</caption>
+            <caption class="sr-only">Roadtax setahun di Semenanjung bagi setiap model kereta di laman ini</caption>
             <thead>
               <tr>
-                <th scope="col">Saiz enjin</th>
-                <th scope="col">Contoh model</th>
-                <th scope="col" class="text-right">Saloon</th>
-                <th scope="col" class="text-right">Non-saloon</th>
+                <th scope="col">Model</th>
+                <th scope="col">Enjin</th>
+                <th scope="col">Jenis badan</th>
+                <th scope="col" class="text-right">Roadtax setahun</th>
               </tr>
             </thead>
             <tbody>
-              {sizeRows.map((r) => (
+              {modelRows.map((r) => (
                 <tr>
-                  <th scope="row" class="font-normal">{r.litre}L<br /><span class="text-stone-600">{r.band}</span></th>
-                  <td>{r.names.join(', ')}</td>
-                  <td class="text-right">{r.saloon}</td>
-                  <td class="text-right">{r.nonSaloon}</td>
+                  <th scope="row" class="font-normal"><a href={`/car-insurance/${r.slug}/`} class={link}>{r.name}</a></th>
+                  <td>{r.engines.map((e, i) => <>{i > 0 && <br />}{e}</>)}</td>
+                  <td>{r.body}</td>
+                  <td class="text-right whitespace-nowrap">{r.roadtax}</td>
                 </tr>
               ))}
             </tbody>
@@ -435,6 +432,8 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
     valueEl.hidden = true;
     breakdownEl.hidden = true;
     valueEl.textContent = '';
+    const roundedEl = getElement('roadtax-rounded');
+    if (roundedEl) roundedEl.hidden = true;
     renderSteps([]);
   }
 
@@ -451,7 +450,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
   }
 
   /** The reader's working: band, base rate, rate per cc times the cc above the band floor, total, then the island rule. */
-  function workingSteps(region: Region, body: RoadtaxBody, cc: number): { rate: number; steps: string[]; band: { minCc: number; maxCc: number } } {
+  function workingSteps(region: Region, body: RoadtaxBody, cc: number): { rate: number; steps: string[]; band: { minCc: number; maxCc: number }; rounded: boolean } {
     const home = homeTable[region];
     const result = calcRoadtax(home, body, cc);
     const { band } = result;
@@ -468,16 +467,20 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
       steps.push(`Jumlah: ${formatRate(band.base)} + ${formatRate(extra)} = ${formatRate(result.rate)}.`);
     }
     let rate = result.rate;
+    let rounded = false;
     if (region !== home) {
       if (cc <= 1000) {
         rate = 20;
         steps.push(`${regionLabels[region]}: enjin 1,000cc dan ke bawah dikenakan kadar rata ${formatRate(rate)}.`);
       } else {
-        rate = sen(result.rate * 0.5);
-        steps.push(`${regionLabels[region]}: 50% daripada kadar ${regionLabels[home]} ${formatRate(result.rate)} = ${formatRate(rate)}.`);
+        // Halve in whole sen; an odd sen count leaves half a sen, rounded half up to the next sen.
+        const fullSen = Math.round(result.rate * 100);
+        rate = Math.floor(fullSen / 2 + 0.5) / 100;
+        rounded = fullSen % 2 === 1;
+        steps.push(`${regionLabels[region]}: 50% daripada kadar ${regionLabels[home]} ${formatRate(result.rate)} = ${formatRate(rate)}${rounded ? ' (dibundarkan ke sen terdekat)' : ''}.`);
       }
     }
-    return { rate, steps, band };
+    return { rate, steps, band, rounded };
   }
 
   function calculateFromForm(): void {
@@ -502,13 +505,15 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
     const region = regionInput.value;
     const body = bodyInput.value;
     try {
-      const { rate, steps, band } = workingSteps(region, body, cc);
+      const { rate, steps, band, rounded } = workingSteps(region, body, cc);
 
       resultEl.classList.remove('hidden');
       errorEl.hidden = true;
       valueEl.hidden = false;
       breakdownEl.hidden = false;
       valueEl.textContent = `Roadtax setahun: ${formatRate(rate)}`;
+      const roundedEl = getElement('roadtax-rounded');
+      if (roundedEl) roundedEl.hidden = !rounded;
       renderSteps(steps);
 
       track('roadtax_calculate', {
