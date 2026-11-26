@@ -27,6 +27,8 @@ export interface JadualRow {
   tag?: string;
   /** Marks the name cell's language when the name is not Malay (product names are left as is). */
   lang?: string;
+  /** The name links to an insurer's site: the link gets rel="noopener" and data-direct-insurer (outbound tracking). */
+  directInsurer?: string;
   /** A `{ text, lang }` cell marks dataset text that is not Malay (lang="en"). */
   cells: Record<string, string | boolean | null | undefined | { text: string; lang: string }>;
   data?: Record<string, string | number | boolean | null | undefined>;
@@ -59,7 +61,13 @@ const dataAttrs = (data: JadualRow['data']) =>
       {rows.map((row) => (
         <tr data-dj-row {...dataAttrs(row.data)}>
           <th scope="row" class="dj-name">
-            {row.href ? <a href={row.href} lang={row.lang}>{row.name}</a> : <strong lang={row.lang}>{row.name}</strong>}
+            {row.href && row.directInsurer ? (
+              <a href={row.href} lang={row.lang} rel="noopener" data-direct-insurer={row.directInsurer}>{row.name}</a>
+            ) : row.href ? (
+              <a href={row.href} lang={row.lang}>{row.name}</a>
+            ) : (
+              <strong lang={row.lang}>{row.name}</strong>
+            )}
             {row.sub && <span class="dj-sub">{row.sub}</span>}
             {row.tag && <span class="dt">{row.tag}</span>}
           </th>

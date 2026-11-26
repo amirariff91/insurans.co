@@ -17,7 +17,8 @@
  * check: keeps rows whose data-<key> is "1" (the feature was detected). A false value is "not detected", so
  *        a check never selects it.
  * select: match "min" compares numerically and an empty value never matches; otherwise the value must equal.
- * sorts: "nama" (server order) and "syarikat" are built in; type "num" sorts high to low with empty values last.
+ * sorts: "nama" (server order) and "syarikat" are built in; type "num" sorts high to low with empty values last
+ *        (order "asc": low to high, empty values still last).
  */
 export interface PenapisOption { value: string; label: string; lang?: string }
 export interface PenapisFilter {
@@ -27,7 +28,13 @@ export interface PenapisFilter {
   options?: PenapisOption[];
   match?: 'eq' | 'min';
 }
-export interface PenapisSort { key: string; label: string; type?: 'text' | 'num' }
+export interface PenapisSort {
+  key: string;
+  label: string;
+  type?: 'text' | 'num';
+  /** Only for type "num": "asc" sorts low to high (empty values still last). Default "desc". */
+  order?: 'asc' | 'desc';
+}
 
 interface Props {
   /** id of the JadualProduk table. */
@@ -71,7 +78,7 @@ const selects = filters.filter((f) => f.type === 'select');
     <label class="dp-field">
       <span>Susun ikut</span>
       <select name="susun">
-        {sorts.map((s) => <option value={s.key} data-type={s.type ?? 'text'}>{s.label}</option>)}
+        {sorts.map((s) => <option value={s.key} data-type={s.type ?? 'text'} data-order={s.order === 'asc' ? 'asc' : undefined}>{s.label}</option>)}
       </select>
     </label>
   </div>
