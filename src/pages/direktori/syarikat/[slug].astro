@@ -142,6 +142,9 @@ const daftar = [
 ].filter((row) => row.value);
 
 type Contact = { label: string; text: string; href?: string };
+// A panel link the check found broken (a 404, or a general page that is not a panel list) is left out.
+const panelUrl = (url: string, checked: { url: string; status: string } | null | undefined) =>
+  !url || !checked ? url : checked.status === 'broken' ? '' : checked.url;
 const pautan = (label: string, url: string, what: string): Contact[] => (url ? [{ label, text: `${what} (${host(url)})`, href: url }] : []);
 const hubungi: Contact[] = [
   ...(confirmed.length
@@ -154,8 +157,8 @@ const hubungi: Contact[] = [
   ...(insurer.headquarters_address ? [{ label: 'Alamat ibu pejabat', text: insurer.headquarters_address }] : []),
   ...pautan('Laman rasmi', insurer.website, 'Laman rasmi'),
   ...pautan('Portal tuntutan', insurer.claims_portal_url, 'Laman tuntutan'),
-  ...pautan('Senarai hospital panel', insurer.panel_hospital_url, 'Senarai hospital panel'),
-  ...pautan('Senarai bengkel panel', insurer.panel_workshop_url, 'Senarai bengkel panel'),
+  ...pautan('Senarai hospital panel', panelUrl(insurer.panel_hospital_url, brandEntry.contacts?.panelHospital), 'Senarai hospital panel'),
+  ...pautan('Senarai bengkel panel', panelUrl(insurer.panel_workshop_url, brandEntry.contacts?.panelWorkshop), 'Senarai bengkel panel'),
   ...pautan('Harga dana', insurer.fund_prices_url, 'Harga dana'),
 ];
 
@@ -246,7 +249,7 @@ const schema = graph(insurerNode(insurer), breadcrumbNode(crumbs, path));
             {confirmed.length > 0
               ? 'Nombor telefon di atas disahkan di laman rasmi syarikat. '
               : 'Nombor telefon di atas daripada data automatik dan belum disahkan. '}
-            <a class="tap-link" href={brandPath(brandEntry.slug)}>Talian {brandEntry.name}: nombor dan sumbernya</a>
+            <a class="tap-link" href={brandPath(brandEntry.slug)}>Hotline {brandEntry.name}: nombor dan sumbernya</a>
           </p>
         </section>
       )}

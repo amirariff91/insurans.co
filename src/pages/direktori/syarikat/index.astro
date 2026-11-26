@@ -11,7 +11,7 @@ import Gaya from '../../../components/direktori/Gaya.astro';
 import JadualProduk, { type JadualRow } from '../../../components/direktori/JadualProduk.astro';
 import Notis from '../../../components/direktori/Notis.astro';
 import { tarikh } from '../../../components/edisi/ProductFormat';
-import { INSURERS, META, insurerPath, isDirectoryOnly, productsOf } from '../../../lib/direktori/data';
+import { INSURERS, META, insurerPath, isDirectoryOnly, productsOf, verifiedNumbersFor } from '../../../lib/direktori/data';
 import { LESEN } from '../../../lib/direktori/format';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
@@ -24,6 +24,9 @@ const konvensional = total - takaful;
 const directoryOnly = INSURERS.filter(isDirectoryOnly).length;
 const diekstrak = tarikh(META.scrapedAt);
 
+const BELUM = 'Belum disahkan';
+const confirmed = (i: (typeof INSURERS)[number], roles: string[]) =>
+  [...new Set(verifiedNumbersFor(i).filter((n) => roles.includes(n.role)).map((n) => n.number))].join('; ') || BELUM;
 const sorted = INSURERS.slice().sort((a, b) => a.company_legal_name.localeCompare(b.company_legal_name, 'en'));
 const rows: JadualRow[] = sorted.map((i) => {
   const count = productsOf(i.slug).length;
@@ -34,8 +37,9 @@ const rows: JadualRow[] = sorted.map((i) => {
     cells: {
       lesen: LESEN[i.license_type] ?? i.license_type,
       ssm: i.ssm_reg_no_12digit,
-      telefon: i.customer_service_phone,
-      tuntutan: i.roadside_or_claims_hotline,
+      // Only numbers confirmed on the insurer's own site (contacts.json); the scraped ones were wrong too often.
+      telefon: confirmed(i, ['khidmat_pelanggan']),
+      tuntutan: confirmed(i, ['tunda', 'tuntutan']),
       produk: count ? String(count) : 'Belum ada',
     },
     data: { takaful: i.insurance_type === 'Takaful', produk: count },
@@ -94,14 +98,15 @@ const schema = graph(breadcrumbNode(crumbs, path));
         columns={[
           { key: 'lesen', label: 'Jenis lesen' },
           { key: 'ssm', label: 'No. SSM (12 digit)' },
-          { key: 'telefon', label: 'Telefon' },
-          { key: 'tuntutan', label: 'Talian tuntutan' },
+          { key: 'telefon', label: 'Khidmat pelanggan (disahkan)' },
+          { key: 'tuntutan', label: 'Tunda atau tuntutan (disahkan)' },
           { key: 'produk', label: 'Produk dalam direktori' },
         ]}
         rows={rows}
       />
       <p class="sy-text">
-        Halaman ini mencatat fakta pendaftaran dan hubungan. Untuk ulasan jenama, baca
+        Halaman ini mencatat fakta pendaftaran dan hubungan. Nombor telefon di sini disahkan di laman rasmi syarikat;
+        sumber setiap nombor ada di <a href="/direktori/talian/">Hotline syarikat insurans dan takaful</a>. Untuk ulasan jenama, baca
         <a href="/companies/">Ulasan syarikat insurans</a>.
       </p>
       <Notis cukai={false} />

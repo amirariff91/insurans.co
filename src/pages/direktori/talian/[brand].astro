@@ -39,9 +39,9 @@ const indexable = brandIndexable(brand);
 const checked = CONTACTS_CHECKED ? tarikhDokumen(CONTACTS_CHECKED) : '';
 
 const PERANAN: Record<ContactNumber['role'], { label: string; short: string; schema: string }> = {
-  tunda: { label: 'Tunda dan bantuan jalan raya', short: 'Tunda', schema: 'roadside assistance' },
-  tuntutan: { label: 'Tuntutan (claim)', short: 'Tuntutan', schema: 'claims' },
-  khidmat_pelanggan: { label: 'Khidmat pelanggan', short: 'Khidmat pelanggan', schema: 'customer service' },
+  tunda: { label: 'Tunda (towing) dan bantuan jalan raya', short: 'Towing', schema: 'roadside assistance' },
+  tuntutan: { label: 'Tuntutan (claim)', short: 'Claim', schema: 'claims' },
+  khidmat_pelanggan: { label: 'Khidmat pelanggan (customer service)', short: 'Khidmat pelanggan', schema: 'customer service' },
   whatsapp: { label: 'WhatsApp rasmi', short: 'WhatsApp', schema: 'customer service' },
 };
 const digits = (number: string) => number.replace(/[^0-9+]/g, '');
@@ -71,14 +71,20 @@ const website = brand.entities.find((e) => e.website)?.website ?? '';
 const alias = brand.subBrands.length ? ` (${brand.subBrands.map((s) => s.replace(/ Insurans$/, '')).join(', ')})` : '';
 // "24 jam" is claimed only when the insurer's page states it for the towing line.
 const towing24 = numbers.some((n) => n.role === 'tunda' && /24/.test(n.hours ?? ''));
-const words = [has('khidmat_pelanggan') && 'khidmat pelanggan', has('tuntutan') && 'tuntutan', has('tunda') && (towing24 ? 'tunda 24 jam' : 'tunda')]
+// Title and H1 use the words people type: "<brand> hotline", "<brand> towing", "<brand> customer service"
+// (docs/gaya-bahasa.md: the everyday word first, as with "claim" and "roadtax"). Towing leads: it is the urgent one.
+const words = [has('tunda') && (towing24 ? 'towing 24 jam' : 'towing'), has('tuntutan') && 'claim', has('khidmat_pelanggan') && 'khidmat pelanggan']
   .filter((w): w is string => Boolean(w));
 const tails = words.length
   ? [`: ${words.join(', ')}`, `: ${words.slice(0, 2).join(' & ')}`, `: ${words[0]}`, '']
   : [': nombor telefon', ''];
-const head = `Talian ${brand.name}${alias}`;
-const title = [...tails.map((t) => `${head}${t}`), ...tails.map((t) => `Talian ${brand.name}${t}`)].find((t) => t.length <= 60) ?? `Talian ${brand.name}`;
-const h1 = `Talian ${brand.name}${alias}: nombor telefon rasmi`;
+const shortAlias = brand.subBrands.length ? ` (${brand.subBrands[0].replace(/ Insurans$/, '')})` : '';
+const title = [
+  ...tails.map((t) => `Hotline ${brand.name}${alias}${t}`),
+  ...tails.map((t) => `Hotline ${brand.name}${shortAlias}${t}`),
+  ...tails.map((t) => `Hotline ${brand.name}${t}`),
+].find((t) => t.length <= 60) ?? `Hotline ${brand.name}`;
+const h1 = `Hotline ${brand.name}${alias}: nombor telefon rasmi`;
 const first = numbers[0];
 const description = buildDescription(
   numbers.length
@@ -107,7 +113,7 @@ const panels = [
 const crumbs: Crumb[] = [
   { label: 'Utama', href: '/' },
   { label: 'Direktori', href: '/direktori/' },
-  { label: 'Talian syarikat', href: '/direktori/talian/' },
+  { label: 'Hotline syarikat', href: '/direktori/talian/' },
   { label: brand.name },
 ];
 const schema = graph(
@@ -239,7 +245,7 @@ const schema = graph(
         </section>
       )}
 
-      <Kongsi title={`Talian ${brand.name}`} path={path} />
+      <Kongsi title={`Hotline ${brand.name}`} path={path} />
 
       <aside class="mod dn" aria-labelledby="cara">
         <p class="mod-bar" id="cara">Cara nombor ini disemak</p>

@@ -31,7 +31,7 @@ const cell = (numbers: ContactNumber[], role: ContactNumber['role']) => {
 };
 const rows: JadualRow[] = BRANDS.map((b) => ({
   href: brandPath(b.slug),
-  name: `Talian ${b.name}`,
+  name: `Hotline ${b.name}`,
   sub: b.subBrands.length ? `Termasuk ${b.subBrands.join(', ')}` : undefined,
   cells: {
     pelanggan: cell(b.verified, 'khidmat_pelanggan'),
@@ -40,15 +40,15 @@ const rows: JadualRow[] = BRANDS.map((b) => ({
   },
 }));
 
-const h1 = 'Talian syarikat insurans dan takaful: khidmat pelanggan, tuntutan, tunda';
-const title = 'Talian insurans & takaful: hotline, tuntutan dan tunda';
+const h1 = 'Hotline syarikat insurans dan takaful: towing, claim, khidmat pelanggan';
+const title = 'Hotline insurans & takaful: towing, claim, khidmat pelanggan';
 const description = buildDescription(
   `Nombor khidmat pelanggan, tuntutan dan tunda ${withNumbers.length} jenama insurans dan takaful di Malaysia, setiap satu disahkan di laman rasmi syarikat pada ${checked}.`,
 );
 const crumbs: Crumb[] = [
   { label: 'Utama', href: '/' },
   { label: 'Direktori', href: '/direktori/' },
-  { label: 'Talian syarikat' },
+  { label: 'Hotline syarikat' },
 ];
 ---
 <Base
@@ -89,8 +89,8 @@ const crumbs: Crumb[] = [
         caption={`Talian ${BRANDS.length} jenama insurans dan takaful`}
         nameLabel="Jenama"
         columns={[
-          { key: 'tunda', label: 'Tunda dan bantuan jalan raya' },
-          { key: 'tuntutan', label: 'Tuntutan' },
+          { key: 'tunda', label: 'Tunda (towing) dan bantuan jalan raya' },
+          { key: 'tuntutan', label: 'Tuntutan (claim)' },
           { key: 'pelanggan', label: 'Khidmat pelanggan' },
         ]}
         rows={rows}

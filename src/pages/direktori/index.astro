@@ -131,20 +131,20 @@ const schema = graph(breadcrumbNode(crumbs, path), {
     <div class="dh-grid">
       <section class="mod dh-card" aria-labelledby="k-talian">
         <h3 class="mod-bar dh-bar" id="k-talian">
-          <a href="/direktori/talian/">Talian syarikat</a>
+          <a href="/direktori/talian/">Hotline syarikat</a>
           <span class="dh-count">{BRANDS.length} jenama</span>
         </h3>
         <ul class="dh-list">
           {talianContoh.map((b) => (
             <li>
               <a href={brandPath(b.slug)}>
-                <span class="dh-n">Talian {b.name}</span>
+                <span class="dh-n">Hotline {b.name}</span>
                 <span class="dh-s">{b.verified.length ? 'Khidmat pelanggan, tuntutan dan tunda, disahkan di laman rasmi' : 'Nombor belum disahkan'}</span>
               </a>
             </li>
           ))}
         </ul>
-        <p class="dh-all"><a href="/direktori/talian/">Lihat talian semua {BRANDS.length} jenama</a></p>
+        <p class="dh-all"><a href="/direktori/talian/">Lihat hotline semua {BRANDS.length} jenama</a></p>
       </section>
       <section class="mod dh-card" aria-labelledby="k-syarikat">
         <h3 class="mod-bar dh-bar" id="k-syarikat">
