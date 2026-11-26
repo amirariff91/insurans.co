@@ -18,6 +18,10 @@ const dataDatesByPath = {
   '/tools/kalkulator-roadtax-ev/': readJson('./src/data/roadtax-ev.json').asAt,
 };
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const direktoriDates = {
+  scraped: readJson('./src/data/direktori/meta.json').scrapedAt,
+  contacts: readJson('./src/data/direktori/contacts.json').checkedOn,
+};
 
 function pageContentDate(url) {
   const path = new URL(url).pathname;
@@ -28,7 +32,10 @@ function pageContentDate(url) {
       ?? html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})/)?.[1];
     if (date) return date;
   }
-  const dataDate = dataDatesByPath[path];
+  // Directory pages other than product pages carry no article date: their content date is the dataset's scrape
+  // date, or for the contact pages the day the phone numbers were checked.
+  const dataDate = dataDatesByPath[path]
+    ?? (path.startsWith('/direktori/talian/') ? direktoriDates.contacts : path.startsWith('/direktori/') ? direktoriDates.scraped : undefined);
   if (isoDate.test(dataDate ?? '')) return dataDate;
   // Every model page and Terkini page (index and items) carries a content date. If one has none, the
   // reader above no longer matches the built HTML (output folder, attribute order or JSON spacing changed):
@@ -44,7 +51,10 @@ function isNoindexDirectoryPage(url) {
   if (!path.startsWith('/direktori/')) return false;
   const file = join(distDir, path, 'index.html');
   if (!existsSync(file)) throw new Error(`sitemap: ${path} is not built (looked in ${file})`);
-  return /<meta name="robots" content="noindex/.test(readFileSync(file, 'utf8'));
+  // Any attribute order: find the robots meta tag first, then read its content.
+  const robots = readFileSync(file, 'utf8').match(/<meta\b[^>]*\bname="robots"[^>]*>/i)?.[0];
+  if (!robots) throw new Error(`sitemap: ${path} has no robots meta`);
+  return /\bcontent="[^"]*noindex/i.test(robots);
 }
 
 export default defineConfig({

@@ -68,7 +68,7 @@ const brandEntry = brandOf(insurer);
 // Phone numbers: the ones confirmed on the insurer's own site when there are any for this entity; otherwise
 // the scraped ones, which the page marks as not yet confirmed.
 const confirmed = verifiedNumbersFor(insurer).filter((n) => n.role !== 'whatsapp');
-const PERANAN: Record<string, string> = { tunda: 'Tunda dan bantuan jalan raya', tuntutan: 'Tuntutan', khidmat_pelanggan: 'Khidmat pelanggan' };
+const PERANAN: Record<string, string> = { tunda: 'Tunda dan bantuan jalan raya', bantuan: 'Talian bantuan', tuntutan: 'Tuntutan', khidmat_pelanggan: 'Khidmat pelanggan' };
 const siteSuffix = false;
 // An entity that sells under other brand names carries them in the title: people search the brand
 // ("kurnia insurance" 10,000 a month), not "Liberty General Insurance Berhad".
@@ -118,10 +118,10 @@ const answerFacts = [
   ...(confirmed.length
     ? confirmed.slice(0, 2).map((n) => ({ label: `${PERANAN[n.role]} (disahkan)`, value: n.number, href: tel(n.number) }))
     : sameLine
-    ? [{ label: 'Khidmat pelanggan dan tuntutan', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }]
+    ? [{ label: 'Khidmat pelanggan dan tuntutan (belum disahkan)', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }]
     : [
-      ...(insurer.customer_service_phone ? [{ label: 'Talian khidmat pelanggan', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }] : []),
-      ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya', value: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline) }] : []),
+      ...(insurer.customer_service_phone ? [{ label: 'Talian khidmat pelanggan (belum disahkan)', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }] : []),
+      ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya (belum disahkan)', value: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline) }] : []),
     ]),
   { label: 'Produk dalam direktori', value: products.length ? `${products.length} produk` : 'Belum ada' },
 ].slice(0, 4);
@@ -153,7 +153,8 @@ const hubungi: Contact[] = [
       ...(insurer.customer_service_phone ? [{ label: 'Telefon khidmat pelanggan (belum disahkan)', text: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }] : []),
       ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya (belum disahkan)', text: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline) }] : []),
     ]),
-  ...(insurer.customer_service_email ? [{ label: 'E-mel', text: insurer.customer_service_email, href: `mailto:${insurer.customer_service_email}` }] : []),
+  // A plain address only: anything else (spaces, "?cc=") is shown as text, not as a mailto link.
+  ...(insurer.customer_service_email ? [{ label: 'E-mel', text: insurer.customer_service_email, ...(/^[^\s@?&]+@[^\s@?&]+\.[a-z]{2,}$/i.test(insurer.customer_service_email) ? { href: `mailto:${insurer.customer_service_email}` } : {}) }] : []),
   ...(insurer.headquarters_address ? [{ label: 'Alamat ibu pejabat', text: insurer.headquarters_address }] : []),
   ...pautan('Laman rasmi', insurer.website, 'Laman rasmi'),
   ...pautan('Portal tuntutan', insurer.claims_portal_url, 'Laman tuntutan'),
@@ -168,7 +169,8 @@ const crumbs: Crumb[] = [
   { label: 'Syarikat', href: '/direktori/syarikat/' },
   { label: name },
 ];
-const schema = graph(insurerNode(insurer), breadcrumbNode(crumbs, path));
+// Only a number confirmed on the insurer's own site is marked up as the entity's telephone.
+const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khidmat_pelanggan')?.number), breadcrumbNode(crumbs, path));
 ---
 <Base
   title={titleText}

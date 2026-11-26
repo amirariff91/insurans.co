@@ -135,7 +135,8 @@ export const TRAVEL_HOME_PA = travelHomePaJson as unknown as TravelHomePaSpec[];
 export const BUSINESS = businessJson as unknown as BusinessCommercialSpec[];
 export const MICRO_SPECIALTY = microSpecialtyJson as unknown as MicroSpecialtySpec[];
 export const FUNDS = fundsJson as unknown as DirFund[];
-export const TIERS = tiersJson as unknown as DirTier[];
+export const TIERS = (tiersJson as unknown as DirTier[])
+  .map((tier) => (tier.source_url && !tier.source_url.startsWith('https://') ? { ...tier, source_url: null } : tier));
 export const KATEGORI = META.categories;
 
 const detailFiles = import.meta.glob<{ default: ProductDetail[] }>('../../data/direktori/details/*.json', { eager: true });
@@ -185,7 +186,8 @@ export const insurerPath = (slug: string) => `/direktori/syarikat/${slug}/`;
 // website on `checkedOn`, and `sourceUrl` is the page that showed it. src/data/direktori/contacts.json is
 // written by that check, not by the importer. A number that could not be confirmed is never shown as a number.
 
-export type ContactRole = 'khidmat_pelanggan' | 'tuntutan' | 'tunda' | 'whatsapp';
+/** `bantuan` is a general assistance line that the insurer's page does not call a towing line. */
+export type ContactRole = 'khidmat_pelanggan' | 'tuntutan' | 'tunda' | 'bantuan' | 'whatsapp';
 export interface ContactNumber {
   role: ContactRole;
   number: string;
@@ -197,7 +199,10 @@ export interface ContactNumber {
   kit_value: string | null;
   sourceUrl: string | null;
   quote: string | null;
+  /** Internal note from the check (English); not shown. */
   note: string | null;
+  /** What the number is limited to, in Malay, shown under it ("Tuntutan perubatan sahaja."). */
+  scope: string | null;
 }
 export interface ContactLink { url: string; status: 'ok' | 'moved' | 'broken' }
 export interface BrandContacts {
@@ -235,15 +240,20 @@ export interface Brand {
   contacts: BrandContacts | null;
 }
 
-const ROLE_ORDER: ContactRole[] = ['tunda', 'tuntutan', 'khidmat_pelanggan', 'whatsapp'];
+const ROLE_ORDER: ContactRole[] = ['tunda', 'bantuan', 'tuntutan', 'khidmat_pelanggan', 'whatsapp'];
+// contacts.json is edited by hand and never passes through the importer, so its links are checked here:
+// only an https URL can become a link.
+const https = (url: string | null | undefined): url is string => typeof url === 'string' && url.startsWith('https://');
+const safeLink = (link: ContactLink | null | undefined): ContactLink | null => (link && https(link.url) ? link : null);
 /** The 33 brand groups, by name. */
 export const BRANDS: Brand[] = [...new Set(INSURERS.map((i) => i.company_group))]
   .map((group) => {
     const entities = INSURERS.filter((i) => i.company_group === group);
     const name = BRAND_NAME[group] ?? group.replace(/ Malaysia$/, '');
-    const contacts = contactsFile?.brands.find((b) => b.group === group) ?? null;
+    const raw = contactsFile?.brands.find((b) => b.group === group) ?? null;
+    const contacts = raw ? { ...raw, panelHospital: safeLink(raw.panelHospital), panelWorkshop: safeLink(raw.panelWorkshop) } : null;
     const verified = (contacts?.numbers ?? [])
-      .filter((n) => (n.status === 'verified' || n.status === 'corrected') && n.number && n.sourceUrl)
+      .filter((n) => (n.status === 'verified' || n.status === 'corrected') && n.number && https(n.sourceUrl))
       .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
     return { group, name, slug: slugify(name), entities, subBrands: [...new Set(entities.flatMap((e) => e.sub_brands))], verified, contacts };
   })

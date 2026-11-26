@@ -28,6 +28,9 @@ export const productIndexable = (row: Pick<ProductRow, 'indexable'>): boolean =>
 
 export const brandIndexable = (brand: { verified: unknown[] }): boolean =>
   FAMILY.talian === 'verified' ? brand.verified.length > 0 : FAMILY.talian;
+/** The contact hub is indexed when the family is on and at least one brand has a confirmed number. */
+export const talianHubIndexable = (brands: { verified: unknown[] }[]): boolean =>
+  FAMILY.talian !== false && brands.some((b) => b.verified.length > 0);
 
 /** Props for Base.astro. Non-indexed pages stay crawlable: "noindex, follow". Ads are never on in the directory. */
 export const robotsProps = (indexable: boolean) =>

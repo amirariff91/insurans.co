@@ -12,7 +12,7 @@ import Gaya from '../../../components/direktori/Gaya.astro';
 import JadualProduk, { type JadualRow } from '../../../components/direktori/JadualProduk.astro';
 import { BRANDS, CONTACTS_CHECKED, brandPath, type ContactNumber } from '../../../lib/direktori/data';
 import { tarikhDokumen } from '../../../lib/direktori/format';
-import { robotsProps } from '../../../lib/direktori/policy';
+import { robotsProps, talianHubIndexable } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
 import { buildDescription } from '../../../lib/seo';
 
@@ -21,7 +21,7 @@ const checked = CONTACTS_CHECKED ? tarikhDokumen(CONTACTS_CHECKED) : '';
 const withNumbers = BRANDS.filter((b) => b.verified.length > 0);
 const withTowing = BRANDS.filter((b) => b.verified.some((n) => n.role === 'tunda'));
 // The hub is useful, and indexed, only once numbers have been confirmed.
-const indexable = withNumbers.length > 0;
+const indexable = talianHubIndexable(BRANDS);
 
 const BELUM = 'Belum disahkan';
 const cell = (numbers: ContactNumber[], role: ContactNumber['role']) => {
@@ -35,8 +35,13 @@ const rows: JadualRow[] = BRANDS.map((b) => ({
   sub: b.subBrands.length ? `Termasuk ${b.subBrands.join(', ')}` : undefined,
   cells: {
     pelanggan: cell(b.verified, 'khidmat_pelanggan'),
-    tuntutan: cell(b.verified, 'tuntutan'),
-    tunda: b.entities.some((e) => /General/.test(e.license_type)) ? cell(b.verified, 'tunda') : 'Tidak berkenaan',
+    tuntutan: b.verified.some((n) => n.role === 'tuntutan' && n.scope) && !b.verified.some((n) => n.role === 'tuntutan' && !n.scope)
+      ? `${cell(b.verified, 'tuntutan')} (${b.verified.find((n) => n.role === 'tuntutan')!.scope!.replace(/\.$/, '').toLowerCase()})`
+      : cell(b.verified, 'tuntutan'),
+    // A general assistance line the insurer does not call a towing line is shown as such, never as towing.
+    tunda: !b.entities.some((e) => /General/.test(e.license_type)) ? 'Tidak berkenaan'
+      : b.verified.some((n) => n.role === 'tunda') ? cell(b.verified, 'tunda')
+        : b.verified.some((n) => n.role === 'bantuan') ? `${cell(b.verified, 'bantuan')} (talian bantuan; laman rasmi tidak menyebut tunda)` : BELUM,
   },
 }));
 

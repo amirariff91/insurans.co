@@ -5,7 +5,7 @@
 // - Only what the page shows is marked up.
 import type { DirInsurer, ProductDetail, ProductRow } from './data';
 import { insurerPath, productPath } from './data';
-import { isoTarikh } from './format';
+import { tarikhKandungan } from './format';
 
 const SITE = 'https://insurans.co';
 const abs = (path: string) => `${SITE}${path}`;
@@ -27,7 +27,11 @@ export function breadcrumbNode(items: Crumb[], pagePath: string) {
 
 export const insurerId = (slug: string) => `${abs(insurerPath(slug))}#organisasi`;
 
-export function insurerNode(insurer: DirInsurer) {
+/**
+ * The entity as an Organization. `telephone` is a number confirmed on the insurer's own site, or absent: the
+ * scraped number is never marked up (several were wrong).
+ */
+export function insurerNode(insurer: DirInsurer, confirmedPhone?: string) {
   return {
     '@type': 'Organization',
     '@id': insurerId(insurer.slug),
@@ -35,7 +39,7 @@ export function insurerNode(insurer: DirInsurer) {
     legalName: insurer.company_legal_name,
     ...(insurer.website ? { url: insurer.website } : {}),
     identifier: { '@type': 'PropertyValue', propertyID: 'SSM', value: insurer.ssm_reg_no_12digit },
-    ...(insurer.customer_service_phone ? { telephone: insurer.customer_service_phone } : {}),
+    ...(confirmedPhone ? { telephone: confirmedPhone } : {}),
     ...(insurer.customer_service_email ? { email: insurer.customer_service_email } : {}),
     ...(insurer.headquarters_address
       ? { address: { '@type': 'PostalAddress', streetAddress: insurer.headquarters_address, addressLocality: insurer.headquarters_city, addressCountry: 'MY' } }
@@ -45,7 +49,8 @@ export function insurerNode(insurer: DirInsurer) {
 
 export function productNode(product: ProductDetail, insurer: DirInsurer, description: string) {
   const path = productPath(product);
-  const modified = isoTarikh(product.latest_document_date);
+  // Clamped to the scrape date: a document dated after the scrape is not a modification date.
+  const modified = tarikhKandungan(product);
   return {
     '@type': 'FinancialProduct',
     '@id': `${abs(path)}#produk`,
@@ -56,7 +61,7 @@ export function productNode(product: ProductDetail, insurer: DirInsurer, descrip
     areaServed: { '@type': 'Country', name: 'Malaysia' },
     provider: { '@type': 'Organization', '@id': insurerId(insurer.slug), name: insurer.company_legal_name },
     ...(product.product_url ? { sameAs: product.product_url } : {}),
-    ...(modified ? { dateModified: modified } : {}),
+    dateModified: modified,
   };
 }
 

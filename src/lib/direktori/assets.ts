@@ -6,9 +6,21 @@
 // is shown: the site never links to a mirror that may not exist.
 import type { DocKind, ProductDetail, ProductDoc } from './data';
 
-const raw = import.meta.env.PUBLIC_ASSETS_CDN_URL ?? process.env.NEXT_PUBLIC_ASSETS_CDN_URL ?? '';
+// `||`, not `??`: Docker passes an empty string when the build argument is not set.
+const raw = (import.meta.env.PUBLIC_ASSETS_CDN_URL || process.env.NEXT_PUBLIC_ASSETS_CDN_URL || '').trim();
+
+/** A set but unusable value fails the build: silently linking every PDF to a broken host is worse. */
+function parseBase(value: string): string {
+  if (!value) return '';
+  let url: URL;
+  try { url = new URL(value); } catch { throw new Error(`PUBLIC_ASSETS_CDN_URL is not a URL: "${value}"`); }
+  if (url.protocol !== 'https:' || url.search || url.hash || url.username) {
+    throw new Error(`PUBLIC_ASSETS_CDN_URL must be an https URL without query or fragment: "${value}"`);
+  }
+  return `${url.origin}${url.pathname.replace(/\/+$/, '')}`;
+}
 /** Base URL without a trailing slash, or '' when no CDN is configured. */
-export const CDN_BASE: string = /^https:\/\/[^\s/]+/.test(raw) ? raw.replace(/\/+$/, '') : '';
+export const CDN_BASE: string = parseBase(raw);
 
 /** URL of a kit-relative path (assets/documents/…, assets/images/products/…) on the CDN, or null without a CDN. */
 export function cdnUrl(path: string | null | undefined): string | null {

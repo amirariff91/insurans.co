@@ -24,6 +24,7 @@ import {
 } from '../../../lib/direktori/data';
 import { LESEN, tarikhDokumen } from '../../../lib/direktori/format';
 import { brandIndexable, robotsProps } from '../../../lib/direktori/policy';
+import { insurerId } from '../../../lib/direktori/schema';
 import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
 import { buildDescription } from '../../../lib/seo';
 import comparisons from '../../../data/comparisons.json';
@@ -42,6 +43,7 @@ const PERANAN: Record<ContactNumber['role'], { label: string; short: string; sch
   tunda: { label: 'Tunda (towing) dan bantuan jalan raya', short: 'Towing', schema: 'roadside assistance' },
   tuntutan: { label: 'Tuntutan (claim)', short: 'Claim', schema: 'claims' },
   khidmat_pelanggan: { label: 'Khidmat pelanggan (customer service)', short: 'Khidmat pelanggan', schema: 'customer service' },
+  bantuan: { label: 'Talian bantuan', short: 'Talian bantuan', schema: 'customer service' },
   whatsapp: { label: 'WhatsApp rasmi', short: 'WhatsApp', schema: 'customer service' },
 };
 const digits = (number: string) => number.replace(/[^0-9+]/g, '');
@@ -73,7 +75,9 @@ const alias = brand.subBrands.length ? ` (${brand.subBrands.map((s) => s.replace
 const towing24 = numbers.some((n) => n.role === 'tunda' && /24/.test(n.hours ?? ''));
 // Title and H1 use the words people type: "<brand> hotline", "<brand> towing", "<brand> customer service"
 // (docs/gaya-bahasa.md: the everyday word first, as with "claim" and "roadtax"). Towing leads: it is the urgent one.
-const words = [has('tunda') && (towing24 ? 'towing 24 jam' : 'towing'), has('tuntutan') && 'claim', has('khidmat_pelanggan') && 'khidmat pelanggan']
+// "claim" only for a general claims line: one limited to medical claims does not earn the word in a title.
+const generalClaims = numbers.some((n) => n.role === 'tuntutan' && !n.scope);
+const words = [has('tunda') && (towing24 ? 'towing 24 jam' : 'towing'), generalClaims && 'claim', has('khidmat_pelanggan') && 'khidmat pelanggan', has('bantuan') && 'talian bantuan']
   .filter((w): w is string => Boolean(w));
 const tails = words.length
   ? [`: ${words.join(', ')}`, `: ${words.slice(0, 2).join(' & ')}`, `: ${words[0]}`, '']
@@ -84,7 +88,7 @@ const title = [
   ...tails.map((t) => `Hotline ${brand.name}${shortAlias}${t}`),
   ...tails.map((t) => `Hotline ${brand.name}${t}`),
 ].find((t) => t.length <= 60) ?? `Hotline ${brand.name}`;
-const h1 = `Hotline ${brand.name}${alias}: nombor telefon rasmi`;
+const h1 = numbers.length ? `Hotline ${brand.name}${alias}: nombor telefon rasmi` : `Hotline ${brand.name}${alias}: nombor belum disahkan`;
 const first = numbers[0];
 const description = buildDescription(
   numbers.length
@@ -93,7 +97,7 @@ const description = buildDescription(
 );
 
 const facts = numbers.slice(0, 4).map((n) => ({
-  label: `${PERANAN[n.role].short}${n.hours ? ` (${n.hours})` : ''}`,
+  label: `${n.scope === 'Tuntutan perubatan sahaja.' ? 'Claim perubatan' : PERANAN[n.role].short}${n.hours ? ` (${n.hours})` : ''}`,
   value: n.number,
   href: link(n),
 }));
@@ -121,7 +125,9 @@ const schema = graph(
   ...(numbers.length
     ? [{
       '@type': 'Organization',
+      '@id': `https://insurans.co${path}#jenama`,
       name: brand.name,
+      subOrganization: brand.entities.map((e) => ({ '@id': insurerId(e.slug) })),
       ...(website ? { url: website } : {}),
       contactPoint: numbers.filter((n) => n.role !== 'whatsapp').map((n) => ({
         '@type': 'ContactPoint',
@@ -181,6 +187,7 @@ const schema = graph(
                 <dd>
                   <a class="tl-num" href={link(n)} rel="noopener" data-direct-insurer={brand.slug}>{n.number}</a>
                   {n.hours && <span class="dj-sub">Waktu: {n.hours}</span>}
+                  {n.scope && <span class="dj-sub tl-scope">{n.scope}</span>}
                   <span class="dj-sub">
                     Sumber: <a href={n.sourceUrl!} rel="noopener">{host(n.sourceUrl!)}</a>, dilihat {checked}
                   </span>
@@ -273,6 +280,7 @@ const schema = graph(
   .tl-text { font-size: 1rem; line-height: 1.5; }
   .tl-text p { margin: 0; }
   .tl-num { display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 800 1.375rem/1.2 var(--fd); color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  .tl-scope { color: var(--ink); }
   .tl-num:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .dk q { quotes: '“' '”'; }
 </style>

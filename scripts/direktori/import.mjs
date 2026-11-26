@@ -232,6 +232,7 @@ function run() {
   const slugByLegal = new Map(insurers.map((i) => [i.company_legal_name, i.slug]));
 
   // --- Documents: local path -> official source URL and metadata --------------------------------------------
+  for (const d of kit.documents) assert(!d.source_url || d.source_url.startsWith('https://'), `document ${d.doc_id}: source_url is not https`);
   const docByPath = new Map(kit.documents.map((d) => [d.rel_path, d]));
   const docBySource = new Map();
   for (const d of kit.documents) if (d.source_url && !docBySource.has(d.source_url)) docBySource.set(d.source_url, d);
@@ -295,6 +296,9 @@ function run() {
     for (const row of kit[table]) {
       assert(productIds.has(row.product_id), `${table}: orphan ${row.product_id}`);
       assert(!specOf.has(row.product_id), `${row.product_id} has two spec rows`);
+      const owner = kit.products.find((p) => p.product_id === row.product_id);
+      assert(owner?.domain_spec_table === table, `${row.product_id}: spec row in ${table}, product says ${owner?.domain_spec_table}`);
+      assert(categoryByName.get(owner?.category)?.table === table, `${row.product_id}: ${table} does not belong to category "${owner?.category}"`);
       const filledCount = Object.entries(row).filter(([k, v]) => !IDENTITY.has(k) && filled(v)).length;
       specOf.set(row.product_id, { table, row, filledCount });
     }
@@ -326,7 +330,10 @@ function run() {
   ]) {
     for (const r of readJson(join(ROOT, 'src', 'data', `${file}.json`)).records) {
       const names = [r.planName, ...String(r.planName).split(/\s+\/\s+/)];
-      for (const name of new Set(names)) editorial.push({ url: `${base}${r.slug}/`, core: core(name), brand: brandWord(r.insurer) });
+      // An editorial page is about the takaful plan, the insurance plan, or (two names joined by a slash) both.
+      const both = /\s\/\s/.test(String(r.planName));
+      const takaful = r.type === 'takaful' || /takaful/i.test(`${r.planName} ${r.insurer}`);
+      for (const name of new Set(names)) editorial.push({ url: `${base}${r.slug}/`, core: core(name), brand: brandWord(r.insurer), both, takaful });
     }
   }
   // Pairs the rule cannot see: a different product name for the same plan.
@@ -340,7 +347,9 @@ function run() {
     if (p.product_id in EDITORIAL_OVERRIDE) return EDITORIAL_OVERRIDE[p.product_id];
     const name = core(p.product_name);
     const group = words(p.company_group);
+    const isTakaful = p.insurance_type === 'Takaful';
     const hit = editorial.find((e) => e.core.length > 0 && e.core.join(' ').length >= 5 && group.includes(e.brand)
+      && (e.both || e.takaful === isTakaful)
       && e.core.length === name.length && e.core.every((w, k) => w === name[k]));
     return hit?.url ?? null;
   };
@@ -508,7 +517,8 @@ function run() {
   for (const records of detailsByInsurer.values()) for (const d of records) d.related = related(listById.get(d.product_id));
 
   // Category medians, for the "context" block on product pages. Only where at least 10 products carry the value.
-  const numeric = (rows, key) => rows.map((r) => r[key]).filter((v) => typeof v === 'number');
+  // Zero is the kit's "none found" for numeric fields, so it is not a value to take a median of.
+  const numeric = (rows, key) => rows.map((r) => r[key]).filter((v) => typeof v === 'number' && v > 0);
   const medianOf = (rows, key) => { const values = numeric(rows, key); return values.length >= 10 ? { median: median(values), n: values.length } : null; };
   const productsIn = (slug) => kit.products.filter((p) => categoryByName.get(p.category).slug === slug);
   const specsIn = (table, slug) => kit[table].filter((r) => listById.get(r.product_id).kategori === slug);

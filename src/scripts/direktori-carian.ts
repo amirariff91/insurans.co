@@ -195,9 +195,10 @@ function setup(form: HTMLFormElement): void {
     history.replaceState(history.state, '', `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`);
   }
 
+  // The query goes into the URL only when the reader submits it. Writing it on every keystroke would put the
+  // search text into analytics through the page URL; the event itself carries only a length and a count.
   function run(): void {
     const q = input!.value.trim();
-    writeQuery(q);
     results!.replaceChildren();
     empty!.hidden = true;
     if (!q) {
@@ -206,6 +207,12 @@ function setup(form: HTMLFormElement): void {
     }
     if (!data) return;
     const toks = tokens(q);
+    // A query with no letters or digits (punctuation, emoji) has no tokens; without this it would match everything.
+    if (!toks.length) {
+      status!.textContent = `Tiada hasil untuk "${q}".`;
+      empty!.hidden = false;
+      return;
+    }
     const pelan = search(data.pelan, toks);
     const syarikat = search(data.syarikat, toks);
     const dana = search(data.dana, toks);
@@ -237,8 +244,10 @@ function setup(form: HTMLFormElement): void {
     window.clearTimeout(timer);
     void load().then(() => {
       run();
+      writeQuery(input!.value.trim());
       flushTrack();
-      const first = results!.querySelector<HTMLAnchorElement>('a[href]');
+      // Enter opens the first result on this site; a fund result leads to the insurer's site and is never auto-opened.
+      const first = [...results!.querySelectorAll<HTMLAnchorElement>('a[href]')].find((a) => a.origin === window.location.origin);
       if (first) window.location.assign(first.href);
     });
   });

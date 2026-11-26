@@ -14,10 +14,11 @@
           "kit_value": null,
           "sourceUrl": "https://www.takaful-malaysia.com.my/en/claims-support/",
           "quote": "Contact Us Customer Service 1-300 88 252 385 Fax +603 2274 0237 Email csu@takaful- malaysia.com.my",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
-          "role": "tunda",
+          "role": "bantuan",
           "number": "1-800 888 788",
           "hours": null,
           "entities": [
@@ -27,7 +28,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.takaful-malaysia.com.my/en/claims-support/",
           "quote": "Email csu@takaful- malaysia.com.my Tele Bantuan 1-800 888 788",
-          "note": "Labelled 'Tele Bantuan' (assistance line). The page does not state hours or say 'towing' next to it; the towing terms page shows no number. Confirm before labelling it 24-hour towing."
+          "note": "Labelled 'Tele Bantuan' (assistance line). The page does not state hours or say 'towing' next to it; the towing terms page shows no number. Confirm before labelling it 24-hour towing.",
+          "scope": "Laman rasmi menamakannya \"Tele Bantuan\". Laman itu tidak menyatakan waktu operasi atau bahawa ia talian tunda."
         }
       ],
       "panelHospital": {
@@ -53,7 +55,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.takaful-ikhlas.com.my/",
           "quote": "\"telephone\": \"+60327239696\", \"contactType\": \"Customer Service\"",
-          "note": "Read from the site's schema.org ContactPoint markup (page body is script-rendered); kit +603-2723-9696 matches. Hours not stated."
+          "note": "Read from the site's schema.org ContactPoint markup (page body is script-rendered); kit +603-2723-9696 matches. Hours not stated.",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -66,7 +69,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.takaful-ikhlas.com.my/",
           "quote": "\"telephone\": \"1-800-88-1186\", \"contactType\": \"Roadside Assistance\"",
-          "note": "Read from schema.org ContactPoint markup on the home page; no hours stated."
+          "note": "Read from schema.org ContactPoint markup on the home page; no hours stated.",
+          "scope": null
         },
         {
           "role": "whatsapp",
@@ -77,7 +81,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.takaful-ikhlas.com.my/",
           "quote": "href=\"https://api.whatsapp.com/send?phone=60327239696&text=Hi\"",
-          "note": "WhatsApp icon link in the site footer; same number as customer service."
+          "note": "WhatsApp icon link in the site footer; same number as customer service.",
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -88,7 +93,8 @@
           "kit_value": null,
           "sourceUrl": null,
           "quote": null,
-          "note": "No separate claims line found; claims page body is script-rendered."
+          "note": "No separate claims line found; claims page body is script-rendered.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -114,7 +120,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.etiqa.com.my/claims/car",
           "quote": "Contact Us Customer Care (Mon-Fri, 9am-5pm) 1300-13-8888",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -128,7 +135,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.etiqa.com.my/claims/car",
           "quote": "24/7 Roadside Assistance 1800-88-6491",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -139,7 +147,8 @@
           "kit_value": "1800-88-6491",
           "sourceUrl": "https://www.etiqa.com.my/claims/car",
           "quote": "Contact Us Call Claims Careline: 1-300-88-1007",
-          "note": "Kit had only the roadside line in its hotline field; companies.json also lists 1300-88-1007 as the claims line."
+          "note": "Kit had only the roadside line in its hotline field; companies.json also lists 1300-88-1007 as the claims line.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -164,7 +173,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.libertyinsurance.com.my/contact",
           "quote": "Monday - Thursday: 8.30am - 5.30pm Friday: 8.30am to 4.15pm ... Within Malaysia 1300 888 990",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -175,7 +185,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.libertyinsurance.com.my/contact",
           "quote": "Claim Support Please call us if you need claim assistance or visit our claim page for more information. 1300 888 990",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -186,7 +197,8 @@
           "kit_value": "1800-88-3833",
           "sourceUrl": "https://www.libertyinsurance.com.my/contact",
           "quote": "24/7 Emergency Roadside Assistance In the event of an accident or breakdown, call us anytime ... 1 800 88 5005",
-          "note": "Liberty-branded line. Also on /claims/file-a-claim: 'Contact us on 1-800-88-5005 if you require towing assistance.' The kit number 1 800 88 3833 is the Kurnia-brand line (see next entry)."
+          "note": "Liberty-branded line. Also on /claims/file-a-claim: 'Contact us on 1-800-88-5005 if you require towing assistance.' The kit number 1 800 88 3833 is the Kurnia-brand line (see next entry).",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -197,7 +209,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.kurnia.com/contact-us",
           "quote": "Emergency Roadside Assistance 24-Hour Toll Free: 1 800 88 3833 (24 Hours, Daily)",
-          "note": "For Kurnia-branded policies (kurnia.com, operated by Liberty General Insurance Berhad). kurnia.com also gives the same number as its Contact Centre."
+          "note": "For Kurnia-branded policies (kurnia.com, operated by Liberty General Insurance Berhad). kurnia.com also gives the same number as its Contact Centre.",
+          "scope": null
         },
         {
           "role": "whatsapp",
@@ -208,7 +221,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.kurnia.com/contact-us",
           "quote": "Official WhatsApp (Service notifications only): +6012-266 3288",
-          "note": "Kurnia brand; service notifications only, not a support channel."
+          "note": "Kurnia brand; service notifications only, not a support channel.",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -219,7 +233,8 @@
           "kit_value": null,
           "sourceUrl": null,
           "quote": null,
-          "note": "AmAssurance-branded pages show 1800-88-6333 in the header without a label; not recorded as a towing line."
+          "note": "AmAssurance-branded pages show 1800-88-6333 in the header without a label; not recorded as a towing line.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -245,7 +260,8 @@
           "kit_value": "1300-22-5542",
           "sourceUrl": null,
           "quote": null,
-          "note": "allianz.com.my returns HTTP 403 to automated requests; could not read any page."
+          "note": "allianz.com.my returns HTTP 403 to automated requests; could not read any page.",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -256,7 +272,8 @@
           "kit_value": "1800-22-5542",
           "sourceUrl": null,
           "quote": null,
-          "note": "allianz.com.my blocked (403). companies.json (editor, Nov 2026) lists 1800 22 5542 from the Road Rangers page; not re-seen in this run."
+          "note": "allianz.com.my blocked (403). companies.json (editor, Nov 2026) lists 1800 22 5542 from the Road Rangers page; not re-seen in this run.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -282,18 +299,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.prudential.com.my/en/general/contact-us/",
           "quote": "Contact Centre: +603 2771 0228 Monday - Friday: 8:30am to 5:15pm (excluding public holidays)",
-          "note": null
-        },
-        {
-          "role": "tuntutan",
-          "number": "03-2771 0228",
-          "hours": null,
-          "entities": [],
-          "status": "corrected",
-          "kit_value": "+603-2778-3888",
-          "sourceUrl": "https://www.prudential.com.my/en/services-and-claims/claims/claims-faq/",
-          "quote": "please feel free to contact our Customer Service Representative at 03-2771 0228",
-          "note": "Kit number is the Head Office general line ('Head Office's General Line Contact No: +603 2778 3888'), not a claims line. The same FAQ also prints 03-2116 0228 and a truncated 03-2116022; treat those as stale."
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -317,7 +324,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.aia.com.my/en/help-support/contact-us.html",
           "quote": "AIA Bhd. & AIA General Bhd 1300-88-1899 Mon - Thu: 8:30am - 5:30pm Fri: 8:30am - 4:30pm",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "khidmat_pelanggan",
@@ -330,7 +338,8 @@
           "kit_value": "1300-88-1899",
           "sourceUrl": "https://www.aia.com.my/en/help-support/contact-us.html",
           "quote": "AIA Public Takaful Bhd. 1300-88-8922 Mon - Thu: 8:30am - 5:30pm Fri: 8:30am - 4:30pm",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -343,7 +352,8 @@
           "kit_value": "1300-88-1899",
           "sourceUrl": "https://www.aia.com.my/en/help-support/contact-us.html",
           "quote": "AIA Auto Assist/AIA Roadside Assist 1800-88-8733 Alternate Number: 03-79890352 Operation hours: 24/7",
-          "note": "Alternate number 03-79890352."
+          "note": "Alternate number 03-79890352.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -369,7 +379,8 @@
           "kit_value": "1800-88-0812",
           "sourceUrl": null,
           "quote": null,
-          "note": "tokiomarine.com/my returns an 839-byte bot-check page to automated requests; companies.json (editor, Nov 2026) lists 1800-88-0812."
+          "note": "tokiomarine.com/my returns an 839-byte bot-check page to automated requests; companies.json (editor, Nov 2026) lists 1800-88-0812.",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -380,7 +391,8 @@
           "kit_value": "1800-88-1301",
           "sourceUrl": null,
           "quote": null,
-          "note": "Site blocked to automated requests; a web search snippet of the official contact page shows '1800 88 1301 or 03-2053 5800' for 24-hour roadside, but the page itself could not be read."
+          "note": "Site blocked to automated requests; a web search snippet of the official contact page shows '1800 88 1301 or 03-2053 5800' for 24-hour roadside, but the page itself could not be read.",
+          "scope": null
         },
         {
           "role": "khidmat_pelanggan",
@@ -393,7 +405,8 @@
           "kit_value": "+603-2059-6188",
           "sourceUrl": null,
           "quote": null,
-          "note": "Life entity number not checked: site blocked."
+          "note": "Life entity number not checked: site blocked.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -419,7 +432,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.greateasternlife.com/my/en/customer-services/claims/motor-accident/make-a-motor-accident-claim.html",
           "quote": "Contact us Weekdays 8.30am to 5.15pm Local 1300 1300 88 Overseas +603 4259 8888",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -441,7 +455,8 @@
           "kit_value": "1300-13-1088",
           "sourceUrl": "https://www.greateasterngeneral.com/my/en/index.html",
           "quote": "Need help? Calling in Malaysia 1300-1300 88 Calling from overseas +603 4259 8888",
-          "note": "Kit number is the claims enquiry line (next entry)."
+          "note": "Kit number is the claims enquiry line (next entry).",
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -452,7 +467,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.greateasternlife.com/my/en/customer-services/claims/motor-accident/make-a-motor-accident-claim.html",
           "quote": "Further claim enquiry Just give us a call at 1300-13-1088, email us at claimscare-my@greateasterngeneral.com",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -463,7 +479,8 @@
           "kit_value": "+603-7628-3722",
           "sourceUrl": "https://www.greateasternlife.com/my/en/customer-services/claims/motor-accident/make-a-motor-accident-claim.html",
           "quote": "Contact our 24-Hour Roadside Assistance nationwide insurance road accident at 03-64169622 for immediate road assistance",
-          "note": "Kit number belongs to the former provider Asia Assistance Network (shown on an older benefits-update notice). A Great Eastern announcement reportedly names a new roadside provider from 1 Sep 2026; confirm this number is current."
+          "note": "Kit number belongs to the former provider Asia Assistance Network (shown on an older benefits-update notice). A Great Eastern announcement reportedly names a new roadside provider from 1 Sep 2026; confirm this number is current.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -489,7 +506,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.greateasterntakaful.com/en/customer-services.html",
           "quote": "call us at 1300-13-8338 (press 6) for assistance",
-          "note": "Seen in a site-wide notice about medical repricing ('press 6' is that queue)."
+          "note": "Seen in a site-wide notice about medical repricing ('press 6' is that queue).",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -511,7 +529,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.zurich.com.my/customer-hub/i-want-to-get-in-touch/contact-us",
           "quote": "Zurich Call Center Mondays – Fridays: 8:30AM - 5:15PM (excluding Public Holidays) 1-300-888-622 (within Malaysia)",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -525,7 +544,8 @@
           "kit_value": "1300-88-6222",
           "sourceUrl": "https://www.zurich.com.my/customer-hub/i-want-to-get-in-touch/contact-us",
           "quote": "Zurich Roadside Assistance (24-Hour Hotline) 1-300-88-5566",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "whatsapp",
@@ -539,7 +559,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.zurich.com.my/customer-hub/i-want-to-get-in-touch/contact-us",
           "quote": "1-300-88-5566 +603-7989 0345 (for WhatsApp chat and local landline calls only)",
-          "note": "Roadside assistance WhatsApp."
+          "note": "Roadside assistance WhatsApp.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -563,7 +584,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.berjayasompo.com.my/contact-us",
           "quote": "Customer Service 8.30 am - 5.00 pm (Monday to Friday) Email customer@bsompo.com.my Within Malaysia 1 800 88 9933",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -574,7 +596,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.berjayasompo.com.my/contact-us",
           "quote": "24-hour Breakdown Service Private and Commercial Vehicle 1 800 18 8033",
-          "note": "Motorcycles: 1300-88-2323 (same section)."
+          "note": "Motorcycles: 1300-88-2323 (same section).",
+          "scope": "Untuk kereta dan kenderaan komersial. Motosikal: 1300-88-2323 (bahagian yang sama di laman itu)."
         },
         {
           "role": "tuntutan",
@@ -585,7 +608,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.berjayasompo.com.my/claims-and-support/car-motorcycle",
           "quote": "Call us now 8.30 am - 5.00 pm (Monday to Friday) Within Malaysia 1 800 88 9933",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -610,7 +634,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.msig.com.my/contact-us/",
           "quote": "Customer service hotline 1-800-88-MSIG (6744) General line +603 2050 8228 *Operates on Mon - Fri, 8:30am - 5:30pm",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -621,7 +646,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.msig.com.my/contact-us/",
           "quote": "24-hour assist helplines Motor assist 1-300-880-833 Motor - Accident & Breakdown Assistance Services",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -647,7 +673,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.lonpac.com/claims",
           "quote": "Quick Contact Info General Line 03-2262 8688 / 2723 7888 Customer Service 03-2262 8666",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -658,7 +685,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.lonpac.com/downloads/emergency_road_assist_t&c.pdf",
           "quote": "Lonpac Road Assist Helpline 1300 88 1138 ... Call Lonpac Helpline to ask for assistance at 1300-88-1138",
-          "note": "Official PDF (Road Assist Membership Guide); '24 HRS' appears in the guide."
+          "note": "Official PDF (Road Assist Membership Guide); '24 HRS' appears in the guide.",
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -669,7 +697,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.lonpac.com/downloads/cep3_accident.pdf",
           "quote": "reach out to our dedicated claims team at 03-27237899",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -695,7 +724,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.rhbgroup.com/rhbi-roadsideassistance/index.html",
           "quote": "Visit any of our RHB Insurance branches. Call 1300 220 007 WhatsApp +6012 603 1978",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -706,7 +736,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.rhbgroup.com/rhbi-roadsideassistance/index.html",
           "quote": "Contact RHB Insurance Roadside Assistance Hotline: 1300 880 881 WhatsApp (Text only): 012-9324854",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -717,7 +748,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.rhbgroup.com/insclaims/index.html",
           "quote": "Contact our 24/7 claims hotline at 03-7989 0310. Alternatively, WhatsApp us at +6012 603 1978",
-          "note": "Same page also says 'Contact our 24/7 claims hotline at 1300 880 881' for another product section."
+          "note": "Same page also says 'Contact our 24/7 claims hotline at 1300 880 881' for another product section.",
+          "scope": null
         },
         {
           "role": "whatsapp",
@@ -728,7 +760,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.rhbgroup.com/rhbi-roadsideassistance/index.html",
           "quote": "Call 1300 220 007 WhatsApp +6012 603 1978",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "whatsapp",
@@ -739,7 +772,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.rhbgroup.com/rhbi-roadsideassistance/index.html",
           "quote": "Roadside Assistance Hotline: 1300 880 881 WhatsApp (Text only): 012-9324854",
-          "note": "Roadside, text only."
+          "note": "Roadside, text only.",
+          "scope": null
         }
       ],
       "panelHospital": null,
@@ -761,7 +795,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.generali.com.my/contact-us",
           "quote": "Call Us For Product, Policy and Claim related enquiries 1300 13 2121 +603 3007 2121",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -774,7 +809,8 @@
           "kit_value": "1800-88-1033",
           "sourceUrl": "https://www.generali.com.my/roadside-assistance",
           "quote": "call our roadside assistance hotline at the number below. AAGI 1800-22-2262 MPIG +603 7628 3979",
-          "note": "'AAGI' policies; legacy 'MPIG' policies use +603 7628 3979. Page advertises 24/7 Digital Roadside Assistance."
+          "note": "'AAGI' policies; legacy 'MPIG' policies use +603 7628 3979. Page advertises 24/7 Digital Roadside Assistance.",
+          "scope": "Untuk polisi AAGI. Polisi lama MPIG: +603 7628 3979 (laman yang sama)."
         }
       ],
       "panelHospital": {
@@ -800,7 +836,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.tuneprotect.com/my/contact-us/",
           "quote": "Customer Service Hotline 1-800-88-5753 (Toll-Free only for Malaysian Callers) ... Monday –Thursday 9AM – 5PM",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -811,7 +848,8 @@
           "kit_value": "+603-2094-1366",
           "sourceUrl": "https://www.tuneprotect.com/my/contact-us/",
           "quote": "24/7 Emergency Assistance 1 800 22 8863 (Auto Emergency Assist)",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -839,7 +877,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.fwd.com.my/support/contact-us/",
           "quote": "For assistance, please contact: FWD Insurance: 1300 22 6262 | ask@fwd.com, FWD Takaful: 1300 13 7988",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "khidmat_pelanggan",
@@ -852,7 +891,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.fwd.com.my/support/contact-us/",
           "quote": "FWD Takaful: 1300 13 7988 | contact.my@fwd.com",
-          "note": "Kit has 1300-22-6262 as fwd-takaful's claims hotline; on the official page that is the FWD Insurance line."
+          "note": "Kit has 1300-22-6262 as fwd-takaful's claims hotline; on the official page that is the FWD Insurance line.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -874,7 +914,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.poi2u.com/help/claim-services/",
           "quote": "CALL CENTRE : 1-800-88-2121 (TELE INSURANCE/CLAIM HELPLINE)",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -885,7 +926,8 @@
           "kit_value": "1800-88-2121",
           "sourceUrl": "https://www.poi2u.com/help/claim-services/",
           "quote": "ROADSIDE ASSIST : 1-300-80-8800 (24 HOURS ACCIDENT & BREAKDOWN ASSIST)",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "khidmat_pelanggan",
@@ -896,7 +938,8 @@
           "kit_value": "+603-2698-5033",
           "sourceUrl": null,
           "quote": null,
-          "note": "Not seen on the pages read; the site header gives the call centre 1-800-88-2121 for insurance and claims."
+          "note": "Not seen on the pages read; the site header gives the call centre 1-800-88-2121 for insurance and claims.",
+          "scope": null
         }
       ],
       "panelHospital": null,
@@ -917,7 +960,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.pacificinsurance.com.my/contact/",
           "quote": "Customer Care 1800-88-1629 General Line 03-2633 8999 Medical Claims 03-2633 8651",
-          "note": "Kit puts 1800-88-1629 in the roadside field and the General Line 03-2633 8999 as customer service; both are on this page."
+          "note": "Kit puts 1800-88-1629 in the roadside field and the General Line 03-2633 8999 as customer service; both are on this page.",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -928,7 +972,8 @@
           "kit_value": "1800-88-1629",
           "sourceUrl": "https://www.pacificinsurance.com.my/pacific-roadside-assist/",
           "quote": "Contact Pacific Roadside Assist Web Form WhatsApp Helpline 1800 88 4488 OR 03 9212 7860",
-          "note": "Same page: 'Pacific Roadside Assist is a dedicated 24/7 helpline'."
+          "note": "Same page: 'Pacific Roadside Assist is a dedicated 24/7 helpline'.",
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -939,7 +984,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.pacificinsurance.com.my/contact/",
           "quote": "General Line 03-2633 8999 Medical Claims 03-2633 8651",
-          "note": "Medical claims only."
+          "note": "Medical claims only.",
+          "scope": "Tuntutan perubatan sahaja."
         }
       ],
       "panelHospital": {
@@ -957,14 +1003,27 @@
       "numbers": [
         {
           "role": "khidmat_pelanggan",
-          "number": "03 2058 3000 / 1800-88-3226",
+          "number": "03 2058 3000",
           "hours": "Isnin-Jumaat 8.30 pagi-5.15 petang",
           "entities": [],
           "status": "verified",
           "kit_value": null,
           "sourceUrl": "https://www.chubb.com/my-en/contact-us.html",
           "quote": "Customer Service Tel.: 03 2058 3000 / 1800-88-3226 WhatsApp: @chubb.gi.my.customerservice",
-          "note": null
+          "note": null,
+          "scope": null
+        },
+        {
+          "role": "khidmat_pelanggan",
+          "number": "1800-88-3226",
+          "hours": "Isnin-Jumaat 8.30 pagi-5.15 petang",
+          "entities": [],
+          "status": "verified",
+          "kit_value": null,
+          "sourceUrl": "https://www.chubb.com/my-en/contact-us.html",
+          "quote": "Customer Service Tel.: 03 2058 3000 / 1800-88-3226 WhatsApp: @chubb.gi.my.customerservice",
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -975,7 +1034,8 @@
           "kit_value": "1800-88-3226",
           "sourceUrl": "https://www.chubb.com/my-en/contact-us.html",
           "quote": "24 Hour Roadside Assistance Helpline Tel.: 1300-88-0128 / 03 7989 0348",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "whatsapp",
@@ -986,7 +1046,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.chubb.com/my-en/claims.html",
           "quote": "contact our 24-hour Roadside Assistance at 1300-88-0128 or via WhatsApp at 03 7989 0348",
-          "note": "Roadside WhatsApp."
+          "note": "Roadside WhatsApp.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1011,7 +1072,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.aig.my/home/contact-us",
           "quote": "For General & Product Enquiries: 1800 88 8811 (Within Malaysia) +603 2118 0188 (Outside Malaysia)",
-          "note": null
+          "note": null,
+          "scope": null
         },
         {
           "role": "tunda",
@@ -1022,7 +1084,8 @@
           "kit_value": "+603-2118-0188",
           "sourceUrl": "https://www.aig.my/home/contact-us",
           "quote": "24 Hours Emergency Roadside Assistance: Call : 1800-88-6990",
-          "note": "Kit number is the overseas customer service line."
+          "note": "Kit number is the overseas customer service line.",
+          "scope": null
         }
       ],
       "panelHospital": null,
@@ -1043,7 +1106,8 @@
           "kit_value": "+603-2118-8000",
           "sourceUrl": "https://www.progressiveinsurance.com.my/contact-us/",
           "quote": "Progressive Motor Assist 1-800-888-928 Skim Insurans Rakyat Sabah 088-335-789 Customer Care 1-800-888-458",
-          "note": "Kit number not seen on the pages read."
+          "note": "Kit number not seen on the pages read.",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -1054,7 +1118,8 @@
           "kit_value": "1800-88-9022",
           "sourceUrl": "https://www.progressiveinsurance.com.my/contact-us/",
           "quote": "Progressive Motor Assist 1-800-888-928",
-          "note": "Page does not state hours."
+          "note": "Page does not state hours.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1078,7 +1143,8 @@
           "kit_value": "+603-7650-1288",
           "sourceUrl": null,
           "quote": null,
-          "note": "hla.com.my pages are script-rendered (about 5 KB shells); no number readable. A search snippet of the official site shows +603-7650 1288, not confirmed in this run."
+          "note": "hla.com.my pages are script-rendered (about 5 KB shells); no number readable. A search snippet of the official site shows +603-7650 1288, not confirmed in this run.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1100,7 +1166,8 @@
           "kit_value": "+603-7650-1800",
           "sourceUrl": null,
           "quote": null,
-          "note": "hlmtakaful.com.my pages are script-rendered; no number readable."
+          "note": "hlmtakaful.com.my pages are script-rendered; no number readable.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1122,7 +1189,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.ammetlife.com/support/contact-us/",
           "quote": "United Arab Emirates 1-300-88-8800 Terms & Conditions Customer Service Charter",
-          "note": "Shown in the contact page footer without a label or hours."
+          "note": "Shown in the contact page footer without a label or hours.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1143,7 +1211,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.ammetlifetakaful.com/Contact-Us.aspx",
           "quote": "Customer Care Centre Toll Free 1-300-22-9777 Email customercare@ammetlifetakaful.com",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1164,7 +1233,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.sunlifemalaysia.com/contact-us/contact-info/overview",
           "quote": "Client Careline 1300-88-5055 / 603-2612 6000 General Enquiry: wecare@sunlifemalaysia.com",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1185,7 +1255,8 @@
           "kit_value": "+603-2719-9112",
           "sourceUrl": null,
           "quote": null,
-          "note": "manulife.com.my returns HTTP 403 to automated requests."
+          "note": "manulife.com.my returns HTTP 403 to automated requests.",
+          "scope": null
         },
         {
           "role": "tuntutan",
@@ -1196,7 +1267,8 @@
           "kit_value": "1300-13-2323",
           "sourceUrl": null,
           "quote": null,
-          "note": "manulife.com.my blocked (403)."
+          "note": "manulife.com.my blocked (403).",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1218,7 +1290,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.mcis.my/contact-us",
           "quote": "Wisma MCIS, Jalan Barat, 46200 Petaling Jaya, Selangor Darul Ehsan Tel: +603-7652 3388",
-          "note": "Head office telephone; no dedicated careline seen."
+          "note": "Head office telephone; no dedicated careline seen.",
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1239,7 +1312,8 @@
           "kit_value": null,
           "sourceUrl": "https://www.prubsn.com.my/en/help-and-support/your-feedback/",
           "quote": "Customer Engagement Centres +603 2775 7188 ... Operation Hours: Monday–Friday: 8.30am – 5.15pm",
-          "note": null
+          "note": null,
+          "scope": null
         }
       ],
       "panelHospital": {
@@ -1260,7 +1334,8 @@
           "kit_value": "+603-7861-8400",
           "sourceUrl": null,
           "quote": null,
-          "note": "qbe.com returns HTTP 403 to automated requests."
+          "note": "qbe.com returns HTTP 403 to automated requests.",
+          "scope": null
         },
         {
           "role": "tunda",
@@ -1271,7 +1346,8 @@
           "kit_value": "1300-88-8723",
           "sourceUrl": null,
           "quote": null,
-          "note": "qbe.com blocked (403)."
+          "note": "qbe.com blocked (403).",
+          "scope": null
         }
       ],
       "panelHospital": null,

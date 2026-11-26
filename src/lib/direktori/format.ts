@@ -223,10 +223,12 @@ export const SPEC_FIELDS: Record<string, SpecField[]> = {
 /** Print one spec value. Returns null when there is nothing to show (empty number, empty list, false boolean). */
 export function specValue(value: unknown, kind: FieldKind): string | null {
   if (value == null || value === '' || (Array.isArray(value) && value.length === 0)) return null;
+  // The kit writes 0 for "none found" in numeric fields; a zero is never printed as a figure.
+  if (typeof value === 'number' && value <= 0) return null;
   switch (kind) {
     case 'bool': return value === true ? 'Ada' : null;
     case 'rm': return rm(value as number);
-    case 'rmlist': return (value as number[]).map((n) => rm(n)).join(', ');
+    case 'rmlist': return (value as number[]).filter((n) => n > 0).map((n) => rm(n)).join(', ') || null;
     case 'pct': return pct(value as number);
     case 'days': return `${value} hari`;
     case 'age': return `${value} tahun`;
@@ -261,7 +263,7 @@ export function specRows(product: Pick<ProductDetail, 'product_id' | 'domain_spe
   });
 }
 
-const umur = (years: number) => (years < 1 ? `${Math.round(years * 365)} hari` : `${years} tahun`);
+const umur = (years: number) => `${years} tahun`;
 
 /** Up to `max` short facts for the summary sentence and page answer, most decisive first. */
 export function faktaUtama(product: ProductDetail, max = 3): { label: string; value: string; role?: 'price' | 'term' }[] {
@@ -284,9 +286,10 @@ export function faktaUtama(product: ProductDetail, max = 3): { label: string; va
   if (num('pa_death_disablement_max_rm')) facts.push({ label: 'Kematian atau hilang upaya akibat kemalangan', value: `sehingga ${rm(num('pa_death_disablement_max_rm'))}`, role: 'term' });
   if (num('ncd_max_pct')) facts.push({ label: 'NCD tertinggi', value: pct(num('ncd_max_pct')) });
   if (product.sum_assured_max_rm && !facts.some((f) => f.role === 'term')) facts.push({ label: 'Jumlah perlindungan', value: `sehingga ${rm(product.sum_assured_max_rm)}`, role: 'term' });
-  // A minimum of 0 is how the scrape rounds "14 days" or "30 days": too coarse to state as a fact. The page's
+  // A minimum under one year is how the scrape stores "14 days" or "30 days" (0, 0.04, 0.08): too coarse to
+  // turn back into days. The page's
   // "Butiran pelan" row shows the document's own wording.
-  if (product.entry_age_min_years != null && product.entry_age_min_years > 0 && product.entry_age_max_years != null) {
+  if (product.entry_age_min_years != null && product.entry_age_min_years >= 1 && product.entry_age_max_years != null) {
     facts.push({ label: 'Umur kemasukan', value: `${umur(product.entry_age_min_years)} hingga ${umur(product.entry_age_max_years)}` });
   }
   if (product.lhdn_tax_relief_max_rm > 0) facts.push({ label: 'Pelepasan cukai LHDN', value: `kategori sehingga ${rm(product.lhdn_tax_relief_max_rm)}`, role: 'term' });

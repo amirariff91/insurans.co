@@ -53,7 +53,7 @@ export const GET: APIRoute = () => {
     const text = d ? hidden([...(d.key_risks_covered ?? []), ...(d.shariah_concepts ?? []), ...(d.major_exclusions ?? [])]) : '';
     return [row.id, row.name, g(row.group), katIndex.get(row.kategori) ?? 0, row.takaful ? 1 : 0, text];
   });
-  const f = FUNDS.map((x) => [x.fund_name, g(x.company_group), x.asset_class, x.risk_profile, x.shariah_compliant ? 1 : 0, x.fact_sheet_url || x.source_url]);
+  const f = FUNDS.map((x) => [x.fund_name, g(x.company_group), x.asset_class, x.risk_profile, x.shariah_compliant ? 1 : 0, [x.fact_sheet_url, x.source_url].find((u) => u?.startsWith('https://')) ?? '/direktori/dana-ilp/']);
   const k = KATEGORI.map((x) => [x.slug, x.label, x.name]);
 
   return new Response(JSON.stringify({ k, g: groups, i, p, f }), {
