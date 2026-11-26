@@ -39,13 +39,23 @@ function pageContentDate(url) {
   return undefined;
 }
 
+function isNoindexDirectoryPage(url) {
+  const path = new URL(url).pathname;
+  if (!path.startsWith('/direktori/')) return false;
+  const file = join(distDir, path, 'index.html');
+  if (!existsSync(file)) throw new Error(`sitemap: ${path} is not built (looked in ${file})`);
+  return /<meta name="robots" content="noindex/.test(readFileSync(file, 'utf8'));
+}
+
 export default defineConfig({
   site: 'https://insurans.co',
   integrations: [
     sitemap({
       // The 16 /negeri/<state>/ pages are noindex (their facts live in the /negeri/ hub table);
       // the hub itself stays in the sitemap.
-      filter: (page) => !/\/negeri\/[^/]+\/$/.test(new URL(page).pathname),
+      // /direktori/ pages decide their own indexing (src/lib/direktori/policy.ts): a page built with a
+      // noindex robots meta stays out of the sitemap, so the sitemap never disagrees with the page.
+      filter: (page) => !/\/negeri\/[^/]+\/$/.test(new URL(page).pathname) && !isNoindexDirectoryPage(page),
       serialize(item) {
         const date = pageContentDate(item.url);
         // Content dates are Malaysian calendar dates: midnight MYT, not midnight UTC, so a page

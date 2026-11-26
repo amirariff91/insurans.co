@@ -1,0 +1,56 @@
+---
+/**
+ * Styles shared by every /direktori/ page. Include once per page (like edisi/ProductCss.astro).
+ * Tokens only: the five colours through their variables, the spacing and type scales (DESIGN.md).
+ * `python3 scripts/design/snap-tokens.py --check` must stay clean.
+ *
+ * Classes:
+ *   .dj-wrap + table.dj   comparison table; scrolls sideways inside its own box, the page never does
+ *   .dj-name              first cell: product name link with the insurer under it
+ *   .dj-ya / .dj-tiada    a found feature / an empty value
+ *   .dk                   definition rows (label left, value right) for specs and insurer facts
+ *   .dn                   the notice (Notis.astro)
+ *   .dl                   plain list of links or extracts
+ *   .dt                   small tag (Takaful, Konvensional, Rider)
+ */
+---
+<style is:global>
+  .dj-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--r-2); background: var(--card); }
+  .dj-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  table.dj { inline-size: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.4; }
+  table.dj caption { text-align: start; padding: 0.75rem 1rem; font: 800 1.125rem/1.2 var(--fd); background: var(--ink); color: var(--paper); caption-side: top; }
+  table.dj th, table.dj td { padding: 0.5rem 0.75rem; text-align: start; vertical-align: top; border-block-end: 1px solid var(--rule); }
+  table.dj thead th { font-weight: 800; white-space: nowrap; border-block-end: 2px solid var(--ink); background: var(--card); }
+  table.dj tbody tr:last-child > * { border-block-end: 0; }
+  table.dj td { min-inline-size: 6rem; }
+  table.dj .dj-name { min-inline-size: 12rem; max-inline-size: 18rem; font-weight: 400; }
+  .dj-name a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-weight: 800; font-size: 1rem; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  .dj-name a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .dj-sub { display: block; color: var(--ink-2); font-size: 0.875rem; }
+  .dj-ya { font-weight: 800; }
+  .dj-tiada { color: var(--ink-2); }
+  [data-dj-hidden] { display: none; }
+
+  .dk { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .dk > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.75rem; padding: 0.5rem 1rem; border-block-end: 1px solid var(--rule); }
+  .dk > div:last-child { border-block-end: 0; }
+  .dk dt { color: var(--ink-2); font-size: 0.875rem; line-height: 1.4; }
+  .dk dd { margin: 0; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .dk dd a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 29.99rem) {
+    .dk > div { grid-template-columns: minmax(0, 1fr); gap: 0.125rem; }
+  }
+
+  .dn { font-size: 0.875rem; line-height: 1.5; }
+  .dn ul { margin: 0; padding: 0.75rem 1rem 0.75rem 2rem; display: grid; gap: 0.5rem; list-style: disc; }
+  .dn a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .dl { margin: 0; padding: 0.75rem 1rem 0.75rem 2rem; display: grid; gap: 0.5rem; list-style: disc; font-size: 1rem; line-height: 1.45; }
+  .dl a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .dl small, .dm { color: var(--ink-2); font-size: 0.875rem; }
+  .dm { margin: 0; padding: 0.5rem 1rem 0.75rem; line-height: 1.45; border-block-start: 1px solid var(--rule); }
+
+  .dt { display: inline-block; padding: 0 0.5rem; border: 1px solid var(--ink); border-radius: var(--r-pill); font-size: 0.875rem; line-height: 1.5; font-weight: 600; white-space: nowrap; }
+
+  .ds { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); margin-block: 1.5rem; }
+</style>
