@@ -1,0 +1,394 @@
+---
+/**
+ * Directory product page: one page per record in DETAILS (1,517). Built only from the typed data layer
+ * (src/lib/direktori/). The data is one automated scrape, not checked by an editor, so:
+ * - a false boolean is "not detected": such rows are left out, never printed as "Tiada" or "Tidak";
+ * - empty values are left out (no zero, no "undefined");
+ * - dataset text is English and shown verbatim inside lang="en", under Malay headings that call it an extract;
+ * - any premium is a sample price in the document, never a quotation; no ranking words.
+ */
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PageAnswer from '../../../components/edisi/PageAnswer.astro';
+import Gaya from '../../../components/direktori/Gaya.astro';
+import Notis from '../../../components/direktori/Notis.astro';
+import Konteks from '../../../components/direktori/Konteks.astro';
+import JadualTier from '../../../components/direktori/JadualTier.astro';
+import PautanDokumen from '../../../components/direktori/PautanDokumen.astro';
+import { tarikh } from '../../../components/edisi/ProductFormat';
+import {
+  DETAILS, insurerBySlug, insurerPath, kategoriPath, productPath, productRow, type ProductDetail,
+} from '../../../lib/direktori/data';
+import { heroImage } from '../../../lib/direktori/assets';
+import {
+  JENIS_PELAN, KATA_NAMA, KEKERAPAN, PELEPASAN_CUKAI, SALURAN, SEGMEN,
+  deskripsiProduk, faktaUtama, jenis, konteks, labelKategori, pct, ringkasan, rm, specRows, tajukProduk,
+  tarikhDokumen, tarikhKandungan, isoTarikh,
+} from '../../../lib/direktori/format';
+import { productIndexable, robotsProps } from '../../../lib/direktori/policy';
+import { breadcrumbNode, graph, productNode, type Crumb } from '../../../lib/direktori/schema';
+import { buildTitle } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return DETAILS.map((d) => ({ params: { kategori: d.kategori, id: d.product_id }, props: { product: d } }));
+}
+
+const { product } = Astro.props as { product: ProductDetail };
+const insurer = insurerBySlug(product.insurer);
+if (!insurer) throw new Error(`direktori: no insurer "${product.insurer}" for ${product.product_id}`);
+const row = productRow(product.product_id);
+const path = productPath(product);
+const takaful = product.insurance_type === 'Takaful';
+const katLabel = labelKategori(product.kategori);
+const katPath = kategoriPath(product.kategori);
+const insPath = insurerPath(insurer.slug);
+
+// ringkasan() closes the sentence after the legal name; names such as "AIA Bhd." would print "Bhd..".
+const noDoubleStop = (text: string) => text.replace(/\.{2,}/g, '.');
+const sentence = noDoubleStop(ringkasan(product, insurer));
+const description = noDoubleStop(deskripsiProduk(product, insurer));
+
+// Title: the name plus a few words that fit in 60 characters with Base's " | Insurans.co" suffix.
+const tajuk = tajukProduk(product);
+const ROOM = 60 - ' | Insurans.co'.length;
+const title = [`${tajuk}: PDS, manfaat dan had`, `${tajuk}: PDS dan manfaat`, `${tajuk}: PDS`].find((t) => t.length <= ROOM)
+  ?? buildTitle(tajuk);
+
+const docDate = tarikhDokumen(product.latest_document_date);
+const docIso = isoTarikh(product.latest_document_date);
+const scrapedIso = product.scraped_at.slice(0, 10);
+const scraped = tarikh(scrapedIso);
+
+const noun = KATA_NAMA[product.kategori] ?? 'pelan';
+const finding = `${noun.charAt(0).toUpperCase()}${noun.slice(1)} ${takaful ? 'takaful' : 'konvensional'} daripada ${insurer.company_group}`;
+const facts = faktaUtama(product, 4);
+const note = [
+  docDate ? `Dokumen bertarikh ${docDate}.` : '',
+  `Data diekstrak pada ${scraped}.`,
+  'Semak PDS rasmi sebelum membeli.',
+].filter(Boolean).join(' ');
+
+const crumbs: Crumb[] = [
+  { label: 'Utama', href: '/' },
+  { label: 'Direktori', href: '/direktori/' },
+  { label: katLabel, href: katPath },
+  { label: product.product_name },
+];
+
+const hero = heroImage(product);
+const planType = product.plan_type !== 'Base Plan' ? JENIS_PELAN[product.plan_type] : undefined;
+
+// "Butiran pelan": label, value, optional link, optional lang. Empty values are left out.
+type Row = { label: string; value: string; href?: string; lang?: 'en' };
+const has = (value: string | null | undefined): value is string => typeof value === 'string' && value.trim() !== '';
+const num = (value: number | null | undefined): value is number => typeof value === 'number' && Number.isFinite(value);
+const umur = (years: number) => (years < 1 ? `${Math.round(years * 365)} hari` : `${years} tahun`);
+const days = (n: number) => `${n} hari`;
+const textOr = (label: string, text: string, fallback: string | null): Row[] =>
+  has(text) ? [{ label, value: text.trim(), lang: 'en' }] : fallback ? [{ label, value: fallback }] : [];
+
+const premium = num(product.indicative_premium_rm) && product.indicative_premium_rm > 0
+  ? `${rm(product.indicative_premium_rm)}${product.indicative_premium_frequency && KEKERAPAN[product.indicative_premium_frequency] ? ` ${KEKERAPAN[product.indicative_premium_frequency]}` : ''}`
+  : null;
+const NAMA_PENAMAAN: Record<string, string> = {
+  'Hibah / Conditional Hibah (IFSA 2013 Sch. 10)': 'Hibah atau hibah bersyarat (IFSA 2013, Jadual 10)',
+  'Trust / Statutory Nomination (FSA 2013 Sch. 10)': 'Amanah atau penamaan statutori (FSA 2013, Jadual 10)',
+};
+const penamaan = NAMA_PENAMAAN[product.nomination_eligibility];
+
+const butiran: Row[] = [
+  { label: 'Syarikat', value: insurer.company_legal_name, href: insPath },
+  { label: 'Kategori', value: katLabel, href: katPath },
+  ...(has(product.subcategory) ? [{ label: 'Subkategori', value: product.subcategory, lang: 'en' as const }] : []),
+  ...(JENIS_PELAN[product.plan_type] ? [{ label: 'Jenis pelan', value: JENIS_PELAN[product.plan_type] }] : []),
+  ...(SEGMEN[product.segment] ? [{ label: 'Segmen', value: SEGMEN[product.segment] }] : []),
+  ...(SALURAN[product.distribution_channel] ? [{ label: 'Saluran jualan', value: SALURAN[product.distribution_channel] }] : []),
+  ...textOr('Umur kemasukan', product.entry_age,
+    num(product.entry_age_min_years) && num(product.entry_age_max_years)
+      ? `${umur(product.entry_age_min_years)} hingga ${umur(product.entry_age_max_years)}` : null),
+  ...textOr('Tempoh perlindungan', product.coverage_term, null),
+  ...(num(product.renewable_up_to_age) && product.renewable_up_to_age > 0
+    ? [{ label: 'Boleh diperbaharui hingga umur', value: `${product.renewable_up_to_age} tahun` }] : []),
+  ...textOr('Jumlah perlindungan', product.sum_assured_or_limit,
+    num(product.sum_assured_max_rm) && product.sum_assured_max_rm > 0 ? `Sehingga ${rm(product.sum_assured_max_rm)}` : null),
+  ...(premium ? [{ label: 'Harga contoh dalam dokumen (bukan sebut harga)', value: premium }]
+    : has(product.premium_or_contribution_from) ? [{ label: 'Harga contoh dalam dokumen (bukan sebut harga)', value: product.premium_or_contribution_from.trim(), lang: 'en' as const }] : []),
+  ...textOr('Tempoh menunggu', product.waiting_period,
+    num(product.waiting_period_min_days) && product.waiting_period_min_days > 0 ? days(product.waiting_period_min_days) : null),
+  ...textOr('Tempoh bertenang (free-look)', product.free_look_period,
+    num(product.free_look_days) && product.free_look_days > 0 ? days(product.free_look_days) : null),
+  ...textOr('Tempoh tangguh (grace period)', product.grace_period,
+    num(product.grace_period_days) && product.grace_period_days > 0 ? days(product.grace_period_days) : null),
+  ...textOr('Deductible atau excess (ekses)', product.deductible_or_excess, null),
+  ...(num(product.claim_notification_days) && product.claim_notification_days > 0
+    ? [{ label: 'Notis tuntutan', value: `Dalam ${days(product.claim_notification_days)}` }] : []),
+  ...(!takaful && penamaan ? [{ label: 'Penamaan penerima', value: penamaan }] : []),
+];
+
+const spesifikasi = specRows(product);
+const konteksRows = konteks(product);
+
+const list = (items: string[] | null | undefined) => (items ?? []).map((s) => (typeof s === 'string' ? s.trim() : '')).filter(Boolean);
+const benefits = list(product.key_benefits);
+const exclusions = list(product.major_exclusions);
+const risks = list(product.key_risks_covered);
+const pdsSummary = has(product.pds_product_summary) ? product.pds_product_summary.trim() : '';
+const shortDesc = !product.genericDescription && has(product.short_description) ? product.short_description.trim() : '';
+
+const shariah = list(product.shariah_concepts);
+const syariahRows: Row[] = takaful ? [
+  ...(shariah.length ? [{ label: 'Konsep Syariah', value: shariah.join(', '), lang: 'en' as const }] : []),
+  ...(product.surplus_sharing_applicable ? [{ label: 'Perkongsian lebihan (surplus)', value: 'Dinyatakan dalam dokumen' }] : []),
+  ...(num(product.wakalah_fee_max_pct) && product.wakalah_fee_max_pct > 0 ? [{ label: 'Yuran wakalah tertinggi', value: pct(product.wakalah_fee_max_pct) }] : []),
+  ...(penamaan ? [{ label: 'Penamaan penerima', value: penamaan }] : []),
+] : [];
+
+const yuranRows: Row[] = [
+  ...(num(product.commission_rate_max_pct) && product.commission_rate_max_pct > 0 ? [{ label: 'Komisen tertinggi', value: pct(product.commission_rate_max_pct) }] : []),
+  ...(!takaful && num(product.wakalah_fee_max_pct) && product.wakalah_fee_max_pct > 0 ? [{ label: 'Yuran wakalah tertinggi', value: pct(product.wakalah_fee_max_pct) }] : []),
+  ...(product.sst_applicable ? [{ label: 'Cukai perkhidmatan (SST)', value: 'Dikenakan, menurut dokumen' }] : []),
+  ...(num(product.stamp_duty_rm) && product.stamp_duty_rm > 0 ? [{ label: 'Duti setem', value: rm(product.stamp_duty_rm) }] : []),
+  ...(product.lhdn_tax_relief_max_rm > 0 && PELEPASAN_CUKAI[product.lhdn_tax_relief_category]
+    ? [{ label: 'Kategori pelepasan cukai LHDN', value: PELEPASAN_CUKAI[product.lhdn_tax_relief_category] }] : []),
+];
+const feesText = has(product.fees_and_charges) ? product.fees_and_charges.trim() : '';
+const cancelText = has(product.cancellation_terms) ? product.cancellation_terms.trim() : '';
+const pidmText = has(product.pidm_tips_limit_summary) ? product.pidm_tips_limit_summary.trim() : '';
+const hasYuran = yuranRows.length > 0 || feesText || cancelText || pidmText;
+
+const productUrl = has(product.product_url) && /^https?:\/\//.test(product.product_url) ? product.product_url : '';
+const buyUrl = product.buy_online_available && has(product.buy_online_url) && /^https?:\/\//.test(product.buy_online_url) ? product.buy_online_url : '';
+const hasDocs = product.docs.length > 0 || productUrl || buyUrl;
+
+const related = product.related.map((id) => productRow(id)).filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+const schema = graph(productNode(product, insurer, description), breadcrumbNode(crumbs, path));
+---
+
+<Base
+  title={title}
+  description={description}
+  canonical={`https://insurans.co${path}`}
+  schema={schema}
+  ogType="article"
+  modifiedTime={tarikhKandungan(product)}
+  {...robotsProps(row ? productIndexable(row) : false)}
+>
+  <Gaya />
+  <div class="container-wide pt-6 pb-12 sm:pt-8">
+    <Breadcrumbs items={crumbs} />
+
+    <div class="dp">
+      <header class="dp-head">
+        <h1 class="ea-h1">{product.product_name}</h1>
+        <p class="dp-sub">
+          <span>{insurer.company_legal_name}</span>
+          <span class="dt">{jenis(takaful)}</span>
+          {planType && <span class="dt">{planType}</span>}
+        </p>
+      </header>
+
+      <PageAnswer finding={finding} sentence={sentence} facts={facts} note={note} />
+
+      {product.editorialUrl && (
+        <p class="dp-ed">
+          <a href={product.editorialUrl}>Baca ulasan penuh pelan ini</a>
+          <span>Halaman utama kami untuk pelan ini, disemak oleh editor.</span>
+        </p>
+      )}
+
+      {hero && (
+        <figure class="dp-img">
+          <img
+            src={hero.src}
+            width={hero.width}
+            height={hero.height}
+            alt={`${product.product_name}, ${insurer.company_group}`}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Imej: {hero.credit}</figcaption>
+        </figure>
+      )}
+
+      <div class="ds">
+        <section class="mod" aria-labelledby="butiran-tajuk">
+          <h2 class="mod-bar" id="butiran-tajuk">Butiran pelan</h2>
+          <dl class="dk">
+            {butiran.map((r) => (
+              <div>
+                <dt>{r.label}</dt>
+                <dd lang={r.lang}>{r.href ? <a href={r.href}>{r.value}</a> : r.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="dm">
+            Teks dalam bahasa Inggeris dipetik terus daripada dokumen atau laman syarikat.
+            {docDate
+              ? <>Dokumen terkini bertarikh <time datetime={docIso}>{docDate}</time>; data diekstrak pada <time datetime={scrapedIso}>{scraped}</time>.</>
+              : <>Data diekstrak pada <time datetime={scrapedIso}>{scraped}</time>.</>}
+          </p>
+        </section>
+
+        {spesifikasi.length > 0 && (
+          <section class="mod" aria-labelledby="spek-tajuk">
+            <h2 class="mod-bar" id="spek-tajuk">Spesifikasi yang dikesan dalam dokumen</h2>
+            <dl class="dk">
+              {spesifikasi.map((r) => (
+                <div>
+                  <dt>{r.label}</dt>
+                  <dd lang={r.lang}>{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="dm">
+              Hanya ciri yang ditemui dalam dokumen disenaraikan. Ciri yang tiada di sini mungkin masih ditawarkan;
+              semak PDS.
+            </p>
+          </section>
+        )}
+
+        <Konteks rows={konteksRows} kategori={katLabel} />
+
+        {product.tiers > 0 && <JadualTier id={product.product_id} insurer={insurer.slug} takaful={takaful} />}
+
+        {pdsSummary && (
+          <section class="mod" aria-labelledby="pds-tajuk">
+            <h2 class="mod-bar" id="pds-tajuk">Ringkasan dalam PDS</h2>
+            <p class="dp-lbl">Petikan daripada Helaian Pendedahan Produk (PDS), dalam bahasa asal.</p>
+            <p class="dp-x" lang="en">{pdsSummary}</p>
+          </section>
+        )}
+
+        {shortDesc && (
+          <section class="mod" aria-labelledby="ket-tajuk">
+            <h2 class="mod-bar" id="ket-tajuk">Keterangan syarikat</h2>
+            <p class="dp-lbl">Petikan daripada laman syarikat, dalam bahasa asal.</p>
+            <p class="dp-x" lang="en">{shortDesc}</p>
+          </section>
+        )}
+
+        {benefits.length > 0 && (
+          <section class="mod" aria-labelledby="manfaat-tajuk">
+            <h2 class="mod-bar" id="manfaat-tajuk">Petikan manfaat daripada dokumen produk</h2>
+            <ul class="dl" lang="en">{benefits.map((b) => <li>{b}</li>)}</ul>
+          </section>
+        )}
+
+        {exclusions.length > 0 && (
+          <section class="mod" aria-labelledby="kecuali-tajuk">
+            <h2 class="mod-bar" id="kecuali-tajuk">Pengecualian utama dalam dokumen</h2>
+            <p class="dp-lbl">Petikan daripada dokumen produk. Senarai penuh ada dalam kontrak polisi.</p>
+            <ul class="dl" lang="en">{exclusions.map((x) => <li>{x}</li>)}</ul>
+          </section>
+        )}
+
+        {risks.length > 0 && (
+          <section class="mod" aria-labelledby="risiko-tajuk">
+            <h2 class="mod-bar" id="risiko-tajuk">Risiko yang dilindungi</h2>
+            <p class="dp-lbl">Seperti yang dinamakan dalam dokumen produk.</p>
+            <ul class="dl" lang="en">{risks.map((x) => <li>{x}</li>)}</ul>
+          </section>
+        )}
+
+        {syariahRows.length > 0 && (
+          <section class="mod" aria-labelledby="syariah-tajuk">
+            <h2 class="mod-bar" id="syariah-tajuk">Kontrak Syariah</h2>
+            <dl class="dk">
+              {syariahRows.map((r) => (
+                <div>
+                  <dt>{r.label}</dt>
+                  <dd lang={r.lang}>{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {hasYuran && (
+          <section class="mod" aria-labelledby="yuran-tajuk">
+            <h2 class="mod-bar" id="yuran-tajuk">Yuran, caj dan cukai</h2>
+            {yuranRows.length > 0 && (
+              <dl class="dk">
+                {yuranRows.map((r) => (
+                  <div>
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {feesText && (
+              <div class="dp-blk">
+                <h3 class="dp-h3">Petikan yuran dan caj daripada dokumen</h3>
+                <p class="dp-x" lang="en">{feesText}</p>
+              </div>
+            )}
+            {cancelText && (
+              <div class="dp-blk">
+                <h3 class="dp-h3">Petikan syarat pembatalan daripada dokumen</h3>
+                <p class="dp-x" lang="en">{cancelText}</p>
+              </div>
+            )}
+            {pidmText && (
+              <div class="dp-blk">
+                <h3 class="dp-h3">Perlindungan PIDM, seperti yang dicatat dalam data</h3>
+                <p class="dp-x" lang="en">{pidmText}</p>
+              </div>
+            )}
+          </section>
+        )}
+
+        {hasDocs && (
+          <section class="mod" aria-labelledby="dokumen-tajuk">
+            <h2 class="mod-bar" id="dokumen-tajuk">Dokumen rasmi</h2>
+            <PautanDokumen product={product} insurer={insurer.slug} />
+            {(productUrl || buyUrl) && (
+              <ul class="dl dp-out">
+                {productUrl && (
+                  <li><a href={productUrl} rel="noopener" data-direct-insurer={insurer.slug}>Halaman produk rasmi di laman syarikat</a></li>
+                )}
+                {buyUrl && (
+                  <li><a href={buyUrl} rel="noopener" data-direct-insurer={insurer.slug}>Beli terus daripada syarikat</a></li>
+                )}
+              </ul>
+            )}
+          </section>
+        )}
+
+        <section class="mod" aria-labelledby="berkaitan-tajuk">
+          <h2 class="mod-bar" id="berkaitan-tajuk">Pelan berkaitan</h2>
+          <ul class="dl dp-out">
+            {related.map((r) => (
+              <li><a href={productPath(r)}><span lang="en">{r.name}</span></a> <small>{labelKategori(r.kategori)}</small></li>
+            ))}
+            <li><a href={insPath}>Semua pelan {insurer.company_legal_name}</a></li>
+            <li><a href={katPath}>Semua pelan dalam kategori {katLabel}</a></li>
+          </ul>
+        </section>
+
+        <Notis cukai={product.lhdn_tax_relief_max_rm !== 0} />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .dp { max-inline-size: 48rem; }
+  .dp-head { margin-block-end: 0.5rem; }
+  .dp-sub { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+  .dp-sub > span:first-child { overflow-wrap: anywhere; }
+  .dp-ed { margin: 1rem 0; padding: 0.75rem 1rem; border: 2px solid var(--ink); border-radius: var(--r-2); display: grid; gap: 0.25rem; }
+  .dp-ed a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 800 1.125rem/1.2 var(--fd); color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+  .dp-ed a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .dp-ed span { font-size: 0.875rem; color: var(--ink-2); }
+  .dp-img { margin: 1rem 0 0; max-inline-size: 40rem; }
+  .dp-img img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--rule); border-radius: var(--r-2); }
+  .dp-img figcaption { margin-block-start: 0.25rem; font-size: 0.875rem; color: var(--ink-2); }
+  .dp-lbl { margin: 0; padding: 0.75rem 1rem 0; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+  .dp-x { margin: 0; padding: 0.5rem 1rem 0.75rem; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+  .dp-blk { border-block-start: 1px solid var(--rule); }
+  .dp-h3 { margin: 0; padding: 0.75rem 1rem 0; font: 800 1rem/1.3 var(--fd); }
+  .dp-out a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+  :global(.pd) + .dp-out { border-block-start: 1px solid var(--rule); }
+</style>
