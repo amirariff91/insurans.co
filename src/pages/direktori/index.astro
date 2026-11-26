@@ -1,0 +1,207 @@
+---
+/**
+ * The directory hub: what the directory holds, one search box over all of it (Carian), count tiles, one card
+ * per category with three example plans, cards for the entity list and the fund screener, the two scheme lists,
+ * how the data was made, and the notice. Example plans are the three indexable products of each category with
+ * the highest data_quality_score (the richest records, not a ranking); a category with none shows only its link.
+ */
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageAnswer from '../../components/edisi/PageAnswer.astro';
+import Carian from '../../components/direktori/Carian.astro';
+import Gaya from '../../components/direktori/Gaya.astro';
+import Notis from '../../components/direktori/Notis.astro';
+import { tarikh } from '../../components/edisi/ProductFormat';
+import {
+  DETAILS, EPF_ILINDUNG, FUNDS, INSURERS, KATEGORI, META, PERLINDUNGAN_TENANG, PRODUCTS, insurerPath, kategoriPath,
+  productPath,
+} from '../../lib/direktori/data';
+import { FAMILY, robotsProps } from '../../lib/direktori/policy';
+import { breadcrumbNode, graph, type Crumb } from '../../lib/direktori/schema';
+import { buildDescription, buildTitle } from '../../lib/seo';
+
+const path = '/direktori/';
+const nf = (n: number) => n.toLocaleString('en-MY');
+const nProduk = PRODUCTS.length;
+const nSyarikat = INSURERS.length;
+const nDana = FUNDS.length;
+const diekstrak = tarikh(META.scrapedAt);
+
+const contoh = (slug: string) =>
+  DETAILS.filter((d) => d.kategori === slug && d.indexable)
+    .sort((a, b) => b.data_quality_score - a.data_quality_score || a.product_name.localeCompare(b.product_name, 'en'))
+    .slice(0, 3);
+const cards = KATEGORI.map((k) => ({ ...k, contoh: contoh(k.slug) }));
+const syarikatContoh = INSURERS.slice()
+  .sort((a, b) => b.products_listed - a.products_listed || a.company_legal_name.localeCompare(b.company_legal_name, 'en'))
+  .slice(0, 3);
+
+const tiles = [
+  { value: nf(nProduk), label: 'pelan', mark: true },
+  { value: nf(nSyarikat), label: 'syarikat berlesen' },
+  { value: nf(nDana), label: 'dana ILP' },
+  { value: nf(META.documents), label: 'dokumen rasmi' },
+];
+
+const h1 = 'Direktori insurans dan takaful Malaysia';
+const title = buildTitle(`Direktori insurans: ${nf(nProduk)} pelan, ${nSyarikat} syarikat`);
+const description = buildDescription(
+  `Cari ${nf(nProduk)} pelan insurans dan takaful, ${nSyarikat} syarikat berlesen BNM dan ${nDana} dana ILP. Data diekstrak automatik daripada dokumen rasmi pada ${diekstrak}.`,
+);
+const crumbs: Crumb[] = [{ label: 'Utama', href: '/' }, { label: 'Direktori' }];
+const schema = graph(breadcrumbNode(crumbs, path), {
+  '@type': 'CollectionPage',
+  '@id': `https://insurans.co${path}#halaman`,
+  name: h1,
+  description,
+  url: `https://insurans.co${path}`,
+  inLanguage: 'ms-MY',
+});
+---
+<Base
+  title={title}
+  description={description}
+  canonical={`https://insurans.co${path}`}
+  schema={schema}
+  modifiedTime={META.scrapedAt}
+  {...robotsProps(FAMILY.hub)}
+>
+  <Gaya />
+  <section class="container-wide pt-6 pb-4 sm:pt-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="ea-h1">{h1}</h1>
+    <PageAnswer
+      finding="Satu tempat untuk cari pelan, syarikat dan dana insurans di Malaysia"
+      facts={[
+        { label: 'Pelan insurans dan takaful', value: nf(nProduk) },
+        { label: 'Entiti berlesen BNM', value: String(nSyarikat) },
+        { label: 'Dana ILP', value: String(nDana) },
+        { label: 'Data diekstrak', value: diekstrak },
+      ]}
+      note="Diekstrak secara automatik daripada dokumen rasmi, belum disemak rekod demi rekod oleh editor."
+    />
+  </section>
+
+  <div class="container-wide pb-12 dh">
+    <Carian kategoriHref="#kategori" />
+
+    <ul class="dh-tiles" aria-label="Isi direktori">
+      {tiles.map((t) => (
+        <li class="dh-tile">
+          <span class:list={['dh-num', { 'dh-mark': t.mark }]}>{t.value}</span>
+          <span class="dh-lbl">{t.label}</span>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="h2-bar" id="kategori">Pelan mengikut kategori</h2>
+    <div class="dh-grid">
+      {cards.map((k) => (
+        <section class="mod dh-card" aria-labelledby={`k-${k.slug}`}>
+          <h3 class="mod-bar dh-bar" id={`k-${k.slug}`}>
+            <a href={kategoriPath(k.slug)}>{k.label}</a>
+            <span class="dh-count">{nf(k.count)} pelan</span>
+          </h3>
+          {k.contoh.length > 0 && (
+            <ul class="dh-list">
+              {k.contoh.map((p) => (
+                <li>
+                  <a href={productPath(p)}>
+                    <span class="dh-n" lang="en">{p.product_name}</span>
+                    <span class="dh-s">{p.company_group}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p class="dh-all"><a href={kategoriPath(k.slug)}>Lihat semua {nf(k.count)} pelan {k.label.toLowerCase()}</a></p>
+        </section>
+      ))}
+    </div>
+
+    <h2 class="h2-bar" id="syarikat-dana">Syarikat, dana dan skim</h2>
+    <div class="dh-grid">
+      <section class="mod dh-card" aria-labelledby="k-syarikat">
+        <h3 class="mod-bar dh-bar" id="k-syarikat">
+          <a href="/direktori/syarikat/">Syarikat berlesen</a>
+          <span class="dh-count">{nSyarikat} entiti</span>
+        </h3>
+        <ul class="dh-list">
+          {syarikatContoh.map((i) => (
+            <li>
+              <a href={insurerPath(i.slug)}>
+                <span class="dh-n" lang="en">{i.company_legal_name}</span>
+                <span class="dh-s">{i.products_listed} pelan dalam direktori</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="dh-all"><a href="/direktori/syarikat/">Lihat semua {nSyarikat} syarikat insurans dan pengendali takaful</a></p>
+      </section>
+      <section class="mod dh-card" aria-labelledby="k-dana">
+        <h3 class="mod-bar dh-bar" id="k-dana">
+          <a href="/direktori/dana-ilp/">Dana ILP</a>
+          <span class="dh-count">{nDana} dana</span>
+        </h3>
+        <p class="dh-text">
+          Dana pelaburan bagi pelan berkaitan pelaburan (ILP) daripada {META.fundOperators} syarikat: kelas aset,
+          profil risiko dan sama ada dana patuh Syariah.
+        </p>
+        <p class="dh-all"><a href="/direktori/dana-ilp/">Lihat semua {nDana} dana ILP</a></p>
+      </section>
+    </div>
+    <ul class="dh-skim">
+      <li><a href="/direktori/epf-i-lindung/">Pelan i-Lindung KWSP <span class="dh-s">({EPF_ILINDUNG.length} pelan)</span></a></li>
+      <li><a href="/direktori/perlindungan-tenang/">Pelan Perlindungan Tenang <span class="dh-s">({PERLINDUNGAN_TENANG.length} pelan)</span></a></li>
+    </ul>
+
+    <h2 class="h2-bar" id="cara">Cara direktori ini dibuat</h2>
+    <p class="dh-prose">
+      Data diekstrak secara automatik daripada laman dan dokumen rasmi {nSyarikat} syarikat insurans dan pengendali
+      takaful pada {diekstrak}. Editor belum menyemak setiap rekod, jadi ada medan yang kosong atau silap, dan
+      "Tidak dikesan" bermaksud sistem tidak menemui ciri itu dalam dokumen. Senarai disusun ikut nama, bukan ikut
+      kedudukan atau harga; baca kaedah penuh di <a href="/kaedah-editorial/#direktori">Kaedah editorial</a>.
+    </p>
+
+    <div class="ds">
+      <Notis />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .dh { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  .dh > .h2-bar { margin-block: 1.5rem 0; }
+
+  .dh-tiles { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 48rem) { .dh-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .dh-tile { display: grid; justify-items: start; align-content: center; gap: 0.25rem; padding: 1rem; border: 1px solid var(--rule); border-radius: var(--r-2); background: var(--paper); min-inline-size: 0; }
+  .dh-num { font: 800 2.25rem/1 var(--fd); color: var(--ink); letter-spacing: -0.01em; }
+  .dh-mark { background: var(--mark); color: var(--mark-ink); padding: 0 0.25rem; border-radius: var(--r-1); }
+  .dh-lbl { font: 600 1rem/1.2 var(--fd); color: var(--ink); }
+
+  .dh-grid { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 48rem) { .dh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dh-card { display: flex; flex-direction: column; }
+  .dh-bar { justify-content: space-between; flex-wrap: wrap; }
+  .dh-bar a { color: var(--paper); text-decoration: none; display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+  .dh-bar a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .dh-bar a:focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 2px; }
+  .dh-count { font: 600 0.875rem/1.2 var(--f); white-space: nowrap; }
+  .dh-list { margin: 0; padding: 0; list-style: none; }
+  .dh-list li { border-block-end: 1px solid var(--rule); }
+  .dh-list a { display: grid; gap: 2px; align-content: center; min-block-size: 2.75rem; padding: 0.5rem 1rem; color: var(--ink); text-decoration: none; }
+  .dh-list a:focus-visible, .dh-all a:focus-visible, .dh-skim a:focus-visible, .dh-prose a:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .dh-n { font-size: 1rem; line-height: 1.3; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .dh-list a:hover .dh-n { text-decoration-thickness: 2px; }
+  .dh-s { font-size: 0.875rem; line-height: 1.4; color: var(--mute); font-weight: 400; }
+  .dh-text { margin: 0; padding: 0.75rem 1rem; font-size: 1rem; line-height: 1.5; }
+  .dh-all { margin: auto 0 0; padding: 0.25rem 1rem; }
+  .dh-all a, .dh-skim a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem; min-block-size: 2.75rem; color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .dh-skim { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem 1rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 48rem) { .dh-skim { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dh-skim li { padding: 0 1rem; border: 1px solid var(--rule); border-radius: var(--r-2); }
+  .dh-prose { margin: 0; max-inline-size: 48rem; font-size: 1rem; line-height: 1.6; }
+  .dh-prose a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
+  .dh .ds { margin-block: 0; }
+</style>
