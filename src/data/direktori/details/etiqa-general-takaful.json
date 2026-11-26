@@ -101,7 +101,7 @@
   ],
   "total_pdf_pages": 18,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 96,
@@ -136,7 +136,7 @@
     "date": "2026-02-05"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -243,7 +243,7 @@
   ],
   "total_pdf_pages": 44,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 70,
@@ -368,10 +368,10 @@
   ],
   "total_pdf_pages": 5,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 79,
+  "data_quality_score": 73,
   "product_url": "https://www.etiqa.com.my/corporates/employee-benefits/medicmate-takaful",
   "source_website": "https://www.etiqa.com.my",
   "scraped_at": "2026-11-24T17:24:03Z",
@@ -481,7 +481,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 34,
@@ -600,7 +600,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 70,
@@ -713,7 +713,6 @@
   "short_description": "Protect your lorry, van, or bus with Etiqa Commercial Vehicle Takaful. Shariah-compliant coverage for third-party liability, own damage & legal costs. Apply online today.",
   "pds_product_summary": "This certificate provides cover against liabilities to other parties for injury or death, damage to other parties' property and accidental or fire damage to your vehicle or theft of your vehicle. Applicable Shariah Contract The applicable shariah contract under this product are Tabarru’, Wakalah, Jualah and Qard. For definition of the shariah contract, please refer to takaful certificate",
   "key_benefits": [
-   "Shariah-compliant motor protection, regulated by Bank Negara Malaysia under the Islamic Financial Services Act 2013",
    "Covers own vehicle damage, third-party injury or death, third-party property damage, and legal costs",
    "Optional add-ons include Commercial PA Takaful, windscreen and sunroof, weather perils, CART, and vehicle accessories",
    "Apply online at etiqa.com.my — no agent visit required",
@@ -735,7 +734,7 @@
   ],
   "total_pdf_pages": 18,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 96,
@@ -775,11 +774,12 @@
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "etiqa-general-takaful-commercial-vehicle-takaful",
   "related": [
    "etiqa-general-asset-liability-protection",
    "etiqa-general-comprehensive-commercial-vehicle",
-   "etiqa-general-commercial-vehicle",
    "etiqa-general-takaful-commercial-vehicle-takaful",
+   "etiqa-general-commercial-vehicle",
    "etiqa-general-takaful-comprehensive-and-takaful-service"
   ]
  },
@@ -1045,7 +1045,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 96,
+  "data_quality_score": 81,
   "product_url": "https://www.etiqa.com.my/home/hohh-takaful",
   "source_website": "https://www.etiqa.com.my",
   "scraped_at": "2026-11-24T17:24:07Z",
@@ -1070,13 +1070,13 @@
    }
   ],
   "indexable": false,
-  "editorialUrl": null,
+  "editorialUrl": "/home-insurance/etiqa-hohh/",
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-etiqa-home-secure",
    "etiqa-general-takaful-etiqa-takaful-home-secure",
+   "etiqa-general-etiqa-home-secure",
    "etiqa-general-houseowner-householder",
    "etiqa-general-long-term-houseowner-lthoi-long-term-fire-ltfi",
    "etiqa-general-takaful-long-term-houseowner-takaful-lthot-long-term-fire-takaful-ltft"
@@ -1229,8 +1229,8 @@
   "tiers": 0,
   "related": [
    "etiqa-general-long-term-houseowner-lthoi-long-term-fire-ltfi",
-   "etiqa-general-etiqa-home-secure",
    "etiqa-general-takaful-etiqa-takaful-home-secure",
+   "etiqa-general-etiqa-home-secure",
    "etiqa-general-houseowner-householder",
    "etiqa-general-takaful-houseowner-householder-takaful"
   ]
@@ -1328,7 +1328,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 3,
   "local_document_count": 3,
-  "data_quality_score": 89,
+  "data_quality_score": 74,
   "product_url": "https://www.etiqa.com.my/home/myrumah-takaful",
   "source_website": "https://www.etiqa.com.my",
   "scraped_at": "2026-11-24T17:24:08Z",
@@ -1521,8 +1521,8 @@
    "etiqa-general-comprehensive-motorcycle",
    "etiqa-general-myrider-and-myrider-plus-add-on",
    "etiqa-general-takaful-myrider-and-myrider-plus-add-on",
-   "etiqa-general-comprehensive-private-car",
-   "etiqa-general-takaful-comprehensive-private-car-takaful"
+   "etiqa-general-takaful-comprehensive-private-car-takaful",
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -1741,11 +1741,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-comprehensive-private-car",
    "etiqa-general-car-accident-protection-special",
+   "etiqa-general-comprehensive-private-car",
    "etiqa-general-etiqa-cashback-by-driving-less",
    "etiqa-general-takaful-takaful-private-car-driver-passenger",
-   "etiqa-general-comprehensive-motorcycle"
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -1876,11 +1876,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-ev-home-charger-coverage",
    "etiqa-general-takaful-tesla-ensure-takaful",
-   "etiqa-general-comprehensive-private-car",
+   "etiqa-general-ev-home-charger-coverage",
    "etiqa-general-takaful-comprehensive-private-car-takaful",
-   "etiqa-general-car-accident-protection-special"
+   "etiqa-general-car-accident-protection-special",
+   "etiqa-general-comprehensive-motorcycle"
   ]
  },
  {
@@ -2048,8 +2048,8 @@
    "etiqa-general-comprehensive-motorcycle",
    "etiqa-general-takaful-comprehensive-motorcycle-takaful",
    "etiqa-general-myrider-and-myrider-plus-add-on",
-   "etiqa-general-comprehensive-private-car",
-   "etiqa-general-takaful-comprehensive-private-car-takaful"
+   "etiqa-general-takaful-comprehensive-private-car-takaful",
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -2198,11 +2198,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-comprehensive-private-car",
    "etiqa-general-takaful-comprehensive-private-car-takaful",
    "etiqa-general-car-accident-protection-special",
+   "etiqa-general-comprehensive-private-car",
    "etiqa-general-etiqa-cashback-by-driving-less",
-   "etiqa-general-comprehensive-motorcycle"
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -2285,7 +2285,14 @@
   "pidm_protected_mentioned": true,
   "short_description": "The all-in-one insurance & takaful provider for vehicles, travel, home, and more, offering competitive rates across Malaysia. Learn more about Etiqa today. 1st in Malaysia Portable Charging Cable Coverage",
   "pds_product_summary": "Tesla Ensure is a motor insurance package that includes a selection of add-on benefits embedded in the Private Car Comprehensive Insurance Policy exclusively for Tesla Malaysia",
-  "key_benefits": [],
+  "key_benefits": [
+   "Loss or damage to your own vehicle due to accidental fire, theft, or accident",
+   "Third party bodily injury and death",
+   "Third party property loss or damage. Additional Benefits for Tesla Ensure are as follows: Benefits Coverage Limit",
+   "Waiver of Compulsory Excess for Unnamed Driver Waiver of Compulsory Excess of RM400",
+   "Personal Accident for Driver RM18,000 for driver only",
+   "Compassionate Benefit RM1,000"
+  ],
   "product_image_url": "",
   "local_image_path": "",
   "image_width": 0,
@@ -2353,7 +2360,7 @@
     "date": "2023-07-28"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2361,9 +2368,9 @@
   "related": [
    "etiqa-general-ev-home-charger-coverage",
    "etiqa-general-takaful-ev-home-charger-takaful-coverage",
-   "etiqa-general-comprehensive-private-car",
    "etiqa-general-takaful-comprehensive-private-car-takaful",
-   "etiqa-general-car-accident-protection-special"
+   "etiqa-general-car-accident-protection-special",
+   "etiqa-general-comprehensive-motorcycle"
   ]
  },
  {
@@ -2449,9 +2456,9 @@
   "pds_product_summary": "TripCare 360 Takaful provides coverage to the covered person on the occurrence of specific events that may arise during domestic or international travel, for business or leisure",
   "key_benefits": [
    "Trip cancellations or disruptions due to COVID-19 up to RM5,000",
-   "*Overseas medical treatment (up to RM 300,000)",
-   "*Emergency evacuation or repatriation (up to RM 100,000)",
-   "*Burial, cremation, or return of remains (up to RM 100,000)",
+   "Overseas medical treatment (up to RM 300,000)",
+   "Emergency evacuation or repatriation (up to RM 100,000)",
+   "Burial, cremation, or return of remains (up to RM 100,000)",
    "When you arrive back home",
    "Expiry date of your certificate"
   ],
@@ -2506,17 +2513,17 @@
     "date": "2026-01-29"
    }
   ],
-  "indexable": true,
-  "editorialUrl": null,
+  "indexable": false,
+  "editorialUrl": "/travel-insurance/etiqa-tripcare-360/",
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-tripcare-360",
    "etiqa-general-takaful-i-travel-ezy-takaful",
    "etiqa-general-travel-ezy",
-   "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
-   "liberty-general-kurnia-care-travel"
+   "etiqa-general-tripcare-360",
+   "great-eastern-general-travel",
+   "takaful-ikhlas-general-ikhlas-secure-travel-takaful"
   ]
  },
  {
@@ -2642,11 +2649,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "etiqa-general-travel-ezy",
    "etiqa-general-tripcare-360",
    "etiqa-general-takaful-tripcare-360-takaful",
-   "etiqa-general-travel-ezy",
-   "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
-   "liberty-general-kurnia-care-travel"
+   "great-eastern-general-travel",
+   "takaful-ikhlas-general-ikhlas-secure-travel-takaful"
   ]
  }
 ]

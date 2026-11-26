@@ -1,8 +1,9 @@
 // Typed loaders for the directory (/direktori/). The data in src/data/direktori/ is written by
-// scripts/direktori/import.mjs from the v7.0 dataset kit: one automated scrape of insurers' sites and PDFs.
+// scripts/direktori/import.mjs from the v7.1 dataset kit: one automated scrape of insurers' sites and PDFs.
 // Pages read it only through this module.
 import type {
-  IlpFund, Insurer, LifeCiInvestmentSpec, MedicalHealthSpec, MotorSpec, PlanTier, Product, TravelHomePaSpec,
+  BusinessCommercialSpec, IlpFund, Insurer, LifeCiInvestmentSpec, MedicalHealthSpec, MicroSpecialtySpec, MotorSpec,
+  PlanTier, Product, TravelHomePaSpec,
 } from './types';
 import insurersJson from '../../data/direktori/insurers.json';
 import productsJson from '../../data/direktori/products.json';
@@ -10,6 +11,8 @@ import medicalJson from '../../data/direktori/medical.json';
 import motorJson from '../../data/direktori/motor.json';
 import lifeCiJson from '../../data/direktori/life-ci.json';
 import travelHomePaJson from '../../data/direktori/travel-home-pa.json';
+import businessJson from '../../data/direktori/business.json';
+import microSpecialtyJson from '../../data/direktori/micro-specialty.json';
 import fundsJson from '../../data/direktori/ilp-funds.json';
 import tiersJson from '../../data/direktori/plan-tiers.json';
 import metaJson from '../../data/direktori/meta.json';
@@ -87,10 +90,16 @@ export interface ProductDetail extends Omit<Product, DroppedDocFields> {
   nameClash: boolean;
   tiers: number;
   related: string[];
+  /** Set when this page is kept out of the index because a richer sibling says nearly the same. */
+  duplicateOf?: string;
 }
 
 export interface DirFund extends IlpFund { insurer: string }
 export interface DirTier extends Omit<PlanTier, 'source_pdf'> { source_url: string | null; source_path: string }
+
+export type SpecTable =
+  | 'medical_health_specs' | 'motor_specs' | 'life_ci_investment_specs' | 'travel_home_pa_specs'
+  | 'business_commercial_specs' | 'micro_specialty_specs';
 
 export interface Kategori {
   slug: string;
@@ -98,7 +107,7 @@ export interface Kategori {
   name: string;
   /** Malay label for headings and links. */
   label: string;
-  table: 'medical_health_specs' | 'motor_specs' | 'life_ci_investment_specs' | 'travel_home_pa_specs' | null;
+  table: SpecTable;
   count: number;
   indexable: number;
 }
@@ -123,12 +132,14 @@ export const MEDICAL = medicalJson as unknown as MedicalHealthSpec[];
 export const MOTOR = motorJson as unknown as MotorSpec[];
 export const LIFE_CI = lifeCiJson as unknown as LifeCiInvestmentSpec[];
 export const TRAVEL_HOME_PA = travelHomePaJson as unknown as TravelHomePaSpec[];
+export const BUSINESS = businessJson as unknown as BusinessCommercialSpec[];
+export const MICRO_SPECIALTY = microSpecialtyJson as unknown as MicroSpecialtySpec[];
 export const FUNDS = fundsJson as unknown as DirFund[];
 export const TIERS = tiersJson as unknown as DirTier[];
 export const KATEGORI = META.categories;
 
 const detailFiles = import.meta.glob<{ default: ProductDetail[] }>('../../data/direktori/details/*.json', { eager: true });
-/** Every product's full record (1,517). */
+/** Every product's full record (1,513). */
 export const DETAILS: ProductDetail[] = Object.values(detailFiles).flatMap((file) => file.default);
 
 const byId = <T extends { product_id: string }>(rows: T[]) => new Map(rows.map((row) => [row.product_id, row]));
@@ -139,6 +150,8 @@ const medicalById = byId(MEDICAL);
 const motorById = byId(MOTOR);
 const lifeCiById = byId(LIFE_CI);
 const travelHomePaById = byId(TRAVEL_HOME_PA);
+const businessById = byId(BUSINESS);
+const microSpecialtyById = byId(MICRO_SPECIALTY);
 const kategoriBySlug = new Map(KATEGORI.map((k) => [k.slug, k]));
 
 export const insurerBySlug = (slug: string) => insurerBySlugMap.get(slug);
@@ -149,6 +162,8 @@ export const medicalSpec = (id: string) => medicalById.get(id);
 export const motorSpec = (id: string) => motorById.get(id);
 export const lifeCiSpec = (id: string) => lifeCiById.get(id);
 export const travelHomePaSpec = (id: string) => travelHomePaById.get(id);
+export const businessSpec = (id: string) => businessById.get(id);
+export const microSpecialtySpec = (id: string) => microSpecialtyById.get(id);
 export const tiersFor = (id: string) => TIERS.filter((t) => t.product_id === id);
 export const fundsFor = (insurerSlug: string) => FUNDS.filter((f) => f.insurer === insurerSlug);
 export const productsIn = (kategoriSlug: string) => PRODUCTS.filter((p) => p.kategori === kategoriSlug);

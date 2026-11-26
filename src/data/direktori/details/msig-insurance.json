@@ -84,7 +84,7 @@
   ],
   "total_pdf_pages": 2,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 64,
@@ -110,9 +110,9 @@
   "tiers": 0,
   "related": [
    "msig-business-safeguard",
-   "msig-other-commercial",
    "msig-retail-safeguard",
    "msig-solar-pv-all-risks",
+   "msig-other-commercial",
    "msig-burglary"
   ]
  },
@@ -211,7 +211,7 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 91,
@@ -238,7 +238,7 @@
     "date": "2021-01-07"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -246,9 +246,9 @@
   "related": [
    "msig-commercial-motor",
    "msig-fire",
-   "msig-fire-add-on",
    "msig-property-protection-package",
-   "msig-built-back-better-green-clause"
+   "msig-fire-add-on",
+   "msig-business-safeguard"
   ]
  },
  {
@@ -350,7 +350,7 @@
   ],
   "total_pdf_pages": 50,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 7,
   "data_quality_score": 98,
@@ -425,16 +425,16 @@
     "date": "2026-08-03"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-built-back-better-green-clause",
-   "msig-other-commercial",
    "msig-retail-safeguard",
    "msig-solar-pv-all-risks",
+   "msig-built-back-better-green-clause",
+   "msig-other-commercial",
    "msig-burglary"
   ]
  },
@@ -513,7 +513,11 @@
   "pds_product_summary": "This policy provides insurance against liability to other parties for injury or death, damage to other parties’ property, and accidental or fire damage to your vehicle or theft of your vehicle",
   "key_benefits": [
    "Marine Cargo: Protects goods in transit by sea, air or land against loss of or damage caused by a wide range of perils.",
-   "Cyber SafeGuard: Offers expert claims service, incident response, and flexible coverage for cyber threats to your business."
+   "Cyber SafeGuard: Offers expert claims service, incident response, and flexible coverage for cyber threats to your business.",
+   "Third Party bodily injury or death",
+   "Third Party property loss or damage",
+   "Loss or damage to your vehicle due to accidental fire, theft or accident",
+   "Damage arising from floods and landslides"
   ],
   "product_image_url": "https://www.msig.com.my/media/pxvicn20/business-product-details-business-safeguard.jpg?format=webp&quality=85&v=1db67f53acb1dc0",
   "local_image_path": "assets/images/products/msig-malaysia/business-product-details-business-safeguard-6b1769fb.jpg",
@@ -532,7 +536,7 @@
   ],
   "total_pdf_pages": 109,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 10,
   "local_document_count": 10,
   "data_quality_score": 95,
@@ -623,7 +627,7 @@
     "date": "2026-03-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -631,9 +635,9 @@
   "related": [
    "msig-burglary",
    "msig-fire",
-   "msig-fire-add-on",
    "msig-property-protection-package",
-   "msig-built-back-better-green-clause"
+   "msig-fire-add-on",
+   "msig-business-safeguard"
   ]
  },
  {
@@ -714,7 +718,9 @@
   "pds_product_summary": "The Cyber SafeGuard Insurance policy is an effective tool designed to help in managing cyber risks and second line of defences, connecting companies to key experts in times of need and also in managing significant costs of a cyber-attack, data breach or system failure",
   "key_benefits": [
    "Marine Cargo: Protects goods in transit by sea, air or land against loss of or damage caused by a wide range of perils.",
-   "Retail SafeGuard: Coverage to your business risks at an affordable premium."
+   "Retail SafeGuard: Coverage to your business risks at an affordable premium.",
+   "of insurance. All claims and loss events are subject to the applicable limits of liability and the applicable",
+   "deductible or excess as stated in the Schedule"
   ],
   "product_image_url": "https://www.msig.com.my/media/5eddjejy/business-product-details-cyber-safeguard.jpg?width=150&format=webp&quality=85&v=1db67f5449dc3c0",
   "local_image_path": "assets/images/products/msig-malaysia/business-product-details-cyber-safeguard-3e943ec5.jpg",
@@ -732,7 +738,7 @@
   ],
   "total_pdf_pages": 10,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -759,17 +765,17 @@
     "date": "2024-04-15"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-built-back-better-green-clause",
    "msig-burglary",
    "msig-business-safeguard",
    "msig-commercial-motor",
-   "msig-fire"
+   "msig-fire",
+   "msig-foreign-worker-hospitalisation-surgical-scheme"
   ]
  },
  {
@@ -870,7 +876,7 @@
   ],
   "total_pdf_pages": 15,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 6,
   "local_document_count": 5,
   "data_quality_score": 98,
@@ -929,7 +935,7 @@
     "date": "2021-01-13"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -937,9 +943,9 @@
   "related": [
    "msig-burglary",
    "msig-commercial-motor",
-   "msig-fire-add-on",
    "msig-property-protection-package",
-   "msig-built-back-better-green-clause"
+   "msig-fire-add-on",
+   "msig-business-safeguard"
   ]
  },
  {
@@ -1031,10 +1037,10 @@
   ],
   "total_pdf_pages": 14,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 5,
   "local_document_count": 5,
-  "data_quality_score": 76,
+  "data_quality_score": 70,
   "product_url": "https://www.msig.com.my/products/business/commercial-assets/fire-add-on",
   "source_website": "https://www.msig.com.my",
   "scraped_at": "2026-11-24T17:26:40Z",
@@ -1092,7 +1098,7 @@
    "msig-commercial-motor",
    "msig-fire",
    "msig-property-protection-package",
-   "msig-built-back-better-green-clause"
+   "msig-business-safeguard"
   ]
  },
  {
@@ -1170,7 +1176,8 @@
   "pds_product_summary": "Foreign Worker Hospitalisation & Surgical Insurance Scheme is a yearly renewable hospital and surgical insurance scheme. It helps employers cover hospital and surgical costs for their foreign workers in the event of hospital admission to a Non-Corporatised Malaysian Government Hospital due to an accident or illness",
   "key_benefits": [
    "Additional RM10 Stamp Duty is payable for each policy",
-   "All benefits payable for any number of disabilities in any one given Period of Insurance is subject to the Overall Annual Limit of RM20,000 per Insured Worker."
+   "All benefits payable for any number of disabilities in any one given Period of Insurance is subject to the Overall Annual Limit of RM20,000 per Insured Worker.",
+   "Daily Hospital Room & Board (maximum up to 30 days)"
   ],
   "product_image_url": "https://www.msig.com.my/media/y3goofiu/business-product-details-fwig-foreign-worker-pa.jpg?format=webp&quality=85&v=1db67f5096dc980",
   "local_image_path": "assets/images/products/msig-malaysia/business-product-details-fwig-foreign-worker-pa-4553a4cd.jpg",
@@ -1189,10 +1196,10 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
-  "data_quality_score": 89,
+  "data_quality_score": 95,
   "product_url": "https://www.msig.com.my/products/business/employees/foreign-worker-hospitalisation-surgical-scheme",
   "source_website": "https://www.msig.com.my",
   "scraped_at": "2026-11-24T17:26:44Z",
@@ -1224,17 +1231,17 @@
     "date": "2026-03-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-foreign-worker-guarantee",
    "msig-foreign-worker-pa",
    "msig-sme-group-health",
-   "msig-built-back-better-green-clause",
-   "msig-burglary"
+   "msig-foreign-worker-guarantee",
+   "msig-burglary",
+   "msig-business-safeguard"
   ]
  },
  {
@@ -1303,7 +1310,10 @@
   "pds_product_summary": "Foreign Worker Insurance Guarantee is a guarantee required by the Immigration Department under Regulation 21 of the Immigration Regulations from Employers. It serves as a security deposit for the employment of foreign workers in various sectors. This insurance guarantees the Director General of Immigration Department will be covered for repatriation costs if a worker must be repatriated to their home country",
   "key_benefits": [
    "Insured/Employer to complete the proposal form with full details of the foreign workmen (such as copy of passport or permit) and premium payment.",
-   "Complete/sign the Letter of Indemnity by the Employer witnessed by a Commissioner for Oaths."
+   "Complete/sign the Letter of Indemnity by the Employer witnessed by a Commissioner for Oaths.",
+   "As an illustration, for RM 50.00 (before Service Tax and Stamp Duty) premium for 18 months, you",
+   "will receive the following insurance coverage for an Indonesian worker",
+   "This policy/certificate covers"
   ],
   "product_image_url": "https://www.msig.com.my/media/y3goofiu/business-product-details-fwig-foreign-worker-pa.jpg?format=webp&quality=85&v=1db67f5096dc980",
   "local_image_path": "assets/images/products/msig-malaysia/business-product-details-fwig-foreign-worker-pa-4553a4cd.jpg",
@@ -1321,10 +1331,10 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 77,
+  "data_quality_score": 83,
   "product_url": "https://www.msig.com.my/products/business/employees/foreign-worker-insurance-guarantee",
   "source_website": "https://www.msig.com.my",
   "scraped_at": "2026-11-24T17:26:44Z",
@@ -1357,8 +1367,8 @@
    "msig-foreign-worker-hospitalisation-surgical-scheme",
    "msig-foreign-worker-pa",
    "msig-sme-group-health",
-   "msig-built-back-better-green-clause",
-   "msig-burglary"
+   "msig-burglary",
+   "msig-business-safeguard"
   ]
  },
  {
@@ -1459,7 +1469,7 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -1486,17 +1496,17 @@
     "date": "2026-01-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "msig-foreign-worker-hospitalisation-surgical-scheme",
-   "msig-foreign-worker-guarantee",
    "msig-sme-group-health",
-   "msig-built-back-better-green-clause",
-   "msig-burglary"
+   "msig-foreign-worker-guarantee",
+   "msig-burglary",
+   "msig-business-safeguard"
   ]
  },
  {
@@ -1576,7 +1586,10 @@
   "pds_product_summary": "Marine Cargo Insurance compensates the insured for loss or damage to goods during sea, air, or land transit, including loading, unloading, and temporary storage risks. The coverage is commenced from dispatch point to final destination",
   "key_benefits": [
    "Cyber SafeGuard: Offers expert claims service, incident response, and flexible coverage for cyber threats to your business.",
-   "Retail SafeGuard: Coverage to your business risks at an affordable premium."
+   "Retail SafeGuard: Coverage to your business risks at an affordable premium.",
+   "The premium payable varies based on the sum insured, coverage selected, voyage, mode of transit, cargo",
+   "type and packing, and underwriting requirements",
+   "This policy/certificate covers"
   ],
   "product_image_url": "https://www.msig.com.my/media/pxvicn20/business-product-details-business-safeguard.jpg?format=webp&quality=85&v=1db67f53acb1dc0",
   "local_image_path": "assets/images/products/msig-malaysia/business-product-details-business-safeguard-6b1769fb.jpg",
@@ -1595,7 +1608,7 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 83,
@@ -1622,17 +1635,17 @@
     "date": "2026-03-30"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "msig-marine-hull",
-   "msig-built-back-better-green-clause",
    "msig-burglary",
    "msig-business-safeguard",
-   "msig-commercial-motor"
+   "msig-commercial-motor",
+   "msig-cyber-safeguard"
   ]
  },
  {
@@ -1730,7 +1743,7 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -1757,17 +1770,17 @@
     "date": "2026-03-30"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "msig-marine-cargo",
-   "msig-built-back-better-green-clause",
    "msig-burglary",
    "msig-business-safeguard",
-   "msig-commercial-motor"
+   "msig-commercial-motor",
+   "msig-cyber-safeguard"
   ]
  },
  {
@@ -1859,7 +1872,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 51,
@@ -1875,10 +1888,10 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-built-back-better-green-clause",
    "msig-business-safeguard",
    "msig-retail-safeguard",
    "msig-solar-pv-all-risks",
+   "msig-built-back-better-green-clause",
    "msig-burglary"
   ]
  },
@@ -1984,7 +1997,7 @@
   ],
   "total_pdf_pages": 16,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 95,
@@ -2011,7 +2024,7 @@
     "date": "2025-01-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2021,7 +2034,7 @@
    "msig-commercial-motor",
    "msig-fire",
    "msig-fire-add-on",
-   "msig-built-back-better-green-clause"
+   "msig-business-safeguard"
   ]
  },
  {
@@ -2126,7 +2139,7 @@
   ],
   "total_pdf_pages": 46,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 7,
   "data_quality_score": 98,
@@ -2201,16 +2214,16 @@
     "date": "2026-08-03"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-built-back-better-green-clause",
    "msig-business-safeguard",
-   "msig-other-commercial",
    "msig-solar-pv-all-risks",
+   "msig-built-back-better-green-clause",
+   "msig-other-commercial",
    "msig-burglary"
   ]
  },
@@ -2313,7 +2326,7 @@
   ],
   "total_pdf_pages": 29,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 5,
   "data_quality_score": 97,
@@ -2380,17 +2393,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "msig-foreign-worker-hospitalisation-surgical-scheme",
-   "msig-foreign-worker-guarantee",
    "msig-foreign-worker-pa",
-   "msig-built-back-better-green-clause",
-   "msig-burglary"
+   "msig-foreign-worker-guarantee",
+   "msig-burglary",
+   "msig-business-safeguard"
   ]
  },
  {
@@ -2471,7 +2484,9 @@
   "short_description": "Protect your solar investment with MSIG Solar PV All Risks Insurance. Get affordable, best coverage for commercial solar systems. Protects your solar PV system against loss, damage, and downtime caused by such loss or damage.",
   "pds_product_summary": "This Solar PV All Risks Insurance is designed to provide protection to your solar photovoltaic (PV) system installed on rooftops, or any part thereof, against loss or damage due to fire, theft and accidental external means. It also provides compensation for income or savings that is affected by the downtime of your solar PV system as a result of indemnifiable damage",
   "key_benefits": [
-   "Burglary: Covers theft of property like stock, equipment, furniture and fixtures."
+   "Burglary: Covers theft of property like stock, equipment, furniture and fixtures.",
+   "As an illustration, for RM642.20 (before Service Tax and Stamp Duty) premium annually, you will receive",
+   "following coverage for solar PV system installed on office rooftops, based on Plan 1 sum insured"
   ],
   "product_image_url": "https://www.msig.com.my/media/luwjzsvq/business-product-details-solar-pv.jpg?width=150&format=webp&quality=85&v=1db67f56d36fbd0",
   "local_image_path": "assets/images/products/msig-malaysia/business-product-details-solar-pv-db5943d6.jpg",
@@ -2489,7 +2504,7 @@
   ],
   "total_pdf_pages": 12,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 94,
@@ -2524,16 +2539,16 @@
     "date": "2026-05-28"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-built-back-better-green-clause",
    "msig-business-safeguard",
-   "msig-other-commercial",
    "msig-retail-safeguard",
+   "msig-built-back-better-green-clause",
+   "msig-other-commercial",
    "msig-burglary"
   ]
  },
@@ -2709,11 +2724,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "msig-ez-plus-critical-care",
+   "msig-ladies-lifestyle",
+   "aia-public-takaful-a-life-cancer360-i",
    "generali-life-360-cancer-assure",
-   "rhb-cancer-care",
-   "prudential-bsn-takaful-cancer-plan",
-   "prudential-bsn-takaful-cancer-protector",
-   "hong-leong-assurance-cancer-shield-care"
+   "aia-a-life-cancer360"
   ]
  },
  {
@@ -2875,9 +2890,9 @@
   "tiers": 0,
   "related": [
    "msig-houseowner-and-householder",
-   "msig-home-safeguard",
    "msig-ez-home-essentials",
    "msig-home-add-on",
+   "msig-home-safeguard",
    "msig-solar-pv-for-home"
   ]
  },
@@ -3013,8 +3028,8 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-home-safeguard",
    "msig-home-add-on",
+   "msig-home-safeguard",
    "msig-solar-pv-for-home",
    "msig-houseowner-and-householder",
    "msig-all-in-home"
@@ -3166,8 +3181,8 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-home-safeguard",
    "msig-ez-home-essentials",
+   "msig-home-safeguard",
    "msig-solar-pv-for-home",
    "msig-houseowner-and-householder",
    "msig-all-in-home"
@@ -3324,11 +3339,12 @@
     "date": "2020-09-04"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "msig-houseowner-and-householder",
   "related": [
    "msig-ez-home-essentials",
    "msig-home-add-on",
@@ -3518,9 +3534,9 @@
   "tiers": 0,
   "related": [
    "msig-all-in-home",
-   "msig-home-safeguard",
    "msig-ez-home-essentials",
    "msig-home-add-on",
+   "msig-home-safeguard",
    "msig-solar-pv-for-home"
   ]
  },
@@ -3669,9 +3685,9 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-home-safeguard",
    "msig-ez-home-essentials",
    "msig-home-add-on",
+   "msig-home-safeguard",
    "msig-houseowner-and-householder",
    "msig-all-in-home"
   ]
@@ -3694,8 +3710,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "EZ Plus Critical Care",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Online / Direct",
@@ -3774,14 +3790,14 @@
   ],
   "total_pdf_pages": 44,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 5,
   "local_document_count": 5,
   "data_quality_score": 97,
   "product_url": "https://www.msig.com.my/products/personal/health/ez-plus-critical-care",
   "source_website": "https://www.msig.com.my",
   "scraped_at": "2026-11-24T17:26:48Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "msig-insurance",
   "docs": [
    {
@@ -3825,17 +3841,17 @@
     "date": "2026-09-30"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-flexico-medical",
-   "msig-flexihealth",
+   "msig-cancer-care-365",
    "msig-ladies-lifestyle",
-   "msig-healthcare-international",
-   "msig-ez-plus-hospital-income"
+   "generali-life-criticover",
+   "generali-life-ecritical-early-care",
+   "great-eastern-life-assurance-smart-multi-critical-care"
   ]
  },
  {
@@ -3996,11 +4012,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-ez-plus-critical-care",
    "msig-flexico-medical",
    "msig-flexihealth",
-   "msig-ladies-lifestyle",
-   "msig-healthcare-international"
+   "msig-healthcare-international",
+   "fwd-fwd-il-hospitalisation-income-benefit",
+   "hong-leong-msig-takaful-hlm-takaful-i-hospital-care"
   ]
  },
  {
@@ -4155,11 +4171,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-ez-plus-critical-care",
    "msig-flexihealth",
-   "msig-ladies-lifestyle",
    "msig-healthcare-international",
-   "msig-ez-plus-hospital-income"
+   "msig-ez-plus-hospital-income",
+   "prudential-bsn-takaful-amanah-medicare",
+   "ammetlife-amp-med-xpnse"
   ]
  },
  {
@@ -4198,8 +4214,8 @@
   "premium_or_contribution_from": "From RM510.00 per year",
   "indicative_premium_rm": 510,
   "indicative_premium_frequency": "annual",
-  "waiting_period": "Waiting period: 365 days",
-  "waiting_period_min_days": 365,
+  "waiting_period": "Waiting period: 30 days",
+  "waiting_period_min_days": 30,
   "free_look_period": "15 days",
   "free_look_days": 15,
   "grace_period": "",
@@ -4308,11 +4324,11 @@
   "nameClash": false,
   "tiers": 6,
   "related": [
-   "msig-ez-plus-critical-care",
    "msig-flexico-medical",
-   "msig-ladies-lifestyle",
    "msig-healthcare-international",
-   "msig-ez-plus-hospital-income"
+   "msig-ez-plus-hospital-income",
+   "prudential-bsn-takaful-amanah-medicare",
+   "ammetlife-amp-med-xpnse"
   ]
  },
  {
@@ -4351,8 +4367,8 @@
   "premium_or_contribution_from": "",
   "indicative_premium_rm": null,
   "indicative_premium_frequency": null,
-  "waiting_period": "Waiting period: 365 days",
-  "waiting_period_min_days": 365,
+  "waiting_period": "Waiting period: 30 days",
+  "waiting_period_min_days": 30,
   "free_look_period": "15 days",
   "free_look_days": 15,
   "grace_period": "",
@@ -4455,11 +4471,11 @@
   "nameClash": false,
   "tiers": 3,
   "related": [
-   "msig-ez-plus-critical-care",
    "msig-flexico-medical",
    "msig-flexihealth",
-   "msig-ladies-lifestyle",
-   "msig-ez-plus-hospital-income"
+   "msig-ez-plus-hospital-income",
+   "prudential-bsn-takaful-amanah-medicare",
+   "ammetlife-amp-med-xpnse"
   ]
  },
  {
@@ -4480,8 +4496,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "Ladies Lifestyle",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Female / Gender-Specific Critical Illness",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Online / Direct",
@@ -4562,14 +4578,14 @@
   ],
   "total_pdf_pages": 46,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 6,
   "local_document_count": 6,
   "data_quality_score": 94,
   "product_url": "https://www.msig.com.my/products/personal/health/ladies-lifestyle",
   "source_website": "https://www.msig.com.my",
   "scraped_at": "2026-11-24T17:26:52Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "msig-insurance",
   "docs": [
    {
@@ -4621,17 +4637,14 @@
     "date": "2026-03-01"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-ez-plus-critical-care",
-   "msig-flexico-medical",
-   "msig-flexihealth",
-   "msig-healthcare-international",
-   "msig-ez-plus-hospital-income"
+   "msig-cancer-care-365",
+   "msig-ez-plus-critical-care"
   ]
  },
  {
@@ -4705,8 +4718,7 @@
   "key_benefits": [
    "Coverage: Accidental Death; Permanent Disablement;",
    "Sum Covered: RM70,000.00 Type of coverage",
-   "Entry Age: 16 - 100 years old Sum Covered",
-   "Starting Premium/Contribution: Plan E - RM 70/year Customer service contacts (email and phone number)"
+   "Entry Age: 16 - 100 years old Sum Covered"
   ],
   "product_image_url": "https://www.mycoverage.my/images/home_image_05.jpg",
   "local_image_path": "assets/images/products/chubb-malaysia/home-image-05-1e50dfa5.jpg",
@@ -4722,7 +4734,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 63,
@@ -4740,9 +4752,9 @@
   "related": [
    "msig-tenang-hospital-income",
    "aia-public-takaful-aia-i-starter-plan",
-   "prudential-bsn-takaful-bsn-takaful-sakinah-plus",
-   "hong-leong-assurance-hla-stackable-packaged-plans",
-   "hong-leong-msig-takaful-hlm-takaful-tenang-tenang-75"
+   "hong-leong-msig-takaful-hlm-takaful-tenang-tenang-75",
+   "liberty-general-liberty-tenang",
+   "rhb-perlindungan-tenang-personal-accident"
   ]
  },
  {
@@ -4844,7 +4856,7 @@
   ],
   "total_pdf_pages": 34,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 5,
   "local_document_count": 5,
   "data_quality_score": 91,
@@ -4903,9 +4915,9 @@
   "related": [
    "msig-mini-pa",
    "aia-public-takaful-aia-i-starter-plan",
-   "prudential-bsn-takaful-bsn-takaful-sakinah-plus",
-   "hong-leong-assurance-hla-stackable-packaged-plans",
-   "hong-leong-msig-takaful-hlm-takaful-tenang-tenang-75"
+   "hong-leong-msig-takaful-hlm-takaful-tenang-tenang-75",
+   "liberty-general-liberty-tenang",
+   "rhb-perlindungan-tenang-personal-accident"
   ]
  },
  {
@@ -5468,11 +5480,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-motorcycle-3pa",
    "msig-third-party",
    "msig-comprehensive-motorcycle",
    "msig-comprehensive-private-car",
-   "msig-ez-mile"
+   "msig-ez-mile",
+   "msig-lady-motor-plus"
   ]
  },
  {
@@ -6035,10 +6047,10 @@
   "tiers": 0,
   "related": [
    "msig-ev-prime",
-   "msig-motorcycle-3pa",
    "msig-third-party",
    "msig-comprehensive-motorcycle",
-   "msig-comprehensive-private-car"
+   "msig-comprehensive-private-car",
+   "msig-ez-mile"
   ]
  },
  {
@@ -6431,7 +6443,7 @@
     "date": "2026-03-01"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -8298,7 +8310,7 @@
   ],
   "total_pdf_pages": 30,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 90,
@@ -8341,7 +8353,7 @@
     "date": "2026-03-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -8451,7 +8463,7 @@
   ],
   "total_pdf_pages": 30,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 91,
@@ -8494,7 +8506,7 @@
     "date": "2026-03-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -8652,8 +8664,8 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "msig-travel-safeguard",
-   "msig-travelright-domestic-inbound"
+   "msig-travelright-domestic-inbound",
+   "msig-travel-safeguard"
   ]
  },
  {
@@ -8823,17 +8835,17 @@
     "date": null
    }
   ],
-  "indexable": true,
-  "editorialUrl": null,
+  "indexable": false,
+  "editorialUrl": "/travel-insurance/msig-travel-safeguard/",
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "msig-overseas-student-pa",
    "msig-travelright-domestic-inbound",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
-   "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme"
+   "liberty-general-kurnia-care-travel"
   ]
  },
  {

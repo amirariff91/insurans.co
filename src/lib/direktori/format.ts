@@ -7,7 +7,7 @@
 // 2. An empty value prints as "Tiada data", never as zero.
 import { tarikh } from '../../components/edisi/ProductFormat';
 import {
-  META, kategori, lifeCiSpec, medicalSpec, motorSpec, travelHomePaSpec,
+  META, businessSpec, kategori, lifeCiSpec, medicalSpec, microSpecialtySpec, motorSpec, travelHomePaSpec,
   type DirInsurer, type ProductDetail, type ProductRow,
 } from './data';
 import { buildDescription } from '../seo';
@@ -108,10 +108,12 @@ export interface SpecField { key: string; label: string; kind: FieldKind }
 export const SPEC_FIELDS: Record<string, SpecField[]> = {
   medical_health_specs: [
     { key: 'annual_limit_max_rm', label: 'Had tahunan (tertinggi)', kind: 'rm' },
+    { key: 'annual_limit_unlimited', label: 'Tanpa had tahunan', kind: 'bool' },
     { key: 'lifetime_limit_unlimited', label: 'Tanpa had seumur hidup', kind: 'bool' },
     { key: 'lifetime_limit_rm', label: 'Had seumur hidup', kind: 'rm' },
     { key: 'room_and_board_min_rm', label: 'Bilik dan penginapan sehari (terendah)', kind: 'rm' },
     { key: 'room_and_board_max_rm', label: 'Bilik dan penginapan sehari (tertinggi)', kind: 'rm' },
+    { key: 'hospital_cash_daily_rm', label: 'Elaun tunai hospital sehari', kind: 'rm' },
     { key: 'has_deductible_option', label: 'Pilihan deductible', kind: 'bool' },
     { key: 'deductible_options_rm', label: 'Jumlah deductible', kind: 'rmlist' },
     { key: 'has_copayment_option', label: 'Pilihan bayaran bersama (co-payment)', kind: 'bool' },
@@ -163,6 +165,36 @@ export const SPEC_FIELDS: Record<string, SpecField[]> = {
     { key: 'no_medical_checkup_gio', label: 'Tanpa pemeriksaan perubatan (GIO)', kind: 'bool' },
     { key: 'epf_ilindung_eligible', label: 'Boleh dibeli melalui i-Lindung KWSP', kind: 'bool' },
   ],
+  business_commercial_specs: [
+    { key: 'business_line', label: 'Jenis perlindungan perniagaan', kind: 'text' },
+    { key: 'target_business_size', label: 'Saiz perniagaan sasaran', kind: 'text' },
+    { key: 'territorial_scope', label: 'Kawasan perlindungan', kind: 'text' },
+    { key: 'max_limit_of_indemnity_rm', label: 'Had tanggung rugi (tertinggi)', kind: 'rm' },
+    { key: 'has_60day_premium_warranty', label: 'Waranti premium 60 hari', kind: 'bool' },
+    { key: 'property_fire_covered', label: 'Harta dan kebakaran', kind: 'bool' },
+    { key: 'business_interruption_covered', label: 'Gangguan perniagaan', kind: 'bool' },
+    { key: 'public_liability_covered', label: 'Liabiliti awam', kind: 'bool' },
+    { key: 'product_liability_covered', label: 'Liabiliti produk', kind: 'bool' },
+    { key: 'employers_liability_covered', label: 'Liabiliti majikan', kind: 'bool' },
+    { key: 'professional_indemnity_covered', label: 'Indemniti profesional', kind: 'bool' },
+    { key: 'directors_officers_covered', label: 'Liabiliti pengarah dan pegawai (D&O)', kind: 'bool' },
+    { key: 'cyber_risk_covered', label: 'Risiko siber', kind: 'bool' },
+    { key: 'marine_cargo_covered', label: 'Marin dan kargo', kind: 'bool' },
+    { key: 'engineering_machinery_covered', label: 'Kejuruteraan dan jentera', kind: 'bool' },
+    { key: 'employee_group_benefits_covered', label: 'Manfaat pekerja berkelompok', kind: 'bool' },
+    { key: 'fidelity_crime_or_money_covered', label: 'Jaminan kesetiaan, jenayah atau wang', kind: 'bool' },
+    { key: 'foreign_worker_scheme', label: 'Skim pekerja asing', kind: 'bool' },
+  ],
+  micro_specialty_specs: [
+    { key: 'specialty_type', label: 'Jenis pelan', kind: 'text' },
+    { key: 'is_perlindungan_tenang', label: 'Pelan Perlindungan Tenang', kind: 'bool' },
+    { key: 'is_b40_or_govt_scheme', label: 'Skim B40 atau kerajaan', kind: 'bool' },
+    { key: 'max_benefit_rm', label: 'Manfaat tertinggi', kind: 'rm' },
+    { key: 'covers_accidental_death', label: 'Kematian akibat kemalangan', kind: 'bool' },
+    { key: 'covers_hospital_cash', label: 'Elaun tunai hospital', kind: 'bool' },
+    { key: 'covers_third_party_liability', label: 'Liabiliti pihak ketiga', kind: 'bool' },
+    { key: 'covers_golf_or_pet_or_maid', label: 'Golf, haiwan peliharaan atau pembantu rumah', kind: 'bool' },
+  ],
   travel_home_pa_specs: [
     { key: 'travel_trip_types', label: 'Jenis perjalanan', kind: 'list' },
     { key: 'travel_geo_scope', label: 'Kawasan perjalanan', kind: 'text' },
@@ -205,14 +237,16 @@ export function specValue(value: unknown, kind: FieldKind): string | null {
   }
 }
 
-/** The spec row of a product from its child table, with that table's field list. Null for the 486 without one. */
+/** The spec row of a product from its child table, with that table's field list. */
 export function specFor(product: Pick<ProductDetail, 'product_id' | 'domain_spec_table'>): { table: string; fields: SpecField[]; row: Record<string, unknown> } | null {
   const table = product.domain_spec_table;
   const row = table === 'medical_health_specs' ? medicalSpec(product.product_id)
     : table === 'motor_specs' ? motorSpec(product.product_id)
       : table === 'life_ci_investment_specs' ? lifeCiSpec(product.product_id)
         : table === 'travel_home_pa_specs' ? travelHomePaSpec(product.product_id)
-          : undefined;
+          : table === 'business_commercial_specs' ? businessSpec(product.product_id)
+            : table === 'micro_specialty_specs' ? microSpecialtySpec(product.product_id)
+              : undefined;
   return row ? { table, fields: SPEC_FIELDS[table], row: row as unknown as Record<string, unknown> } : null;
 }
 
@@ -236,6 +270,10 @@ export function faktaUtama(product: ProductDetail, max = 3): { label: string; va
   const row = spec?.row ?? {};
   const num = (key: string) => (typeof row[key] === 'number' ? (row[key] as number) : null);
   if (num('annual_limit_max_rm')) facts.push({ label: 'Had tahunan', value: `sehingga ${rm(num('annual_limit_max_rm'))}`, role: 'term' });
+  else if (row.annual_limit_unlimited === true) facts.push({ label: 'Had tahunan', value: 'tanpa had', role: 'term' });
+  if (num('hospital_cash_daily_rm')) facts.push({ label: 'Elaun tunai hospital', value: `${rm(num('hospital_cash_daily_rm'))} sehari`, role: 'term' });
+  if (num('max_limit_of_indemnity_rm')) facts.push({ label: 'Had tanggung rugi', value: `sehingga ${rm(num('max_limit_of_indemnity_rm'))}`, role: 'term' });
+  if (num('max_benefit_rm')) facts.push({ label: 'Manfaat tertinggi', value: `sehingga ${rm(num('max_benefit_rm'))}`, role: 'term' });
   if (num('room_and_board_max_rm')) {
     const lo = num('room_and_board_min_rm');
     const hi = num('room_and_board_max_rm')!;
@@ -246,7 +284,9 @@ export function faktaUtama(product: ProductDetail, max = 3): { label: string; va
   if (num('pa_death_disablement_max_rm')) facts.push({ label: 'Kematian atau hilang upaya akibat kemalangan', value: `sehingga ${rm(num('pa_death_disablement_max_rm'))}`, role: 'term' });
   if (num('ncd_max_pct')) facts.push({ label: 'NCD tertinggi', value: pct(num('ncd_max_pct')) });
   if (product.sum_assured_max_rm && !facts.some((f) => f.role === 'term')) facts.push({ label: 'Jumlah perlindungan', value: `sehingga ${rm(product.sum_assured_max_rm)}`, role: 'term' });
-  if (product.entry_age_min_years != null && product.entry_age_max_years != null) {
+  // A minimum of 0 is how the scrape rounds "14 days" or "30 days": too coarse to state as a fact. The page's
+  // "Butiran pelan" row shows the document's own wording.
+  if (product.entry_age_min_years != null && product.entry_age_min_years > 0 && product.entry_age_max_years != null) {
     facts.push({ label: 'Umur kemasukan', value: `${umur(product.entry_age_min_years)} hingga ${umur(product.entry_age_max_years)}` });
   }
   if (product.lhdn_tax_relief_max_rm > 0) facts.push({ label: 'Pelepasan cukai LHDN', value: `kategori sehingga ${rm(product.lhdn_tax_relief_max_rm)}`, role: 'term' });

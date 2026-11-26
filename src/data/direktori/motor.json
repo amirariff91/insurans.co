@@ -48,29 +48,6 @@
   "workshop_warranty_months": null
  },
  {
-  "product_id": "aia-general-motor",
-  "company_group": "AIA Malaysia",
-  "product_name": "Motor Insurance",
-  "insurance_type": "Conventional",
-  "vehicle_type": "Private Car",
-  "cover_types": [
-   "Comprehensive"
-  ],
-  "agreed_value_available": false,
-  "ncd_max_pct": null,
-  "compulsory_excess_rm": null,
-  "free_towing_km": null,
-  "unlimited_towing": false,
-  "special_perils_flood": false,
-  "windscreen_cover": false,
-  "ehailing_cover": false,
-  "all_drivers_cover": false,
-  "ev_hybrid_cover": false,
-  "key_care_cover": false,
-  "betterment_waiver": false,
-  "workshop_warranty_months": null
- },
- {
   "product_id": "aig-car-smart-pro",
   "company_group": "AIG Malaysia",
   "product_name": "Car Insurance - Smart Pro",
@@ -511,7 +488,7 @@
   ],
   "agreed_value_available": false,
   "ncd_max_pct": 55,
-  "compulsory_excess_rm": 400,
+  "compulsory_excess_rm": null,
   "free_towing_km": null,
   "unlimited_towing": false,
   "special_perils_flood": true,
@@ -805,7 +782,7 @@
   "compulsory_excess_rm": null,
   "free_towing_km": null,
   "unlimited_towing": false,
-  "special_perils_flood": true,
+  "special_perils_flood": false,
   "windscreen_cover": true,
   "ehailing_cover": true,
   "all_drivers_cover": false,
@@ -1006,16 +983,15 @@
   "insurance_type": "Conventional",
   "vehicle_type": "Private Car",
   "cover_types": [
-   "Comprehensive",
-   "Third Party"
+   "Comprehensive"
   ],
   "agreed_value_available": false,
   "ncd_max_pct": null,
   "compulsory_excess_rm": null,
-  "free_towing_km": 50,
+  "free_towing_km": null,
   "unlimited_towing": false,
   "special_perils_flood": true,
-  "windscreen_cover": true,
+  "windscreen_cover": false,
   "ehailing_cover": false,
   "all_drivers_cover": false,
   "ev_hybrid_cover": false,
@@ -1331,15 +1307,14 @@
   "insurance_type": "Conventional",
   "vehicle_type": "EV / Hybrid",
   "cover_types": [
-   "Comprehensive",
-   "Third Party"
+   "Comprehensive"
   ],
   "agreed_value_available": false,
   "ncd_max_pct": 25,
   "compulsory_excess_rm": null,
   "free_towing_km": null,
   "unlimited_towing": true,
-  "special_perils_flood": true,
+  "special_perils_flood": false,
   "windscreen_cover": false,
   "ehailing_cover": false,
   "all_drivers_cover": false,
@@ -1534,7 +1509,7 @@
   "all_drivers_cover": true,
   "ev_hybrid_cover": false,
   "key_care_cover": true,
-  "betterment_waiver": true,
+  "betterment_waiver": false,
   "workshop_warranty_months": null
  },
  {
@@ -1879,7 +1854,7 @@
   "special_perils_flood": true,
   "windscreen_cover": false,
   "ehailing_cover": false,
-  "all_drivers_cover": true,
+  "all_drivers_cover": false,
   "ev_hybrid_cover": false,
   "key_care_cover": false,
   "betterment_waiver": false,
@@ -2595,7 +2570,7 @@
   "unlimited_towing": true,
   "special_perils_flood": true,
   "windscreen_cover": true,
-  "ehailing_cover": true,
+  "ehailing_cover": false,
   "all_drivers_cover": false,
   "ev_hybrid_cover": false,
   "key_care_cover": false,

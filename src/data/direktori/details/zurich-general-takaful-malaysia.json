@@ -44,8 +44,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -104,10 +104,10 @@
   ],
   "total_pdf_pages": 15,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 93,
+  "data_quality_score": 90,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-assets/miscellaneous/burglary-takaful",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:38Z",
@@ -131,7 +131,7 @@
     "date": "2024-07-03"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -139,9 +139,9 @@
   "related": [
    "zurich-general-burglary",
    "zurich-general-equipment-all-risks",
-   "zurich-general-essential-fire",
    "zurich-general-fire-consequential-loss",
-   "zurich-general-takaful-fire-consequential-loss-takaful"
+   "zurich-general-takaful-fire-consequential-loss-takaful",
+   "zurich-general-takaful-fire-takaful"
   ]
  },
  {
@@ -227,7 +227,9 @@
   "short_description": "Protect your construction projects against losses, damages, and third-party claims with Contractor All Risks Takaful. When the going gets tough, the tough gets going. We understand how important engineering protection is in this day and age. Our Contractors' All Risks (CAR) Takaful focuses on the protection needs of the construction industry.",
   "pds_product_summary": "Applicable Shariah Concepts are as follows: Takaful: Mutual assistance among the Participants to contribute to General Takaful Fund (GTF) providing Takaful benefit payable to the Participants or beneficiaries on the occurrence of pre-agreed events. Wakalah: Appointment of representative to manage the transaction on another person's behalf",
   "key_benefits": [
-   "Contractors' All Risks / Erection All Risks Takaful Product Disclosure Sheet (ENG)"
+   "Contractors' All Risks / Erection All Risks Takaful Product Disclosure Sheet (ENG)",
+   "As an illustration, for RM1,000, you will receive Contractors’ All Risks / Erection All Risk Takaful with a sum covered of RM1,000,000",
+   "building works (housing projects), based on the original contribution rate 0.10%"
   ],
   "product_image_url": "https://www.zurich.com.my/-/media-assets/project/zurich-headless/malaysia/images/takaful-products/hero-banners/product-pages/image_hero_banner_contractor-all-risks-takaful.jpg?h=417&iar=0&w=1250",
   "local_image_path": "assets/images/products/zurich-malaysia/image-hero-banner-contractor-all-risks-takaful-dfda0844.jpg",
@@ -246,10 +248,10 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 84,
+  "data_quality_score": 90,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-assets/engineering/contractor-all-risks-takaful",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:37Z",
@@ -270,10 +272,11 @@
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "zurich-general-takaful-erection-all-risks-takaful",
   "related": [
+   "zurich-general-takaful-equipment-all-risks-takaful",
    "zurich-general-deterioration-of-stocks",
    "zurich-general-electronic-equipment-eei",
-   "zurich-general-takaful-equipment-all-risks-takaful",
    "zurich-general-takaful-for-my-business",
    "zurich-general-machinery-breakdown-loss-of-profits"
   ]
@@ -323,8 +326,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -387,10 +390,10 @@
   ],
   "total_pdf_pages": 25,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
-  "data_quality_score": 89,
+  "data_quality_score": 86,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-assets/miscellaneous/equipment-all-risk-takaful",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:38Z",
@@ -430,7 +433,7 @@
     "date": "2024-07-03"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -550,7 +553,7 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 90,
@@ -569,17 +572,17 @@
     "date": "2025-11-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "zurich-general-contractors-all-risks-erection-all-risks",
-   "zurich-general-marine-cargo",
    "zurich-general-takaful-marine-cargo-takaful",
    "zurich-general-money",
-   "zurich-general-takaful-money-takaful"
+   "zurich-general-takaful-money-takaful",
+   "zurich-general-contractors-all-risks-erection-all-risks",
+   "zurich-general-marine-cargo"
   ]
  },
  {
@@ -627,8 +630,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -662,7 +665,10 @@
   "pds_product_summary": "The Fidelity Guarantee Takaful provides coverage against direct pecuniary loss (money or goods) caused by act of fraud or dishonesty of covered employee in the certificate. 2",
   "key_benefits": [
    "Fidelity Guarantee Takaful Certificate Wording",
-   "Fidelity Guarantee Takaful Product Disclosure Sheet"
+   "Fidelity Guarantee Takaful Product Disclosure Sheet",
+   "dishonesty must be discovered during the period of Takaful and within six months thereafter or within six months after the death dismissal",
+   "retirement of the relevant Employee whichever event shall first happen",
+   "Period of coverage is one year. You need to renew your Takaful certificate annually"
   ],
   "product_image_url": "https://www.zurich.com.my/-/media-assets/project/zurich-headless/malaysia/images/takaful-products/hero-banners/product-pages/image_hero_banner_fidelity-guarantee-takaful.jpg?h=417&iar=0&w=1250",
   "local_image_path": "assets/images/products/zurich-malaysia/image-hero-banner-fidelity-guarantee-takaful-4fd6c7f4.jpg",
@@ -681,10 +687,10 @@
   ],
   "total_pdf_pages": 13,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 87,
+  "data_quality_score": 90,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-assets/miscellaneous/fidelity-guarantee-takaful",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:38Z",
@@ -708,7 +714,7 @@
     "date": "2024-07-03"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -825,7 +831,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 86,
@@ -852,7 +858,7 @@
     "date": "2024-07-03"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -861,8 +867,8 @@
    "zurich-general-burglary",
    "zurich-general-takaful-burglary-takaful",
    "zurich-general-equipment-all-risks",
-   "zurich-general-essential-fire",
-   "zurich-general-fire-consequential-loss"
+   "zurich-general-fire-consequential-loss",
+   "zurich-general-takaful-fire-takaful"
   ]
  },
  {
@@ -968,7 +974,7 @@
   ],
   "total_pdf_pages": 18,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 90,
@@ -1003,7 +1009,7 @@
     "date": "2024-01-26"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -1012,8 +1018,8 @@
    "zurich-general-burglary",
    "zurich-general-takaful-burglary-takaful",
    "zurich-general-equipment-all-risks",
-   "zurich-general-essential-fire",
-   "zurich-general-fire-consequential-loss"
+   "zurich-general-fire-consequential-loss",
+   "zurich-general-takaful-fire-consequential-loss-takaful"
   ]
  },
  {
@@ -1098,10 +1104,10 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
-  "data_quality_score": 51,
+  "data_quality_score": 36,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-assets/engineering",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:37Z",
@@ -1114,10 +1120,10 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "zurich-general-takaful-equipment-all-risks-takaful",
    "zurich-general-takaful-contractor-all-risks-takaful",
    "zurich-general-deterioration-of-stocks",
    "zurich-general-electronic-equipment-eei",
-   "zurich-general-takaful-equipment-all-risks-takaful",
    "zurich-general-machinery-breakdown-loss-of-profits"
   ]
  },
@@ -1202,7 +1208,11 @@
   "pds_product_summary": "",
   "key_benefits": [
    "Foreign Workers & Hospitalization Surgical Insurance (SKHPPA) Certificate Wording en, pdf, 259.70KB",
-   "Foreign Workers & Hospitalization Surgical Insurance (SKHPPA) Product Disclosure Sheet en, pdf, 209.05KB"
+   "Foreign Workers & Hospitalization Surgical Insurance (SKHPPA) Product Disclosure Sheet en, pdf, 209.05KB",
+   "As an illustration, for RM 129.60 (RM105.00 for takaful contribution, RM15.00 for MCO fee and RM9.60 for SST) contribution paid annually",
+   "your employees will receive the following coverage",
+   "Daily Hospital Room & Board",
+   "Intensive Care Unit (Maximum up to 15 days)"
   ],
   "product_image_url": "https://www.zurich.com.my/-/media-assets/project/zurich-headless/malaysia/images/takaful-products/hero-banners/product-pages/stage-image_skhppa-takaful.jpg?iar=0&w=1600",
   "local_image_path": "assets/images/products/zurich-malaysia/stage-image-skhppa-takaful-ea334766.jpg",
@@ -1220,10 +1230,10 @@
   ],
   "total_pdf_pages": 19,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 92,
+  "data_quality_score": 98,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-employees/foreign-worker-hospitalization-and-surgical-insurance-skhppa",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:40Z",
@@ -1367,7 +1377,7 @@
   ],
   "total_pdf_pages": 28,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 93,
@@ -1521,7 +1531,7 @@
   ],
   "total_pdf_pages": 54,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 100,
@@ -1570,11 +1580,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "zurich-general-takaful-public-liability-takaful",
    "zurich-general-boiler-pressure-vessel",
    "zurich-general-directors-and-officers-liability",
    "zurich-general-employer-s-liability",
-   "zurich-general-group-personal-sentinel-v3-plus",
-   "zurich-general-machinery-breakdown"
+   "zurich-general-group-personal-sentinel-v3-plus"
   ]
  },
  {
@@ -1683,7 +1693,7 @@
   ],
   "total_pdf_pages": 3,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 90,
@@ -1702,17 +1712,17 @@
     "date": "2025-11-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "zurich-general-contractors-all-risks-erection-all-risks",
    "zurich-general-takaful-erection-all-risks-takaful",
-   "zurich-general-marine-cargo",
    "zurich-general-money",
-   "zurich-general-takaful-money-takaful"
+   "zurich-general-takaful-money-takaful",
+   "zurich-general-contractors-all-risks-erection-all-risks",
+   "zurich-general-marine-cargo"
   ]
  },
  {
@@ -1796,10 +1806,10 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
-  "data_quality_score": 51,
+  "data_quality_score": 36,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-assets/miscellaneous",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:38Z",
@@ -1815,8 +1825,8 @@
    "zurich-general-burglary",
    "zurich-general-takaful-burglary-takaful",
    "zurich-general-equipment-all-risks",
-   "zurich-general-essential-fire",
-   "zurich-general-fire-consequential-loss"
+   "zurich-general-fire-consequential-loss",
+   "zurich-general-takaful-fire-consequential-loss-takaful"
   ]
  },
  {
@@ -1864,8 +1874,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -1905,7 +1915,8 @@
   "pds_product_summary": "The Money Takaful provides coverage against loss of money whilst in transit or in the Participant premises. Money would include cash, cheques, postal or money order, stamps and bills of exchange. 2",
   "key_benefits": [
    "Money Takaful Certificate Wording",
-   "Money Takaful Product Disclosure Sheet (ENG)"
+   "Money Takaful Product Disclosure Sheet (ENG)",
+   "Period of coverage is one year. You need to renew your Takaful certificate annually"
   ],
   "product_image_url": "https://www.zurich.com.my/-/media-assets/project/zurich-headless/malaysia/images/takaful-products/hero-banners/product-pages/image_hero_banner_money-takaful.jpg?h=417&iar=0&w=1250",
   "local_image_path": "assets/images/products/zurich-malaysia/image-hero-banner-money-takaful-cd264cfa.jpg",
@@ -1924,10 +1935,10 @@
   ],
   "total_pdf_pages": 14,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 91,
+  "data_quality_score": 94,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-assets/miscellaneous/money-takaful",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:38Z",
@@ -1951,17 +1962,17 @@
     "date": "2024-07-03"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "zurich-general-contractors-all-risks-erection-all-risks",
    "zurich-general-takaful-erection-all-risks-takaful",
-   "zurich-general-marine-cargo",
    "zurich-general-takaful-marine-cargo-takaful",
-   "zurich-general-money"
+   "zurich-general-money",
+   "zurich-general-contractors-all-risks-erection-all-risks",
+   "zurich-general-marine-cargo"
   ]
  },
  {
@@ -2066,7 +2077,7 @@
   ],
   "total_pdf_pages": 13,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 91,
@@ -2102,8 +2113,8 @@
    "zurich-general-burglary",
    "zurich-general-takaful-burglary-takaful",
    "zurich-general-equipment-all-risks",
-   "zurich-general-essential-fire",
-   "zurich-general-fire-consequential-loss"
+   "zurich-general-fire-consequential-loss",
+   "zurich-general-takaful-fire-consequential-loss-takaful"
   ]
  },
  {
@@ -2151,8 +2162,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -2191,7 +2202,9 @@
   "pds_product_summary": "Applicable Shariah Concepts used are follows: Takaful: Mutual assistance among the Participants who contribute to the General Takaful Fund (GTF), providing Takaful benefits payable to the Participants or beneficiaries on the occurrence of pre-agreed events. Wakalah: Appointment of a representative to manage transactions on another person's behalf",
   "key_benefits": [
    "Public Liability Takaful Product Disclosure Sheet (ENG)",
-   "Public Liability Takaful Certificate Wording (ENG)"
+   "Public Liability Takaful Certificate Wording (ENG)",
+   "As an illustration, for an annual contribution of RM1,000.00, you will receive Public Liability Takaful coverage with a sum covered",
+   "RM1,000,000 for office premises, based on a contribution rate of 0.10% as follows"
   ],
   "product_image_url": "https://www.zurich.com.my/-/media-assets/project/zurich-headless/malaysia/images/takaful-products/hero-banners/product-pages/image_hero_banner_public-liability-takaful.jpg?h=417&iar=0&w=1250",
   "local_image_path": "assets/images/products/zurich-malaysia/image-hero-banner-public-liability-takaful-196ec1a9.jpg",
@@ -2210,10 +2223,10 @@
   ],
   "total_pdf_pages": 15,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 95,
+  "data_quality_score": 98,
   "product_url": "https://www.zurich.com.my/takaful-products/business/for-my-liabilities/public-liability-takaful",
   "source_website": "https://www.zurich.com.my",
   "scraped_at": "2026-11-24T17:29:40Z",
@@ -2237,7 +2250,7 @@
     "date": "2025-12-09"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2351,7 +2364,7 @@
   ],
   "total_pdf_pages": 46,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 90,
@@ -2387,8 +2400,8 @@
    "zurich-general-burglary",
    "zurich-general-takaful-burglary-takaful",
    "zurich-general-equipment-all-risks",
-   "zurich-general-essential-fire",
-   "zurich-general-fire-consequential-loss"
+   "zurich-general-fire-consequential-loss",
+   "zurich-general-takaful-fire-consequential-loss-takaful"
   ]
  },
  {
@@ -2543,7 +2556,7 @@
    "etiqa-general-takaful-etiqa-takaful-home-secure",
    "rhb-home-content",
    "great-eastern-general-home",
-   "msig-home-safeguard"
+   "the-pacific-orient-prorumah"
   ]
  },
  {
@@ -2749,8 +2762,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -3011,7 +3024,7 @@
    }
   ],
   "indexable": false,
-  "editorialUrl": null,
+  "editorialUrl": "/motorcycle-insurance/zurich-z-rider/",
   "genericDescription": false,
   "nameClash": true,
   "tiers": 0,
@@ -3129,7 +3142,7 @@
   ],
   "total_pdf_pages": 26,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 89,

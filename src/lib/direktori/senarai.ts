@@ -4,7 +4,10 @@
 // true); an empty number is null ("Tiada data"), never zero; no ranking words.
 import type { JadualColumn, JadualRow } from '../../components/direktori/JadualProduk.astro';
 import type { PenapisFilter, PenapisSort } from '../../components/direktori/Penapis.astro';
-import { lifeCiSpec, medicalSpec, motorSpec, productPath, travelHomePaSpec, type Kategori, type ProductRow } from './data';
+import {
+  businessSpec, lifeCiSpec, medicalSpec, microSpecialtySpec, motorSpec, productPath, travelHomePaSpec,
+  type Kategori, type ProductRow,
+} from './data';
 import { SEGMEN, pct, rm } from './format';
 
 type Cell = JadualRow['cells'][string];
@@ -157,6 +160,123 @@ function thpSpec(kat: Kategori): Spec {
   };
 }
 
+const optionsOf = (values: (string | undefined)[], labels: Record<string, string> = {}) =>
+  [...new Set(values.filter((v): v is string => !!v))].sort()
+    .map((v) => ({ value: slug(v), label: labels[v] ?? v, ...(labels[v] ? {} : { lang: 'en' }) }));
+
+const JENIS_PERNIAGAAN: Record<string, string> = {
+  'Group Employee Benefits': 'Manfaat pekerja berkelompok',
+  'Engineering & Construction': 'Kejuruteraan dan pembinaan',
+  'Property, Fire & SME Package': 'Harta, kebakaran dan pakej PKS',
+  'Liability & Financial Lines': 'Liabiliti dan risiko kewangan',
+  'Marine, Cargo & Transit': 'Marin, kargo dan transit',
+  'General Commercial Risk': 'Risiko komersial am',
+  'Bonds, Crime & Financial Risk': 'Bon, jenayah dan risiko kewangan',
+  'Workmen & Foreign Worker': 'Pekerja dan pekerja asing',
+  'Cyber & Tech Risk': 'Siber dan teknologi',
+};
+const SAIZ_PERNIAGAAN: Record<string, string> = {
+  'SME & Corporate': 'PKS dan korporat',
+  'SME & Micro Business': 'PKS dan perniagaan mikro',
+  'Corporate / Enterprise': 'Korporat',
+  'Foreign Workers / Employers': 'Majikan pekerja asing',
+};
+
+/** Business & Commercial (465): the line of business, who it is for, the limit, and the covers found. */
+function businessListSpec(rows: ProductRow[]): Spec {
+  const specs = rows.map((r) => businessSpec(r.id));
+  const flags: [string, string, keyof NonNullable<(typeof specs)[number]>][] = [
+    ['harta', 'Harta dan kebakaran', 'property_fire_covered'],
+    ['gangguan', 'Gangguan perniagaan', 'business_interruption_covered'],
+    ['awam', 'Liabiliti awam', 'public_liability_covered'],
+    ['siber', 'Risiko siber', 'cyber_risk_covered'],
+    ['pekerja', 'Manfaat pekerja berkelompok', 'employee_group_benefits_covered'],
+  ];
+  return {
+    columns: [
+      { key: 'jenisniaga', label: 'Jenis perlindungan' },
+      { key: 'saiz', label: 'Saiz perniagaan' },
+      { key: 'had', label: 'Had tanggung rugi tertinggi' },
+      // Three cover columns keep the 465-row page under about 450 KB; the other two covers stay as filters.
+      ...flags.slice(0, 1).concat(flags.slice(2, 4)).map(([key, label]) => ({ key, label })),
+    ],
+    filters: [
+      JENIS_FILTER,
+      { key: 'jenisniaga', label: 'Jenis perlindungan', type: 'select', options: optionsOf(specs.map((s) => s?.business_line), JENIS_PERNIAGAAN) },
+      { key: 'saiz', label: 'Saiz perniagaan', type: 'select', options: optionsOf(specs.map((s) => s?.target_business_size), SAIZ_PERNIAGAAN) },
+      ...flags.map(([key, label]) => ({ key, label, type: 'check' }) as PenapisFilter),
+      { key: 'asing', label: 'Skim pekerja asing', type: 'check' },
+      { key: 'online', label: 'Boleh beli online', type: 'check' },
+    ],
+    sorts: [...BASE_SORTS, numSort('had', 'Had tanggung rugi')],
+    cells: (r) => {
+      const s = businessSpec(r.id);
+      const line = s?.business_line ?? '';
+      const size = s?.target_business_size ?? '';
+      return {
+        cells: {
+          jenisniaga: JENIS_PERNIAGAAN[line] ?? en(line),
+          saiz: SAIZ_PERNIAGAAN[size] ?? en(size),
+          had: rmOrNull(s?.max_limit_of_indemnity_rm),
+          ...Object.fromEntries(flags.slice(0, 1).concat(flags.slice(2, 4)).map(([key, , field]) => [key, s?.[field] === true])),
+        },
+        data: {
+          jenisniaga: slug(line), saiz: slug(size), had: num(s?.max_limit_of_indemnity_rm),
+          ...Object.fromEntries(flags.map(([key, , field]) => [key, s?.[field] === true])),
+          asing: s?.foreign_worker_scheme === true, online: r.buyOnline,
+        },
+      };
+    },
+  };
+}
+
+const JENIS_KHUSUS: Record<string, string> = {
+  'Perlindungan Tenang / B40 Micro': 'Perlindungan Tenang atau mikro B40',
+  'Golf Insurance': 'Insurans golf',
+  'Personal Liability': 'Liabiliti peribadi',
+  'Lifestyle & Specialty': 'Gaya hidup dan khusus',
+  'Domestic Maid': 'Pembantu rumah',
+  'Pet Insurance': 'Insurans haiwan peliharaan',
+};
+
+/** Microinsurance and Specialty & Lifestyle (21): the plan type, its top benefit and example price. */
+function microListSpec(rows: ProductRow[]): Spec {
+  const specs = rows.map((r) => microSpecialtySpec(r.id));
+  return {
+    columns: [
+      { key: 'jeniskhusus', label: 'Jenis pelan' },
+      { key: 'manfaat', label: 'Manfaat tertinggi' },
+      { key: 'harga', label: 'Harga contoh dalam dokumen (bukan sebut harga)' },
+      { key: 'kematian', label: 'Kematian akibat kemalangan' },
+      { key: 'tunai', label: 'Elaun tunai hospital' },
+      { key: 'liabiliti', label: 'Liabiliti pihak ketiga' },
+    ],
+    filters: [
+      JENIS_FILTER,
+      { key: 'jeniskhusus', label: 'Jenis pelan', type: 'select', options: optionsOf(specs.map((s) => s?.specialty_type), JENIS_KHUSUS) },
+      { key: 'kematian', label: 'Kematian akibat kemalangan', type: 'check' },
+      { key: 'tunai', label: 'Elaun tunai hospital', type: 'check' },
+      { key: 'online', label: 'Boleh beli online', type: 'check' },
+    ],
+    sorts: [...BASE_SORTS, numSort('manfaat', 'Manfaat tertinggi')],
+    cells: (r) => {
+      const s = microSpecialtySpec(r.id);
+      const type = s?.specialty_type ?? '';
+      return {
+        cells: {
+          jeniskhusus: JENIS_KHUSUS[type] ?? en(type), manfaat: rmOrNull(s?.max_benefit_rm), harga: rmOrNull(s?.indicative_premium_rm),
+          kematian: s?.covers_accidental_death === true, tunai: s?.covers_hospital_cash === true,
+          liabiliti: s?.covers_third_party_liability === true,
+        },
+        data: {
+          jeniskhusus: slug(type), manfaat: num(s?.max_benefit_rm), kematian: s?.covers_accidental_death === true,
+          tunai: s?.covers_hospital_cash === true, online: r.buyOnline,
+        },
+      };
+    },
+  };
+}
+
 function specForKategori(kat: Kategori, rows: ProductRow[]): Spec {
   switch (kat.table) {
     case 'medical_health_specs':
@@ -164,14 +284,17 @@ function specForKategori(kat: Kategori, rows: ProductRow[]): Spec {
         columns: [
           { key: 'had', label: 'Had tahunan' },
           { key: 'bilik', label: 'Bilik sehari' },
-          { key: 'seumur', label: 'Tiada had seumur hidup' },
+          { key: 'tunai', label: 'Elaun tunai hospital sehari' },
+          { key: 'seumur', label: 'Tanpa had seumur hidup' },
           { key: 'deductible', label: 'Pilihan deductible' },
           { key: 'copay', label: 'Co-payment' },
           { key: 'peringkat', label: 'Peringkat pelan' },
         ],
         filters: [
           JENIS_FILTER,
-          { key: 'seumur', label: 'Tiada had seumur hidup', type: 'check' },
+          { key: 'seumur', label: 'Tanpa had seumur hidup', type: 'check' },
+          { key: 'tanpahad', label: 'Tanpa had tahunan', type: 'check' },
+          { key: 'tunai', label: 'Ada elaun tunai hospital', type: 'check' },
           { key: 'deductible', label: 'Ada pilihan deductible', type: 'check' },
           { key: 'copay', label: 'Ada pilihan co-payment (BNM)', type: 'check' },
           { key: 'cukai', label: 'Kategori pelepasan cukai LHDN RM4,000', type: 'check' },
@@ -190,12 +313,15 @@ function specForKategori(kat: Kategori, rows: ProductRow[]): Spec {
           const tiers = num(s?.plan_tier_count);
           return {
             cells: {
-              had: rmOrNull(s?.annual_limit_max_rm), bilik, seumur: s?.lifetime_limit_unlimited === true,
+              // "Tanpa had" only when the document says so and gives no figure; otherwise the figure, or nothing.
+              had: rmOrNull(s?.annual_limit_max_rm) ?? (s?.annual_limit_unlimited === true ? 'Tanpa had' : null),
+              bilik, tunai: rmOrNull(s?.hospital_cash_daily_rm), seumur: s?.lifetime_limit_unlimited === true,
               deductible, copay, peringkat: tiers == null ? null : `${tiers} peringkat`,
             },
             data: {
               had: num(s?.annual_limit_max_rm), bilik: hi ?? lo, peringkat: tiers,
-              seumur: s?.lifetime_limit_unlimited === true, deductible: s?.has_deductible_option === true,
+              seumur: s?.lifetime_limit_unlimited === true, tanpahad: s?.annual_limit_unlimited === true,
+              tunai: num(s?.hospital_cash_daily_rm) != null, deductible: s?.has_deductible_option === true,
               copay: s?.has_copayment_option === true, cukai: r.taxRelief === 4000,
             },
           };
@@ -241,6 +367,10 @@ function specForKategori(kat: Kategori, rows: ProductRow[]): Spec {
       return lifeSpec(rows);
     case 'travel_home_pa_specs':
       return thpSpec(kat);
+    case 'business_commercial_specs':
+      return businessListSpec(rows);
+    case 'micro_specialty_specs':
+      return microListSpec(rows);
     default: {
       const segments = [...new Set(rows.map((r) => r.segment))].filter((s) => SEGMEN[s]);
       return {
@@ -302,5 +432,5 @@ export function senarai(kat: Kategori, all: ProductRow[], opts: { takafulOnly?: 
 export const takafulIn = (all: ProductRow[]) => all.filter((r) => r.takaful);
 /** A takaful sub-list exists for a category with a spec table and at least this many takaful products. */
 export const TAKAFUL_MIN = 12;
-export const hasTakafulList = (kat: Kategori, all: ProductRow[]) => kat.table !== null && takafulIn(all).length >= TAKAFUL_MIN;
+export const hasTakafulList = (_kat: Kategori, all: ProductRow[]) => takafulIn(all).length >= TAKAFUL_MIN;
 export const takafulPath = (slug: string) => `/direktori/${slug}/takaful/`;

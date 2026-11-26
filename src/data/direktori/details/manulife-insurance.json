@@ -86,7 +86,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 51,
@@ -104,9 +104,9 @@
   "related": [
    "manulife-manulife-sme-business-solutions",
    "aia-general-a-essential-business",
-   "progressive-all-risk",
-   "syarikat-takaful-am-all-risks",
-   "tune-all-risks"
+   "msig-business-safeguard",
+   "tune-business-shield",
+   "aig-commercial-crime"
   ]
  },
  {
@@ -178,8 +178,7 @@
    "Debt Cancellation – Ability to fully or partially pay off the business debts and loans",
    "Business Buy Back – Has the financial capability to buyout the deceased partner’s shares and receive 100% ownership control of business with minimal disruption (depending on agreement between partners)",
    "Employee Retention Programme – Better retention of employees with medical coverage benefit",
-   "I'm a not a Manulife Customer",
-   "I'm interested in Product Interest Key Person Protection Debt Cancellation Business Buy Back Employee Retention"
+   "I'm a not a Manulife Customer"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -197,7 +196,7 @@
   ],
   "total_pdf_pages": 28,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 71,
@@ -781,7 +780,10 @@
   "pidm_protected_mentioned": true,
   "short_description": "ManuTerm is a term life insurance plan that covers life's uncertainties at affordable premiums to safeguard you and your family. Find out more. Protect yourself from suspicious requests. Always verify payment requests claiming to be from Manulife Malaysia through our official channels. Find out more .",
   "pds_product_summary": "",
-  "key_benefits": [],
+  "key_benefits": [
+   "As an illustration, for RM 4,015.00 annually, you will receive the following insurance coverage",
+   "Death / Total and Permanent Disability RM500,000"
+  ],
   "product_image_url": "https://www.manulife.com.my/content/dam/insurance/my/images/products/wide-sillouette-family.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
   "local_image_path": "assets/images/products/manulife-malaysia/cq5dam-web-1280-1280-f83e26f7.png",
   "image_width": 1280,
@@ -801,7 +803,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 94,
+  "data_quality_score": 88,
   "product_url": "https://www.manulife.com.my/en/individual/products/life/term-life/manuterm.html",
   "source_website": "https://www.manulife.com.my",
   "scraped_at": "2026-11-24T17:26:20Z",
@@ -900,7 +902,10 @@
   "pidm_protected_mentioned": true,
   "short_description": "ManuWhole Life is a whole life insurance plan that provides you and your loved ones with protection, and financial security when you are in need. Find out more.",
   "pds_product_summary": "",
-  "key_benefits": [],
+  "key_benefits": [
+   "As an illustration, for RM 6,855.00 annually, you will receive the following insurance coverage",
+   "Death / Total and Permanent"
+  ],
   "product_image_url": "https://www.manulife.com.my/content/dam/insurance/my/images/products/wide-outdoor-yoga.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
   "local_image_path": "assets/images/products/manulife-malaysia/cq5dam-web-1280-1280-d5c50c9c.png",
   "image_width": 1280,
@@ -920,7 +925,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 94,
+  "data_quality_score": 88,
   "product_url": "https://www.manulife.com.my/en/individual/products/life/whole-life/manuwhole-life.html",
   "source_website": "https://www.manulife.com.my",
   "scraped_at": "2026-11-24T17:26:21Z",
@@ -1217,8 +1222,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "Advance Beyond Critical Cover",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Bancassurance / Bancatakaful",
@@ -1235,8 +1240,8 @@
   "premium_or_contribution_from": "RM 11,080.54 annually (PDS illustration)",
   "indicative_premium_rm": 11080.54,
   "indicative_premium_frequency": "annual",
-  "waiting_period": "Waiting period: 2 years",
-  "waiting_period_min_days": 730,
+  "waiting_period": "",
+  "waiting_period_min_days": null,
   "free_look_period": "15 days",
   "free_look_days": 15,
   "grace_period": "",
@@ -1295,14 +1300,14 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 2,
   "local_document_count": 1,
-  "data_quality_score": 93,
+  "data_quality_score": 90,
   "product_url": "https://www.manulife.com.my/en/individual/products/health/critical-illness/advance-beyond-critical-cover.html",
   "source_website": "https://www.manulife.com.my",
   "scraped_at": "2026-11-24T17:26:17Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "manulife-insurance",
   "docs": [
    {
@@ -1328,11 +1333,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "manulife-manulife-ez-med-deductible",
    "manulife-manuez-ci",
    "manulife-manulife-multici-enrich",
+   "generali-life-criticover",
    "generali-life-ecritical-early-care",
-   "msig-ez-plus-critical-care"
+   "great-eastern-life-assurance-smart-multi-critical-care"
   ]
  },
  {
@@ -1353,8 +1358,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "ManuEZ-CI",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Bancassurance / Bancatakaful",
@@ -1409,7 +1414,12 @@
   "pidm_protected_mentioned": true,
   "short_description": "ManuEZ-CI provides you coverage for 5 common critical illnesses at an affordable price. Read more about our critical illness insurance plan. Protect yourself from suspicious requests. Always verify payment requests claiming to be from Manulife Malaysia through our official channels. Find out more .",
   "pds_product_summary": "ManuEZ-CI is an insurance product which provides coverage for 5 common Critical Illnesses, i.e. Cancer, Heart Attack, Stroke, Kidney Failure and Coronary Artery Bypass Surgery. The face amount will be paid in lump sum upon diagnosis of one of the covered Critical Illnesses. ManuEZ- CI is renewable annually up to age 80 (next birthday)",
-  "key_benefits": [],
+  "key_benefits": [
+   "As an illustration, for RM134.00 annually, you will receive the following insurance coverage",
+   "MANULIFE INSURANCE BERHAD",
+   "that the Insured has reasonable knowledge of. An Insured may be considered to have reasonable knowledge of a Pre-existing Illness",
+   "where the condition is one for which"
+  ],
   "product_image_url": "https://www.manulife.com.my/content/dam/insurance/my/images/products/wide-doctor-holding-stethoscope.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
   "local_image_path": "assets/images/products/manulife-malaysia/cq5dam-web-1280-1280-49c625bd.png",
   "image_width": 1280,
@@ -1426,14 +1436,14 @@
   ],
   "total_pdf_pages": 38,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 98,
   "product_url": "https://www.manulife.com.my/en/individual/products/health/critical-illness/manuez-ci.html",
   "source_website": "https://www.manulife.com.my",
   "scraped_at": "2026-11-24T17:26:15Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "manulife-insurance",
   "docs": [
    {
@@ -1467,11 +1477,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "manulife-manulife-ez-med-deductible",
    "manulife-advance-beyond-critical-cover",
    "manulife-manulife-multici-enrich",
+   "generali-life-criticover",
    "generali-life-ecritical-early-care",
-   "msig-ez-plus-critical-care"
+   "great-eastern-life-assurance-smart-multi-critical-care"
   ]
  },
  {
@@ -1618,11 +1628,11 @@
   "nameClash": false,
   "tiers": 2,
   "related": [
-   "manulife-advance-beyond-critical-cover",
-   "manulife-manuez-ci",
-   "manulife-manulife-multici-enrich",
-   "generali-life-ecritical-early-care",
-   "msig-ez-plus-critical-care"
+   "prudential-bsn-takaful-amanah-medicare",
+   "ammetlife-amp-med-xpnse",
+   "msig-flexico-medical",
+   "msig-flexihealth",
+   "great-eastern-life-assurance-great-medic-shield-2-great-medic-million-extender-2"
   ]
  },
  {
@@ -1643,8 +1653,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "Manulife MultiCI Enrich",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Bancassurance / Bancatakaful",
@@ -1722,14 +1732,14 @@
   ],
   "total_pdf_pages": 48,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 5,
   "local_document_count": 5,
   "data_quality_score": 94,
   "product_url": "https://www.manulife.com.my/en/individual/products/health/critical-illness/manulife-multici-enrich.html",
   "source_website": "https://www.manulife.com.my",
   "scraped_at": "2026-11-24T17:26:16Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "manulife-insurance",
   "docs": [
    {
@@ -1779,11 +1789,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "manulife-manulife-ez-med-deductible",
    "manulife-advance-beyond-critical-cover",
    "manulife-manuez-ci",
+   "generali-life-criticover",
    "generali-life-ecritical-early-care",
-   "msig-ez-plus-critical-care"
+   "great-eastern-life-assurance-smart-multi-critical-care"
   ]
  },
  {
@@ -2230,7 +2240,13 @@
   "pidm_protected_mentioned": true,
   "short_description": "With ManuSecure Series, you can enjoy flexible premium term that gives you great return of investment for your to plan your retirement days. Find out more. Protect yourself from suspicious requests. Always verify payment requests claiming to be from Manulife Malaysia through our official channels. Find out more .",
   "pds_product_summary": "",
-  "key_benefits": [],
+  "key_benefits": [
+   "As an illustration, for annually, you will receive the following insurance coverage: Death / Total and Permanent Disability Policy Year at Death / TPD Beneﬁt 1 and 2",
+   "Total Modal Premiums Paid - Total Guaranteed Cash Payment paid",
+   "GCP Account Value (if any) 3 and above",
+   "105% x (Total Modal Premiums Paid - Total Guaranteed Cash Payment paid*)",
+   "Basic Account Value"
+  ],
   "product_image_url": "https://www.manulife.com.my/content/dam/insurance/my/images/common/others/portrait-mom-daughter-playing-outdoor-enjoying-family-time.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
   "local_image_path": "assets/images/products/manulife-malaysia/cq5dam-web-1280-1280-e49896ba.jpg",
   "image_width": 1280,
@@ -2365,7 +2381,12 @@
   "short_description": "Manulife Aspire 15 is a unique universal life insurance plan that combines savings with protection. Protect yourself from suspicious requests. Always verify payment requests claiming to be from Manulife Malaysia through our official channels. Find out more .",
   "pds_product_summary": "",
   "key_benefits": [
-   "TPD coverage is up to 15th policy year or up to Insured’s age 70, whichever is earlier."
+   "TPD coverage is up to 15th policy year or up to Insured’s age 70, whichever is earlier.",
+   "As an illustration, for RM 415,000.00 annually, you will receive the following insurance coverage",
+   "Death / Total and Permanent",
+   "Beneﬁts payable as stated in Schedule of Death or TPD Beneﬁt",
+   "Additional Coverage / Beneﬁts",
+   "Accidental Death Beneﬁt"
   ],
   "product_image_url": "https://www.manulife.com.my/content/dam/insurance/my/images/products/Manulife%20Aspire%2015%20Web%20Banner%202696x600.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
   "local_image_path": "assets/images/products/manulife-malaysia/cq5dam-web-1280-1280-6b958760.jpg",
@@ -2964,7 +2985,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 73,
+  "data_quality_score": 67,
   "product_url": "https://www.manulife.com.my/en/individual/products/signature/protection/signature-heirloom.html",
   "source_website": "https://www.manulife.com.my",
   "scraped_at": "2026-11-24T17:26:25Z",

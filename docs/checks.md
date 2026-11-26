@@ -55,7 +55,7 @@ it, add it as a devDependency.
 
 ## Directory pages
 
-`/direktori/` has about 1,620 pages, 1,517 of them product pages built from one template
+`/direktori/` has about 1,620 pages, 1,513 of them product pages built from one template
 (`src/pages/direktori/[kategori]/[id].astro`). Checks 6 and 10 visit every page, which at about 1,810 pages makes the
 run far too slow, so in the directory they visit:
 

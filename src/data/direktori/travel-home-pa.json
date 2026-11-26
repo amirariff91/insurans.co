@@ -1476,7 +1476,7 @@
   "travel_evacuation_unlimited": true,
   "travel_trip_cancellation": false,
   "travel_flight_delay": true,
-  "travel_baggage_cover": true,
+  "travel_baggage_cover": false,
   "travel_adventurous_sports": false,
   "travel_covid19_cover": true,
   "home_cover_types": [],
@@ -3221,7 +3221,7 @@
  {
   "product_id": "great-eastern-general-travel",
   "company_group": "Great Eastern General Malaysia",
-  "product_name": "Travel Insurance",
+  "product_name": "GREAT Voyager",
   "category": "Travel",
   "insurance_type": "Conventional",
   "travel_trip_types": [
@@ -3354,9 +3354,7 @@
   "travel_covid19_cover": false,
   "home_cover_types": [
    "Houseowner / Building",
-   "Householder / Contents",
-   "Fire",
-   "Landlord / Tenant"
+   "Fire"
   ],
   "home_flood_covered": true,
   "home_burst_pipe_covered": false,
@@ -3453,14 +3451,13 @@
   "travel_covid19_cover": false,
   "home_cover_types": [
    "Houseowner / Building",
-   "Fire",
-   "Landlord / Tenant"
+   "Fire"
   ],
   "home_flood_covered": true,
   "home_burst_pipe_covered": true,
   "home_theft_burglary_covered": true,
-  "home_alt_accommodation": true,
-  "home_landlord_cover": true,
+  "home_alt_accommodation": false,
+  "home_landlord_cover": false,
   "pa_death_disablement_max_rm": null,
   "pa_medical_reimbursement_max_rm": null,
   "pa_weekly_indemnity": false,
@@ -4317,35 +4314,6 @@
   "travel_flight_delay": true,
   "travel_baggage_cover": true,
   "travel_adventurous_sports": true,
-  "travel_covid19_cover": false,
-  "home_cover_types": [],
-  "home_flood_covered": false,
-  "home_burst_pipe_covered": false,
-  "home_theft_burglary_covered": false,
-  "home_alt_accommodation": false,
-  "home_landlord_cover": false,
-  "pa_death_disablement_max_rm": null,
-  "pa_medical_reimbursement_max_rm": null,
-  "pa_weekly_indemnity": false,
-  "pa_snatch_theft_or_atm": false,
-  "pa_dengue_or_zika_cover": false,
-  "pa_hospital_income_per_day_rm": null
- },
- {
-  "product_id": "liberty-general-travel",
-  "company_group": "Liberty General Insurance (Kurnia)",
-  "product_name": "Travel Insurance",
-  "category": "Travel",
-  "insurance_type": "Conventional",
-  "travel_trip_types": [],
-  "travel_geo_scope": "",
-  "travel_schengen_compliant": false,
-  "travel_medical_max_rm": null,
-  "travel_evacuation_unlimited": false,
-  "travel_trip_cancellation": false,
-  "travel_flight_delay": false,
-  "travel_baggage_cover": false,
-  "travel_adventurous_sports": false,
   "travel_covid19_cover": false,
   "home_cover_types": [],
   "home_flood_covered": false,
@@ -6855,7 +6823,7 @@
   "pa_medical_reimbursement_max_rm": null,
   "pa_weekly_indemnity": false,
   "pa_snatch_theft_or_atm": false,
-  "pa_dengue_or_zika_cover": true,
+  "pa_dengue_or_zika_cover": false,
   "pa_hospital_income_per_day_rm": 50
  },
  {
@@ -6884,7 +6852,7 @@
   "pa_medical_reimbursement_max_rm": null,
   "pa_weekly_indemnity": false,
   "pa_snatch_theft_or_atm": false,
-  "pa_dengue_or_zika_cover": true,
+  "pa_dengue_or_zika_cover": false,
   "pa_hospital_income_per_day_rm": 300
  },
  {
@@ -8157,7 +8125,7 @@
   "travel_trip_cancellation": true,
   "travel_flight_delay": true,
   "travel_baggage_cover": true,
-  "travel_adventurous_sports": false,
+  "travel_adventurous_sports": true,
   "travel_covid19_cover": true,
   "home_cover_types": [],
   "home_flood_covered": false,

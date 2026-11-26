@@ -52,7 +52,7 @@ A build of this branch (`bun run build`, 15 Nov 2026) produces 182 pages from 66
 | Online insurance (`/insurans-online/`) | 7 | hub with the buy-direct table, platform reviews |
 | Tools (`/tools/`) | 6 | index plus five calculators: NCD, car road tax, motorcycle road tax, home insurance, life cover |
 | Short guides (`/panduan/`), government schemes (`/bantuan-insurans/`) | 4, 4 | |
-| Directory (`/direktori/`) | about 1,580 | hub, 11 category lists, 1,517 product pages, 49 insurer pages, fund screener, two scheme lists; see "Direktori" below |
+| Directory (`/direktori/`) | about 1,620 | hub, 11 category lists and 9 takaful sub-lists, 1,513 product pages, 48 entity pages and their list, 33 brand contact pages and their hub, fund screener, two scheme lists; see "Direktori" below |
 | Single pages | 13 | home, takaful, life and health hubs, i-Lindung, trust pages, photo credits, 404 |
 
 ## YMYL rules
@@ -70,8 +70,8 @@ Insurance prices are "your money or your life" content, so:
 A second kind of content, added 26 Nov 2026, with a lower verification standard than the rest of the site. It
 must always say so on the page.
 
-- **What it is.** A directory of 1,517 products, 48 BNM-licensed entities, 221 investment-linked funds and 172
-  plan tiers, from the v7.0 dataset kit: one automated scrape of insurers' sites and PDFs (24 Nov 2026). The raw
+- **What it is.** A directory of 1,513 products, 48 BNM-licensed entities, 221 investment-linked funds and 172
+  plan tiers, from the v7.1 dataset kit: one automated scrape of insurers' sites and PDFs (24 Nov 2026). The raw
   kit is not in the repository; `scripts/direktori/import.mjs` writes `src/data/direktori/`.
 - **What it is not.** It is not checked record by record by the editor, and it does not meet the two-extraction
   rule of the published-price lookup below. The YMYL rules above still bind every page the editor writes. The

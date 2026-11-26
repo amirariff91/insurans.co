@@ -72,7 +72,7 @@
   "pds_product_summary": "All Risks (Office Equipment) insurance protects your machines or equipment at specific premises and/or mobile property (i.e. laptops) within the Territorial Limit against loss or damage by fire, lightning, theft and accident or misfortune not specifically excluded",
   "key_benefits": [
    "As an illustration, for RM219.30 [annually], you will receive the following insurance coverage with Sum Insured of RM50,000 if your property",
-   "is occupied as Restaurant with Building Construction Classification C1A:"
+   "is occupied as Restaurant with Building Construction Classification C1A"
   ],
   "product_image_url": "https://www.libertyinsurance.com.my/sites/default/files/styles/to_webp/public/2026-03/all-risks-insurance-plan.jpg.webp?itok=o72LyxIj",
   "local_image_path": "assets/images/products/liberty-general-insurance/all-risks-insurance-plan-jpg-9b04cdb9.webp",
@@ -91,7 +91,7 @@
   ],
   "total_pdf_pages": 26,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 6,
   "local_document_count": 6,
   "data_quality_score": 81,
@@ -157,10 +157,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-commercial-third-party-fire-theft",
-   "liberty-general-employer-s-liability",
    "liberty-general-fire",
-   "liberty-general-fire-365-fire-consequential-loss-365",
-   "liberty-general-liberty-cyber-resolution"
+   "liberty-general-liberty-cyber-resolution",
+   "liberty-general-product-liability",
+   "liberty-general-employer-s-liability"
   ]
  },
  {
@@ -266,7 +266,7 @@
   ],
   "total_pdf_pages": 84,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 11,
   "local_document_count": 11,
   "data_quality_score": 91,
@@ -365,7 +365,7 @@
     "date": "2025-03-24"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -373,9 +373,9 @@
   "related": [
    "liberty-general-fire",
    "liberty-general-fire-365-fire-consequential-loss-365",
-   "liberty-general-all-risks-office-equipment",
-   "liberty-general-employer-s-liability",
-   "liberty-general-liberty-cyber-resolution"
+   "liberty-general-liberty-cyber-resolution",
+   "liberty-general-product-liability",
+   "liberty-general-all-risks-office-equipment"
   ]
  },
  {
@@ -473,7 +473,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 87,
@@ -523,10 +523,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-product-liability",
-   "liberty-general-all-risks-office-equipment",
    "liberty-general-commercial-third-party-fire-theft",
    "liberty-general-fire",
-   "liberty-general-fire-365-fire-consequential-loss-365"
+   "liberty-general-liberty-cyber-resolution",
+   "liberty-general-all-risks-office-equipment"
   ]
  },
  {
@@ -627,7 +627,7 @@
   ],
   "total_pdf_pages": 97,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 11,
   "local_document_count": 11,
   "data_quality_score": 91,
@@ -726,7 +726,7 @@
     "date": "2024-02-05"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -734,9 +734,9 @@
   "related": [
    "liberty-general-commercial-third-party-fire-theft",
    "liberty-general-fire-365-fire-consequential-loss-365",
-   "liberty-general-all-risks-office-equipment",
-   "liberty-general-employer-s-liability",
-   "liberty-general-liberty-cyber-resolution"
+   "liberty-general-liberty-cyber-resolution",
+   "liberty-general-product-liability",
+   "liberty-general-all-risks-office-equipment"
   ]
  },
  {
@@ -834,7 +834,7 @@
   ],
   "total_pdf_pages": 43,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 7,
   "data_quality_score": 94,
@@ -909,9 +909,9 @@
   "related": [
    "liberty-general-commercial-third-party-fire-theft",
    "liberty-general-fire",
-   "liberty-general-all-risks-office-equipment",
-   "liberty-general-employer-s-liability",
-   "liberty-general-liberty-cyber-resolution"
+   "liberty-general-liberty-cyber-resolution",
+   "liberty-general-product-liability",
+   "liberty-general-all-risks-office-equipment"
   ]
  },
  {
@@ -1011,7 +1011,7 @@
   ],
   "total_pdf_pages": 15,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 83,
@@ -1046,17 +1046,17 @@
     "date": "2026-10-23"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-all-risks-office-equipment",
    "liberty-general-commercial-third-party-fire-theft",
-   "liberty-general-employer-s-liability",
    "liberty-general-fire",
-   "liberty-general-fire-365-fire-consequential-loss-365"
+   "liberty-general-product-liability",
+   "liberty-general-all-risks-office-equipment",
+   "liberty-general-employer-s-liability"
   ]
  },
  {
@@ -1135,7 +1135,8 @@
   "pds_product_summary": "Product Liability Insurance protects the manufacturer or supplier of the ‘defective’ product against losses resulting in bodily injury or property damage arising from the use of the ‘defective’ product. It also pays for the litigation costs and expenses incurred in the defense of a suit provided prior written consent of the Insurance Company is first obtained",
   "key_benefits": [
    "Damage to Property",
-   "Legal Expenses Incurred in Defending Legal Proceedings"
+   "Legal Expenses Incurred in Defending Legal Proceedings",
+   "As an illustration, for premium RM750.00 [annually], you will receive the following insurance coverage with Limit of Liability of RM500,000"
   ],
   "product_image_url": "https://www.libertyinsurance.com.my/sites/default/files/styles/to_webp/public/2026-03/product-liability-plan.jpg.webp?itok=qT2K-rX2",
   "local_image_path": "assets/images/products/liberty-general-insurance/product-liability-plan-jpg-7fe203ce.webp",
@@ -1154,10 +1155,10 @@
   ],
   "total_pdf_pages": 12,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 5,
   "local_document_count": 5,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.libertyinsurance.com.my/product-liability",
   "source_website": "https://www.libertyinsurance.com.my",
   "scraped_at": "2026-11-24T17:26:01Z",
@@ -1205,17 +1206,17 @@
     "date": "2024-01-16"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "liberty-general-employer-s-liability",
-   "liberty-general-all-risks-office-equipment",
    "liberty-general-commercial-third-party-fire-theft",
    "liberty-general-fire",
-   "liberty-general-fire-365-fire-consequential-loss-365"
+   "liberty-general-liberty-cyber-resolution",
+   "liberty-general-all-risks-office-equipment"
   ]
  },
  {
@@ -1507,7 +1508,8 @@
   "pds_product_summary": "Burglary insurance provides protection against incidents of theft to your property",
   "key_benefits": [
    "As an illustration, for premium RM450.00 [annually], you will receive the following insurance coverage with Sum Insured of RM50,000 if",
-   "your premise is occupied as Restaurant:"
+   "your premise is occupied as Restaurant",
+   "As an illustration, for premium RM450.00 [annually], you will receive the following insurance coverage with Sum Insured of RM50,000"
   ],
   "product_image_url": "https://www.libertyinsurance.com.my/sites/default/files/styles/to_webp/public/2026-03/burglary-plan.jpg.webp?itok=7M2RUkqo",
   "local_image_path": "assets/images/products/liberty-general-insurance/burglary-plan-jpg-43d4b158.webp",
@@ -1529,7 +1531,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 6,
   "local_document_count": 6,
-  "data_quality_score": 85,
+  "data_quality_score": 91,
   "product_url": "https://www.libertyinsurance.com.my/burglary",
   "source_website": "https://www.libertyinsurance.com.my",
   "scraped_at": "2026-11-24T17:25:50Z",
@@ -2145,8 +2147,8 @@
    "liberty-general-medistar",
    "liberty-general-skhppa-fwhs",
    "liberty-general-premier-care-cash-plan-pccp",
-   "generali-life-ecritical-early-care",
-   "msig-ez-plus-critical-care"
+   "prudential-bsn-takaful-amanah-medicare",
+   "ammetlife-amp-med-xpnse"
   ]
  },
  {
@@ -2307,8 +2309,8 @@
    "liberty-general-health-for-a-more-secure-future",
    "liberty-general-skhppa-fwhs",
    "liberty-general-premier-care-cash-plan-pccp",
-   "generali-life-ecritical-early-care",
-   "msig-ez-plus-critical-care"
+   "prudential-bsn-takaful-amanah-medicare",
+   "ammetlife-amp-med-xpnse"
   ]
  },
  {
@@ -2763,10 +2765,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft"
+   "liberty-general-motorist-s-companion",
+   "liberty-general-motorist-s-companion-commercial"
   ]
  },
  {
@@ -3048,11 +3050,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft",
-   "liberty-general-car-that-fits-your-life"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion",
+   "liberty-general-motorist-s-companion-commercial"
   ]
  },
  {
@@ -3295,9 +3297,9 @@
   "related": [
    "liberty-general-motorcycle-third-party",
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
-   "liberty-general-private-car-third-party"
+   "liberty-general-private-car-third-party",
+   "liberty-general-car-that-fits-your-life"
   ]
  },
  {
@@ -3508,9 +3510,9 @@
   "related": [
    "liberty-general-motorcycle-comprehensive",
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
-   "liberty-general-private-car-third-party"
+   "liberty-general-private-car-third-party",
+   "liberty-general-car-that-fits-your-life"
   ]
  },
  {
@@ -3732,10 +3734,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion-commercial"
   ]
  },
  {
@@ -3917,10 +3919,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion"
   ]
  },
  {
@@ -4122,7 +4124,7 @@
     "date": "2026-02-19"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4131,8 +4133,8 @@
    "liberty-general-ezy-plus-comprehensive",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft",
-   "liberty-general-car-that-fits-your-life"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion"
   ]
  },
  {
@@ -4314,10 +4316,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion"
   ]
  },
  {
@@ -4501,10 +4503,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion"
   ]
  },
  {
@@ -4671,10 +4673,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-private-car-third-party",
-   "liberty-general-private-car-third-party-fire-theft",
-   "liberty-general-car-that-fits-your-life"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion",
+   "liberty-general-motorist-s-companion-commercial"
   ]
  },
  {
@@ -4835,10 +4837,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
-   "liberty-general-private-car-third-party-fire-theft",
-   "liberty-general-car-that-fits-your-life"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion",
+   "liberty-general-motorist-s-companion-commercial"
   ]
  },
  {
@@ -4994,17 +4996,18 @@
     "date": "2025-03-24"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "liberty-general-private-car-third-party",
   "related": [
    "liberty-general-ezy-plus-comprehensive",
-   "liberty-general-motorist-s-companion-extra",
    "liberty-general-pos-motor-pa-plus-pap",
    "liberty-general-private-car-third-party",
-   "liberty-general-car-that-fits-your-life"
+   "liberty-general-car-that-fits-your-life",
+   "liberty-general-motorist-s-companion"
   ]
  },
  {
@@ -5927,10 +5930,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-uob-traveller-s-plus",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme",
-   "berjaya-sompo-sompo-travelsafe"
+   "liberty-general-kurnia-travel-supreme"
   ]
  },
  {
@@ -6108,10 +6111,10 @@
   "tiers": 3,
   "related": [
    "liberty-general-travel-star",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme",
-   "berjaya-sompo-sompo-travelsafe"
+   "liberty-general-kurnia-travel-supreme"
   ]
  },
  {
@@ -6220,7 +6223,7 @@
   ],
   "total_pdf_pages": 102,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 8,
   "data_quality_score": 89,
@@ -6295,7 +6298,7 @@
     "date": "2023-11-21"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -6386,7 +6389,7 @@
   "short_description": "Protect your home contents and the people who matter with newly enhanced AMB Household Guard that includes complimentary Personal Accident benefits. This comprehensive and robust home insurance plan helps safeguard your household belongings and family against a range of unexpected events, giving you greater peace of mind every day. This product is available through AmBank channel. Key Benefits Comprehensive basic protection",
   "pds_product_summary": "AMB Household Guard protects your house contents and personal effects caused by fire, lightning, explosion, flood, burst pipes and other perils stated in the policy",
   "key_benefits": [
-   "As an illustration, for RM 381.50 [annually] with a sum insured of RM50,000, you will receive the following householder insurance coverage:"
+   "As an illustration, for RM 381.50 [annually] with a sum insured of RM50,000, you will receive the following householder insurance coverage"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -7336,7 +7339,7 @@
   ],
   "total_pdf_pages": 25,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 6,
   "local_document_count": 6,
   "data_quality_score": 88,
@@ -7395,17 +7398,17 @@
     "date": "2026-01-31"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 3,
   "related": [
    "aia-public-takaful-aia-i-starter-plan",
-   "prudential-bsn-takaful-bsn-takaful-sakinah-plus",
-   "hong-leong-assurance-hla-stackable-packaged-plans",
    "hong-leong-msig-takaful-hlm-takaful-tenang-tenang-75",
-   "great-eastern-takaful-mikrosayang"
+   "rhb-perlindungan-tenang-personal-accident",
+   "prudential-bsn-takaful-bsn-takaful-sakinah-plus",
+   "hong-leong-assurance-hla-stackable-packaged-plans"
   ]
  },
  {
@@ -8349,7 +8352,7 @@
   "short_description": "Accidents can happen while you’re working, travelling, running errands or enjoying time with your family. AmCare ResQ provides 24-hour worldwide personal accident protection to help ease the financial impact of unexpected incidents. Protect yourself and your loved ones against life's uncertainties with AmCare ResQ. You can choose from six plans to find coverage that suits your needs and budget. Key benefits Accidental Death Coverage Provides a lu",
   "pds_product_summary": "AmCare ResQ provides 24-hour worldwide protection to you for bodily injury caused by accidental means which directly or independently of any other causes resulted in death, disablement, medical and other expenses. There are 6 different plans for your choice of selection",
   "key_benefits": [
-   "As an illustration, for RM150.00 [annually] Plan 1*, you will receive the following insurance coverage:"
+   "As an illustration, for RM150.00 [annually] Plan 1*, you will receive the following insurance coverage"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -9042,7 +9045,7 @@
   ],
   "total_pdf_pages": 54,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 5,
   "local_document_count": 5,
   "data_quality_score": 85,
@@ -9093,15 +9096,15 @@
     "date": "2026-01-31"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "berjaya-sompo-ultima-v3",
    "hong-leong-assurance-active-lifestyle-protector",
-   "berjaya-sompo-personal-liability",
-   "berjaya-sompo-ultima-v3"
+   "berjaya-sompo-personal-liability"
   ]
  },
  {
@@ -9188,7 +9191,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 40,
@@ -9293,7 +9296,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -9311,9 +9314,9 @@
   "related": [
    "liberty-general-business-fire",
    "liberty-general-commercial-vehicle",
-   "liberty-general-equipment-all-risks",
    "liberty-general-fire-consequential-loss",
-   "liberty-general-fire-industrial-all-risk"
+   "liberty-general-sme-bi-365",
+   "liberty-general-equipment-all-risks"
   ]
  },
  {
@@ -9410,7 +9413,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 91,
@@ -9445,17 +9448,17 @@
     "date": "2024-01-18"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-burglary-2",
    "liberty-general-commercial-vehicle",
-   "liberty-general-equipment-all-risks",
    "liberty-general-fire-consequential-loss",
-   "liberty-general-fire-industrial-all-risk"
+   "liberty-general-sme-bi-365",
+   "liberty-general-burglary-2",
+   "liberty-general-equipment-all-risks"
   ]
  },
  {
@@ -9561,7 +9564,7 @@
   ],
   "total_pdf_pages": 90,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 12,
   "local_document_count": 12,
   "data_quality_score": 91,
@@ -9668,17 +9671,17 @@
     "date": "2025-03-24"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
-   "liberty-general-equipment-all-risks",
    "liberty-general-fire-consequential-loss",
-   "liberty-general-fire-industrial-all-risk"
+   "liberty-general-sme-bi-365",
+   "liberty-general-burglary-2",
+   "liberty-general-equipment-all-risks"
   ]
  },
  {
@@ -9784,7 +9787,7 @@
   ],
   "total_pdf_pages": 33,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 14,
   "local_document_count": 14,
   "data_quality_score": 88,
@@ -9907,7 +9910,7 @@
     "date": "2025-05-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -9916,8 +9919,8 @@
    "liberty-general-electronics-equipment",
    "liberty-general-money",
    "liberty-general-plate-glass",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -10002,7 +10005,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -10109,7 +10112,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -10128,8 +10131,8 @@
    "liberty-general-commercial-vehicle-365-plan",
    "liberty-general-money",
    "liberty-general-plate-glass",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -10216,7 +10219,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -10232,11 +10235,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
    "liberty-general-commercial-vehicle",
    "liberty-general-fire-consequential-loss",
-   "liberty-general-fire-industrial-all-risk"
+   "liberty-general-sme-bi-365",
+   "liberty-general-burglary-2"
   ]
  },
  {
@@ -10321,7 +10324,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -10439,7 +10442,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 91,
@@ -10474,17 +10477,17 @@
     "date": "2023-12-06"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
    "liberty-general-commercial-vehicle",
-   "liberty-general-equipment-all-risks",
-   "liberty-general-fire-industrial-all-risk"
+   "liberty-general-sme-bi-365",
+   "liberty-general-burglary-2",
+   "liberty-general-equipment-all-risks"
   ]
  },
  {
@@ -10570,7 +10573,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 51,
@@ -10586,11 +10589,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
    "liberty-general-commercial-vehicle",
-   "liberty-general-equipment-all-risks",
-   "liberty-general-fire-consequential-loss"
+   "liberty-general-fire-consequential-loss",
+   "liberty-general-sme-bi-365",
+   "liberty-general-burglary-2"
   ]
  },
  {
@@ -10690,7 +10693,7 @@
   ],
   "total_pdf_pages": 13,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 87,
@@ -10740,10 +10743,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-marine-cargo",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
-   "liberty-general-commercial-vehicle"
+   "liberty-general-commercial-vehicle",
+   "liberty-general-commercial-vehicle-365-plan",
+   "liberty-general-fire-consequential-loss"
   ]
  },
  {
@@ -10843,7 +10846,7 @@
   ],
   "total_pdf_pages": 24,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 87,
@@ -10893,10 +10896,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-workmen-s-compensation",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
-   "liberty-general-commercial-vehicle"
+   "liberty-general-commercial-vehicle",
+   "liberty-general-commercial-vehicle-365-plan",
+   "liberty-general-fire-consequential-loss"
   ]
  },
  {
@@ -10979,7 +10982,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 36,
@@ -10995,11 +10998,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
    "liberty-general-commercial-vehicle",
-   "liberty-general-equipment-all-risks",
-   "liberty-general-fire-consequential-loss"
+   "liberty-general-fire-consequential-loss",
+   "liberty-general-sme-bi-365",
+   "liberty-general-burglary-2"
   ]
  },
  {
@@ -11086,7 +11089,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -11193,7 +11196,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -11319,7 +11322,7 @@
   ],
   "total_pdf_pages": 66,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 10,
   "local_document_count": 10,
   "data_quality_score": 87,
@@ -11410,17 +11413,17 @@
     "date": "2024-03-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "liberty-general-goods-in-transit",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
-   "liberty-general-commercial-vehicle"
+   "liberty-general-commercial-vehicle",
+   "liberty-general-commercial-vehicle-365-plan",
+   "liberty-general-fire-consequential-loss"
   ]
  },
  {
@@ -11505,7 +11508,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 40,
@@ -11524,8 +11527,8 @@
    "liberty-general-commercial-vehicle-365-plan",
    "liberty-general-electronics-equipment",
    "liberty-general-plate-glass",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -11610,7 +11613,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -11716,7 +11719,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 45,
@@ -11735,8 +11738,8 @@
    "liberty-general-commercial-vehicle-365-plan",
    "liberty-general-electronics-equipment",
    "liberty-general-money",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -11817,7 +11820,8 @@
   "pds_product_summary": "Product Liability Insurance protects the manufacturer or supplier of the ‘defective’ product against losses resulting in bodily injury or property damage arising from the use of the ‘defective’ product. It also pays for the litigation costs and expenses incurred in the defense of a suit provided prior written consent of the Insurance Company is first obtained",
   "key_benefits": [
    "Product Liability Product Disclosure Sheet (Eng) (PDF, 296.87KB )",
-   "Product Liability Product Disclosure Sheet (BM) (PDF, 287.74KB )"
+   "Product Liability Product Disclosure Sheet (BM) (PDF, 287.74KB )",
+   "As an illustration, for premium RM750.00 [annually], you will receive the following insurance coverage with Limit of Liability of RM500,000"
   ],
   "product_image_url": "https://www.kurnia.com/sites/asia-kurnia/files/2017-11/product%20liability%20insurance_0.png",
   "local_image_path": "assets/images/products/liberty-general-insurance-kurnia/product-liability-insurance-0-e4ec32d0.webp",
@@ -11835,10 +11839,10 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.kurnia.com/products-and-services/business-insurance/product-liability",
   "source_website": "https://www.kurnia.com",
   "scraped_at": "2026-11-24T17:25:46Z",
@@ -11862,17 +11866,17 @@
     "date": "2025-11-22"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "liberty-general-professional-indemnity-for-real-estate-agents-valuers-property-managers",
-   "liberty-general-professional-indemnity",
    "liberty-general-public-liability",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-professional-indemnity",
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -11948,7 +11952,8 @@
   "pds_product_summary": "",
   "key_benefits": [
    "Professional Indemnity (Office Bearer’s and Body Corporate) – Management Corporation/Joint Management Body Product Disclosure Sheet (Eng) (PDF, 301.17KB )",
-   "Professional Indemnity (Office Bearer’s and Body Corporate) – Management Corporation/Joint Management Body Product Disclosure Sheet (BM) (PDF, 288.48KB )"
+   "Professional Indemnity (Office Bearer’s and Body Corporate) – Management Corporation/Joint Management Body Product Disclosure Sheet (BM) (PDF, 288.48KB )",
+   "As an illustration, for premium RM550.00 [annually], you will receive the following insurance coverage with Limit of Liability of RM500,000"
   ],
   "product_image_url": "https://www.kurnia.com/sites/asia-kurnia/files/2017-11/professional%20indemnity%20insurance.png",
   "local_image_path": "assets/images/products/liberty-general-insurance-kurnia/professional-indemnity-insurance-8b1f1f41.webp",
@@ -11966,10 +11971,10 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.kurnia.com/products-and-services/business-insurance/professional-indemnity-insurance",
   "source_website": "https://www.kurnia.com",
   "scraped_at": "2026-11-24T17:25:46Z",
@@ -12002,8 +12007,8 @@
    "liberty-general-product-liability-2",
    "liberty-general-professional-indemnity-for-real-estate-agents-valuers-property-managers",
    "liberty-general-public-liability",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -12101,7 +12106,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 87,
@@ -12136,17 +12141,17 @@
     "date": "2024-04-15"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "liberty-general-product-liability-2",
-   "liberty-general-professional-indemnity",
    "liberty-general-public-liability",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-professional-indemnity",
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -12226,7 +12231,8 @@
   "pds_product_summary": "Public Liability Insurance protects you from legal claims by third parties in connection with your business within territorial scope of the policy",
   "key_benefits": [
    "Public Liability Product Disclosure Sheet (Eng) (PDF, 295.7KB )",
-   "Public Liability Product Disclosure Sheet (BM) (PDF, 285.52KB )"
+   "Public Liability Product Disclosure Sheet (BM) (PDF, 285.52KB )",
+   "As an illustration, for premium RM100.00 [annually], you will receive the following insurance coverage with Limit of Liability of RM500,000"
   ],
   "product_image_url": "https://www.kurnia.com/sites/asia-kurnia/files/2017-11/public%20liability%20insurance_1.png",
   "local_image_path": "assets/images/products/liberty-general-insurance-kurnia/public-liability-insurance-1-dcf28bcc.webp",
@@ -12245,10 +12251,10 @@
   ],
   "total_pdf_pages": 29,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 8,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.kurnia.com/products-and-services/business-insurance/public-liability",
   "source_website": "https://www.kurnia.com",
   "scraped_at": "2026-11-24T17:25:46Z",
@@ -12320,7 +12326,7 @@
     "date": "2024-01-16"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -12329,8 +12335,8 @@
    "liberty-general-product-liability-2",
    "liberty-general-professional-indemnity-for-real-estate-agents-valuers-property-managers",
    "liberty-general-professional-indemnity",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2"
+   "liberty-general-business-fire",
+   "liberty-general-commercial-vehicle"
   ]
  },
  {
@@ -12432,7 +12438,7 @@
   ],
   "total_pdf_pages": 85,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 16,
   "local_document_count": 15,
   "data_quality_score": 91,
@@ -12571,17 +12577,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
    "liberty-general-commercial-vehicle",
-   "liberty-general-equipment-all-risks",
-   "liberty-general-fire-consequential-loss"
+   "liberty-general-fire-consequential-loss",
+   "liberty-general-burglary-2",
+   "liberty-general-equipment-all-risks"
   ]
  },
  {
@@ -12660,7 +12666,8 @@
   "pds_product_summary": "Workmen’s Compensation protects you as an employer in respect of your statutory liability under the Workmen’s Compensation Act as well as at Common Law to your employees who are not covered by the Social Security Organisation (SOCSO) as provided for under the Employees Social Security Act 1969",
   "key_benefits": [
    "Workmen's Compensation Product Disclosure Sheet (Eng) (PDF, 299.29KB )",
-   "Workmen's Compensation Product Disclosure Sheet (BM) (PDF, 287.71KB )"
+   "Workmen's Compensation Product Disclosure Sheet (BM) (PDF, 287.71KB )",
+   "As an illustration, for premium RM100.00 [annually], you will receive the following insurance coverage with Common Law Limit"
   ],
   "product_image_url": "https://www.kurnia.com/sites/asia-kurnia/files/2017-11/group%20personal%20accident%20insurance.png",
   "local_image_path": "assets/images/products/liberty-general-insurance-kurnia/group-personal-accident-insurance-009ae094.webp",
@@ -12678,10 +12685,10 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.kurnia.com/products-and-services/business-insurance/workmens-compensation-insurance",
   "source_website": "https://www.kurnia.com",
   "scraped_at": "2026-11-24T17:25:47Z",
@@ -12705,17 +12712,17 @@
     "date": "2025-11-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "liberty-general-group-personal-accident",
-   "liberty-general-boiler-and-pressure-vessel",
-   "liberty-general-burglary-2",
    "liberty-general-business-fire",
-   "liberty-general-commercial-vehicle"
+   "liberty-general-commercial-vehicle",
+   "liberty-general-commercial-vehicle-365-plan",
+   "liberty-general-fire-consequential-loss"
   ]
  },
  {
@@ -14498,8 +14505,8 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-mediguard-family",
    "liberty-general-mediguard-income",
+   "liberty-general-mediguard-family",
    "liberty-general-mediguard-premier",
    "liberty-general-mediguard-supreme",
    "berjaya-sompo-foreign-workers-hospital-surgical-scheme"
@@ -14541,8 +14548,8 @@
   "premium_or_contribution_from": "RM95.00 annually (PDS illustration)",
   "indicative_premium_rm": 95,
   "indicative_premium_frequency": "annual",
-  "waiting_period": "",
-  "waiting_period_min_days": null,
+  "waiting_period": "Waiting period: 30 days",
+  "waiting_period_min_days": 30,
   "free_look_period": "15 days",
   "free_look_days": 15,
   "grace_period": "",
@@ -14598,7 +14605,7 @@
   "domain_spec_table": "medical_health_specs",
   "document_count": 5,
   "local_document_count": 5,
-  "data_quality_score": 86,
+  "data_quality_score": 89,
   "product_url": "https://www.kurnia.com/products-and-services/medical-insurance/mediguard-income",
   "source_website": "https://www.kurnia.com",
   "scraped_at": "2026-11-24T17:25:48Z",
@@ -14646,7 +14653,7 @@
     "date": "2026-08-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -14656,7 +14663,7 @@
    "liberty-general-mediguard-premier",
    "liberty-general-mediguard-supreme",
    "liberty-general-foreign-workers-hospitalization-surgical",
-   "generali-life-ecritical-early-care"
+   "prudential-bsn-takaful-amanah-medicare"
   ]
  },
  {
@@ -14793,11 +14800,11 @@
   "nameClash": false,
   "tiers": 6,
   "related": [
-   "liberty-general-mediguard-family",
    "liberty-general-mediguard-income",
+   "liberty-general-mediguard-family",
    "liberty-general-mediguard-premier",
    "liberty-general-foreign-workers-hospitalization-surgical",
-   "generali-life-ecritical-early-care"
+   "prudential-bsn-takaful-amanah-medicare"
   ]
  },
  {
@@ -14948,7 +14955,7 @@
    "liberty-general-mediguard-premier",
    "liberty-general-mediguard-supreme",
    "liberty-general-foreign-workers-hospitalization-surgical",
-   "generali-life-ecritical-early-care"
+   "prudential-bsn-takaful-amanah-medicare"
   ]
  },
  {
@@ -15095,11 +15102,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "liberty-general-mediguard-family",
    "liberty-general-mediguard-income",
+   "liberty-general-mediguard-family",
    "liberty-general-mediguard-supreme",
    "liberty-general-foreign-workers-hospitalization-surgical",
-   "generali-life-ecritical-early-care"
+   "prudential-bsn-takaful-amanah-medicare"
   ]
  },
  {
@@ -16158,7 +16165,7 @@
    "Third party coverage",
    "Motorcyclist Personal Accident (MCPA)",
    "Strike, Riot & Civil Commotion",
-   "Double indemnity (RM10,000)*",
+   "Double indemnity (RM10,000)",
    "Great value, budget-friendly plans",
    "Efficient support whenever you need it"
   ],
@@ -17707,8 +17714,8 @@
    "liberty-general-pa-flex",
    "liberty-general-kurnia-traveller-s-personal-accident",
    "liberty-general-liberty-pa-guard",
-   "aia-public-takaful-a-life-pelindung",
-   "prudential-assurance-acci-guard-plus"
+   "rhb-my-credit-shield",
+   "aia-public-takaful-a-life-pelindung"
   ]
  },
  {
@@ -18328,10 +18335,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-kurnia-travel-supreme",
-   "liberty-general-travel",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "berjaya-sompo-sompo-travelsafe",
-   "great-eastern-general-travel"
+   "tune-travel"
   ]
  },
  {
@@ -18372,8 +18379,8 @@
   "indicative_premium_frequency": "per_trip",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "Cash Before Cover (CBC)",
   "grace_period_days": null,
   "is_cash_before_cover": true,
@@ -18433,7 +18440,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 6,
   "local_document_count": 6,
-  "data_quality_score": 90,
+  "data_quality_score": 87,
   "product_url": "https://www.kurnia.com/products-and-services/personal-accident/kurnia-travel-insurance-supreme",
   "source_website": "https://www.kurnia.com",
   "scraped_at": "2026-11-24T17:25:48Z",
@@ -18496,120 +18503,10 @@
   "tiers": 0,
   "related": [
    "liberty-general-kurnia-care-travel",
-   "liberty-general-travel",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "berjaya-sompo-sompo-travelsafe",
-   "great-eastern-general-travel"
-  ]
- },
- {
-  "product_id": "liberty-general-travel",
-  "country_code": "MY",
-  "currency": "MYR",
-  "company_group": "Liberty General Insurance (Kurnia)",
-  "sub_brand": "Kurnia Insurans",
-  "company_legal_name": "Liberty General Insurance Berhad",
-  "ssm_registration_no": "197801007153 (44191-P)",
-  "ssm_reg_no_12digit": "197801007153",
-  "license_type": "General Insurance",
-  "msic_code": "65121",
-  "insurance_type": "Conventional",
-  "bnm_regulatory_act": "FSA 2013",
-  "shariah_compliant": false,
-  "shariah_concepts": [],
-  "pidm_tips_member": true,
-  "pidm_tips_limit_summary": "Up to RM500,000 per eligible property/benefit (100% mandatory motor/WCA prepaid premium)",
-  "product_name": "Travel Insurance",
-  "category": "Travel",
-  "subcategory": "International & Leisure Travel",
-  "segment": "Personal",
-  "plan_type": "Base Plan",
-  "distribution_channel": "Online / Direct",
-  "buy_online_available": true,
-  "buy_online_url": "https://www.kurnia.com/content/buy-online",
-  "entry_age": "30 days to 70 years old",
-  "entry_age_min_years": 0.08,
-  "entry_age_max_years": 70,
-  "coverage_term": "",
-  "renewable_up_to_age": null,
-  "guaranteed_renewable": false,
-  "sum_assured_or_limit": "",
-  "sum_assured_max_rm": null,
-  "premium_or_contribution_from": "",
-  "indicative_premium_rm": null,
-  "indicative_premium_frequency": null,
-  "waiting_period": "",
-  "waiting_period_min_days": null,
-  "free_look_period": "",
-  "free_look_days": null,
-  "grace_period": "",
-  "grace_period_days": null,
-  "is_cash_before_cover": false,
-  "claim_notification_days": null,
-  "deductible_or_excess": "",
-  "commission_rate_max_pct": null,
-  "wakalah_fee_max_pct": null,
-  "sst_applicable": true,
-  "stamp_duty_rm": null,
-  "surplus_sharing_applicable": false,
-  "lhdn_tax_relief_category": "Not Applicable",
-  "lhdn_tax_relief_max_rm": 0,
-  "nomination_eligibility": "Not Applicable",
-  "fees_and_charges": "",
-  "cancellation_terms": "",
-  "key_risks_covered": [
-   "Death",
-   "Accidental Death & Injury",
-   "Trip Cancellation & Travel Delay",
-   "Savings & Investment Growth"
-  ],
-  "major_exclusions": [],
-  "perlindungan_tenang": false,
-  "epf_ilindung_eligible": false,
-  "pidm_protected_mentioned": true,
-  "short_description": "Safeguard your trips with our comprehensive and affordable travel plans.",
-  "pds_product_summary": "",
-  "key_benefits": [
-   "Personal Money & Loss of Travel Documents",
-   "Flight Delay/Travel Delay",
-   "Emergency Medical Evacuation and Repatriation",
-   "Loss of Deposit or Cancellation/Curtailment"
-  ],
-  "product_image_url": "https://www.kurnia.com/sites/asia-kurnia/files/inline-images/travel-header_1.png",
-  "local_image_path": "assets/images/products/liberty-general-insurance-kurnia/travel-header-1-87fcaf56.webp",
-  "image_width": 643,
-  "image_height": 478,
-  "image_format": "WEBP",
-  "image_is_product_specific": true,
-  "pds_parsed": false,
-  "pds_is_bnm_template": false,
-  "pds_source_url": "",
-  "pds_page_count": 0,
-  "latest_document_date": "",
-  "document_languages": [],
-  "total_pdf_pages": 0,
-  "has_schedule_of_benefits": false,
-  "domain_spec_table": "travel_home_pa_specs",
-  "document_count": 0,
-  "local_document_count": 0,
-  "data_quality_score": 50,
-  "product_url": "https://www.kurnia.com/travel-insurance",
-  "source_website": "https://www.kurnia.com",
-  "scraped_at": "2026-11-24T17:25:50Z",
-  "kategori": "perjalanan",
-  "insurer": "liberty-general-insurance",
-  "docs": [],
-  "indexable": false,
-  "editorialUrl": null,
-  "genericDescription": false,
-  "nameClash": false,
-  "tiers": 0,
-  "related": [
-   "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme",
-   "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
-   "berjaya-sompo-sompo-travelsafe",
-   "great-eastern-general-travel"
+   "tune-travel"
   ]
  }
 ]

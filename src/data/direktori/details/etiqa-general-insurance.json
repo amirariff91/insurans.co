@@ -88,7 +88,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 43,
@@ -106,8 +106,8 @@
   "related": [
    "etiqa-general-comprehensive-commercial-vehicle",
    "etiqa-general-takaful-shariah-compliant-commercial-vehicle-takaful",
-   "etiqa-general-commercial-vehicle",
    "etiqa-general-takaful-commercial-vehicle-takaful",
+   "etiqa-general-commercial-vehicle",
    "etiqa-general-takaful-comprehensive-and-takaful-service"
   ]
  },
@@ -207,7 +207,7 @@
   ],
   "total_pdf_pages": 17,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 93,
@@ -247,6 +247,7 @@
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "etiqa-general-takaful-commercial-vehicle-takaful",
   "related": [
    "etiqa-general-takaful-commercial-vehicle-takaful",
    "etiqa-general-asset-liability-protection",
@@ -351,7 +352,7 @@
   ],
   "total_pdf_pages": 17,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 93,
@@ -391,11 +392,12 @@
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "etiqa-general-takaful-commercial-vehicle-takaful",
   "related": [
    "etiqa-general-asset-liability-protection",
    "etiqa-general-takaful-shariah-compliant-commercial-vehicle-takaful",
-   "etiqa-general-commercial-vehicle",
    "etiqa-general-takaful-commercial-vehicle-takaful",
+   "etiqa-general-commercial-vehicle",
    "etiqa-general-takaful-comprehensive-and-takaful-service"
   ]
  },
@@ -488,7 +490,7 @@
   ],
   "total_pdf_pages": 35,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 84,
@@ -625,7 +627,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 34,
@@ -729,7 +731,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 54,
@@ -903,11 +905,12 @@
     "date": "2026-02-03"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "etiqa-general-takaful-etiqa-takaful-home-secure",
   "related": [
    "etiqa-general-houseowner-householder",
    "etiqa-general-myrumah",
@@ -1011,7 +1014,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 93,
+  "data_quality_score": 78,
   "product_url": "https://www.etiqa.com.my/home/hohh-insurance",
   "source_website": "https://www.etiqa.com.my",
   "scraped_at": "2026-11-24T17:24:07Z",
@@ -1189,8 +1192,8 @@
   "tiers": 0,
   "related": [
    "etiqa-general-takaful-long-term-houseowner-takaful-lthot-long-term-fire-takaful-ltft",
-   "etiqa-general-etiqa-home-secure",
    "etiqa-general-takaful-etiqa-takaful-home-secure",
+   "etiqa-general-etiqa-home-secure",
    "etiqa-general-houseowner-householder",
    "etiqa-general-takaful-houseowner-householder-takaful"
   ]
@@ -1282,7 +1285,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 3,
   "local_document_count": 3,
-  "data_quality_score": 86,
+  "data_quality_score": 71,
   "product_url": "https://www.etiqa.com.my/home/myrumah-insurance",
   "source_website": "https://www.etiqa.com.my",
   "scraped_at": "2026-11-24T17:24:08Z",
@@ -1469,11 +1472,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-comprehensive-private-car",
    "etiqa-general-takaful-comprehensive-private-car-takaful",
+   "etiqa-general-comprehensive-private-car",
    "etiqa-general-etiqa-cashback-by-driving-less",
    "etiqa-general-takaful-takaful-private-car-driver-passenger",
-   "etiqa-general-comprehensive-motorcycle"
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -1610,8 +1613,8 @@
    "etiqa-general-takaful-comprehensive-motorcycle-takaful",
    "etiqa-general-myrider-and-myrider-plus-add-on",
    "etiqa-general-takaful-myrider-and-myrider-plus-add-on",
-   "etiqa-general-comprehensive-private-car",
-   "etiqa-general-takaful-comprehensive-private-car-takaful"
+   "etiqa-general-takaful-comprehensive-private-car-takaful",
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -1803,17 +1806,18 @@
     "date": "2026-07-17"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "etiqa-general-takaful-comprehensive-private-car-takaful",
   "related": [
    "etiqa-general-takaful-comprehensive-private-car-takaful",
    "etiqa-general-car-accident-protection-special",
    "etiqa-general-etiqa-cashback-by-driving-less",
    "etiqa-general-takaful-takaful-private-car-driver-passenger",
-   "etiqa-general-comprehensive-motorcycle"
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -1938,11 +1942,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-takaful-ev-home-charger-takaful-coverage",
    "etiqa-general-takaful-tesla-ensure-takaful",
-   "etiqa-general-comprehensive-private-car",
+   "etiqa-general-takaful-ev-home-charger-takaful-coverage",
    "etiqa-general-takaful-comprehensive-private-car-takaful",
-   "etiqa-general-car-accident-protection-special"
+   "etiqa-general-car-accident-protection-special",
+   "etiqa-general-comprehensive-motorcycle"
   ]
  },
  {
@@ -2080,11 +2084,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-comprehensive-private-car",
    "etiqa-general-takaful-comprehensive-private-car-takaful",
    "etiqa-general-car-accident-protection-special",
+   "etiqa-general-comprehensive-private-car",
    "etiqa-general-takaful-takaful-private-car-driver-passenger",
-   "etiqa-general-comprehensive-motorcycle"
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -2246,8 +2250,8 @@
    "etiqa-general-comprehensive-motorcycle",
    "etiqa-general-takaful-comprehensive-motorcycle-takaful",
    "etiqa-general-takaful-myrider-and-myrider-plus-add-on",
-   "etiqa-general-comprehensive-private-car",
-   "etiqa-general-takaful-comprehensive-private-car-takaful"
+   "etiqa-general-takaful-comprehensive-private-car-takaful",
+   "etiqa-general-takaful-tesla-ensure-takaful"
   ]
  },
  {
@@ -2368,11 +2372,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "etiqa-general-takaful-i-travel-ezy-takaful",
    "etiqa-general-tripcare-360",
    "etiqa-general-takaful-tripcare-360-takaful",
-   "etiqa-general-takaful-i-travel-ezy-takaful",
-   "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
-   "liberty-general-kurnia-care-travel"
+   "great-eastern-general-travel",
+   "takaful-ikhlas-general-ikhlas-secure-travel-takaful"
   ]
  },
  {
@@ -2451,9 +2455,9 @@
   "pds_product_summary": "TripCare 360 provides coverage to the insured person on the occurrence of specific events that may arise during domestic or international travel, for business or leisure",
   "key_benefits": [
    "Trip cancellations or disruptions due to COVID-19 up to RM5,000",
-   "*Overseas medical treatment (up to RM 300,000)",
-   "*Emergency evacuation or repatriation (up to RM 100,000)",
-   "*Burial, cremation, or return of remains (up to RM 100,000)",
+   "Overseas medical treatment (up to RM 300,000)",
+   "Emergency evacuation or repatriation (up to RM 100,000)",
+   "Burial, cremation, or return of remains (up to RM 100,000)",
    "When you arrive back home",
    "Expiry date of your policy"
   ],
@@ -2508,17 +2512,17 @@
     "date": "2026-01-29"
    }
   ],
-  "indexable": true,
-  "editorialUrl": null,
+  "indexable": false,
+  "editorialUrl": "/travel-insurance/etiqa-tripcare-360/",
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "etiqa-general-takaful-tripcare-360-takaful",
    "etiqa-general-takaful-i-travel-ezy-takaful",
    "etiqa-general-travel-ezy",
-   "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
-   "liberty-general-kurnia-care-travel"
+   "etiqa-general-takaful-tripcare-360-takaful",
+   "great-eastern-general-travel",
+   "takaful-ikhlas-general-ikhlas-secure-travel-takaful"
   ]
  }
 ]

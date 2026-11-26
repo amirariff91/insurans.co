@@ -1,4 +1,4 @@
-// Types for the v7.0 Malaysia Insurance & Takaful dataset, copied verbatim from the kit's types/insurance.ts
+// Types for the v7.1 Malaysia Insurance & Takaful dataset, copied verbatim from the kit's types/insurance.ts
 // (generated 2026-11-26). Do not edit the interfaces below by hand: re-copy them when the kit changes. The fields the
 // importer adds or drops (slugs, cleaned documents, index policy) are typed in ./data.ts.
 
@@ -50,7 +50,8 @@ export type DomainSpecTable =
   | "motor_specs"
   | "life_ci_investment_specs"
   | "travel_home_pa_specs"
-  | "none";
+  | "business_commercial_specs"
+  | "micro_specialty_specs";
 
 export interface Insurer {
   company_group: string;
@@ -182,10 +183,12 @@ export interface MedicalHealthSpec {
   product_name: string;
   insurance_type: InsuranceType;
   annual_limit_max_rm: number | null;
+  annual_limit_unlimited: boolean;
   lifetime_limit_unlimited: boolean;
   lifetime_limit_rm: number | null;
   room_and_board_min_rm: number | null;
   room_and_board_max_rm: number | null;
+  hospital_cash_daily_rm: number | null;
   has_deductible_option: boolean;
   deductible_options_rm: number[];
   has_copayment_option: boolean;
@@ -336,7 +339,49 @@ export interface DocumentRecord {
   linked_product_count: number;
 }
 
-export interface MalaysiaInsuranceDatasetV7 {
+export interface BusinessCommercialSpec {
+  product_id: string;
+  company_group: string;
+  product_name: string;
+  insurance_type: InsuranceType;
+  business_line: string;
+  target_business_size: string;
+  territorial_scope: string;
+  max_limit_of_indemnity_rm: number | null;
+  has_60day_premium_warranty: boolean;
+  property_fire_covered: boolean;
+  business_interruption_covered: boolean;
+  public_liability_covered: boolean;
+  product_liability_covered: boolean;
+  employers_liability_covered: boolean;
+  professional_indemnity_covered: boolean;
+  directors_officers_covered: boolean;
+  cyber_risk_covered: boolean;
+  marine_cargo_covered: boolean;
+  engineering_machinery_covered: boolean;
+  employee_group_benefits_covered: boolean;
+  fidelity_crime_or_money_covered: boolean;
+  foreign_worker_scheme: boolean;
+}
+
+export interface MicroSpecialtySpec {
+  product_id: string;
+  company_group: string;
+  product_name: string;
+  category: Category;
+  insurance_type: InsuranceType;
+  specialty_type: string;
+  is_perlindungan_tenang: boolean;
+  is_b40_or_govt_scheme: boolean;
+  indicative_premium_rm: number | null;
+  max_benefit_rm: number | null;
+  covers_accidental_death: boolean;
+  covers_hospital_cash: boolean;
+  covers_third_party_liability: boolean;
+  covers_golf_or_pet_or_maid: boolean;
+}
+
+export interface MalaysiaInsuranceDatasetV71 {
   metadata: Record<string, unknown>;
   insurers: Insurer[];
   products: Product[];
@@ -344,6 +389,8 @@ export interface MalaysiaInsuranceDatasetV7 {
   motor_specs: MotorSpec[];
   life_ci_investment_specs: LifeCiInvestmentSpec[];
   travel_home_pa_specs: TravelHomePaSpec[];
+  business_commercial_specs: BusinessCommercialSpec[];
+  micro_specialty_specs: MicroSpecialtySpec[];
   ilp_funds: IlpFund[];
   plan_tiers: PlanTier[];
   documents: DocumentRecord[];

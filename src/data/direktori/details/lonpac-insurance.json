@@ -96,7 +96,7 @@
   ],
   "total_pdf_pages": 36,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 8,
   "data_quality_score": 87,
@@ -171,7 +171,7 @@
     "date": "2026-06-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -179,9 +179,9 @@
   "related": [
    "lonpac-burglary",
    "lonpac-fire-consequential-loss",
-   "lonpac-fire-secure",
-   "lonpac-industrial-all-risks",
-   "lonpac-plate-glass"
+   "lonpac-plate-glass",
+   "lonpac-property-secure-plus",
+   "lonpac-smart-business-solutions"
   ]
  },
  {
@@ -285,7 +285,7 @@
   ],
   "total_pdf_pages": 17,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 94,
@@ -320,15 +320,15 @@
     "date": "2025-09-08"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "lonpac-group-personal-accident",
    "lonpac-fidelity-guarantee",
    "lonpac-group-hospital-surgical",
-   "lonpac-group-personal-accident",
    "lonpac-all-risks",
    "lonpac-boiler-pressure-vessel"
   ]
@@ -430,7 +430,7 @@
   ],
   "total_pdf_pages": 7,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -457,17 +457,17 @@
     "date": "2026-06-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
    "lonpac-electronic-equipment",
-   "lonpac-erection-all-risks"
+   "lonpac-fire",
+   "lonpac-machinery-breakdown"
   ]
  },
  {
@@ -566,7 +566,7 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 91,
@@ -593,7 +593,7 @@
     "date": "2025-09-04"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -601,9 +601,9 @@
   "related": [
    "lonpac-all-risks",
    "lonpac-fire-consequential-loss",
-   "lonpac-fire-secure",
-   "lonpac-industrial-all-risks",
-   "lonpac-plate-glass"
+   "lonpac-plate-glass",
+   "lonpac-property-secure-plus",
+   "lonpac-smart-business-solutions"
   ]
  },
  {
@@ -701,7 +701,7 @@
   ],
   "total_pdf_pages": 7,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -728,17 +728,17 @@
     "date": "2026-06-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "lonpac-boiler-pressure-vessel",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
    "lonpac-electronic-equipment",
-   "lonpac-erection-all-risks"
+   "lonpac-fire",
+   "lonpac-machinery-breakdown"
   ]
  },
  {
@@ -839,7 +839,7 @@
   ],
   "total_pdf_pages": 12,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 91,
@@ -866,17 +866,17 @@
     "date": "2026-11-18"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "lonpac-comprehensive-general-liability-cgl",
-   "lonpac-directors-officers-liability",
    "lonpac-employers-liability",
-   "lonpac-errors-omissions",
-   "lonpac-product-liability"
+   "lonpac-product-liability",
+   "lonpac-professional-indemnity",
+   "lonpac-public-liability"
   ]
  },
  {
@@ -955,7 +955,8 @@
   "pds_product_summary": "The Comprehensive General Liability policy indemnifies you against all sums which you become legally liable to pay as damages in respect of bodily injury (including death or disease) to third parties and or loss of or damage to property of third parties happening in connection with your business and occurring within the Territorial Limits",
   "key_benefits": [
    "All Sum Which Shall Become Legally Liable to Pay Compensation In Respect of Any Accidental Bodily Injury or Damages to Property Belonging to Third Party.",
-   "All Cost and Legal Expenses Incurred by You in Defending Legal Proceedings (with our written consent)"
+   "All Cost and Legal Expenses Incurred by You in Defending Legal Proceedings (with our written consent)",
+   "As an illustration, for RM1,500.00 annually, you will receive the following Comprehensive General Liability insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_363_20180923050256.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-363-20180923050256-60b92f15.jpg",
@@ -973,10 +974,10 @@
   ],
   "total_pdf_pages": 2,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.lonpac.com/business-insurance/liability/comprehensive-general-liability",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:10Z",
@@ -992,17 +993,17 @@
     "date": "2026-01-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "lonpac-commercial-vehicle-motor",
-   "lonpac-directors-officers-liability",
    "lonpac-employers-liability",
-   "lonpac-errors-omissions",
-   "lonpac-product-liability"
+   "lonpac-product-liability",
+   "lonpac-professional-indemnity",
+   "lonpac-public-liability"
   ]
  },
  {
@@ -1097,7 +1098,7 @@
   ],
   "total_pdf_pages": 7,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 81,
@@ -1134,7 +1135,7 @@
    "lonpac-civil-engineering-completed-risks",
    "lonpac-deterioration-of-stock",
    "lonpac-electronic-equipment",
-   "lonpac-erection-all-risks"
+   "lonpac-fire"
   ]
  },
  {
@@ -1232,7 +1233,7 @@
   ],
   "total_pdf_pages": 7,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -1259,7 +1260,7 @@
     "date": "2026-07-10"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -1267,9 +1268,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-electronic-equipment",
-   "lonpac-erection-all-risks"
+   "lonpac-fire",
+   "lonpac-machinery-breakdown"
   ]
  },
  {
@@ -1346,7 +1347,7 @@
   "short_description": "This insurance policy covers directors and officers for claims made against them while serving on a board of directors or as an officer of the company.",
   "pds_product_summary": "Directors and Officers Liability Insurance indemnifies you in the event of a claim made against you for loss arising out of your duty as directors or officers. This Insurance will also indemnify you in the event any claim made against you for loss arising out of wrongful acts actually or allegedly committed by you while discharging your duty in the capacity of directors or officers of your",
   "key_benefits": [
-   "As an illustration, for RM 1,000.00 annually, you will receive the following Directors and Officers Liability insurance coverage:"
+   "As an illustration, for RM 1,000.00 annually, you will receive the following Directors and Officers Liability insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_364_20180923050402.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-364-20180923050402-141cabb5.jpg",
@@ -1364,7 +1365,7 @@
   ],
   "total_pdf_pages": 2,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 81,
@@ -1392,8 +1393,8 @@
    "lonpac-commercial-vehicle-motor",
    "lonpac-comprehensive-general-liability-cgl",
    "lonpac-employers-liability",
-   "lonpac-errors-omissions",
-   "lonpac-product-liability"
+   "lonpac-product-liability",
+   "lonpac-professional-indemnity"
   ]
  },
  {
@@ -1495,7 +1496,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -1522,7 +1523,7 @@
     "date": "2026-06-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -1530,9 +1531,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
-   "lonpac-erection-all-risks"
+   "lonpac-fire",
+   "lonpac-machinery-breakdown"
   ]
  },
  {
@@ -1632,7 +1633,7 @@
   ],
   "total_pdf_pages": 5,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -1659,7 +1660,7 @@
     "date": "2026-06-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -1667,9 +1668,9 @@
   "related": [
    "lonpac-commercial-vehicle-motor",
    "lonpac-comprehensive-general-liability-cgl",
-   "lonpac-directors-officers-liability",
-   "lonpac-errors-omissions",
-   "lonpac-product-liability"
+   "lonpac-product-liability",
+   "lonpac-professional-indemnity",
+   "lonpac-public-liability"
   ]
  },
  {
@@ -1764,7 +1765,7 @@
   ],
   "total_pdf_pages": 7,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 81,
@@ -1799,9 +1800,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
-   "lonpac-electronic-equipment"
+   "lonpac-electronic-equipment",
+   "lonpac-fire"
   ]
  },
  {
@@ -1878,7 +1879,8 @@
   "short_description": "This insurance policy covers Joint Management Body/Management Committee members of condominiums for claims made against them while serving as a member.",
   "pds_product_summary": "Professional Indemnity Insurance indemnifies you against any breach of professional duty, as a result of your negligent act, error or omission in providing Professional Services arising out of your business activities",
   "key_benefits": [
-   "As an illustration, for RM 24,000.00 annually, you will receive the following Professional Indemnity insurance coverage:"
+   "As an illustration, for RM 24,000.00 annually, you will receive the following Professional Indemnity insurance coverage",
+   "As an illustration, for RM 7,500.00 annually, you will receive the following Errors and Omissions Liability insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_367_20180923050911.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-367-20180923050911-972a350d.jpg",
@@ -1896,7 +1898,7 @@
   ],
   "total_pdf_pages": 4,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 81,
@@ -1931,9 +1933,9 @@
   "related": [
    "lonpac-commercial-vehicle-motor",
    "lonpac-comprehensive-general-liability-cgl",
-   "lonpac-directors-officers-liability",
    "lonpac-employers-liability",
-   "lonpac-product-liability"
+   "lonpac-product-liability",
+   "lonpac-professional-indemnity"
   ]
  },
  {
@@ -2009,7 +2011,9 @@
   "pidm_protected_mentioned": true,
   "short_description": "This insurance policy protects the employer against loss sustained as a result of acts of fraud or dishonesty committed by their employees.",
   "pds_product_summary": "Fidelity Guarantee Insurance protects you as the employer against pecuniary/financial loss sustained as a result of a dishonest or fraudulent act of your employee(s)",
-  "key_benefits": [],
+  "key_benefits": [
+   "As an illustration, for RM8,020.00 annually, you will receive the following Fidelity Guarantee insurance coverage"
+  ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_341_20180923035328.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-341-20180923035328-19e666f9.jpg",
   "image_width": 255,
@@ -2026,7 +2030,7 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 81,
@@ -2060,8 +2064,8 @@
   "tiers": 0,
   "related": [
    "lonpac-biztravel",
-   "lonpac-group-hospital-surgical",
    "lonpac-group-personal-accident",
+   "lonpac-group-hospital-surgical",
    "lonpac-all-risks",
    "lonpac-boiler-pressure-vessel"
   ]
@@ -2161,7 +2165,7 @@
   ],
   "total_pdf_pages": 14,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 91,
@@ -2196,7 +2200,7 @@
     "date": "2026-11-18"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2204,9 +2208,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
-   "lonpac-electronic-equipment"
+   "lonpac-electronic-equipment",
+   "lonpac-machinery-breakdown"
   ]
  },
  {
@@ -2304,7 +2308,7 @@
   ],
   "total_pdf_pages": 18,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 91,
@@ -2347,7 +2351,7 @@
     "date": "2026-07-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2355,9 +2359,9 @@
   "related": [
    "lonpac-all-risks",
    "lonpac-burglary",
-   "lonpac-fire-secure",
-   "lonpac-industrial-all-risks",
-   "lonpac-plate-glass"
+   "lonpac-plate-glass",
+   "lonpac-property-secure-plus",
+   "lonpac-smart-business-solutions"
   ]
  },
  {
@@ -2454,7 +2458,7 @@
   ],
   "total_pdf_pages": 13,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 91,
@@ -2486,12 +2490,13 @@
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "lonpac-fire",
   "related": [
    "lonpac-all-risks",
    "lonpac-burglary",
    "lonpac-fire-consequential-loss",
-   "lonpac-industrial-all-risks",
-   "lonpac-plate-glass"
+   "lonpac-plate-glass",
+   "lonpac-property-secure-plus"
   ]
  },
  {
@@ -2578,7 +2583,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 51,
@@ -2685,7 +2690,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 47,
@@ -2806,7 +2811,7 @@
   ],
   "total_pdf_pages": 26,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 90,
@@ -2848,8 +2853,8 @@
   "tiers": 0,
   "related": [
    "lonpac-biztravel",
-   "lonpac-fidelity-guarantee",
    "lonpac-group-personal-accident",
+   "lonpac-fidelity-guarantee",
    "lonpac-all-risks",
    "lonpac-boiler-pressure-vessel"
   ]
@@ -2950,7 +2955,7 @@
   ],
   "total_pdf_pages": 10,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 91,
@@ -2985,7 +2990,7 @@
     "date": "2013-07-16"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -3091,7 +3096,7 @@
   ],
   "total_pdf_pages": 2,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 87,
@@ -3115,12 +3120,13 @@
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "lonpac-all-risks",
   "related": [
    "lonpac-all-risks",
    "lonpac-burglary",
    "lonpac-fire-consequential-loss",
-   "lonpac-fire-secure",
-   "lonpac-plate-glass"
+   "lonpac-plate-glass",
+   "lonpac-property-secure-plus"
   ]
  },
  {
@@ -3219,7 +3225,7 @@
   ],
   "total_pdf_pages": 26,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 6,
   "local_document_count": 6,
   "data_quality_score": 87,
@@ -3278,7 +3284,7 @@
     "date": "2026-06-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -3286,9 +3292,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
-   "lonpac-electronic-equipment"
+   "lonpac-electronic-equipment",
+   "lonpac-fire"
   ]
  },
  {
@@ -3376,7 +3382,7 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 51,
@@ -3394,9 +3400,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
-   "lonpac-electronic-equipment"
+   "lonpac-electronic-equipment",
+   "lonpac-fire"
   ]
  },
  {
@@ -3492,7 +3498,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 81,
@@ -3625,7 +3631,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -3652,14 +3658,14 @@
     "date": "2025-12-18"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "lonpac-marine-cargo",
    "lonpac-money",
+   "lonpac-marine-cargo",
    "lonpac-all-risks",
    "lonpac-biztravel",
    "lonpac-boiler-pressure-vessel"
@@ -3759,7 +3765,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 91,
@@ -3794,9 +3800,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
-   "lonpac-electronic-equipment"
+   "lonpac-electronic-equipment",
+   "lonpac-fire"
   ]
  },
  {
@@ -3874,7 +3880,8 @@
   "pds_product_summary": "Money Insurance covers loss of money whilst kept within the premises and during transit. This policy covers loss of money in the form of cash, bank notes, currency notes, cheques, postal orders, or money orders while kept in the premises or whilst in transit",
   "key_benefits": [
    "Loss of Money While in Transit You are covered for the loss of money in the personal custody of the authorised personnel while in direct transit between the banks and prescribed premises vice versa.",
-   "Loss of Money Kept in Premises You are covered for the loss of money within the prescribe premises during and outside business hours. The money must be secured in locked drawers or cabinets or safes, or strongrooms."
+   "Loss of Money Kept in Premises You are covered for the loss of money within the prescribe premises during and outside business hours. The money must be secured in locked drawers or cabinets or safes, or strongrooms.",
+   "As an illustration, for RM800.00 annually, you will receive the following Money Insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_342_20180923035445.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-342-20180923035445-434c94c0.jpg",
@@ -3892,10 +3899,10 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.lonpac.com/business-insurance/miscellaneous/money",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:23Z",
@@ -3919,14 +3926,14 @@
     "date": "2025-09-11"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "lonpac-marine-cargo",
    "lonpac-marine-hull",
+   "lonpac-marine-cargo",
    "lonpac-all-risks",
    "lonpac-biztravel",
    "lonpac-boiler-pressure-vessel"
@@ -4004,7 +4011,8 @@
   "pds_product_summary": "Plate Glass Insurance covers any accidental breakage of glass of doors, windows, and display cases and covers breakage within the Territorial",
   "key_benefits": [
    "Broken Glass Due to Accidental Breakage & Incident of Misfortune",
-   "Loss and Damage to Ornamental, Embossed, Lettered of Stained Plate or Sheet Glass"
+   "Loss and Damage to Ornamental, Embossed, Lettered of Stained Plate or Sheet Glass",
+   "As an illustration, for RM800.00 annually, you will receive the following Plate Glass Insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_336_20180923035026.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-336-20180923035026-937f81aa.jpg",
@@ -4022,10 +4030,10 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.lonpac.com/business-insurance/property/plate-glass",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:33Z",
@@ -4049,7 +4057,7 @@
     "date": "2025-09-04"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4058,8 +4066,8 @@
    "lonpac-all-risks",
    "lonpac-burglary",
    "lonpac-fire-consequential-loss",
-   "lonpac-fire-secure",
-   "lonpac-industrial-all-risks"
+   "lonpac-property-secure-plus",
+   "lonpac-smart-business-solutions"
   ]
  },
  {
@@ -4137,7 +4145,8 @@
   "pds_product_summary": "Product Liability Insurance indemnifies you against all sums which you are legally liable to pay as damages in respect of bodily injury to any person and loss of or damage to property arising out of claims first made in writing against you during the period of insurance as a result of an accident caused by any product sold, supplied, installed, erected, repaired, altered or treated by you during the period of insuran",
   "key_benefits": [
    "Damage to Property",
-   "Legal Expenses Incurred in Defending Legal Proceedings"
+   "Legal Expenses Incurred in Defending Legal Proceedings",
+   "As an illustration, for RM 15,000.00 annually, you will receive the following Product Liability insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_362_20180923050150.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-362-20180923050150-038db174.jpg",
@@ -4155,10 +4164,10 @@
   ],
   "total_pdf_pages": 2,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.lonpac.com/business-insurance/liability/product-liability",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:13Z",
@@ -4174,7 +4183,7 @@
     "date": "2026-01-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4182,9 +4191,9 @@
   "related": [
    "lonpac-commercial-vehicle-motor",
    "lonpac-comprehensive-general-liability-cgl",
-   "lonpac-directors-officers-liability",
    "lonpac-employers-liability",
-   "lonpac-errors-omissions"
+   "lonpac-professional-indemnity",
+   "lonpac-public-liability"
   ]
  },
  {
@@ -4262,7 +4271,8 @@
   "pds_product_summary": "Professional Indemnity Insurance indemnifies you against any breach of professional duty, as a result of your negligent act, error or omission in providing Professional Services arising out of your business activities",
   "key_benefits": [
    "Any Breach of Professional Duty by Reason of Any Negligent Act, Error or Omission",
-   "Legal Expenses Incurred in Defending Legal Proceedings"
+   "Legal Expenses Incurred in Defending Legal Proceedings",
+   "As an illustration, for RM 24,000.00 annually, you will receive the following Professional Indemnity insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_365_20180923050524.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-365-20180923050524-3f22cded.jpg",
@@ -4280,10 +4290,10 @@
   ],
   "total_pdf_pages": 2,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.lonpac.com/business-insurance/liability/professional-indemnity",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:13Z",
@@ -4299,7 +4309,7 @@
     "date": "2026-01-01"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4307,9 +4317,9 @@
   "related": [
    "lonpac-commercial-vehicle-motor",
    "lonpac-comprehensive-general-liability-cgl",
-   "lonpac-directors-officers-liability",
    "lonpac-employers-liability",
-   "lonpac-errors-omissions"
+   "lonpac-product-liability",
+   "lonpac-public-liability"
   ]
  },
  {
@@ -4412,7 +4422,7 @@
   ],
   "total_pdf_pages": 34,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 94,
@@ -4447,7 +4457,7 @@
     "date": "2026-11-18"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4456,8 +4466,8 @@
    "lonpac-all-risks",
    "lonpac-burglary",
    "lonpac-fire-consequential-loss",
-   "lonpac-fire-secure",
-   "lonpac-industrial-all-risks"
+   "lonpac-plate-glass",
+   "lonpac-smart-business-solutions"
   ]
  },
  {
@@ -4535,7 +4545,8 @@
   "pds_product_summary": "Public Liability Insurance indemnifies you against your legal liabilities to third parties in connection with your business and the costs of litigation in respect of a claim against you",
   "key_benefits": [
    "All Sum Which Shall Become Legally Liable to Pay Compensation In Respect of Any Accidental Bodily Injury or Damages to Property Belonging to Third Party.",
-   "All Cost and Legal Expenses Incurred by You in Defending Legal Proceedings (with our written consent)"
+   "All Cost and Legal Expenses Incurred by You in Defending Legal Proceedings (with our written consent)",
+   "As an illustration, for RM 1,000.00 annually, you will receive the following Public Liability insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_361_20180923045422.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-361-20180923045422-1de8c352.jpg",
@@ -4553,10 +4564,10 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 81,
+  "data_quality_score": 87,
   "product_url": "https://www.lonpac.com/business-insurance/liability/public-liability",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:14Z",
@@ -4580,7 +4591,7 @@
     "date": "2025-08-13"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4588,9 +4599,9 @@
   "related": [
    "lonpac-commercial-vehicle-motor",
    "lonpac-comprehensive-general-liability-cgl",
-   "lonpac-directors-officers-liability",
    "lonpac-employers-liability",
-   "lonpac-errors-omissions"
+   "lonpac-product-liability",
+   "lonpac-professional-indemnity"
   ]
  },
  {
@@ -4692,7 +4703,7 @@
   ],
   "total_pdf_pages": 55,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 87,
@@ -4727,7 +4738,7 @@
     "date": "2026-11-18"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4736,8 +4747,8 @@
    "lonpac-all-risks",
    "lonpac-burglary",
    "lonpac-fire-consequential-loss",
-   "lonpac-fire-secure",
-   "lonpac-industrial-all-risks"
+   "lonpac-plate-glass",
+   "lonpac-property-secure-plus"
   ]
  },
  {
@@ -4812,7 +4823,8 @@
   "short_description": "This insurance covers the business owner against loss of or damage to storage tanks caused by unexpected bursting, splitting, rupture or collapse.",
   "pds_product_summary": "Storage Tank Insurance provides cover for loss or damage to your storage tanks and the contents within",
   "key_benefits": [
-   "Section II - Loss of Contents This section of insurance covers the Insured against loss of contents of the specific tanks following the loss or damage which are indemnifiable under Section I - Material Damage."
+   "Section II - Loss of Contents This section of insurance covers the Insured against loss of contents of the specific tanks following the loss or damage which are indemnifiable under Section I - Material Damage.",
+   "As an illustration, for RM10,000.00, you will receive the following insurance coverage"
   ],
   "product_image_url": "https://www.lonpac.com/DesktopModules/FXLP_ProductOverview/images/IMG_T-BI_379_20180923053322.jpg",
   "local_image_path": "assets/images/products/lonpac-insurance/img-t-bi-379-20180923053322-c0696adc.jpg",
@@ -4830,7 +4842,7 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 77,
@@ -4865,9 +4877,9 @@
   "related": [
    "lonpac-boiler-pressure-vessel",
    "lonpac-civil-engineering-completed-risks",
-   "lonpac-contractor-s-all-risks",
    "lonpac-deterioration-of-stock",
-   "lonpac-electronic-equipment"
+   "lonpac-electronic-equipment",
+   "lonpac-fire"
   ]
  },
  {
@@ -4962,7 +4974,7 @@
   ],
   "total_pdf_pages": 2,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 79,
@@ -5091,7 +5103,7 @@
   ],
   "total_pdf_pages": 6,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 87,
@@ -5118,7 +5130,7 @@
     "date": "2026-06-29"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -5126,9 +5138,9 @@
   "related": [
    "lonpac-commercial-vehicle-motor",
    "lonpac-comprehensive-general-liability-cgl",
-   "lonpac-directors-officers-liability",
    "lonpac-employers-liability",
-   "lonpac-errors-omissions"
+   "lonpac-product-liability",
+   "lonpac-professional-indemnity"
   ]
  },
  {
@@ -5279,7 +5291,7 @@
    "etiqa-general-takaful-etiqa-takaful-home-secure",
    "rhb-home-content",
    "great-eastern-general-home",
-   "msig-home-safeguard"
+   "the-pacific-orient-prorumah"
   ]
  },
  {
@@ -5808,7 +5820,7 @@
   "short_description": "Motorcycle – Third Party is an insurance policy against liabilities to other parties for injury or death, damage to other parties’ property, as a result of an accident involving your vehicle",
   "pds_product_summary": "Motorcycle – Third Party is an insurance policy against liabilities to other parties for injury or death, damage to other parties’ property, as a result of an accident involving your vehicle",
   "key_benefits": [
-   "As an illustration, for RM121.51 annually, you will receive the following coverage:",
+   "As an illustration, for RM121.51 annually, you will receive the following coverage",
    "Sum Insured / Cover type",
    "Third Party Property Damage and Bodily Injuries",
    "No Claim Discount (NCD) Entitlement",
@@ -5908,8 +5920,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "10 days",
-  "free_look_days": 10,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "Cash Before Cover (CBC)",
   "grace_period_days": null,
   "is_cash_before_cover": true,
@@ -5970,7 +5982,7 @@
   "domain_spec_table": "motor_specs",
   "document_count": 4,
   "local_document_count": 4,
-  "data_quality_score": 97,
+  "data_quality_score": 94,
   "product_url": "https://www.lonpac.com/personal-insurance/motor/private-car-secure-comprehensive",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:41Z",
@@ -6061,8 +6073,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "10 days",
-  "free_look_days": 10,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "Cash Before Cover (CBC)",
   "grace_period_days": null,
   "is_cash_before_cover": true,
@@ -6124,7 +6136,7 @@
   "domain_spec_table": "motor_specs",
   "document_count": 5,
   "local_document_count": 5,
-  "data_quality_score": 100,
+  "data_quality_score": 98,
   "product_url": "https://www.lonpac.com/personal-insurance/motor/private-car-secure-third-party-fire-theft",
   "source_website": "https://www.lonpac.com",
   "scraped_at": "2026-11-24T17:26:41Z",
@@ -6874,10 +6886,10 @@
   "tiers": 0,
   "related": [
    "lonpac-travel-secure",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme",
-   "berjaya-sompo-sompo-travelsafe"
+   "liberty-general-kurnia-travel-supreme"
   ]
  },
  {
@@ -7028,10 +7040,10 @@
   "tiers": 0,
   "related": [
    "lonpac-travel-online",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme",
-   "berjaya-sompo-sompo-travelsafe"
+   "liberty-general-kurnia-travel-supreme"
   ]
  }
 ]

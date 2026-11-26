@@ -118,7 +118,7 @@ export const loadsAds = (html) => html.replace(/<!--[\s\S]*?-->/g, '').includes(
 export const isRedirect = (html) => /http-equiv="refresh"/i.test(html);
 
 // ---- directory sample (checks 6 and 10) ----
-// /direktori/ has ~1,620 pages, 1,517 of them product pages built from one template. Checks 6 and 10 visit every
+// /direktori/ has ~1,620 pages, 1,513 of them product pages built from one template. Checks 6 and 10 visit every
 // directory page that is NOT a product page (hub, lists, takaful sub-lists, entity, brand contact, fund and scheme
 // pages), plus a fixed sample of product pages, so a run stays short and its result is reproducible:
 //   - per category, in sorted URL order: the first 3 indexable and the first 3 noindex product pages;

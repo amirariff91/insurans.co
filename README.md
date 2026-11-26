@@ -7,7 +7,7 @@ An independent, Bahasa-Malaysia-first guide to Malaysian insurance and road tax 
 ```sh
 bun install            # dependencies
 bun run dev            # local dev server at http://localhost:4321
-bun run build          # static build into ./dist (about 1,770 pages)
+bun run build          # static build into ./dist (about 1,810 pages)
 bun run check          # astro check: TypeScript and template errors; must show 0 errors
 bun run check:site     # ten site checks against a build (run after bun run build); all ten must run
 bun run check:site:static  # checks 1-5 only, no browser
@@ -20,7 +20,7 @@ Other scripts: `bun run assets:brand` and `bun run assets:og` (brand and share i
 
 ## Directory (`/direktori/`)
 
-About 1,580 pages built from the v7.0 Malaysia insurance and takaful dataset (rules in `PRODUCT.md`, "Direktori").
+About 1,620 pages built from the v7.1 Malaysia insurance and takaful dataset (rules in `PRODUCT.md`, "Direktori").
 
 ```sh
 node scripts/direktori/import.mjs            # kit in ./insurance-data/ (gitignored) -> src/data/direktori/

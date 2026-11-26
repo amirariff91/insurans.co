@@ -97,7 +97,7 @@
   ],
   "total_pdf_pages": 34,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 8,
   "data_quality_score": 91,
@@ -172,7 +172,7 @@
     "date": "2017-08-08"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -180,9 +180,9 @@
   "related": [
    "the-pacific-fire-consequential-loss",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-comprehensive-general-liability"
+   "the-pacific-comprehensive-general-liability",
+   "the-pacific-contractors-plant-machinery"
   ]
  },
  {
@@ -286,7 +286,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 95,
@@ -353,17 +353,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "the-pacific-carriers-liability",
    "the-pacific-comprehensive-general-liability",
    "the-pacific-employers-liability",
    "the-pacific-product-liability",
-   "the-pacific-public-liability"
+   "the-pacific-public-liability",
+   "the-pacific-workmen-s-liability"
   ]
  },
  {
@@ -452,7 +452,7 @@
   ],
   "total_pdf_pages": 26,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 5,
   "local_document_count": 5,
   "data_quality_score": 58,
@@ -615,7 +615,7 @@
   ],
   "total_pdf_pages": 15,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 5,
   "data_quality_score": 95,
@@ -682,17 +682,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "the-pacific-contractor-all-risks",
    "the-pacific-contractors-plant-machinery",
    "the-pacific-deterioration-of-stock",
    "the-pacific-electronic-equipment",
-   "the-pacific-erection-all-risks"
+   "the-pacific-erection-all-risks",
+   "the-pacific-machinery-breakdown"
   ]
  },
  {
@@ -733,8 +733,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "60 days (Premium Warranty)",
   "grace_period_days": 60,
   "is_cash_before_cover": false,
@@ -793,10 +793,10 @@
   ],
   "total_pdf_pages": 30,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 7,
-  "data_quality_score": 90,
+  "data_quality_score": 87,
   "product_url": "https://www.pacificinsurance.com.my/products/liability/comprehensive-general-liability/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:26Z",
@@ -860,17 +860,17 @@
     "date": "2017-07-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
    "the-pacific-employers-liability",
    "the-pacific-product-liability",
-   "the-pacific-public-liability"
+   "the-pacific-public-liability",
+   "the-pacific-workmen-s-liability"
   ]
  },
  {
@@ -977,7 +977,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 87,
@@ -1049,6 +1049,7 @@
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "the-pacific-erection-all-risks",
   "related": [
    "the-pacific-civil-engineering-complete-risks",
    "the-pacific-contractors-plant-machinery",
@@ -1155,7 +1156,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 91,
@@ -1222,17 +1223,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-contractor-all-risks",
    "the-pacific-deterioration-of-stock",
    "the-pacific-electronic-equipment",
-   "the-pacific-erection-all-risks"
+   "the-pacific-erection-all-risks",
+   "the-pacific-machinery-breakdown"
   ]
  },
  {
@@ -1333,7 +1334,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 91,
@@ -1400,17 +1401,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-contractor-all-risks",
    "the-pacific-contractors-plant-machinery",
    "the-pacific-electronic-equipment",
-   "the-pacific-erection-all-risks"
+   "the-pacific-erection-all-risks",
+   "the-pacific-machinery-breakdown"
   ]
  },
  {
@@ -1510,7 +1511,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 91,
@@ -1577,17 +1578,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-contractor-all-risks",
    "the-pacific-contractors-plant-machinery",
    "the-pacific-deterioration-of-stock",
-   "the-pacific-erection-all-risks"
+   "the-pacific-erection-all-risks",
+   "the-pacific-machinery-breakdown"
   ]
  },
  {
@@ -1628,8 +1629,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "60 days (Premium Warranty)",
   "grace_period_days": 60,
   "is_cash_before_cover": false,
@@ -1684,10 +1685,10 @@
   ],
   "total_pdf_pages": 29,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 8,
-  "data_quality_score": 90,
+  "data_quality_score": 87,
   "product_url": "https://www.pacificinsurance.com.my/products/liability/employers-liability/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:26Z",
@@ -1759,17 +1760,17 @@
     "date": "2017-07-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
    "the-pacific-comprehensive-general-liability",
    "the-pacific-product-liability",
-   "the-pacific-public-liability"
+   "the-pacific-public-liability",
+   "the-pacific-workmen-s-liability"
   ]
  },
  {
@@ -1877,7 +1878,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 87,
@@ -1944,17 +1945,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-contractor-all-risks",
    "the-pacific-contractors-plant-machinery",
    "the-pacific-deterioration-of-stock",
-   "the-pacific-electronic-equipment"
+   "the-pacific-electronic-equipment",
+   "the-pacific-machinery-breakdown"
   ]
  },
  {
@@ -2057,7 +2058,7 @@
   ],
   "total_pdf_pages": 24,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 7,
   "data_quality_score": 91,
@@ -2124,7 +2125,7 @@
     "date": "2017-08-08"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2134,7 +2135,7 @@
    "the-pacific-group-student-personal-accident",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability"
+   "the-pacific-civil-engineering-complete-risks"
   ]
  },
  {
@@ -2235,7 +2236,7 @@
   ],
   "total_pdf_pages": 25,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 5,
   "data_quality_score": 91,
@@ -2310,7 +2311,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2318,9 +2319,9 @@
   "related": [
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-comprehensive-general-liability"
+   "the-pacific-comprehensive-general-liability",
+   "the-pacific-contractors-plant-machinery"
   ]
  },
  {
@@ -2410,7 +2411,7 @@
   ],
   "total_pdf_pages": 14,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 6,
   "local_document_count": 3,
   "data_quality_score": 76,
@@ -2479,7 +2480,7 @@
    "the-pacific-foreign-workers-bond",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability"
+   "the-pacific-civil-engineering-complete-risks"
   ]
  },
  {
@@ -2566,7 +2567,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 84,
@@ -2643,7 +2644,7 @@
    "the-pacific-foreign-worker-s-guarantee",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability"
+   "the-pacific-civil-engineering-complete-risks"
   ]
  },
  {
@@ -2732,7 +2733,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 84,
@@ -2809,7 +2810,7 @@
    "the-pacific-foreign-workers-bond",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability"
+   "the-pacific-civil-engineering-complete-risks"
   ]
  },
  {
@@ -2911,7 +2912,7 @@
   ],
   "total_pdf_pages": 12,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 83,
@@ -2978,7 +2979,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -2987,8 +2988,8 @@
    "the-pacific-marine-cargo",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
-   "the-pacific-civil-engineering-complete-risks"
+   "the-pacific-civil-engineering-complete-risks",
+   "the-pacific-comprehensive-general-liability"
   ]
  },
  {
@@ -3029,8 +3030,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -3089,10 +3090,10 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
-  "data_quality_score": 98,
+  "data_quality_score": 95,
   "product_url": "https://www.pacificinsurance.com.my/products/personal-accident/group-personal-accident-insurance/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:40Z",
@@ -3156,7 +3157,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -3166,7 +3167,7 @@
    "the-pacific-group-student-personal-accident",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability"
+   "the-pacific-civil-engineering-complete-risks"
   ]
  },
  {
@@ -3207,8 +3208,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -3266,10 +3267,10 @@
   ],
   "total_pdf_pages": 10,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
-  "data_quality_score": 98,
+  "data_quality_score": 95,
   "product_url": "https://www.pacificinsurance.com.my/products/personal-accident/group-student-personal-accident-insurance/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:41Z",
@@ -3333,7 +3334,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -3343,7 +3344,7 @@
    "the-pacific-group-personal-accident",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability"
+   "the-pacific-civil-engineering-complete-risks"
   ]
  },
  {
@@ -3444,7 +3445,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 91,
@@ -3511,17 +3512,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-contractor-all-risks",
    "the-pacific-contractors-plant-machinery",
    "the-pacific-deterioration-of-stock",
-   "the-pacific-electronic-equipment"
+   "the-pacific-electronic-equipment",
+   "the-pacific-erection-all-risks"
   ]
  },
  {
@@ -3619,7 +3620,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 95,
@@ -3686,17 +3687,17 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-contractor-all-risks",
    "the-pacific-contractors-plant-machinery",
    "the-pacific-deterioration-of-stock",
-   "the-pacific-electronic-equipment"
+   "the-pacific-electronic-equipment",
+   "the-pacific-erection-all-risks"
   ]
  },
  {
@@ -3796,7 +3797,7 @@
   ],
   "total_pdf_pages": 17,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 4,
   "data_quality_score": 83,
@@ -3863,7 +3864,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -3872,8 +3873,8 @@
    "the-pacific-goods-in-transit",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
-   "the-pacific-civil-engineering-complete-risks"
+   "the-pacific-civil-engineering-complete-risks",
+   "the-pacific-comprehensive-general-liability"
   ]
  },
  {
@@ -3972,7 +3973,7 @@
   ],
   "total_pdf_pages": 24,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 7,
   "data_quality_score": 91,
@@ -4048,8 +4049,8 @@
    "the-pacific-special-risk-equipment",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
-   "the-pacific-civil-engineering-complete-risks"
+   "the-pacific-civil-engineering-complete-risks",
+   "the-pacific-comprehensive-general-liability"
   ]
  },
  {
@@ -4090,8 +4091,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -4149,10 +4150,10 @@
   ],
   "total_pdf_pages": 26,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 6,
-  "data_quality_score": 90,
+  "data_quality_score": 87,
   "product_url": "https://www.pacificinsurance.com.my/products/liability/product-liability/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:27Z",
@@ -4216,17 +4217,17 @@
     "date": "2017-07-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
    "the-pacific-comprehensive-general-liability",
    "the-pacific-employers-liability",
-   "the-pacific-public-liability"
+   "the-pacific-public-liability",
+   "the-pacific-workmen-s-liability"
   ]
  },
  {
@@ -4267,8 +4268,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "60 days (Premium Warranty)",
   "grace_period_days": 60,
   "is_cash_before_cover": false,
@@ -4326,10 +4327,10 @@
   ],
   "total_pdf_pages": 29,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 7,
-  "data_quality_score": 93,
+  "data_quality_score": 90,
   "product_url": "https://www.pacificinsurance.com.my/products/liability/public-liability/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:27Z",
@@ -4401,17 +4402,17 @@
     "date": "2017-07-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
    "the-pacific-comprehensive-general-liability",
    "the-pacific-employers-liability",
-   "the-pacific-product-liability"
+   "the-pacific-product-liability",
+   "the-pacific-workmen-s-liability"
   ]
  },
  {
@@ -4513,7 +4514,7 @@
   ],
   "total_pdf_pages": 23,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 7,
   "data_quality_score": 91,
@@ -4580,17 +4581,17 @@
     "date": "2017-08-08"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-civil-engineering-complete-risks",
-   "the-pacific-contractor-all-risks",
    "the-pacific-contractors-plant-machinery",
    "the-pacific-deterioration-of-stock",
-   "the-pacific-electronic-equipment"
+   "the-pacific-electronic-equipment",
+   "the-pacific-erection-all-risks"
   ]
  },
  {
@@ -4693,7 +4694,7 @@
   ],
   "total_pdf_pages": 23,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 7,
   "data_quality_score": 91,
@@ -4760,7 +4761,7 @@
     "date": "2017-08-08"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -4769,8 +4770,8 @@
    "the-pacific-plate-glass",
    "the-pacific-all-risks",
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
-   "the-pacific-civil-engineering-complete-risks"
+   "the-pacific-civil-engineering-complete-risks",
+   "the-pacific-comprehensive-general-liability"
   ]
  },
  {
@@ -4811,8 +4812,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "60 days (Premium Warranty)",
   "grace_period_days": 60,
   "is_cash_before_cover": false,
@@ -4869,10 +4870,10 @@
   ],
   "total_pdf_pages": 25,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 8,
   "local_document_count": 7,
-  "data_quality_score": 90,
+  "data_quality_score": 87,
   "product_url": "https://www.pacificinsurance.com.my/products/liability/workmens-liability/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:28Z",
@@ -4944,17 +4945,17 @@
     "date": "2017-07-27"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "the-pacific-boiler-pressure-vessel",
-   "the-pacific-carriers-liability",
    "the-pacific-comprehensive-general-liability",
    "the-pacific-employers-liability",
-   "the-pacific-product-liability"
+   "the-pacific-product-liability",
+   "the-pacific-public-liability"
   ]
  },
  {
@@ -7499,8 +7500,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -7564,7 +7565,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 9,
   "local_document_count": 6,
-  "data_quality_score": 100,
+  "data_quality_score": 99,
   "product_url": "https://www.pacificinsurance.com.my/products/personal-accident/pacific-shield-essential-pa/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:42Z",
@@ -7695,8 +7696,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "Cash Before Cover (CBC)",
   "grace_period_days": null,
   "is_cash_before_cover": true,
@@ -7760,7 +7761,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 10,
   "local_document_count": 7,
-  "data_quality_score": 100,
+  "data_quality_score": 99,
   "product_url": "https://www.pacificinsurance.com.my/products/personal-accident/pacific-super-protector/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:42Z",
@@ -7899,8 +7900,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "Cash Before Cover (CBC)",
   "grace_period_days": null,
   "is_cash_before_cover": true,
@@ -7965,7 +7966,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 9,
   "local_document_count": 6,
-  "data_quality_score": 98,
+  "data_quality_score": 95,
   "product_url": "https://www.pacificinsurance.com.my/products/personal-accident/pacific-xtra-personal-accident-insurance/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:43Z",
@@ -8096,8 +8097,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "Cash Before Cover (CBC)",
   "grace_period_days": null,
   "is_cash_before_cover": true,
@@ -8159,7 +8160,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 8,
   "local_document_count": 5,
-  "data_quality_score": 98,
+  "data_quality_score": 95,
   "product_url": "https://www.pacificinsurance.com.my/products/personal-accident/personal-accident-insurance/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:44Z",
@@ -8480,8 +8481,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -8537,10 +8538,10 @@
   ],
   "total_pdf_pages": 23,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 9,
   "local_document_count": 6,
-  "data_quality_score": 98,
+  "data_quality_score": 95,
   "product_url": "https://www.pacificinsurance.com.my/products/golf/birdie-plus/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:25Z",
@@ -8620,7 +8621,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -8668,8 +8669,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -8733,7 +8734,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 14,
   "local_document_count": 11,
-  "data_quality_score": 98,
+  "data_quality_score": 95,
   "product_url": "https://www.pacificinsurance.com.my/products/travel/travel-pro-insurance/",
   "source_website": "https://www.pacificinsurance.com.my",
   "scraped_at": "2026-11-24T17:27:47Z",

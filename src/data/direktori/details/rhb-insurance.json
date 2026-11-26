@@ -99,7 +99,7 @@
   ],
   "total_pdf_pages": 44,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 98,
@@ -142,7 +142,7 @@
     "date": "2025-05-21"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -252,7 +252,7 @@
   ],
   "total_pdf_pages": 167,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 16,
   "local_document_count": 14,
   "data_quality_score": 94,
@@ -391,7 +391,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -510,7 +510,7 @@
   ],
   "total_pdf_pages": 130,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 9,
   "local_document_count": 9,
   "data_quality_score": 91,
@@ -593,7 +593,7 @@
     "date": "2026-10-05"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -702,7 +702,7 @@
   ],
   "total_pdf_pages": 340,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 17,
   "local_document_count": 15,
   "data_quality_score": 95,
@@ -849,7 +849,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -961,7 +961,7 @@
   ],
   "total_pdf_pages": 36,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 91,
@@ -1004,7 +1004,7 @@
     "date": "2025-05-21"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -1112,7 +1112,7 @@
   ],
   "total_pdf_pages": 39,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 7,
   "local_document_count": 7,
   "data_quality_score": 95,
@@ -1292,11 +1292,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-public-takaful-a-life-cancer360-i",
    "generali-life-360-cancer-assure",
+   "aia-a-life-cancer360",
    "msig-cancer-care-365",
-   "prudential-bsn-takaful-cancer-plan",
-   "prudential-bsn-takaful-cancer-protector",
-   "hong-leong-assurance-cancer-shield-care"
+   "prudential-bsn-takaful-cancer-plan"
   ]
  },
  {
@@ -1683,11 +1683,12 @@
     "date": null
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "rhb-home-content",
   "related": [
    "rhb-home-content",
    "rhb-houseowner-max",
@@ -1984,11 +1985,12 @@
     "date": "2026-05-14"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "rhb-houseowner-max",
   "related": [
    "rhb-houseowner-max",
    "rhb-home-content",
@@ -2073,7 +2075,8 @@
   "pds_product_summary": "This is a Personal Accident Plan that provides Indemnity due to Accidental Death/Accidental Permanent Disablement, Hospital Cash Income and Bereavement allowance",
   "key_benefits": [
    "Get covered for as low as RM0.07 per day",
-   "Benefit coverage includes Accidental Death / Permanenet Disablement, Hospital Cash Income and Bereavement Allowance."
+   "Benefit coverage includes Accidental Death / Permanenet Disablement, Hospital Cash Income and Bereavement Allowance.",
+   "As an illustration, for RM45 annually for sum insured of RM35,000, you will receive the following personal accident insurance coverage"
   ],
   "product_image_url": "https://www.rhbgroup.com/-/media/Assets/Corporate-Website/Images/Personal/Personal-Accident-Insurance/slider--preferred-personal-accident-insurance.jpg",
   "local_image_path": "assets/images/products/rhb-insurance/slider-preferred-personal-accident-insurance-64a510e5.webp",
@@ -2092,10 +2095,10 @@
   ],
   "total_pdf_pages": 29,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "micro_specialty_specs",
   "document_count": 3,
   "local_document_count": 3,
-  "data_quality_score": 96,
+  "data_quality_score": 100,
   "product_url": "https://www.rhbgroup.com/insurance/personal-insurance/personal-accident/index.html#perlindungan-tenang-personal-accident-insurance",
   "source_website": "https://www.rhbgroup.com",
   "scraped_at": "2026-11-24T17:28:18Z",
@@ -2127,17 +2130,17 @@
     "date": "2025-06-04"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
    "aia-public-takaful-aia-i-starter-plan",
-   "prudential-bsn-takaful-bsn-takaful-sakinah-plus",
-   "hong-leong-assurance-hla-stackable-packaged-plans",
    "hong-leong-msig-takaful-hlm-takaful-tenang-tenang-75",
-   "liberty-general-liberty-tenang"
+   "liberty-general-liberty-tenang",
+   "prudential-bsn-takaful-bsn-takaful-sakinah-plus",
+   "hong-leong-assurance-hla-stackable-packaged-plans"
   ]
  },
  {
@@ -2266,10 +2269,10 @@
   "tiers": 0,
   "related": [
    "rhb-private-car",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorcyclist-personal-accident",
    "rhb-motorist-personal-accident",
-   "rhb-road-rescue-elite"
+   "rhb-road-rescue-elite",
+   "rhb-trusted-by-malaysian-drivers-for-their-car"
   ]
  },
  {
@@ -2386,9 +2389,9 @@
   "related": [
    "rhb-automax",
    "rhb-private-car",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorcyclist-personal-accident",
-   "rhb-motorist-personal-accident"
+   "rhb-motorist-personal-accident",
+   "rhb-road-rescue-elite"
   ]
  },
  {
@@ -2527,9 +2530,9 @@
   "related": [
    "rhb-automax",
    "rhb-private-car",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorist-personal-accident",
-   "rhb-road-rescue-elite"
+   "rhb-road-rescue-elite",
+   "rhb-trusted-by-malaysian-drivers-for-their-car"
   ]
  },
  {
@@ -2679,9 +2682,9 @@
   "related": [
    "rhb-automax",
    "rhb-private-car",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorcyclist-personal-accident",
-   "rhb-road-rescue-elite"
+   "rhb-road-rescue-elite",
+   "rhb-trusted-by-malaysian-drivers-for-their-car"
   ]
  },
  {
@@ -2827,10 +2830,10 @@
   "tiers": 0,
   "related": [
    "rhb-automax",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorcyclist-personal-accident",
    "rhb-motorist-personal-accident",
-   "rhb-road-rescue-elite"
+   "rhb-road-rescue-elite",
+   "rhb-trusted-by-malaysian-drivers-for-their-car"
   ]
  },
  {
@@ -2965,9 +2968,9 @@
   "related": [
    "rhb-automax",
    "rhb-private-car",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorcyclist-personal-accident",
-   "rhb-motorist-personal-accident"
+   "rhb-motorist-personal-accident",
+   "rhb-trusted-by-malaysian-drivers-for-their-car"
   ]
  },
  {
@@ -3043,7 +3046,6 @@
    "RHB Insurance private car policy with comprehensive coverage.",
    "Full Special Perils Cover and Limited Special Perils Cover are referring to Endorsement 57: Inclusion of Special Perils and Special Perils (First Loss) (Non-Tariff)",
    "Premiums shown are subject to applicable tax as imposed by the relevant authorities",
-   "Frequently Asked Questions",
    "Deposits Cards Financing Remittance Investments Life Insurance General Insurance Banking Methods Safe Deposit Box Digital Services Learn@RHB"
   ],
   "product_image_url": "https://www.rhbgroup.com/-/media/Assets/Corporate-Website/Images/Insurance/Personal-Insurance/Motor-Add-On/slider--slider-pprotect.jpg",
@@ -3130,9 +3132,9 @@
   "related": [
    "rhb-automax",
    "rhb-private-car",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorcycle",
-   "rhb-motorcyclist-personal-accident"
+   "rhb-motorcyclist-personal-accident",
+   "rhb-motorist-personal-accident"
   ]
  },
  {
@@ -3209,7 +3211,7 @@
   "short_description": "Trusted by Malaysian drivers for their car insurance We understand that accidents can happen anytime but with our Private Car Insurance, you can rest easy knowing that your car is well taken care of.",
   "pds_product_summary": "Comprehensive Private Car Insurance is an insurance policy certificate against liabilities to other parties for injury or death, damage to other parties' property, and accidental or fire damage to your vehicle or theft of your vehicle",
   "key_benefits": [
-   "As an illustration, for RM 2,406.90 annually, you will receive the following motor insurance coverage: Sum insured / Sum Covered RM 50,000.00 No Claim Discount (NCD) Entitlement 0% Additional Coverage:",
+   "As an illustration, for RM 2,406.90 annually, you will receive the following motor insurance coverage: Sum insured / Sum Covered RM 50,000.00 No Claim Discount (NCD) Entitlement 0% Additional Coverage",
    "Windscreen coverage with sum insured RM 1,000.00",
    "Full Special Perils",
    "Road Rescue Elite – Elite 1",
@@ -3284,7 +3286,7 @@
     "date": "2022-10-11"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -3367,7 +3369,7 @@
   "short_description": "Save up to 40% on car insurance premium and enjoy an instant rebate on your insurance renewal Driving less these days doesn't only save you fuel, but also allows you to save on your car insurance premium. Simply choose a mileage plan and enjoy an instant rebate on your insurance renewal.",
   "pds_product_summary": "Comprehensive Private Car Insurance is an insurance policy certificate against liabilities to other parties for injury or death, damage to other parties' property, and accidental or fire damage to your vehicle or theft of your vehicle",
   "key_benefits": [
-   "As an illustration, for RM 2,406.90 annually, you will receive the following motor insurance coverage: Sum insured / Sum Covered RM 50,000.00 No Claim Discount (NCD) Entitlement 0% Additional Coverage:",
+   "As an illustration, for RM 2,406.90 annually, you will receive the following motor insurance coverage: Sum insured / Sum Covered RM 50,000.00 No Claim Discount (NCD) Entitlement 0% Additional Coverage",
    "Windscreen coverage with sum insured RM 1,000.00",
    "Full Special Perils",
    "Road Rescue Elite – Elite 1",
@@ -3450,9 +3452,9 @@
   "related": [
    "rhb-automax",
    "rhb-private-car",
-   "rhb-trusted-by-malaysian-drivers-for-their-car",
    "rhb-motorcyclist-personal-accident",
-   "rhb-motorist-personal-accident"
+   "rhb-motorist-personal-accident",
+   "rhb-road-rescue-elite"
   ]
  },
  {
@@ -4082,8 +4084,8 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "rhb-max-personal-accident",
    "rhb-my-credit-shield",
+   "rhb-max-personal-accident",
    "rhb-enhanced-cash-back-personal-accident",
    "rhb-i-m-interested",
    "rhb-maid-protector"
@@ -4334,8 +4336,8 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "rhb-max-premierplus-personal-accident",
    "rhb-my-credit-shield",
+   "rhb-max-premierplus-personal-accident",
    "rhb-enhanced-cash-back-personal-accident",
    "rhb-i-m-interested",
    "rhb-maid-protector"
@@ -4417,7 +4419,11 @@
   "pds_product_summary": "ATM Shield provides compensation for cash withdrawn from an ATM and personal items lost or damaged due to snatch theft or attempted snatch theft within 24 hours of withdrawal. It also covers hospitalization income, medical expenses, and injuries—including death or permanent disablement—resulting from the same snatch theft",
   "key_benefits": [
    "Protects RHB Bank Berhad or RHB Islamic Bank Berhad Credit Cardholder and their family members from financial distress in the event of in the event of unforeseen circumstances.",
-   "Covers accidental death, temporary total disablement, permanent total disablement and involuntary unemployment."
+   "Covers accidental death, temporary total disablement, permanent total disablement and involuntary unemployment.",
+   "As an illustration, for RM54.72 annually, you will receive the following coverage",
+   "As an illustration, for RM0.28 for every RM100 of outstanding balance in your RHB Bank Berhad or RHB Islamic Bank Berhad credit card as at the monthly billing",
+   "dates. For example, if your monthly credit card statement shows a statement balance of RM1,000, the premium charge for the month would be RM2.80, you will",
+   "receive the following personal accident insurance coverage"
   ],
   "product_image_url": "https://www.rhbgroup.com/-/media/Assets/Corporate-Website/Images/Personal/Personal-Accident-Insurance/slider--credit_shield.jpg",
   "local_image_path": "assets/images/products/rhb-insurance/slider-credit-shield-e4f5b62b.webp",
@@ -4439,7 +4445,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 7,
   "local_document_count": 5,
-  "data_quality_score": 91,
+  "data_quality_score": 97,
   "product_url": "https://www.rhbgroup.com/insurance/personal-insurance/personal-accident/index.html#my-credit-shield-insurance",
   "source_website": "https://www.rhbgroup.com",
   "scraped_at": "2026-11-24T17:28:18Z",
@@ -4503,7 +4509,7 @@
     "date": null
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -5228,10 +5234,10 @@
   "tiers": 0,
   "related": [
    "rhb-why-do-i-need-travel",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme",
-   "berjaya-sompo-sompo-travelsafe"
+   "liberty-general-kurnia-travel-supreme"
   ]
  },
  {
@@ -5497,10 +5503,10 @@
   "tiers": 0,
   "related": [
    "rhb-free",
+   "great-eastern-general-travel",
    "takaful-ikhlas-general-ikhlas-secure-travel-takaful",
    "liberty-general-kurnia-care-travel",
-   "liberty-general-kurnia-travel-supreme",
-   "berjaya-sompo-sompo-travelsafe"
+   "liberty-general-kurnia-travel-supreme"
   ]
  }
 ]

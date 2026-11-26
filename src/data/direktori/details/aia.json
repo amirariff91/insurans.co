@@ -80,7 +80,7 @@
   ],
   "total_pdf_pages": 58,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 57,
@@ -113,8 +113,8 @@
   "nameClash": true,
   "tiers": 0,
   "related": [
-   "aia-general-aia-student-accident-shield",
    "aia-general-cahayaku",
+   "aia-general-aia-student-accident-shield",
    "aia-general-group-flexible-personal-accident",
    "aia-general-group-personal-accident",
    "aia-general-holisticare-solution"
@@ -205,7 +205,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 74,
+  "data_quality_score": 65,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/lady-protection/a-life-lady.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:54Z",
@@ -228,10 +228,10 @@
   "tiers": 0,
   "related": [
    "aia-public-takaful-a-life-lady-i",
+   "aia-public-takaful-a-life-cancer360-i",
    "aia-a-life-kritikal-flex",
-   "aia-aia-critical-illness-cover",
-   "aia-public-takaful-aia-i-critical-illness-cover",
-   "prudential-assurance-gender-specific-pruman-prulady"
+   "aia-a-life-beyond-critical-care",
+   "aia-a-life-cancer360"
   ]
  },
  {
@@ -299,7 +299,8 @@
    "Any illness or surgery other than a diagnosis of or surgery for a critical illness covered under this product",
    "Any critical illness that is diagnosed, whether directly or indirectly, as a result of a congenital defect or disease which manifested or was diagnosed before the age of seventeen (17)",
    "Any pre-existing conditions prior to the Issue Date or Commencement Date, whichever is later",
-   "Any of the critical illnesses or covered surgeries which is caused by a self-inflicted injury"
+   "Any of the critical illnesses or covered surgeries which is caused by a self-inflicted injury",
+   "2. Cancer– of specified severity and does not cover very early cancers"
   ],
   "perlindungan_tenang": false,
   "epf_ilindung_eligible": false,
@@ -308,7 +309,6 @@
   "pds_product_summary": "AIA Critical Illness Cover is an insurance product which provides coverage for 39 critical illnesses",
   "key_benefits": [
    "1. Stroke – resulting in permanent neurological deficit with persisting clinical symptoms",
-   "2. Cancer– of specified severity and does not cover very early cancers",
    "3. Heart Attack – of specified severity",
    "4. Coronary Artery By-Pass Surgery",
    "5. Serious Coronary Artery Disease"
@@ -363,10 +363,10 @@
   "tiers": 0,
   "related": [
    "aia-public-takaful-aia-i-critical-illness-cover",
+   "aia-public-takaful-a-life-cancer360-i",
    "aia-a-life-kritikal-flex",
-   "aia-a-life-lady",
-   "aia-public-takaful-a-life-lady-i",
-   "tune-1-800-88-5753"
+   "aia-a-life-beyond-critical-care",
+   "aia-a-life-cancer360"
   ]
  },
  {
@@ -387,8 +387,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Life Beyond Critical Care",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -455,14 +455,14 @@
   ],
   "total_pdf_pages": 31,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 81,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-life-beyond-critical-care.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:48Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -480,11 +480,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
    "aia-a-life-essential-critical-care",
-   "aia-public-takaful-a-life-idaman"
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-a-plus-beyond-advance-care",
+   "aia-public-takaful-a-plus-beyond-critical-shield-i-a-plus-beyond-early-critical-shield-i"
   ]
  },
  {
@@ -505,8 +505,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Life Cancer360",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Cancer Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -574,14 +574,14 @@
   ],
   "total_pdf_pages": 21,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 77,
+  "data_quality_score": 71,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-life-cancer360.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:48Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -599,11 +599,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
    "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
+   "aia-a-life-kritikal-flex",
+   "aia-a-life-beyond-critical-care",
    "aia-a-life-essential-critical-care",
-   "aia-public-takaful-a-life-idaman"
+   "aia-public-takaful-a-life-kritikal-protector"
   ]
  },
  {
@@ -624,8 +624,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Life Cover",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Life",
+  "subcategory": "Term Life",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -694,14 +694,14 @@
   ],
   "total_pdf_pages": 14,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 80,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/life-protection/a-life-cover.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:55Z",
-  "kategori": "kad-perubatan",
+  "kategori": "hayat",
   "insurer": "aia",
   "docs": [
    {
@@ -719,11 +719,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-essential-critical-care",
-   "aia-public-takaful-a-life-idaman"
+   "aia-aia-one-plan",
+   "aia-public-takaful-a-life-idaman",
+   "aia-a-life-joy-xtra",
+   "aia-a-plus-parentcare-xtra",
+   "aia-public-takaful-a-plus-parentcare-xtra-i"
   ]
  },
  {
@@ -744,8 +744,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Life Essential Critical Care",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -762,8 +762,8 @@
   "premium_or_contribution_from": "",
   "indicative_premium_rm": null,
   "indicative_premium_frequency": null,
-  "waiting_period": "Waiting period: 1 years",
-  "waiting_period_min_days": 365,
+  "waiting_period": "",
+  "waiting_period_min_days": null,
   "free_look_period": "15 days",
   "free_look_days": 15,
   "grace_period": "31 days",
@@ -814,14 +814,14 @@
   ],
   "total_pdf_pages": 16,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 75,
+  "data_quality_score": 72,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-life-essential-critical-care.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:49Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -840,10 +840,10 @@
   "tiers": 0,
   "related": [
    "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-public-takaful-a-life-idaman"
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-a-plus-beyond-advance-care",
+   "aia-public-takaful-a-plus-beyond-critical-shield-i-a-plus-beyond-early-critical-shield-i"
   ]
  },
  {
@@ -864,8 +864,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Life Joy Xtra",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Life",
+  "subcategory": "Child & Maternity Life Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -936,14 +936,14 @@
   ],
   "total_pdf_pages": 20,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 84,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/life-protection/a-life-joy-xtra.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:56Z",
-  "kategori": "kad-perubatan",
+  "kategori": "hayat",
   "insurer": "aia",
   "docs": [
    {
@@ -961,11 +961,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
    "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-public-takaful-a-life-idaman",
+   "aia-a-plus-parentcare-xtra",
+   "aia-public-takaful-a-plus-parentcare-xtra-i",
+   "aia-public-takaful-aia-i-one-plan"
   ]
  },
  {
@@ -1092,10 +1092,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-lady",
-   "aia-public-takaful-a-life-lady-i",
-   "aia-aia-critical-illness-cover",
-   "aia-public-takaful-aia-i-critical-illness-cover"
+   "aia-public-takaful-a-life-cancer360-i",
+   "aia-a-life-beyond-critical-care",
+   "aia-a-life-cancer360",
+   "aia-a-life-essential-critical-care",
+   "aia-public-takaful-a-life-kritikal-protector"
   ]
  },
  {
@@ -1134,8 +1135,8 @@
   "premium_or_contribution_from": "",
   "indicative_premium_rm": null,
   "indicative_premium_frequency": null,
-  "waiting_period": "Waiting period: 1 years",
-  "waiting_period_min_days": 365,
+  "waiting_period": "",
+  "waiting_period_min_days": null,
   "free_look_period": "",
   "free_look_days": null,
   "grace_period": "",
@@ -1187,7 +1188,7 @@
   "domain_spec_table": "medical_health_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 87,
+  "data_quality_score": 84,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/medical-protection/a-life-mediflex.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:59Z",
@@ -1209,11 +1210,11 @@
   "nameClash": false,
   "tiers": 3,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield",
+   "aia-a-plus-critical-recovery"
   ]
  },
  {
@@ -1234,8 +1235,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-LifeLink 2",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Savings & Investment",
+  "subcategory": "Investment-Linked Plan (ILP)",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -1305,14 +1306,14 @@
   ],
   "total_pdf_pages": 15,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 91,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/life-protection/a-lifelink-2.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:56Z",
-  "kategori": "kad-perubatan",
+  "kategori": "simpanan-pelaburan",
   "insurer": "aia",
   "docs": [
    {
@@ -1330,11 +1331,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-eduachieve-2",
+   "aia-public-takaful-a-enrich-impian",
+   "aia-a-enrich-rezeki",
+   "aia-a-enrich-wealth",
+   "aia-a-enrich20"
   ]
  },
  {
@@ -1450,11 +1451,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield",
+   "aia-a-plus-critical-recovery"
   ]
  },
  {
@@ -1475,8 +1476,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Plus Beyond Advance Care",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -1539,14 +1540,14 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 53,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-plus-beyond-advance-care.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:50Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [],
   "indexable": false,
@@ -1556,10 +1557,10 @@
   "tiers": 0,
   "related": [
    "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-essential-critical-care",
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-public-takaful-a-plus-beyond-critical-shield-i-a-plus-beyond-early-critical-shield-i"
   ]
  },
  {
@@ -1646,7 +1647,7 @@
   "domain_spec_table": "medical_health_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 71,
+  "data_quality_score": 62,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:51Z",
@@ -1668,11 +1669,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-critical-recovery"
   ]
  },
  {
@@ -1693,8 +1694,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Plus Critical Assure",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -1765,14 +1766,14 @@
   ],
   "total_pdf_pages": 39,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 77,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-plus-critical-assure.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:51Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -1807,10 +1808,10 @@
   "tiers": 0,
   "related": [
    "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-essential-critical-care",
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-a-plus-beyond-advance-care"
   ]
  },
  {
@@ -1831,8 +1832,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Plus Critical Early",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -1900,14 +1901,14 @@
   ],
   "total_pdf_pages": 34,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 77,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-plus-critical-early.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:52Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -1934,10 +1935,10 @@
   "tiers": 0,
   "related": [
    "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-essential-critical-care",
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-a-plus-beyond-advance-care"
   ]
  },
  {
@@ -1958,8 +1959,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Plus Critical Multi",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -2028,14 +2029,14 @@
   ],
   "total_pdf_pages": 36,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 77,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-plus-critical-multi.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:51Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -2062,10 +2063,10 @@
   "tiers": 0,
   "related": [
    "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-essential-critical-care",
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-a-plus-beyond-advance-care"
   ]
  },
  {
@@ -2180,11 +2181,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield"
   ]
  },
  {
@@ -2297,11 +2298,11 @@
   "nameClash": false,
   "tiers": 2,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield"
   ]
  },
  {
@@ -2411,16 +2412,16 @@
    }
   ],
   "indexable": false,
-  "editorialUrl": null,
+  "editorialUrl": "/medical-cards/aia-a-plus-health-360/",
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield"
   ]
  },
  {
@@ -2489,8 +2490,7 @@
    "AIA Bhd. is not involved in the recommendations that Teladoc provides as the intent is for Teladoc to provide independent medical advice.",
    "A waiting period of 30 days is applicable starting from the effective date or reinstatement date of this rider, whichever is later. During this waiting period, you shall not be eligible for the benefits stated above.",
    "The cost of insurance for this plan is not guaranteed and the Company reserves the right to revise the cost of insurance by giving you 30 days’ prior written notice.",
-   "The Company reserves the right to cancel the portfolio as a whole if it decides to discontinue this rider by giving 30 days’ prior written notice to the policy owner.",
-   "You are advised to refer to the Product Brochure, Sales Illustration and Product Disclosure Sheet for further information."
+   "The Company reserves the right to cancel the portfolio as a whole if it decides to discontinue this rider by giving 30 days’ prior written notice to the policy owner."
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/healthprotection/A-plus-medcare/apmc-2363x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/apmc-2363x1013-1eff0b7e.jpg",
@@ -2533,11 +2533,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield"
   ]
  },
  {
@@ -2558,8 +2558,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Plus Multi CriticalCare",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -2623,14 +2623,14 @@
   ],
   "total_pdf_pages": 14,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 74,
+  "data_quality_score": 65,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/a-plus-multi-criticalcare.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:52Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -2649,10 +2649,10 @@
   "tiers": 0,
   "related": [
    "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-essential-critical-care",
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-a-plus-beyond-advance-care"
   ]
  },
  {
@@ -2673,8 +2673,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "A-Plus ParentCare Xtra",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Life",
+  "subcategory": "Child & Family Rider",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -2738,14 +2738,14 @@
   "document_languages": [],
   "total_pdf_pages": 0,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 0,
   "local_document_count": 0,
   "data_quality_score": 49,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/life-protection/a-plus-parentcare-xtra.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:57Z",
-  "kategori": "kad-perubatan",
+  "kategori": "hayat",
   "insurer": "aia",
   "docs": [],
   "indexable": false,
@@ -2754,11 +2754,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
    "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-public-takaful-a-life-idaman",
+   "aia-a-life-joy-xtra",
+   "aia-public-takaful-a-plus-parentcare-xtra-i",
+   "aia-public-takaful-aia-i-one-plan"
   ]
  },
  {
@@ -2888,11 +2888,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield"
   ]
  },
  {
@@ -2913,8 +2913,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "AIA One Plan",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Life",
+  "subcategory": "Term Life",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -2986,14 +2986,14 @@
   ],
   "total_pdf_pages": 13,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 98,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/life-protection/aia-one-plan.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:57Z",
-  "kategori": "kad-perubatan",
+  "kategori": "hayat",
   "insurer": "aia",
   "docs": [
    {
@@ -3019,11 +3019,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
    "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-public-takaful-a-life-idaman",
+   "aia-a-life-joy-xtra",
+   "aia-a-plus-parentcare-xtra",
+   "aia-public-takaful-a-plus-parentcare-xtra-i"
   ]
  },
  {
@@ -3044,8 +3044,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "AIA Starter Plan",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Life",
+  "subcategory": "Online Term Life",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -3113,14 +3113,14 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 2,
   "local_document_count": 2,
   "data_quality_score": 98,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/life-protection/aia-starter-plan.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:59Z",
-  "kategori": "kad-perubatan",
+  "kategori": "hayat",
   "insurer": "aia",
   "docs": [
    {
@@ -3146,11 +3146,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
    "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-public-takaful-a-life-idaman",
+   "aia-a-life-joy-xtra",
+   "aia-a-plus-parentcare-xtra",
+   "aia-public-takaful-a-plus-parentcare-xtra-i"
   ]
  },
  {
@@ -3171,8 +3171,8 @@
   "pidm_tips_member": true,
   "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
   "product_name": "CI Insure",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
+  "category": "Critical Illness",
+  "subcategory": "Critical Illness Protection",
   "segment": "Personal",
   "plan_type": "Base Plan",
   "distribution_channel": "Agent / Branch",
@@ -3231,8 +3231,7 @@
    "Critical illness protection and lifestyle assistance allowance are limited to one critical illness diagnosis per coverage year, and are only payable if you survive at least 15 days from the date of diagnosis.",
    "The premium rate will increase depending on your attained age (last birthday) on the next anniversary of your coverage year.",
    "The premiums paid for this plan may qualify you for a personal tax relief, subject to the final decision of the Inland Revenue Board of Malaysia.",
-   "You will have to serve a waiting period before you can make any claims under this plan. Different waiting period shall apply for different benefits.",
-   "This plan does not cover pre-existing conditions."
+   "You will have to serve a waiting period before you can make any claims under this plan. Different waiting period shall apply for different benefits."
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/healthprotection/ci-insure/ciinsure-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/ciinsure-2163x1013-6d69d873.jpg",
@@ -3250,14 +3249,14 @@
   ],
   "total_pdf_pages": 45,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "medical_health_specs",
+  "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
   "data_quality_score": 91,
   "product_url": "https://www.aia.com.my/en/our-products/health-protection/critical-illness-protection/ci-insure.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:53Z",
-  "kategori": "kad-perubatan",
+  "kategori": "penyakit-kritikal",
   "insurer": "aia",
   "docs": [
    {
@@ -3276,119 +3275,10 @@
   "tiers": 0,
   "related": [
    "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
-  ]
- },
- {
-  "product_id": "aia-life-protection",
-  "country_code": "MY",
-  "currency": "MYR",
-  "company_group": "AIA Malaysia",
-  "sub_brand": "AIA Malaysia",
-  "company_legal_name": "AIA Bhd.",
-  "ssm_registration_no": "200701032867 (790895-D)",
-  "ssm_reg_no_12digit": "200701032867",
-  "license_type": "Life Insurance",
-  "msic_code": "65111",
-  "insurance_type": "Conventional",
-  "bnm_regulatory_act": "FSA 2013",
-  "shariah_compliant": false,
-  "shariah_concepts": [],
-  "pidm_tips_member": true,
-  "pidm_tips_limit_summary": "100% healthcare / up to RM500,000 eligible MYR benefits",
-  "product_name": "Life Protection",
-  "category": "Medical & Health",
-  "subcategory": "Hospitalisation & Surgical / Medical Card",
-  "segment": "Personal",
-  "plan_type": "Base Plan",
-  "distribution_channel": "Agent / Branch",
-  "buy_online_available": false,
-  "buy_online_url": "",
-  "entry_age": "",
-  "entry_age_min_years": null,
-  "entry_age_max_years": null,
-  "coverage_term": "up to age 100",
-  "renewable_up_to_age": null,
-  "guaranteed_renewable": false,
-  "sum_assured_or_limit": "",
-  "sum_assured_max_rm": null,
-  "premium_or_contribution_from": "from RM150 per month",
-  "indicative_premium_rm": 150,
-  "indicative_premium_frequency": "monthly",
-  "waiting_period": "",
-  "waiting_period_min_days": null,
-  "free_look_period": "",
-  "free_look_days": null,
-  "grace_period": "",
-  "grace_period_days": null,
-  "is_cash_before_cover": false,
-  "claim_notification_days": null,
-  "deductible_or_excess": "",
-  "commission_rate_max_pct": null,
-  "wakalah_fee_max_pct": null,
-  "sst_applicable": false,
-  "stamp_duty_rm": null,
-  "surplus_sharing_applicable": false,
-  "lhdn_tax_relief_category": "Education & Medical (up to RM4,000)",
-  "lhdn_tax_relief_max_rm": 4000,
-  "nomination_eligibility": "Trust / Statutory Nomination (FSA 2013 Sch. 10)",
-  "fees_and_charges": "",
-  "cancellation_terms": "",
-  "key_risks_covered": [
-   "Death",
-   "Savings & Investment Growth"
-  ],
-  "major_exclusions": [],
-  "perlindungan_tenang": false,
-  "epf_ilindung_eligible": false,
-  "pidm_protected_mentioned": true,
-  "short_description": "AIA's life protection insurance is designed to protect yourself and your loved ones from uncertainties and create a better future that suit your lifestyle. Learn more.",
-  "pds_product_summary": "",
-  "key_benefits": [
-   "A non-participating term plan offering flexible & simple coverage for every tomorrow—so you can live with confidence.",
-   "Offers protection and investment coverage from RM150 per month.",
-   "Enjoy the flexibility of adjusting your protection and savings level.",
-   "A comprehensive takaful solution all in one product.",
-   "Attach our variety of riders to enhance your coverage."
-  ],
-  "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/healthprotection/A-LifeLink2/all2-2363x1013.jpg",
-  "local_image_path": "assets/images/products/aia-malaysia/all2-2363x1013-b1154e4a.jpg",
-  "image_width": 2363,
-  "image_height": 1013,
-  "image_format": "JPEG",
-  "image_is_product_specific": true,
-  "pds_parsed": false,
-  "pds_is_bnm_template": false,
-  "pds_source_url": "",
-  "pds_page_count": 0,
-  "latest_document_date": "",
-  "document_languages": [],
-  "total_pdf_pages": 0,
-  "has_schedule_of_benefits": false,
-  "domain_spec_table": "medical_health_specs",
-  "document_count": 0,
-  "local_document_count": 0,
-  "data_quality_score": 59,
-  "product_url": "https://www.aia.com.my/en/our-products/health-protection/life-protection/protect-your-loved-ones-with-aia-life-insurance-plans.html",
-  "source_website": "https://www.aia.com.my",
-  "scraped_at": "2026-11-24T17:22:58Z",
-  "kategori": "kad-perubatan",
-  "insurer": "aia",
-  "docs": [],
-  "indexable": false,
-  "editorialUrl": null,
-  "genericDescription": false,
-  "nameClash": false,
-  "tiers": 0,
-  "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-essential-critical-care",
+   "aia-public-takaful-a-life-kritikal-protector",
+   "aia-public-takaful-a-life-sejahtera",
+   "aia-a-plus-beyond-advance-care"
   ]
  },
  {
@@ -3513,11 +3403,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "aia-a-life-beyond-critical-care",
-   "aia-a-life-cancer360",
-   "aia-public-takaful-a-life-cancer360-i",
-   "aia-a-life-cover",
-   "aia-a-life-essential-critical-care"
+   "aia-a-life-mediflex",
+   "aia-public-takaful-a-life-mediflex-i",
+   "aia-a-plus-babycare-xtra",
+   "aia-public-takaful-a-plus-babycare-xtra-i",
+   "aia-a-plus-beyond-critical-shield-a-plus-beyond-early-critical-shield"
   ]
  },
  {
@@ -3597,7 +3487,8 @@
   "pds_product_summary": "Active Lifestyle Rider is an optional benefit that provides compensation for your active lifestyle in the event of accidental death due to extreme sport, loss of sport equipment, missed event and home modification",
   "key_benefits": [
    "Active Lifestyle Rider is an optional benefit attachable to Flex PA Plus.",
-   "The plan covers up to age 75 or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to age 75 or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM100.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/flex-pa-plus/FlexPAPlus-Active Lifestyle.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/flexpaplus-active-lifestyle-1ba1d82c.jpg",
@@ -3642,10 +3533,10 @@
   "tiers": 0,
   "related": [
    "aia-sportassist-rider",
+   "aia-myessential-pa",
    "aia-public-takaful-a-life-pelindung",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
-   "aia-bill-protection",
-   "aia-child-plus-rider"
+   "aia-bill-protection"
   ]
  },
  {
@@ -3713,7 +3604,7 @@
   "short_description": "Covers your Maxis's bill due to hospitalisation caused by accident or infectious diseases and involuntary loss of employment if you are employed. Bill Protection is a product that provides protection to cover your bill due to hospitalisation or involuntary loss of employment.",
   "pds_product_summary": "Bill Protection is a product that provides protection to cover your Bill due to: Hospitalisation for at least 3 consecutive days caused by accident or infectious diseases Involuntary loss of employment if you are employed ”Bill” refers to your monthly payment for charges incurred for Maxis or Hotlink products and services under your Account, registered with Maxis Broadband Sdn. Bhd",
   "key_benefits": [
-   "As an illustration, for RM3.00 per month (Plan 300), you will receive the following coverage:"
+   "As an illustration, for RM3.00 per month (Plan 300), you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/healthprotection/i-one-plan/ioneplan-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/ioneplan-2163x1013-00a0499e.jpg",
@@ -3756,11 +3647,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-comprehensive-personal-accident",
    "aia-easy-cover-pa",
-   "aia-flex-pa-plus",
-   "aia-lifeassist-rider"
+   "aia-flex-pa-plus"
   ]
  },
  {
@@ -3838,7 +3729,8 @@
   "pds_product_summary": "Child Plus Rider is an optional benefit that ensures your child’s education and protection continues even when you are no longer around, such as Child Education Allowance, Parent Payor and Kidnap Benefit",
   "key_benefits": [
    "Child Plus Rider is an optional benefit attachable to Flex PA Plus.",
-   "The plan covers up to age 23 or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to age 23 or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM95.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/child-plus/childplus-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/childplus-2163x1013-1fa7ec13.jpg",
@@ -3883,10 +3775,10 @@
   "tiers": 0,
   "related": [
    "aia-juniorassist-rider",
+   "aia-myessential-pa",
    "aia-public-takaful-a-life-pelindung",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
-   "aia-active-lifestyle-rider",
-   "aia-bill-protection"
+   "aia-active-lifestyle-rider"
   ]
  },
  {
@@ -3984,11 +3876,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-easy-cover-pa",
-   "aia-flex-pa-plus",
-   "aia-lifeassist-rider"
+   "aia-flex-pa-plus"
   ]
  },
  {
@@ -4066,7 +3958,9 @@
   "pidm_protected_mentioned": true,
   "short_description": "This personal accident insurance plan offers you continuous income flow after a serious accidental loss Provides financial support in the event of bodily injury or loss of life due to accident, including medical coverage and income replacement benefits.",
   "pds_product_summary": "Easy Cover PA is a protection policy which provides compensation for you in the event of injury, disability or death caused solely by accidental means",
-  "key_benefits": [],
+  "key_benefits": [
+   "As an illustration, for RM217.00 annually, you will receive the following coverage"
+  ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/easy-cover-pa/easycoverpa-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/easycoverpa-2163x1013-498198d7.jpg",
   "image_width": 2363,
@@ -4087,7 +3981,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 91,
+  "data_quality_score": 85,
   "product_url": "https://www.aia.com.my/en/our-products/accident-protection/comprehensive-personal-accident/easy-cover-pa.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:37Z",
@@ -4117,11 +4011,11 @@
   "nameClash": false,
   "tiers": 3,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-flex-pa-plus",
-   "aia-lifeassist-rider"
+   "aia-flex-pa-plus"
   ]
  },
  {
@@ -4194,7 +4088,8 @@
   "short_description": "Flex PA Plus is a personal accident insurance plan that offers flexible coverage and optional benefits tailored to your needs. Get protected your way. Designed to fit your needs, this personal accident insurance plan offers comprehensive coverage with the option to enhance it through add-ons of your choice.",
   "pds_product_summary": "Flex PA Plus is a personal accident plan which provides compensation for you in the event of injury, disability or death caused solely by accidental means",
   "key_benefits": [
-   "Financial support to assist you in your recovery and covers various treatments for injury due to accident."
+   "Financial support to assist you in your recovery and covers various treatments for injury due to accident.",
+   "As an illustration, for RM580.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/flex-pa-plus/Flex_PA_Plus-2363x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/flex-pa-plus-2363x1013-5cc0354f.jpg",
@@ -4216,7 +4111,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 98,
+  "data_quality_score": 92,
   "product_url": "https://www.aia.com.my/en/our-products/accident-protection/comprehensive-personal-accident/flex-pa-plus.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:22:37Z",
@@ -4246,11 +4141,11 @@
   "nameClash": false,
   "tiers": 6,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-lifeassist-rider"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -4331,7 +4226,8 @@
   "pds_product_summary": "JuniorAssist Rider is an optional benefit that enhances your plan by providing additional financial support for your child’s well-being and future security in unexpected situations",
   "key_benefits": [
    "JuniorAssist Rider is an optional benefit attachable to MyEssential PA.",
-   "The plan covers up to 23 years old or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to 23 years old or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM100.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/myessential-pa/Parents-walking-behind-their-young-child-riding-a-balance-bike-in-a-lush-park.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/parents-walking-behind-their-young-child-riding-a-balan-66538cae.jpg",
@@ -4376,10 +4272,10 @@
   "tiers": 0,
   "related": [
    "aia-child-plus-rider",
+   "aia-myessential-pa",
    "aia-public-takaful-a-life-pelindung",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
-   "aia-active-lifestyle-rider",
-   "aia-bill-protection"
+   "aia-active-lifestyle-rider"
   ]
  },
  {
@@ -4458,7 +4354,8 @@
   "pds_product_summary": "LifeAssist Rider is an optional benefit that offers extended financial support and recovery assistance after an accident, helping you manage costs and maintain stability throughout your recovery journey",
   "key_benefits": [
    "LifeAssist Rider is an optional benefit attachable to MyEssential PA.",
-   "The plan covers up to 75 years old or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to 75 years old or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM110.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/myessential-pa/Woman-guiding-and-supporting-an-elderly-person-while-enjoying-a-peaceful-outdoor-pavilion.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/woman-guiding-and-supporting-an-elderly-person-while-en-0e69b4c7.jpg",
@@ -4502,11 +4399,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -4584,7 +4481,8 @@
   "pds_product_summary": "Living Plus Rider is an optional benefit that provides income protection such as Weekly Indemnity Benefit and Yearly Living Benefit",
   "key_benefits": [
    "Living Plus Rider is an optional benefit attachable to Flex PA Plus.",
-   "The plan covers up to age 75 or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to age 75 or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM130.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/flex-pa-plus/FlexPAPlus-Living Plus.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/flexpaplus-living-plus-472c01d8.jpg",
@@ -4628,11 +4526,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -4713,7 +4611,8 @@
   "pds_product_summary": "Medi Plus Rider is an optional benefit that enhances your personal accident plan to provide additional medical coverage against the occurrence of accidents",
   "key_benefits": [
    "Medi Plus Rider is an optional benefit attachable to Flex PA Plus.",
-   "The plan covers up to age 85 or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to age 85 or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM80.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/medical-enhancer/medicalenhancer-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/medicalenhancer-2163x1013-0f69023c.jpg",
@@ -4757,11 +4656,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -4842,7 +4741,8 @@
   "pds_product_summary": "MediAssist Rider is an optional benefit designed to complement your existing coverage, offering additional support for medical costs when accidents happen",
   "key_benefits": [
    "MediAssist Rider is an optional benefit attachable to MyEssential PA.",
-   "The plan covers up to 85 years old or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to 85 years old or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM105.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/myessential-pa/Doctor-discussing-medical-information-with-a-patient-in-a-hospital-room.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/doctor-discussing-medical-information-with-a-patient-in-fbadc5cb.jpg",
@@ -4886,11 +4786,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -4970,7 +4870,8 @@
   "pds_product_summary": "MyEssential PA is a simple personal accident plan that provides essential protection with flexible options to add riders based on your needs",
   "key_benefits": [
    "Broader medical protection for treatments and care beyond the basic plan.",
-   "Extra financial assistance to help you manage unexpected challenges after an accident."
+   "Extra financial assistance to help you manage unexpected challenges after an accident.",
+   "As an illustration, for RM173.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/myessential-pa/MyEssential-PA.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/myessential-pa-6173d60c.jpg",
@@ -5016,7 +4917,7 @@
     "date": "2026-04-20"
    }
   ],
-  "indexable": false,
+  "indexable": true,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
@@ -5107,7 +5008,8 @@
   "pds_product_summary": "PA Max Rider is an optional benefit that provides additional compensation for you in the event of injury, disability or death caused solely by accidental means. It is an optional benefit that will take effect when insured attains age 61 on the policy anniversary",
   "key_benefits": [
    "PA Max rider is an optional benefit attachable to Flex PA Plus.",
-   "The plan covers up to age 85 or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to age 85 or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM480.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/living-protector/livingprotector-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/livingprotector-2163x1013-4c488ce5.jpg",
@@ -5151,11 +5053,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -5233,7 +5135,8 @@
   "pds_product_summary": "RecoveryAssist Rider is an optional benefit that offers extra support after an accident, including assistance for nursing care and recovery needs",
   "key_benefits": [
    "RecoveryAssist Rider is an optional benefit attachable to MyEssential PA.",
-   "The plan covers up to 85 years old or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to 85 years old or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM100.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/myessential-pa/Caregiver-supporting-an-elderly-person-in-a-wheelchair-outdoors-in-a-peaceful-garden-setting.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/caregiver-supporting-an-elderly-person-in-a-wheelchair--7bc78b7b.jpg",
@@ -5277,11 +5180,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -5362,8 +5265,8 @@
   "pds_product_summary": "SafeTrip consists of 2 plans which covers international and domestic trips respectively. The International Plan provides compensation in the event of travel inconvenience, sickness, injury, accidental disability or death during your trip. In addition, there are three optional benefits available which covers adventurous & winter sports, home contents and pet",
   "key_benefits": [
    "As an illustration, for RM46 (per trip) of international trip to China with a duration of 5 days, at the age of 30 years old, you will",
-   "receive the following coverage:",
-   "This policy (International Plan) covers:"
+   "receive the following coverage",
+   "This policy (International Plan) covers"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/safe-trip/safetrip-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/safetrip-2163x1013-aa32ca91.jpg",
@@ -5406,11 +5309,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -5516,11 +5419,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -5600,7 +5503,8 @@
   "pds_product_summary": "SportAssist Rider is an optional benefit designed for sports enthusiasts, providing extra coverage for accidents and associated expenses so you can enjoy your activities with confidence",
   "key_benefits": [
    "SportAssist Rider is an optional benefit attachable to MyEssential PA.",
-   "The plan covers up to 75 years old or the expiry of the basic plan, whichever is earlier."
+   "The plan covers up to 75 years old or the expiry of the basic plan, whichever is earlier.",
+   "As an illustration, for RM120.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/myessential-pa/Family-enjoying-a-winter-ski-trip-with-children-playing-in-the-snow-on-a-mountain-slope.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/family-enjoying-a-winter-ski-trip-with-children-playing-9f199c5e.jpg",
@@ -5645,10 +5549,10 @@
   "tiers": 0,
   "related": [
    "aia-active-lifestyle-rider",
+   "aia-myessential-pa",
    "aia-public-takaful-a-life-pelindung",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
-   "aia-bill-protection",
-   "aia-child-plus-rider"
+   "aia-bill-protection"
   ]
  },
  {
@@ -5721,7 +5625,7 @@
   "short_description": "WalletSafe is an affordable, short-term insurance plan that provides compensation for unauthorised transaction from your Touch 'n Go eWallet and GO+ account and in the event of death caused solely by accidental means. Learn more.",
   "pds_product_summary": "WalletSafe is a product that provides compensation for loss of stored monetary value (wholly or partially) due to unauthorised or unconsented transaction from your Touch ‘n Go (‘TNG’) eWallet & GO+ account, death due to accident, and death arising from road traffic accident or in public conveyance with additional payout",
   "key_benefits": [
-   "As an illustration, for RM6.00 (Pro Plan), you will receive the following coverage:"
+   "As an illustration, for RM6.00 (Pro Plan), you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/wallet-safe/walletsafe-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/walletsafe-2163x1013-77620750.jpg",
@@ -5765,11 +5669,11 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -5848,7 +5752,9 @@
   "pidm_protected_mentioned": true,
   "short_description": "A personal accident insurance plan that offers you medical coverage in the event of an accident. Plus Designed to boost your medical coverage in the event of an accident and provides death coverage due to Dengue viral fever.",
   "pds_product_summary": "Xtra Guard Booster is a personal accident rider that complements and enhances your basic personal accident coverage plan. It provides comprehensive protection against the occurrence of accidents. It also comes with an optional Weekly Indemnity Benefit for adult insured to enhance the coverage",
-  "key_benefits": [],
+  "key_benefits": [
+   "As an illustration, for RM134.00 annually, you will receive the following coverage"
+  ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/xtra-guard-booster/xtraguardbooster-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/xtraguardbooster-2163x1013-74bbc3e2.jpg",
   "image_width": 2363,
@@ -5899,11 +5805,11 @@
   "nameClash": false,
   "tiers": 2,
   "related": [
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-bill-protection",
    "aia-comprehensive-personal-accident",
-   "aia-easy-cover-pa",
-   "aia-flex-pa-plus"
+   "aia-easy-cover-pa"
   ]
  },
  {
@@ -5983,7 +5889,8 @@
   "short_description": "A personal accident insurance plan that offers you and your family a financial safety net. Covers any serious injury A personal accident plan that takes care of your family and provides a financial safety net in the event of a serious injury, disability, or death due to accident.",
   "pds_product_summary": "Xtra Guard PA is a personal accident plan which provides compensation for you in the event of injury, disability or death caused solely by accidental. Juvenile plan is also available for this product",
   "key_benefits": [
-   "Xtra Guard Booster provide you with greater benefits in addition to your Xtra Guard PA plan and it boosts your medical coverage in the event of an accident and provides death coverage due to Dengue viral fever."
+   "Xtra Guard Booster provide you with greater benefits in addition to your Xtra Guard PA plan and it boosts your medical coverage in the event of an accident and provides death coverage due to Dengue viral fever.",
+   "As an illustration, for RM275.00 annually, you will receive the following coverage"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/accident-protection/xtra-guard-pa/xtraguardpa-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/xtraguardpa-2163x1013-10336d8a.jpg",
@@ -6036,10 +5943,10 @@
   "tiers": 2,
   "related": [
    "aia-public-takaful-a-life-pelindung",
+   "aia-myessential-pa",
    "aia-public-takaful-a-plus-accident-shieldextra-i",
    "aia-active-lifestyle-rider",
-   "aia-bill-protection",
-   "aia-child-plus-rider"
+   "aia-bill-protection"
   ]
  },
  {
@@ -6133,7 +6040,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 77,
+  "data_quality_score": 71,
   "product_url": "https://www.aia.com.my/en/our-products/wealth-protection/childs-savings-planning/a-eduachieve-2.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:23:11Z",
@@ -6347,7 +6254,11 @@
   "pds_product_summary": "A-Enrich Wealth is a non-participating endowment insurance plan with investment-linked features. 40% of the premium paid of Basic Plan (excluding loading, if any), known as A-Plus Enhancer (APE) will be used to purchase units in the chosen investment fund(s) at 95% allocation rate. This plan covers death, Total and Permament Disability (TPD)¹ , accidental death² and accidental TPD² and it covers up to 20 years",
   "key_benefits": [
    "This optional benefit ensures continuous premium payment if the child's parent passes away or suffers from TPD.",
-   "This optional benefit ensures continuous premium payment if the child's parent is diagnosed with any one of the covered critical illnesses."
+   "This optional benefit ensures continuous premium payment if the child's parent is diagnosed with any one of the covered critical illnesses.",
+   "As an illustration, for RM89,225.00 annually, you will receive the following life insurance coverage",
+   "RM500,000 (“Sum Assured of Basic Plan”) + Account Value (if any)",
+   "Total and Permanent Disability",
+   "RM250,000 (“A-Plus DisabilityCare (APDC) Sum Assured”) + Account Value (if any)"
   ],
   "product_image_url": "https://www.aia.com.my/content/dam/my-wise/images/content-photos/WealthProtection/wealth-conventional/A-EnrichWealth/aew-2163x1013.jpg",
   "local_image_path": "assets/images/products/aia-malaysia/aew-2163x1013-41429d26.jpg",
@@ -6735,7 +6646,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 71,
+  "data_quality_score": 62,
   "product_url": "https://www.aia.com.my/en/our-products/wealth-protection/investment-savings/a-investlink.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:23:14Z",
@@ -6971,7 +6882,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 2,
   "local_document_count": 2,
-  "data_quality_score": 67,
+  "data_quality_score": 58,
   "product_url": "https://www.aia.com.my/en/our-products/wealth-protection/investment-savings/a-life-rewards.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:23:15Z",
@@ -7460,7 +7371,7 @@
   "domain_spec_table": "life_ci_investment_specs",
   "document_count": 1,
   "local_document_count": 1,
-  "data_quality_score": 88,
+  "data_quality_score": 73,
   "product_url": "https://www.aia.com.my/en/our-products/wealth-protection/wealth-legacy-planning/a-life-wealth-venture.html",
   "source_website": "https://www.aia.com.my",
   "scraped_at": "2026-11-24T17:23:19Z",

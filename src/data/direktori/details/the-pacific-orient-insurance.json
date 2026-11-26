@@ -78,7 +78,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 3,
   "data_quality_score": 53,
@@ -218,7 +218,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 52,
@@ -347,7 +347,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 3,
   "data_quality_score": 57,
@@ -485,7 +485,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 3,
   "data_quality_score": 52,
@@ -622,7 +622,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 52,
@@ -753,7 +753,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 3,
   "data_quality_score": 57,
@@ -899,7 +899,7 @@
   ],
   "total_pdf_pages": 13,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 85,
@@ -1038,7 +1038,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 52,
@@ -1144,7 +1144,9 @@
   "key_risks_covered": [
    "Hospitalisation & Surgical"
   ],
-  "major_exclusions": [],
+  "major_exclusions": [
+   "Suicide or Self-inflicted injury while sane or insane"
+  ],
   "perlindungan_tenang": false,
   "epf_ilindung_eligible": false,
   "pidm_protected_mentioned": true,
@@ -1155,8 +1157,7 @@
    "Dental treatment or Oral surgery",
    "Treatment or surgical operation for congenital abnormalities or deformities",
    "Pregnancy or miscarriage",
-   "Treatment which is not Medically Necessary",
-   "Suicide or Self-inflicted injury while sane or insane"
+   "Treatment which is not Medically Necessary"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -1174,10 +1175,10 @@
   ],
   "total_pdf_pages": 13,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
-  "data_quality_score": 93,
+  "data_quality_score": 96,
   "product_url": "https://www.poi2u.com/business-insurance/foreign-workers-hospitalisation-and-surgical-insurance/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:04Z",
@@ -1318,7 +1319,7 @@
   ],
   "total_pdf_pages": 10,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 83,
@@ -1404,8 +1405,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "60 days (Premium Warranty)",
   "grace_period_days": 60,
   "is_cash_before_cover": false,
@@ -1434,7 +1435,8 @@
   "pds_product_summary": "This policy provides insurance against loss, destruction or damages to your goods due to fire, theft or accidental means whilst in or on or being loaded on or unloaded from any road vehicle or passenger or goods train or whilst temporarily housed in the ordinary course of transit whether on or off the said conveyance within the Territorial Limit",
   "key_benefits": [
    "whilst in transit. The insurance company may at its option, repair, reinstate or replace any such property lost or",
-   "damaged, or may pay in cash the amount of the loss or damage"
+   "damaged, or may pay in cash the amount of the loss or damage",
+   "whilst in transit. The insurance company may at its option, repair, reinstate or replace any such property lost"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -1452,10 +1454,10 @@
   ],
   "total_pdf_pages": 12,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
-  "data_quality_score": 79,
+  "data_quality_score": 82,
   "product_url": "https://www.poi2u.com/business-insurance/goods-in-transit/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:05Z",
@@ -1546,8 +1548,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -1591,10 +1593,10 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
-  "data_quality_score": 81,
+  "data_quality_score": 78,
   "product_url": "https://www.poi2u.com/business-insurance/machinery-all-risks/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:05Z",
@@ -1721,7 +1723,7 @@
   ],
   "total_pdf_pages": 8,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 52,
@@ -1851,7 +1853,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 54,
@@ -1937,8 +1939,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "60 days (Premium Warranty)",
   "grace_period_days": 60,
   "is_cash_before_cover": false,
@@ -1992,10 +1994,10 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
-  "data_quality_score": 82,
+  "data_quality_score": 79,
   "product_url": "https://www.poi2u.com/business-insurance/machinery-and-equipment/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:06Z",
@@ -2129,7 +2131,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 63,
@@ -2243,10 +2245,10 @@
   "short_description": "Our Marine Hull Insurance covers the loss or damage to vessels and ships due to both aquatic and non-aquatic related risks.",
   "pds_product_summary": "This policy provides insurance against loss or damage to the ocean going vessels or ships arising from various sea perils and certain non-sea perils",
   "key_benefits": [
-   "The main type of coverages based on London Institute wordings are :",
+   "The main type of coverages based on London Institute wordings are",
    "Institute Time Clauses - Hulls 1.10.83 provides Partial Loss and Total Loss coverage on the vessel",
    "Institute Time Clauses – Hulls – Total Loss Only 1.10.83 provides Total Loss coverage on the vessel",
-   "Basic perils covered under the Institute Time Clauses are:",
+   "Basic perils covered under the Institute Time Clauses are",
    "Perils of the seas river lakes or other navigable waters",
    "violent theft by persons from outside the vessel"
   ],
@@ -2266,7 +2268,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 82,
@@ -2393,7 +2395,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 3,
   "data_quality_score": 53,
@@ -2487,8 +2489,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -2540,10 +2542,10 @@
   ],
   "total_pdf_pages": 10,
   "has_schedule_of_benefits": true,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
-  "data_quality_score": 82,
+  "data_quality_score": 79,
   "product_url": "https://www.poi2u.com/business-insurance/personal-accident-travel/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:11Z",
@@ -2653,8 +2655,7 @@
   "short_description": "Our Professional Indemnity Insurance covers any breach of professional responsibility such as negligence error or omission when providing a professional service.",
   "pds_product_summary": "This policy protects professional against a wide range of potential actions arising from a breach of their professional duty in duty in the conduct of their professional business practice",
   "key_benefits": [
-   "This Policy reflects terms and conditions of the contract of insurance as agreed between the Insured and the Insurer:",
-   "Legal liability all sums which the Insured shall become Legally liable to pay as damages and claimant’s costs as a result of any Claim first made against the Insured during the Period of Insurance by reason of:",
+   "Legal liability all sums which the Insured shall become Legally liable to pay as damages and claimant’s costs as a result of any Claim first made against the Insured during the Period of Insurance by reason of",
    "a negligent act, negligent error or negligent omission by the Insured in the conduct of the Insured's Business as stated in the Proposal and regulated by Professional Body or related Authority; or",
    "any dishonest, fraudulent, criminal or malicious act or omission of any Employee of the Insured in the conduct of the Insured's Business",
    "damages or costs awarded against the Insured",
@@ -2676,7 +2677,7 @@
   ],
   "total_pdf_pages": 9,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 3,
   "local_document_count": 3,
   "data_quality_score": 78,
@@ -2807,7 +2808,7 @@
   ],
   "total_pdf_pages": 10,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 3,
   "data_quality_score": 57,
@@ -2945,7 +2946,7 @@
   ],
   "total_pdf_pages": 12,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 3,
   "data_quality_score": 57,
@@ -3068,7 +3069,7 @@
   "short_description": "Our Yacht & Pleasure Craft Insurance covers loss, damage costs or liabilities to the vessel and any attached property, as well as any personal accidents to the owner and their passengers.",
   "pds_product_summary": "This insurance covers your Pleasure Craft/ Yacht whilst being used for private pleasure purposes within the Navigational limit as specified. The cover includes hull, machinery, boat(s), gear and equipment",
   "key_benefits": [
-   "Section I- Your Pleasure Craft We cover loss of or damage to the vessel caused by:",
+   "Section I- Your Pleasure Craft We cover loss of or damage to the vessel caused by",
    "Perils of the sea, river, lake or other navigable waters",
    "Contact with dock or harbour equipment or installation, land conveyance, aircraft or similar objects or objects falling there from",
    "Earthquake volcanic eruption or lightning",
@@ -3091,7 +3092,7 @@
   ],
   "total_pdf_pages": 11,
   "has_schedule_of_benefits": false,
-  "domain_spec_table": "none",
+  "domain_spec_table": "business_commercial_specs",
   "document_count": 4,
   "local_document_count": 4,
   "data_quality_score": 78,
@@ -3438,7 +3439,7 @@
    "etiqa-general-takaful-etiqa-takaful-home-secure",
    "rhb-home-content",
    "great-eastern-general-home",
-   "msig-home-safeguard"
+   "syarikat-takaful-am-takaful-myhome-content"
   ]
  },
  {
@@ -3579,9 +3580,9 @@
   "related": [
    "the-pacific-orient-passenger-s-driver-plan-pdp",
    "the-pacific-orient-private-car-comprehensive",
-   "the-pacific-orient-private-car-third-party-fire-theft",
    "the-pacific-orient-promilej",
-   "the-pacific-orient-motorcycle-comprehensive"
+   "the-pacific-orient-motorcycle-comprehensive",
+   "the-pacific-orient-motorcycle-third-party"
   ]
  },
  {
@@ -3737,9 +3738,9 @@
   "related": [
    "the-pacific-orient-motorcycle-third-party",
    "the-pacific-orient-private-car-comprehensive",
-   "the-pacific-orient-private-car-third-party-fire-theft",
    "the-pacific-orient-promilej",
-   "the-pacific-orient-driver-personal-accident-plus-a-c"
+   "the-pacific-orient-driver-personal-accident-plus-a-c",
+   "the-pacific-orient-passenger-s-driver-plan-pdp"
   ]
  },
  {
@@ -3892,9 +3893,9 @@
   "related": [
    "the-pacific-orient-motorcycle-comprehensive",
    "the-pacific-orient-private-car-comprehensive",
-   "the-pacific-orient-private-car-third-party-fire-theft",
    "the-pacific-orient-promilej",
-   "the-pacific-orient-driver-personal-accident-plus-a-c"
+   "the-pacific-orient-driver-personal-accident-plus-a-c",
+   "the-pacific-orient-passenger-s-driver-plan-pdp"
   ]
  },
  {
@@ -4039,9 +4040,9 @@
   "related": [
    "the-pacific-orient-driver-personal-accident-plus-a-c",
    "the-pacific-orient-private-car-comprehensive",
-   "the-pacific-orient-private-car-third-party-fire-theft",
    "the-pacific-orient-promilej",
-   "the-pacific-orient-motorcycle-comprehensive"
+   "the-pacific-orient-motorcycle-comprehensive",
+   "the-pacific-orient-motorcycle-third-party"
   ]
  },
  {
@@ -4200,8 +4201,8 @@
   "nameClash": false,
   "tiers": 0,
   "related": [
-   "the-pacific-orient-private-car-third-party-fire-theft",
    "the-pacific-orient-promilej",
+   "the-pacific-orient-private-car-third-party-fire-theft",
    "the-pacific-orient-driver-personal-accident-plus-a-c",
    "the-pacific-orient-motorcycle-comprehensive",
    "the-pacific-orient-motorcycle-third-party"
@@ -4356,11 +4357,12 @@
     "date": "2022-01-15"
    }
   ],
-  "indexable": true,
+  "indexable": false,
   "editorialUrl": null,
   "genericDescription": false,
   "nameClash": false,
   "tiers": 0,
+  "duplicateOf": "the-pacific-orient-private-car-comprehensive",
   "related": [
    "the-pacific-orient-private-car-comprehensive",
    "the-pacific-orient-promilej",
@@ -4568,8 +4570,8 @@
   "indicative_premium_frequency": null,
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -4622,7 +4624,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 4,
   "local_document_count": 4,
-  "data_quality_score": 69,
+  "data_quality_score": 66,
   "product_url": "https://www.poi2u.com/personal-accident-insurance/personal-accident-continental-scheme/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:20Z",
@@ -4752,7 +4754,7 @@
   "pds_product_summary": "PA 10 Plus is a personal accident insurance plan which provides compensation for you in the event of injuries, disability or death caused solely by violent, accidental, external and visible events",
   "key_benefits": [
    "There are 4 plans for you to select depending on your needs. As an illustration, for RM60.00 annually and under",
-   "Occupational Class 1, you will receive the following coverage:"
+   "Occupational Class 1, you will receive the following coverage"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -4907,7 +4909,8 @@
   "pds_product_summary": "Personal Accident Plus (PA Plus) is an insurance plan that provides compensation in the event of injuries, disability or death caused solely by violent, accidental, external and visible events",
   "key_benefits": [
    "There are 4 plans for you to select depending on your needs. As an illustration, for RM13.00 annually under Plan A and",
-   "under Occupational Class 1, you will receive the following coverage:"
+   "under Occupational Class 1, you will receive the following coverage",
+   "There are 4 plans for you to select depending on your needs. As an illustration, for RM13.00 annually under Plan"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -4928,7 +4931,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 4,
   "local_document_count": 4,
-  "data_quality_score": 82,
+  "data_quality_score": 88,
   "product_url": "https://www.poi2u.com/personal-accident-insurance/personal-accident-plus/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:20Z",
@@ -5019,8 +5022,8 @@
   "indicative_premium_frequency": "annual",
   "waiting_period": "",
   "waiting_period_min_days": null,
-  "free_look_period": "7 days",
-  "free_look_days": 7,
+  "free_look_period": "",
+  "free_look_days": null,
   "grace_period": "",
   "grace_period_days": null,
   "is_cash_before_cover": false,
@@ -5055,8 +5058,8 @@
   "pds_product_summary": "EZInsurance (EZSihat) is a personal accident insurance plan that provides, besides accidental death, compensation with hospital income for you in the event of injuries or disability caused solely by violent, accidental, external and visible events",
   "key_benefits": [
    "There are 3 plans for you to select depending on your needs. As an illustration, for RM196.65 annually for Plan",
-   "Basic with CORE Benefits only, you will receive the following coverage:",
-   "This policy - Plan Basic - covers:"
+   "Basic with CORE Benefits only, you will receive the following coverage",
+   "This policy - Plan Basic - covers"
   ],
   "product_image_url": "",
   "local_image_path": "",
@@ -5077,7 +5080,7 @@
   "domain_spec_table": "travel_home_pa_specs",
   "document_count": 6,
   "local_document_count": 6,
-  "data_quality_score": 92,
+  "data_quality_score": 89,
   "product_url": "https://www.poi2u.com/personal-accident-insurance/ezinsurance/",
   "source_website": "https://www.poi2u.com",
   "scraped_at": "2026-11-24T17:27:19Z",
