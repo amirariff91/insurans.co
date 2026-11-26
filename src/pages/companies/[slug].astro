@@ -9,6 +9,7 @@ import Ikon from '../../components/Ikon.astro';
 import PageAnswer from '../../components/edisi/PageAnswer.astro';
 import companies from '../../data/companies.json';
 import comparisons from '../../data/comparisons.json';
+import { BRANDS, brandPath } from '../../lib/direktori/data';
 
 type CompanyRecord = (typeof companies)[number];
 
@@ -23,6 +24,15 @@ const { company } = Astro.props as { company: CompanyRecord };
 const relatedComparisons = comparisons.filter((comparison) =>
   comparison.company1 === company.slug || comparison.company2 === company.slug
 ).slice(0, 3);
+// The directory's brand contact page (/direktori/talian/<brand>/), whose slug is not the company slug. Linked only
+// when it shows at least one number confirmed on the insurer's own site; the anchor names only the lines it has.
+const talianBrand = BRANDS.find((brand) => brand.entities.some((e) => e.brandPage === company.slug) && brand.verified.length > 0);
+const talianWords = talianBrand
+  ? (['tunda', 'tuntutan', 'khidmat_pelanggan'] as const)
+    .filter((role) => talianBrand.verified.some((n) => n.role === role))
+    .map((role) => ({ tunda: 'towing', tuntutan: 'claim', khidmat_pelanggan: 'khidmat pelanggan' })[role])
+    .slice(0, 2)
+  : [];
 const otherCompanies = companies.filter((candidate) => candidate.slug !== company.slug).slice(0, 5);
 // A readable label per source: the product line when the URL is a product page on this record, else the
 // site plus the last meaningful path segments ("etiqa.com.my: claims, car"). The link itself is unchanged.
@@ -219,6 +229,9 @@ const schema = {
         <article class="prose-editorial prose-bars">
           {company.claims.roadside && <p><strong>Bantuan tepi jalan:</strong> {company.claims.roadside}</p>}
           <p>Semak talian dan langkah mengikut jenis polisi sebelum menghantar dokumen atau mengatur bantuan.</p>
+          {talianBrand && talianWords.length > 0 && (
+            <p><a href={brandPath(talianBrand.slug)}>Hotline {talianBrand.name}: nombor {talianWords.join(' dan ')} yang disahkan</a></p>
+          )}
 
           <h2 class="h2-quiet" id="digital">Aplikasi &amp; saluran digital</h2>
           <h3>{company.app.name}</h3>

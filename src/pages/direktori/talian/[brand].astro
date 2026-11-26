@@ -26,7 +26,7 @@ import { LESEN, tarikhDokumen } from '../../../lib/direktori/format';
 import { brandIndexable, robotsProps } from '../../../lib/direktori/policy';
 import { insurerId } from '../../../lib/direktori/schema';
 import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
-import { buildDescription } from '../../../lib/seo';
+import { descriptionBySentence } from '../../../lib/seo';
 import comparisons from '../../../data/comparisons.json';
 import companies from '../../../data/companies.json';
 
@@ -40,8 +40,8 @@ const indexable = brandIndexable(brand);
 const checked = CONTACTS_CHECKED ? tarikhDokumen(CONTACTS_CHECKED) : '';
 
 const PERANAN: Record<ContactNumber['role'], { label: string; short: string; schema: string }> = {
-  tunda: { label: 'Tunda (towing) dan bantuan jalan raya', short: 'Towing', schema: 'roadside assistance' },
-  tuntutan: { label: 'Tuntutan (claim)', short: 'Claim', schema: 'claims' },
+  tunda: { label: 'Towing (tunda) dan bantuan jalan raya', short: 'Towing', schema: 'roadside assistance' },
+  tuntutan: { label: 'Claim (tuntutan)', short: 'Claim', schema: 'claims' },
   khidmat_pelanggan: { label: 'Khidmat pelanggan (customer service)', short: 'Khidmat pelanggan', schema: 'customer service' },
   bantuan: { label: 'Talian bantuan', short: 'Talian bantuan', schema: 'customer service' },
   whatsapp: { label: 'WhatsApp rasmi', short: 'WhatsApp', schema: 'customer service' },
@@ -90,7 +90,7 @@ const title = [
 ].find((t) => t.length <= 60) ?? `Hotline ${brand.name}`;
 const h1 = numbers.length ? `Hotline ${brand.name}${alias}: nombor telefon rasmi` : `Hotline ${brand.name}${alias}: nombor belum disahkan`;
 const first = numbers[0];
-const description = buildDescription(
+const description = descriptionBySentence(
   numbers.length
     ? `Nombor ${brand.name}${alias} yang disahkan di laman rasminya pada ${checked}: ${numbers.slice(0, 3).map((n) => `${PERANAN[n.role].short.toLowerCase()} ${n.number}`).join(', ')}.`
     : `Nombor telefon ${brand.name} belum dapat kami sahkan di laman rasminya. Pautan ke laman rasmi syarikat dan entiti berlesennya.`,
@@ -156,18 +156,18 @@ const schema = graph(
       slot="answer"
       finding={numbers.length ? `Nombor ${brand.name} yang disahkan pada ${checked}` : `Nombor ${brand.name} belum disahkan`}
       facts={facts}
-      sentence={numbers.length ? undefined : `Kami belum dapat mengesahkan nombor telefon ${brand.name} di laman rasminya, jadi tiada nombor dipaparkan di sini. Guna laman rasmi syarikat.`}
+      sentence={numbers.length ? undefined : `Kami belum dapat mengesahkan nombor telefon ${brand.name} di laman rasminya, jadi tiada nombor dipaparkan di sini. Semak terus di laman rasmi syarikat.`}
       note={numbers.length ? 'Setiap nombor dibaca sendiri di laman rasmi syarikat. Sumbernya ada di bawah.' : undefined}
     />
     <div slot="description" class="tl-intro">
       {first && has('tunda') && (
         <p>
-          Kereta rosak atau kemalangan? Hubungi talian tunda di atas dahulu. Sediakan nombor pendaftaran kenderaan
+          Kereta rosak atau kemalangan? Hubungi talian towing di atas dahulu. Sediakan nombor pendaftaran kenderaan
           dan nombor polisi atau sijil takaful.
         </p>
       )}
       {brand.subBrands.length > 0 && (
-        <p>{brand.name} juga menjual di bawah jenama {brand.subBrands.join(' dan ')}.</p>
+        <p>{brand.name} juga menawarkan pelan dengan jenama {brand.subBrands.join(' dan ')}.</p>
       )}
     </div>
   </Hero>
@@ -224,7 +224,7 @@ const schema = graph(
               <li><a class="tap-link" href={p.link.url} rel="noopener" data-direct-insurer={brand.slug}>{p.label} {brand.name} ({host(p.link.url)})</a></li>
             ))}
           </ul>
-          <p class="dm">Pautan ke laman rasmi syarikat, diperiksa boleh dibuka pada {checked}.</p>
+          <p class="dm">Pautan ke laman rasmi syarikat, disemak masih aktif pada {checked}.</p>
         </section>
       )}
 

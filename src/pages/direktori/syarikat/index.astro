@@ -1,6 +1,6 @@
 ---
 /**
- * The directory of every BNM-licensed insurer and takaful operator in the v7.1 dataset: one row per legal entity,
+ * The directory of every licensed insurer and takaful operator regulated by BNM in the v7.1 dataset: one row per legal entity,
  * linking to its entity page. Brand reviews stay at /companies/.
  */
 import Base from '../../../layouts/Base.astro';
@@ -15,7 +15,7 @@ import { INSURERS, META, insurerPath, isDirectoryOnly, productsOf, verifiedNumbe
 import { LESEN } from '../../../lib/direktori/format';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
-import { buildDescription } from '../../../lib/seo';
+import { descriptionBySentence } from '../../../lib/seo';
 
 const path = '/direktori/syarikat/';
 const total = INSURERS.length;
@@ -46,10 +46,11 @@ const rows: JadualRow[] = sorted.map((i) => {
   };
 });
 
-const h1 = `Direktori ${total} syarikat insurans dan pengendali takaful berlesen BNM`;
-const title = `Direktori ${total} syarikat insurans & takaful berlesen BNM`;
-const description = buildDescription(
-  `Senarai ${total} syarikat insurans dan pengendali takaful berlesen BNM: jenis lesen, no. SSM, talian khidmat pelanggan dan tuntutan, serta bilangan produk dalam direktori.`,
+// "senarai syarikat insurans" belongs to the editorial /companies/ page; this list is about the legal entities.
+const h1 = `Senarai ${total} entiti insurans dan takaful berlesen: no. SSM dan jenis lesen`;
+const title = `Senarai ${total} entiti insurans & takaful: no. SSM dan lesen`;
+const description = descriptionBySentence(
+  `${total} entiti insurans dan takaful yang berlesen dan dikawal selia oleh BNM. Lihat jenis lesen, no. SSM, talian yang disahkan dan bilangan pelan setiap entiti.`,
 );
 const crumbs: Crumb[] = [
   { label: 'Utama', href: '/' },
@@ -72,25 +73,25 @@ const schema = graph(breadcrumbNode(crumbs, path));
     <Breadcrumbs slot="breadcrumbs" items={crumbs} />
     <PageAnswer
       slot="answer"
-      finding={`${total} entiti berlesen BNM: ${konvensional} syarikat insurans, ${takaful} pengendali takaful`}
+      finding={`${total} entiti berlesen: ${konvensional} syarikat insurans, ${takaful} pengendali takaful`}
       facts={[
         { label: 'Entiti berlesen', value: String(total) },
         { label: 'Pengendali takaful', value: String(takaful) },
-        { label: 'Belum ada produk dalam direktori', value: String(directoryOnly) },
+        { label: 'Belum ada pelan dalam direktori', value: String(directoryOnly) },
         { label: 'Data diekstrak', value: diekstrak },
       ]}
     />
     <div slot="description" class="sy-intro">
       <p>
-        Satu baris bagi setiap entiti sah yang dilesenkan oleh BNM (Bank Negara Malaysia). Satu jenama boleh ada
-        beberapa entiti, contohnya entiti insurans hayat dan entiti takaful keluarga yang berasingan.
+        Satu baris bagi setiap entiti berlesen yang dikawal selia oleh BNM (Bank Negara Malaysia). Satu jenama boleh
+        mempunyai beberapa entiti, contohnya entiti insurans hayat dan entiti takaful keluarga yang berasingan.
       </p>
     </div>
   </Hero>
 
   <div class="container-wide pb-10">
     <div class="ds sy-col">
-      <h2 class="sy-h2">Senarai entiti berlesen, mengikut nama sah</h2>
+      <h2 class="sy-h2">Senarai entiti berlesen, mengikut nama berdaftar</h2>
       <JadualProduk
         id="jadual-syarikat"
         caption={`${total} syarikat insurans dan pengendali takaful`}
@@ -99,14 +100,13 @@ const schema = graph(breadcrumbNode(crumbs, path));
           { key: 'lesen', label: 'Jenis lesen' },
           { key: 'ssm', label: 'No. SSM (12 digit)' },
           { key: 'telefon', label: 'Khidmat pelanggan (disahkan)' },
-          { key: 'tuntutan', label: 'Tunda atau tuntutan (disahkan)' },
-          { key: 'produk', label: 'Produk dalam direktori' },
+          { key: 'tuntutan', label: 'Towing atau claim (disahkan)' },
+          { key: 'produk', label: 'Pelan dalam direktori' },
         ]}
         rows={rows}
       />
       <p class="sy-text">
-        Halaman ini mencatat fakta pendaftaran dan hubungan. Nombor telefon di sini disahkan di laman rasmi syarikat;
-        sumber setiap nombor ada di <a href="/direktori/talian/">Hotline syarikat insurans dan takaful</a>. Untuk ulasan jenama, baca
+        Nombor telefon dalam jadual ini disahkan di laman rasmi syarikat. Sumber setiap nombor ada di <a href="/direktori/talian/">Hotline syarikat insurans dan takaful</a>. Untuk ulasan jenama, baca
         <a href="/companies/">Ulasan syarikat insurans</a>.
       </p>
       <Notis cukai={false} />

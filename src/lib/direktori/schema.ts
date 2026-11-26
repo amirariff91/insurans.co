@@ -4,7 +4,7 @@
 //   filled for a minority of records. FinancialProduct earns no Google rich result; it is here for entity clarity.
 // - Only what the page shows is marked up.
 import type { DirInsurer, ProductDetail, ProductRow } from './data';
-import { insurerPath, productPath } from './data';
+import { insurerPath, kategori, productPath } from './data';
 import { tarikhKandungan } from './format';
 
 const SITE = 'https://insurans.co';
@@ -57,7 +57,8 @@ export function productNode(product: ProductDetail, insurer: DirInsurer, descrip
     name: product.product_name,
     description,
     url: abs(path),
-    category: product.category,
+    // The Malay label the page shows, not the dataset's English category name.
+    category: kategori(product.kategori)?.label ?? product.category,
     areaServed: { '@type': 'Country', name: 'Malaysia' },
     provider: { '@type': 'Organization', '@id': insurerId(insurer.slug), name: insurer.company_legal_name },
     ...(product.product_url ? { sameAs: product.product_url } : {}),

@@ -7,10 +7,10 @@
 // 2. An empty value prints as "Tiada data", never as zero.
 import { tarikh } from '../../components/edisi/ProductFormat';
 import {
-  META, businessSpec, kategori, lifeCiSpec, medicalSpec, microSpecialtySpec, motorSpec, travelHomePaSpec,
+  META, brandOf, businessSpec, kategori, lifeCiSpec, medicalSpec, microSpecialtySpec, motorSpec, travelHomePaSpec,
   type DirInsurer, type ProductDetail, type ProductRow,
 } from './data';
-import { buildDescription } from '../seo';
+import { SITE_SUFFIX, cutAtWord, descriptionBySentence } from '../seo';
 
 export const TIADA_DATA = 'Tiada data';
 export const TIDAK_DIKESAN = 'Tidak dikesan';
@@ -52,7 +52,7 @@ export const jenis = (takaful: boolean) => (takaful ? 'Takaful' : 'Konvensional'
 export const JENIS_PELAN: Record<string, string> = {
   'Base Plan': 'Pelan asas',
   'Rider / Add-On': 'Rider (perlindungan tambahan)',
-  'Microinsurance / Perlindungan Tenang': 'Insurans mikro (Perlindungan Tenang)',
+  'Microinsurance / Perlindungan Tenang': 'Pelan mikro (Perlindungan Tenang)',
   'Bundle / Package': 'Pakej',
 };
 export const SEGMEN: Record<string, string> = {
@@ -97,7 +97,7 @@ export const KATA_NAMA: Record<string, string> = {
   rumah: 'pelan rumah dan harta',
   perjalanan: 'pelan perjalanan',
   perniagaan: 'pelan perniagaan',
-  mikro: 'pelan insurans mikro',
+  mikro: 'pelan mikro',
   'gaya-hidup': 'pelan khusus',
 };
 
@@ -116,17 +116,17 @@ export const SPEC_FIELDS: Record<string, SpecField[]> = {
     { key: 'hospital_cash_daily_rm', label: 'Elaun tunai hospital sehari', kind: 'rm' },
     { key: 'has_deductible_option', label: 'Pilihan deductible', kind: 'bool' },
     { key: 'deductible_options_rm', label: 'Jumlah deductible', kind: 'rmlist' },
-    { key: 'has_copayment_option', label: 'Pilihan bayaran bersama (co-payment)', kind: 'bool' },
-    { key: 'copayment_pct', label: 'Kadar bayaran bersama', kind: 'pct' },
+    { key: 'has_copayment_option', label: 'Pilihan co-payment (bayaran bersama)', kind: 'bool' },
+    { key: 'copayment_pct', label: 'Kadar co-payment', kind: 'pct' },
     { key: 'pre_hosp_days', label: 'Rawatan sebelum masuk hospital', kind: 'days' },
     { key: 'post_hosp_days', label: 'Rawatan selepas keluar hospital', kind: 'days' },
     { key: 'cashless_admission', label: 'Kemasukan tanpa tunai', kind: 'bool' },
-    { key: 'guaranteed_renewable', label: 'Pembaharuan dijamin', kind: 'bool' },
+    { key: 'guaranteed_renewable', label: 'Boleh diperbaharui, dijamin dalam dokumen (guaranteed renewable)', kind: 'bool' },
     { key: 'renewable_up_to_age', label: 'Boleh diperbaharui hingga umur', kind: 'age' },
     { key: 'outpatient_cancer', label: 'Rawatan kanser pesakit luar', kind: 'bool' },
     { key: 'outpatient_dialysis', label: 'Dialisis pesakit luar', kind: 'bool' },
     { key: 'maternity_cover', label: 'Perlindungan bersalin', kind: 'bool' },
-    { key: 'mental_health_cover', label: 'Kesihatan mental', kind: 'bool' },
+    { key: 'mental_health_cover', label: 'Perlindungan kesihatan mental', kind: 'bool' },
     { key: 'organ_transplant', label: 'Pemindahan organ', kind: 'bool' },
     { key: 'overseas_emergency', label: 'Kecemasan di luar negara', kind: 'bool' },
     { key: 'no_claims_booster', label: 'Bonus tanpa tuntutan', kind: 'bool' },
@@ -139,15 +139,15 @@ export const SPEC_FIELDS: Record<string, SpecField[]> = {
     { key: 'agreed_value_available', label: 'Nilai dipersetujui (agreed value)', kind: 'bool' },
     { key: 'ncd_max_pct', label: 'NCD tertinggi', kind: 'pct' },
     { key: 'compulsory_excess_rm', label: 'Excess (ekses) wajib', kind: 'rm' },
-    { key: 'free_towing_km', label: 'Tunda percuma', kind: 'km' },
-    { key: 'unlimited_towing', label: 'Tunda tanpa had jarak', kind: 'bool' },
+    { key: 'free_towing_km', label: 'Towing (tunda) percuma', kind: 'km' },
+    { key: 'unlimited_towing', label: 'Towing tanpa had jarak', kind: 'bool' },
     { key: 'special_perils_flood', label: 'Special perils (banjir, tanah runtuh, ribut)', kind: 'bool' },
     { key: 'windscreen_cover', label: 'Windscreen cover (cermin depan)', kind: 'bool' },
     { key: 'ehailing_cover', label: 'Perlindungan e-hailing', kind: 'bool' },
     { key: 'all_drivers_cover', label: 'Semua pemandu dilindungi', kind: 'bool' },
     { key: 'ev_hybrid_cover', label: 'Perlindungan EV atau hibrid', kind: 'bool' },
     { key: 'key_care_cover', label: 'Ganti kunci', kind: 'bool' },
-    { key: 'betterment_waiver', label: 'Pengecualian caj betterment', kind: 'bool' },
+    { key: 'betterment_waiver', label: 'Caj betterment diketepikan (betterment waiver)', kind: 'bool' },
     { key: 'workshop_warranty_months', label: 'Jaminan bengkel', kind: 'months' },
   ],
   life_ci_investment_specs: [
@@ -202,12 +202,12 @@ export const SPEC_FIELDS: Record<string, SpecField[]> = {
     { key: 'travel_evacuation_unlimited', label: 'Pemindahan kecemasan tanpa had', kind: 'bool' },
     { key: 'travel_trip_cancellation', label: 'Pembatalan perjalanan', kind: 'bool' },
     { key: 'travel_flight_delay', label: 'Kelewatan penerbangan', kind: 'bool' },
-    { key: 'travel_baggage_cover', label: 'Bagasi', kind: 'bool' },
-    { key: 'travel_adventurous_sports', label: 'Sukan lasak', kind: 'bool' },
-    { key: 'travel_covid19_cover', label: 'COVID-19', kind: 'bool' },
+    { key: 'travel_baggage_cover', label: 'Perlindungan bagasi', kind: 'bool' },
+    { key: 'travel_adventurous_sports', label: 'Perlindungan sukan lasak', kind: 'bool' },
+    { key: 'travel_covid19_cover', label: 'Perlindungan COVID-19', kind: 'bool' },
     { key: 'home_cover_types', label: 'Jenis perlindungan rumah', kind: 'list' },
-    { key: 'home_flood_covered', label: 'Banjir', kind: 'bool' },
-    { key: 'home_burst_pipe_covered', label: 'Paip pecah', kind: 'bool' },
+    { key: 'home_flood_covered', label: 'Perlindungan banjir', kind: 'bool' },
+    { key: 'home_burst_pipe_covered', label: 'Perlindungan paip pecah', kind: 'bool' },
     { key: 'home_theft_burglary_covered', label: 'Kecurian dan pecah rumah', kind: 'bool' },
     { key: 'home_alt_accommodation', label: 'Penginapan sementara', kind: 'bool' },
     { key: 'home_landlord_cover', label: 'Perlindungan tuan rumah (sewa)', kind: 'bool' },
@@ -215,7 +215,7 @@ export const SPEC_FIELDS: Record<string, SpecField[]> = {
     { key: 'pa_medical_reimbursement_max_rm', label: 'Bayaran balik kos perubatan (tertinggi)', kind: 'rm' },
     { key: 'pa_weekly_indemnity', label: 'Elaun mingguan', kind: 'bool' },
     { key: 'pa_snatch_theft_or_atm', label: 'Ragut atau rompakan ATM', kind: 'bool' },
-    { key: 'pa_dengue_or_zika_cover', label: 'Denggi atau Zika', kind: 'bool' },
+    { key: 'pa_dengue_or_zika_cover', label: 'Perlindungan denggi atau Zika', kind: 'bool' },
     { key: 'pa_hospital_income_per_day_rm', label: 'Elaun hospital sehari', kind: 'rm' },
   ],
 };
@@ -281,9 +281,9 @@ export function faktaUtama(product: ProductDetail, max = 3): { label: string; va
     const hi = num('room_and_board_max_rm')!;
     facts.push({ label: 'Bilik dan penginapan', value: lo && lo !== hi ? `${rm(lo)} hingga ${rm(hi)} sehari` : `${rm(hi)} sehari`, role: 'term' });
   }
-  if (num('ci_conditions_count')) facts.push({ label: 'Penyakit kritikal dilindungi', value: `${num('ci_conditions_count')} penyakit` });
+  if (num('ci_conditions_count')) facts.push({ label: 'Bilangan penyakit kritikal yang dilindungi', value: `${num('ci_conditions_count')} penyakit` });
   if (num('travel_medical_max_rm')) facts.push({ label: 'Kos perubatan di luar negara', value: `sehingga ${rm(num('travel_medical_max_rm'))}`, role: 'term' });
-  if (num('pa_death_disablement_max_rm')) facts.push({ label: 'Kematian atau hilang upaya akibat kemalangan', value: `sehingga ${rm(num('pa_death_disablement_max_rm'))}`, role: 'term' });
+  if (num('pa_death_disablement_max_rm')) facts.push({ label: 'Manfaat kematian atau hilang upaya akibat kemalangan', value: `sehingga ${rm(num('pa_death_disablement_max_rm'))}`, role: 'term' });
   if (num('ncd_max_pct')) facts.push({ label: 'NCD tertinggi', value: pct(num('ncd_max_pct')) });
   if (product.sum_assured_max_rm && !facts.some((f) => f.role === 'term')) facts.push({ label: 'Jumlah perlindungan', value: `sehingga ${rm(product.sum_assured_max_rm)}`, role: 'term' });
   // A minimum under one year is how the scrape stores "14 days" or "30 days" (0, 0.04, 0.08): too coarse to
@@ -292,7 +292,7 @@ export function faktaUtama(product: ProductDetail, max = 3): { label: string; va
   if (product.entry_age_min_years != null && product.entry_age_min_years >= 1 && product.entry_age_max_years != null) {
     facts.push({ label: 'Umur kemasukan', value: `${umur(product.entry_age_min_years)} hingga ${umur(product.entry_age_max_years)}` });
   }
-  if (product.lhdn_tax_relief_max_rm > 0) facts.push({ label: 'Pelepasan cukai LHDN', value: `kategori sehingga ${rm(product.lhdn_tax_relief_max_rm)}`, role: 'term' });
+  if (product.lhdn_tax_relief_max_rm > 0) facts.push({ label: 'Had kategori pelepasan cukai LHDN', value: `sehingga ${rm(product.lhdn_tax_relief_max_rm)}`, role: 'term' });
   return facts.slice(0, max);
 }
 
@@ -300,29 +300,65 @@ export function faktaUtama(product: ProductDetail, max = 3): { label: string; va
  * The page's opening summary: what the product is, who issues it, its main documented facts and where they come
  * from. Built only from the record, so every word is also elsewhere on the page. About 40 to 60 words.
  */
-export function ringkasan(product: ProductDetail, insurer: DirInsurer): string {
+export function ringkasan(product: ProductDetail, insurer: DirInsurer, who?: string): string {
   const noun = KATA_NAMA[product.kategori] ?? 'pelan';
   const kind = product.insurance_type === 'Takaful' ? 'takaful' : 'konvensional';
   const rider = product.plan_type === 'Rider / Add-On' ? ', dijual sebagai rider' : '';
-  const facts = faktaUtama(product, 3).map((f) => `${f.label.toLowerCase().replace(/^ncd/, 'NCD').replace(/lhdn/, 'LHDN')} ${f.value}`);
+  // "had tahunan sehingga RM1,000,000", but "NCD tertinggi ialah 55%": a bare figure needs the copula.
+  const facts = faktaUtama(product, 3).map((f) => `${f.label.toLowerCase().replace(/^ncd/, 'NCD').replace(/lhdn/, 'LHDN')} ${/^[0-9A-Z]/.test(f.value) ? 'ialah ' : ''}${f.value}`);
   const factSentence = facts.length ? ` Dokumennya menyatakan ${facts.join('; ')}.` : '';
   const docDate = tarikhDokumen(product.latest_document_date);
   const source = docDate ? ` Dokumen terkini yang kami temui bertarikh ${docDate}.` : '';
   // A legal name can end in a full stop ("AIA Bhd."): never print two.
-  const legal = rider ? insurer.company_legal_name : insurer.company_legal_name.replace(/\.$/, '');
+  const legal = who ?? (rider ? insurer.company_legal_name : insurer.company_legal_name.replace(/\.$/, ''));
   return `${product.product_name} ialah ${noun} ${kind} daripada ${legal}${rider}.${factSentence}${source}`;
 }
 
-/** Title for a product page. The entity is added only when the same name exists under another arm of the brand. */
-export function tajukProduk(product: Pick<ProductDetail, 'product_name' | 'company_group' | 'company_legal_name' | 'nameClash' | 'insurance_type'>): string {
-  const brand = product.company_group.replace(/ Malaysia$/, '');
-  const named = product.product_name.toLowerCase().includes(brand.toLowerCase().split(' ')[0]);
-  const base = named ? product.product_name : `${product.product_name} (${brand})`;
-  return product.nameClash ? `${base}, ${product.insurance_type === 'Takaful' ? 'takaful' : 'konvensional'}` : base;
+/**
+ * Title for a product page, within 60 characters and never cut mid-word. The brand is the short name people
+ * search for (brandOf: "Liberty", "Takaful Malaysia"); the entity type is added only when the same name exists
+ * under another arm of the brand. Tries, in order: name (brand): tail with the site suffix, the same without the
+ * suffix, name (brand) alone without the suffix, then the name cut at a word boundary with the brand kept whole.
+ * The tail says "PDS" only when the product has a PDS among its documents.
+ */
+export function tajukProduk(
+  product: Pick<ProductDetail, 'product_name' | 'nameClash' | 'insurance_type' | 'docs'>,
+  insurer: Pick<DirInsurer, 'company_group'>,
+): { title: string; siteSuffix: boolean } {
+  // The insurer's group, not the product's: a few products carry a group spelling the entity list does not.
+  const brand = brandOf(insurer).name;
+  const name = product.product_name.trim();
+  const clash = product.nameClash ? `, ${product.insurance_type === 'Takaful' ? 'takaful' : 'konvensional'}` : '';
+  const named = name.toLowerCase().includes(brand.toLowerCase().split(' ')[0]);
+  const base = `${named ? name : `${name} (${brand})`}${clash}`;
+  const tails = product.docs.some((d) => d.kind === 'pds')
+    ? ['PDS, manfaat dan had', 'PDS dan manfaat', 'PDS']
+    : ['manfaat dan had', 'manfaat'];
+  const MAX = 60;
+  const ROOM = MAX - SITE_SUFFIX.length;
+  const withSuffix = tails.map((t) => `${base}: ${t}`).find((t) => t.length <= ROOM);
+  if (withSuffix) return { title: withSuffix, siteSuffix: true };
+  const bare = [...tails.map((t) => `${base}: ${t}`), base].find((t) => t.length <= MAX);
+  if (bare) return { title: bare, siteSuffix: false };
+  const tail = ` (${brand})${clash}`;
+  return { title: `${cutAtWord(name, MAX - tail.length)}${tail}`, siteSuffix: false };
 }
 
 export function deskripsiProduk(product: ProductDetail, insurer: DirInsurer): string {
-  return buildDescription(ringkasan(product, insurer));
+  const fitted = descriptionBySentence(ringkasan(product, insurer));
+  if (!fitted.endsWith('…')) return fitted;
+  // The first sentence alone is too long (a long name and legal name): say it with the short brand instead.
+  const brand = brandOf(insurer).name;
+  const short = ringkasan(product, insurer, brand);
+  const second = descriptionBySentence(short);
+  if (!second.endsWith('…')) return second;
+  // Still too long (a very long name): "<name> ialah rider takaful daripada <brand>." keeps every fact but the noun.
+  const noun = KATA_NAMA[product.kategori] ?? 'pelan';
+  const kind = product.insurance_type === 'Takaful' ? 'takaful' : 'konvensional';
+  const rider = product.plan_type === 'Rider / Add-On';
+  const first = `${product.product_name} ialah ${noun} ${kind} daripada ${brand}${rider ? ', dijual sebagai rider' : ''}.`;
+  const rest = short.startsWith(first) ? short.slice(first.length) : '';
+  return descriptionBySentence(`${product.product_name} ialah ${rider ? 'rider' : 'pelan'} ${kind} daripada ${brand}.${rest}`);
 }
 
 export interface KonteksRow { label: string; value: string; median: string; n: number }

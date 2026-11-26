@@ -18,7 +18,7 @@ import { FUNDS, INSURERS, META, type DirFund } from '../../../lib/direktori/data
 import { pct, tarikhDokumen } from '../../../lib/direktori/format';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph } from '../../../lib/direktori/schema';
-import { buildDescription, buildTitle } from '../../../lib/seo';
+import { buildTitle, descriptionBySentence } from '../../../lib/seo';
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
@@ -82,7 +82,8 @@ const tableRows: JadualRow[] = funds.map((f) => ({
     yuran: fee(f) == null ? null : pct(fee(f)),
   },
   data: {
-    jenis: f.shariah_compliant ? 'syariah' : 'konvensional',
+    // false means "not marked as Shariah-compliant" in the scrape, not "conventional": one checkbox, no opposite.
+    syariah: f.shariah_compliant === true,
     kelas: f.asset_class ? slug(f.asset_class) : null,
     risiko: f.risk_profile ? slug(f.risk_profile) : null,
     operator: slug(f.company_group),
@@ -102,7 +103,6 @@ const withFee = funds.filter((f) => fee(f) != null).length;
 const diekstrak = tarikh(META.scrapedAt);
 
 const filters: PenapisFilter[] = [
-  { key: 'jenis', label: 'Syariah atau konvensional', type: 'select', options: [{ value: 'syariah', label: 'Patuh Syariah' }, { value: 'konvensional', label: 'Konvensional' }] },
   { key: 'kelas', label: 'Kelas aset', type: 'select', options: classes.map((c) => ({ value: slug(c), label: label(KELAS[c], c) })) },
   {
     key: 'risiko', label: 'Profil risiko', type: 'select',
@@ -112,6 +112,7 @@ const filters: PenapisFilter[] = [
     ],
   },
   { key: 'operator', label: 'Syarikat', type: 'select', options: groups.map((g) => ({ value: slug(g), label: g })) },
+  { key: 'syariah', label: 'Patuh Syariah', type: 'check' },
   { key: 'bertarikh', label: 'Ada harga unit bertarikh', type: 'check' },
 ];
 const sorts: PenapisSort[] = [
@@ -139,8 +140,8 @@ const insurerByUrl = new Map(INSURERS.map((i) => [i.fund_prices_url, i.slug]));
 
 const title = `Senarai ${n} dana ILP: aset, risiko, Syariah`;
 const h1 = `Senarai ${n} dana berkaitan pelaburan (ILP) insurans dan takaful`;
-const description = buildDescription(
-  `${n} dana berkaitan pelaburan (ILP) daripada ${groups.length} syarikat insurans dan takaful: kelas aset, profil risiko, status Syariah, harga unit bertarikh dan yuran pengurusan. Diekstrak pada ${diekstrak}.`,
+const description = descriptionBySentence(
+  `${n} dana berkaitan pelaburan (ILP) daripada ${groups.length} syarikat insurans dan takaful. Tapis ikut kelas aset, profil risiko dan dana yang ditanda patuh Syariah.`,
 );
 const path = '/direktori/dana-ilp/';
 const crumbs = [{ label: 'Utama', href: '/' }, { label: 'Direktori', href: '/direktori/' }, { label: 'Dana ILP' }];
@@ -161,7 +162,7 @@ const schema = graph(breadcrumbNode(crumbs, path));
     <PageAnswer
       finding={`${n} dana ILP daripada ${groups.length} syarikat`}
       facts={[
-        { label: 'Dana patuh Syariah', value: `${shariah} daripada ${n}` },
+        { label: 'Ditanda patuh Syariah', value: `${shariah} daripada ${n}` },
         { label: 'Ada harga unit bertarikh', value: `${withDatedNav} daripada ${n}` },
         { label: 'Menyatakan yuran pengurusan', value: `${withFee} daripada ${n}` },
         { label: 'Data diekstrak', value: diekstrak },
@@ -182,7 +183,7 @@ const schema = graph(breadcrumbNode(crumbs, path));
     <div class="dj-teks">
       <p>
         Harga unit (NAV) ialah harga satu unit dana pada tarikh yang dinyatakan di sebelahnya. Harga ini berubah
-        setiap hari urus niaga, jadi angka dalam jadual ini sudah lama apabila anda membacanya.
+        setiap hari urus niaga, jadi angka dalam jadual ini bukan harga terkini apabila anda membacanya.
       </p>
       <p>Untuk harga hari ini, semak halaman harga dana syarikat sendiri:</p>
     </div>

@@ -16,8 +16,8 @@ import { KATEGORI, META, kategoriPath, productsIn, type Kategori } from '../../.
 import { KATA_NAMA } from '../../../lib/direktori/format';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, itemListNode } from '../../../lib/direktori/schema';
-import { hasTakafulList, senarai, takafulPath } from '../../../lib/direktori/senarai';
-import { buildDescription, buildTitle } from '../../../lib/seo';
+import { BANDING, hasTakafulList, senarai, takafulPath } from '../../../lib/direktori/senarai';
+import { descriptionBySentence, fitTitle } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return KATEGORI.map((k) => ({ params: { kategori: k.slug }, props: { kat: k } }));
@@ -36,7 +36,8 @@ const noun = KATA_NAMA[kat.slug] ?? 'pelan';
 const diekstrak = tarikh(META.scrapedAt);
 
 const TAJUK: Record<string, { title: string; h1: string }> = {
-  'kad-perubatan': { title: `Senarai ${n} pelan perubatan: had, deductible`, h1: `Senarai ${n} pelan perubatan dan kad perubatan di Malaysia` },
+  // "kad perubatan" / "medical card" belongs to the editorial /medical-cards/ page, linked below.
+  'kad-perubatan': { title: `Senarai ${n} pelan perubatan: had, deductible`, h1: `Senarai ${n} pelan perubatan dalam direktori` },
   motor: { title: `Senarai ${n} pelan insurans motor dan takaful`, h1: `Senarai ${n} pelan insurans dan takaful motor di Malaysia` },
   hayat: { title: `Senarai ${n} pelan insurans hayat dan takaful`, h1: `Senarai ${n} pelan insurans hayat dan takaful keluarga di Malaysia` },
   'penyakit-kritikal': { title: `Senarai ${n} pelan penyakit kritikal di Malaysia`, h1: `Senarai ${n} pelan insurans dan takaful penyakit kritikal di Malaysia` },
@@ -51,7 +52,7 @@ const TAJUK: Record<string, { title: string; h1: string }> = {
 const tajuk = TAJUK[kat.slug] ?? { title: `Senarai ${n} ${noun}`, h1: `Senarai ${n} ${noun} di Malaysia` };
 
 const HUB: Record<string, { href: string; text: string }[]> = {
-  'kad-perubatan': [{ href: '/medical-cards/', text: 'Medical card Malaysia' }],
+  'kad-perubatan': [{ href: '/medical-cards/', text: 'Panduan memilih medical card' }],
   motor: [{ href: '/car-insurance/', text: 'Harga insurans kereta' }, { href: '/motorcycle-insurance/', text: 'Insurans motosikal' }],
   hayat: [{ href: '/life-insurance/', text: 'Insurans hayat' }],
   'simpanan-pelaburan': [{ href: '/life-insurance/', text: 'Insurans hayat' }],
@@ -64,10 +65,25 @@ const HUB: Record<string, { href: string; text: string }[]> = {
 const hub = HUB[kat.slug] ?? [];
 const takafulList = hasTakafulList(kat, rows) ? takafulPath(kat.slug) : null;
 
-const columnNames = spec.columns.map((c) => c.label.toLowerCase().replace(/\s*\(.*?\)/g, '')).slice(0, 3).join(', ');
-const description = buildDescription(
-  `${n} ${noun} daripada ${insurers} syarikat insurans dan takaful, dengan ${columnNames} bagi setiap pelan. Diekstrak daripada dokumen rasmi pada ${diekstrak}.`,
+/** Who the plans are: the category's plans in the words of its H1, for the description's first sentence. */
+const SIAPA: Record<string, string> = {
+  'kad-perubatan': 'pelan perubatan',
+  motor: 'pelan insurans dan takaful motor',
+  hayat: 'pelan insurans hayat dan takaful keluarga',
+  'penyakit-kritikal': 'pelan penyakit kritikal',
+  'simpanan-pelaburan': 'pelan simpanan, pelaburan dan ILP',
+  'kemalangan-diri': 'pelan kemalangan diri (PA)',
+  rumah: 'pelan insurans dan takaful rumah',
+  perjalanan: 'pelan insurans dan takaful perjalanan',
+  perniagaan: 'pelan insurans perniagaan dan komersial',
+  mikro: 'pelan insurans dan takaful mikro',
+  'gaya-hidup': 'pelan insurans khusus dan gaya hidup',
+};
+const description = descriptionBySentence(
+  `${n} ${SIAPA[kat.slug] ?? noun} daripada ${insurers} syarikat insurans dan takaful.`
+  + (BANDING[kat.slug] ? ` Bandingkan ${BANDING[kat.slug]} jika dokumen pelan menyatakannya.` : ` Data diekstrak daripada dokumen rasmi pada ${diekstrak}.`),
 );
+const fitted = fitTitle([tajuk.title]);
 const path = kategoriPath(kat.slug);
 const crumbs = [{ label: 'Utama', href: '/' }, { label: 'Direktori', href: '/direktori/' }, { label: kat.label }];
 const schema = graph(itemListNode(tajuk.h1, rows), breadcrumbNode(crumbs, path));
@@ -76,7 +92,8 @@ const cukai = !['motor', 'rumah', 'perjalanan', 'perniagaan', 'gaya-hidup'].incl
 ---
 
 <Base
-  title={buildTitle(tajuk.title)}
+  title={fitted.title}
+  siteSuffix={fitted.siteSuffix}
   description={description}
   schema={schema}
   modifiedTime={META.scrapedAt}
@@ -101,7 +118,7 @@ const cukai = !['motor', 'rumah', 'perjalanan', 'perniagaan', 'gaya-hidup'].incl
     )}
     {hub.length > 0 && (
       <p class="dj-hub">
-        Untuk cara memilih pelan, baca panduan utama kami:{' '}
+        Untuk panduan memilih pelan, baca:{' '}
         {hub.map((h, i) => (
           <>{i > 0 && ' dan '}<a href={h.href}>{h.text}</a></>
         ))}.

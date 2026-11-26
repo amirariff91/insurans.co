@@ -43,6 +43,14 @@ function meta(doc: DocLink): string {
     doc.date ? `bertarikh ${tarikhDokumen(doc.date)}` : '',
   ].filter(Boolean).join(', ');
 }
+// "PDF" only when the address ends in .pdf: many document links are web pages or download scripts.
+function isPdf(url: string): boolean {
+  try { return /\.pdf$/i.test(new URL(url, 'https://insurans.co').pathname); } catch { return false; }
+}
+function sumber(doc: DocLink): string {
+  if (doc.mirrored) return isPdf(doc.href) ? 'Salinan PDF yang disimpan oleh insurans.co' : 'Salinan dokumen yang disimpan oleh insurans.co';
+  return isPdf(doc.url) ? 'PDF di laman syarikat' : 'Dokumen di laman syarikat';
+}
 const order: DocKind[] = ['pds', 'brochure', 'wording', 'other'];
 const groups = order
   .map((kind) => {
@@ -66,7 +74,7 @@ const groups = order
                 <a class="pd-a" href={doc.href} rel="noopener" data-direct-insurer={insurer}><span lang="en">{name}</span></a>
               )}
               <small class="pd-m">
-                {doc.mirrored ? 'Salinan PDF yang disimpan oleh insurans.co' : 'PDF di laman syarikat'}{meta && `; ${meta}`}
+                {sumber(doc)}{meta && `; ${meta}`}
               </small>
               {doc.mirrored && (
                 <a class="pd-a pd-o" href={doc.url} rel="noopener" data-direct-insurer={insurer}>Salinan asal di laman syarikat</a>
@@ -76,7 +84,7 @@ const groups = order
         </ul>
         {group.rest.length > 0 && (
           <details class="pd-more">
-            <summary>{group.rest.length} dokumen lain lagi</summary>
+            <summary>Lihat {group.rest.length} lagi dokumen</summary>
             <ul class="dl pd-l">
               {group.rest.map(({ doc, name, meta }) => (
                 <li>
@@ -86,7 +94,7 @@ const groups = order
                     <a class="pd-a" href={doc.href} rel="noopener" data-direct-insurer={insurer}><span lang="en">{name}</span></a>
                   )}
                   <small class="pd-m">
-                    {doc.mirrored ? 'Salinan PDF yang disimpan oleh insurans.co' : 'PDF di laman syarikat'}{meta && `; ${meta}`}
+                    {sumber(doc)}{meta && `; ${meta}`}
                   </small>
                   {doc.mirrored && (
                     <a class="pd-a pd-o" href={doc.url} rel="noopener" data-direct-insurer={insurer}>Salinan asal di laman syarikat</a>

@@ -1,6 +1,6 @@
 ---
 /**
- * One page per legal entity licensed by BNM (48). Registration, licence and contact facts from the v7.1 dataset,
+ * One page per licensed legal entity regulated by BNM (48). Registration, licence and contact facts from the v7.1 dataset,
  * plus the entity's products in the directory. The editorial brand review lives at /companies/<brand>/ and is
  * linked, never repeated. Empty fields are left out (one automated scrape, not checked by an editor).
  */
@@ -19,7 +19,7 @@ import {
 import { JENIS, LESEN, TIDAK_DIKESAN } from '../../../lib/direktori/format';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, insurerNode, type Crumb } from '../../../lib/direktori/schema';
-import { buildDescription } from '../../../lib/seo';
+import { descriptionBySentence } from '../../../lib/seo';
 import comparisons from '../../../data/comparisons.json';
 import companies from '../../../data/companies.json';
 
@@ -32,16 +32,20 @@ const path = insurerPath(insurer.slug);
 const canonical = `https://insurans.co${path}`;
 
 const PENEMUAN: Record<string, string> = {
-  'Life Insurance': 'Syarikat insurans hayat berlesen BNM',
-  'General Insurance': 'Syarikat insurans am berlesen BNM',
-  'Family Takaful': 'Pengendali takaful keluarga berlesen BNM',
-  'General Takaful': 'Pengendali takaful am berlesen BNM',
+  'Life Insurance': 'Syarikat insurans hayat berlesen',
+  'General Insurance': 'Syarikat insurans am berlesen',
+  'Family Takaful': 'Pengendali takaful keluarga berlesen',
+  'General Takaful': 'Pengendali takaful am berlesen',
 };
 const MSIC: Record<string, string> = {
   '65111': 'insurans hayat',
   '65112': 'takaful keluarga',
   '65121': 'insurans am',
   '65122': 'takaful am',
+};
+const AKTA_NAMA: Record<string, string> = {
+  'FSA 2013': 'Akta Perkhidmatan Kewangan 2013',
+  'IFSA 2013': 'Akta Perkhidmatan Kewangan Islam 2013',
 };
 const AKTA: Record<string, string> = {
   'FSA 2013': 'Akta Perkhidmatan Kewangan 2013 (FSA 2013)',
@@ -50,7 +54,7 @@ const AKTA: Record<string, string> = {
 
 const lesen = LESEN[insurer.license_type] ?? insurer.license_type;
 const jenis = JENIS[insurer.insurance_type] ?? insurer.insurance_type;
-const finding = PENEMUAN[insurer.license_type] ?? `${lesen} berlesen BNM`;
+const finding = PENEMUAN[insurer.license_type] ?? `${lesen} berlesen`;
 const directoryOnly = isDirectoryOnly(insurer);
 const tel = (number: string) => `tel:${number.replace(/[^0-9+]/g, '')}`;
 const host = (url: string) => {
@@ -63,12 +67,12 @@ const host = (url: string) => {
 // by the brand's contact page (/direktori/talian/<brand>/), so those words stay out of this title.
 // Longest tail that fits 60 characters wins.
 const name = insurer.company_legal_name;
-const tails = [': no. SSM, lesen BNM & hubungi', ': no. SSM & lesen BNM', ': no. SSM', ''];
+const tails = [': no. SSM, lesen & talian hubungi', ': no. SSM & jenis lesen', ': no. SSM', ''];
 const brandEntry = brandOf(insurer);
 // Phone numbers: the ones confirmed on the insurer's own site when there are any for this entity; otherwise
 // the scraped ones, which the page marks as not yet confirmed.
 const confirmed = verifiedNumbersFor(insurer).filter((n) => n.role !== 'whatsapp');
-const PERANAN: Record<string, string> = { tunda: 'Tunda dan bantuan jalan raya', bantuan: 'Talian bantuan', tuntutan: 'Tuntutan', khidmat_pelanggan: 'Khidmat pelanggan' };
+const PERANAN: Record<string, string> = { tunda: 'Towing (tunda) dan bantuan jalan raya', bantuan: 'Talian bantuan', tuntutan: 'Claim (tuntutan)', khidmat_pelanggan: 'Khidmat pelanggan' };
 const siteSuffix = false;
 // An entity that sells under other brand names carries them in the title: people search the brand
 // ("kurnia insurance" 10,000 a month), not "Liberty General Insurance Berhad".
@@ -84,9 +88,9 @@ const titleText = candidates.find((title) => title.length <= 60) ?? name;
 const brand = insurer.company_group.replace(/ Malaysia$/, '');
 const otherNames = [...new Set([brand, ...insurer.sub_brands])]
   .filter((n) => !name.toLowerCase().includes(n.toLowerCase()));
-const description = buildDescription(
+const description = descriptionBySentence(
   `${name}${otherNames.length ? ` (${otherNames.join(', ')})` : ''}: `
-  + `${finding.toLowerCase().replace('bnm', 'BNM')}, no. SSM ${insurer.ssm_reg_no_12digit}.`
+  + `${finding.toLowerCase()} dan dikawal selia oleh BNM. No. SSM ${insurer.ssm_reg_no_12digit}.`
   + (confirmed[0] ? ` ${PERANAN[confirmed[0].role]} ${confirmed[0].number}.` : ''),
 );
 
@@ -123,16 +127,16 @@ const answerFacts = [
       ...(insurer.customer_service_phone ? [{ label: 'Talian khidmat pelanggan (belum disahkan)', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }] : []),
       ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya (belum disahkan)', value: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline) }] : []),
     ]),
-  { label: 'Produk dalam direktori', value: products.length ? `${products.length} produk` : 'Belum ada' },
+  { label: 'Pelan dalam direktori', value: products.length ? `${products.length} pelan` : 'Belum ada' },
 ].slice(0, 4);
 
 const daftar = [
-  { label: 'Nama sah', value: name },
+  { label: 'Nama berdaftar', value: name },
   { label: 'Kumpulan jenama', value: insurer.company_group },
   { label: 'Jenama lain yang digunakan', value: insurer.sub_brands.join(', ') },
   { label: 'No. pendaftaran SSM', value: insurer.ssm_registration_no },
   { label: 'No. SSM (12 digit)', value: insurer.ssm_reg_no_12digit },
-  { label: 'Kod MSIC', value: insurer.msic_code ? `${insurer.msic_code}${MSIC[insurer.msic_code] ? ` (${MSIC[insurer.msic_code]})` : ''}` : '' },
+  { label: 'Kod MSIC (kod industri Jabatan Perangkaan)', value: insurer.msic_code ? `${insurer.msic_code}${MSIC[insurer.msic_code] ? ` (${MSIC[insurer.msic_code]})` : ''}` : '' },
   { label: 'Jenis lesen', value: lesen },
   { label: 'Akta kawal selia', value: AKTA[insurer.bnm_regulatory_act] ?? insurer.bnm_regulatory_act },
   { label: 'Persatuan industri', value: insurer.industry_association },
@@ -187,7 +191,7 @@ const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khid
     <Breadcrumbs slot="breadcrumbs" items={crumbs} />
     <Fragment slot="answer">
       <p class="ent-tags">
-        <span>Kumpulan {insurer.company_group}{insurer.sub_brands.length > 0 && `. Juga menjual di bawah jenama ${insurer.sub_brands.join(' dan ')}`}</span>
+        <span>Kumpulan {insurer.company_group}{insurer.sub_brands.length > 0 && `. Entiti ini juga menawarkan pelan dengan jenama ${insurer.sub_brands.join(' dan ')}`}</span>
         <span class="dt">{lesen}</span>
         <span class="dt">{jenis}</span>
       </p>
@@ -195,7 +199,7 @@ const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khid
     </Fragment>
     <div slot="description" class="ent-intro">
       <p>
-        Halaman ini mencatat fakta pendaftaran, lesen dan hubungan entiti sah ini, serta produknya dalam direktori.
+        Berikut ialah fakta pendaftaran, lesen dan maklumat hubungan entiti berlesen ini, serta senarai pelannya.
       </p>
       {insurer.brandPage && (
         <p><a class="tap-link" href={`/companies/${insurer.brandPage}/`}>Ulasan jenama {insurer.company_group}</a></p>
@@ -210,13 +214,12 @@ const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khid
           <p class="mod-bar" id="belum-tajuk">Produk entiti ini belum ada dalam direktori</p>
           <div class="mod-in ent-text">
             <p>
-              {name} dilesenkan oleh BNM dan disenaraikan di sini. Produknya belum dimasukkan ke dalam direktori
-              kerana laman web syarikat menyekat pengumpulan maklumat secara automatik. Kami akan menambahnya secara
-              manual daripada Helaian Pendedahan Produk (PDS) rasmi.
+              {name} dilesenkan di bawah {AKTA_NAMA[insurer.bnm_regulatory_act] ?? insurer.bnm_regulatory_act} dan
+              dikawal selia oleh BNM (Bank Negara Malaysia). Produk entiti ini belum ada dalam direktori.
             </p>
             {insurer.website && (
               <p>
-                Sementara itu, lihat produknya di{' '}
+                Lihat produknya di{' '}
                 <a class="tap-link" href={insurer.website} rel="noopener" data-direct-insurer={insurer.slug}>laman rasmi syarikat ({host(insurer.website)})</a>.
               </p>
             )}
@@ -238,7 +241,7 @@ const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khid
 
       {hubungi.length > 0 && (
         <section class="mod" aria-labelledby="hubungi">
-          <h2 class="mod-bar" id="hubungi">Hubungi dan tuntutan</h2>
+          <h2 class="mod-bar" id="hubungi">Maklumat hubungan dan tuntutan</h2>
           <dl class="dk">
             {hubungi.map((row) => (
               <div>
@@ -250,22 +253,22 @@ const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khid
           <p class="dm">
             {confirmed.length > 0
               ? 'Nombor telefon di atas disahkan di laman rasmi syarikat. '
-              : 'Nombor telefon di atas daripada data automatik dan belum disahkan. '}
+              : 'Nombor telefon di atas diambil daripada data automatik dan belum disahkan. '}
             <a class="tap-link" href={brandPath(brandEntry.slug)}>Hotline {brandEntry.name}: nombor dan sumbernya</a>
           </p>
         </section>
       )}
 
       <section class="mod" aria-labelledby="produk">
-        <h2 class="mod-bar" id="produk">Produk dalam direktori</h2>
+        <h2 class="mod-bar" id="produk">Pelan dalam direktori</h2>
         {groups.length === 0 ? (
-          <p class="mod-in ent-text">Belum ada produk entiti ini dalam direktori.</p>
+          <p class="mod-in ent-text">Belum ada pelan entiti ini dalam direktori.</p>
         ) : (
           <div class="ent-groups">
             {groups.map((g, index) => {
               const list = (
                 <>
-                  <p class="ent-more"><a class="tap-link" href={kategoriPath(g.kategori.slug)}>Semua produk {g.kategori.label.toLowerCase()} dalam direktori</a></p>
+                  <p class="ent-more"><a class="tap-link" href={kategoriPath(g.kategori.slug)}>Semua pelan {g.kategori.label.toLowerCase()} dalam direktori</a></p>
                   <ul class="dl">
                     {g.rows.map((p) => <li><a class="tap-link" href={productPath(p)}>{p.name}</a></li>)}
                   </ul>

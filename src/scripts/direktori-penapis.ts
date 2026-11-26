@@ -60,10 +60,10 @@ function setup(form: HTMLFormElement): void {
     }
     if (kira) {
       kira.textContent = shown === total
-        ? `Menunjukkan semua ${total} ${noun}`
+        ? `Memaparkan semua ${total} ${noun}`
         : shown === 0
-          ? `Tiada ${noun} yang sepadan daripada ${total}. Buang satu penapis atau tekan Set semula.`
-          : `Menunjukkan ${shown} daripada ${total} ${noun}`;
+          ? `Tiada ${noun} ditemui daripada ${total}. Kurangkan penapis atau tekan Set semula.`
+          : `Memaparkan ${shown} daripada ${total} ${noun}`;
     }
   }
 

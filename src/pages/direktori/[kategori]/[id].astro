@@ -28,7 +28,6 @@ import {
 } from '../../../lib/direktori/format';
 import { productIndexable, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, productNode, type Crumb } from '../../../lib/direktori/schema';
-import { buildTitle } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return DETAILS.map((d) => ({ params: { kategori: d.kategori, id: d.product_id }, props: { product: d } }));
@@ -49,11 +48,8 @@ const noDoubleStop = (text: string) => text.replace(/\.{2,}/g, '.');
 const sentence = noDoubleStop(ringkasan(product, insurer));
 const description = noDoubleStop(deskripsiProduk(product, insurer));
 
-// Title: the name plus a few words that fit in 60 characters with Base's " | Insurans.co" suffix.
-const tajuk = tajukProduk(product);
-const ROOM = 60 - ' | Insurans.co'.length;
-const title = [`${tajuk}: PDS, manfaat dan had`, `${tajuk}: PDS dan manfaat`, `${tajuk}: PDS`].find((t) => t.length <= ROOM)
-  ?? buildTitle(tajuk);
+// Title: name (short brand) plus a few words, within 60 characters, never cut mid-word (format.ts tajukProduk).
+const { title, siteSuffix } = tajukProduk(product, insurer);
 
 const docDate = tarikhDokumen(product.latest_document_date);
 const docIso = isoTarikh(product.latest_document_date);
@@ -93,7 +89,7 @@ const premium = num(product.indicative_premium_rm) && product.indicative_premium
   : null;
 const NAMA_PENAMAAN: Record<string, string> = {
   'Hibah / Conditional Hibah (IFSA 2013 Sch. 10)': 'Hibah atau hibah bersyarat (IFSA 2013, Jadual 10)',
-  'Trust / Statutory Nomination (FSA 2013 Sch. 10)': 'Amanah atau penamaan statutori (FSA 2013, Jadual 10)',
+  'Trust / Statutory Nomination (FSA 2013 Sch. 10)': 'Amanah atau penamaan berkanun (FSA 2013, Jadual 10)',
 };
 const penamaan = NAMA_PENAMAAN[product.nomination_eligibility];
 
@@ -122,7 +118,7 @@ const butiran: Row[] = [
     num(product.grace_period_days) && product.grace_period_days > 0 ? days(product.grace_period_days) : null),
   ...textOr('Deductible atau excess (ekses)', product.deductible_or_excess, null),
   ...(num(product.claim_notification_days) && product.claim_notification_days > 0
-    ? [{ label: 'Notis tuntutan', value: `Dalam ${days(product.claim_notification_days)}` }] : []),
+    ? [{ label: 'Notis tuntutan', value: `Dalam tempoh ${days(product.claim_notification_days)}` }] : []),
   ...(!takaful && penamaan ? [{ label: 'Penamaan penerima', value: penamaan }] : []),
 ];
 
@@ -168,6 +164,7 @@ const schema = graph(productNode(product, insurer, description), breadcrumbNode(
 
 <Base
   title={title}
+  siteSuffix={siteSuffix}
   description={description}
   canonical={`https://insurans.co${path}`}
   schema={schema}
@@ -194,7 +191,7 @@ const schema = graph(productNode(product, insurer, description), breadcrumbNode(
       {product.editorialUrl && (
         <p class="dp-ed">
           <a href={product.editorialUrl}>Baca ulasan penuh pelan ini</a>
-          <span>Halaman utama kami untuk pelan ini, disemak oleh editor.</span>
+          <span>Ulasan ini disemak oleh editor.</span>
         </p>
       )}
 
@@ -279,7 +276,7 @@ const schema = graph(productNode(product, insurer, description), breadcrumbNode(
         {exclusions.length > 0 && (
           <section class="mod" aria-labelledby="kecuali-tajuk">
             <h2 class="mod-bar" id="kecuali-tajuk">Pengecualian utama dalam dokumen</h2>
-            <p class="dp-lbl">Petikan daripada dokumen produk. Senarai penuh ada dalam kontrak polisi.</p>
+            <p class="dp-lbl">Petikan daripada dokumen produk. Senarai penuh ada dalam {takaful ? 'sijil takaful' : 'kontrak polisi'}.</p>
             <ul class="dl" lang="en">{exclusions.map((x) => <li>{x}</li>)}</ul>
           </section>
         )}
@@ -287,7 +284,7 @@ const schema = graph(productNode(product, insurer, description), breadcrumbNode(
         {risks.length > 0 && (
           <section class="mod" aria-labelledby="risiko-tajuk">
             <h2 class="mod-bar" id="risiko-tajuk">Risiko yang dilindungi</h2>
-            <p class="dp-lbl">Seperti yang dinamakan dalam dokumen produk.</p>
+            <p class="dp-lbl">Seperti yang disenaraikan dalam dokumen produk.</p>
             <ul class="dl" lang="en">{risks.map((x) => <li>{x}</li>)}</ul>
           </section>
         )}

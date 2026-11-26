@@ -16,8 +16,8 @@ import { tarikh } from '../../../components/edisi/ProductFormat';
 import { KATEGORI, META, PRODUCTS, kategoriPath, productsIn, type Kategori } from '../../../lib/direktori/data';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, itemListNode } from '../../../lib/direktori/schema';
-import { hasTakafulList, senarai, takafulPath } from '../../../lib/direktori/senarai';
-import { buildDescription, buildTitle } from '../../../lib/seo';
+import { BANDING, hasTakafulList, senarai, takafulPath } from '../../../lib/direktori/senarai';
+import { descriptionBySentence, fitTitle } from '../../../lib/seo';
 
 export function getStaticPaths() {
   // /direktori/<kategori>/takaful/ would shadow a product page with that id.
@@ -35,14 +35,14 @@ const n = rows.length;
 const operators = new Set(rows.map((r) => r.insurer)).size;
 const diekstrak = tarikh(META.scrapedAt);
 
-/** Topic words: "pelan takaful <topik>" in the h1 and description; `title` fits 46 characters before the suffix. */
+/** Topic words: "pelan takaful <topik>" in the h1, title and description; title and h1 say the same thing. */
 const TOPIK: Record<string, { topik: string; title: string }> = {
-  'kad-perubatan': { topik: 'perubatan', title: `Senarai ${n} medical card takaful: had, bilik` },
+  'kad-perubatan': { topik: 'perubatan', title: `Senarai ${n} pelan takaful perubatan: had dan bilik` },
   motor: { topik: 'motor', title: `Senarai ${n} pelan takaful motor di Malaysia` },
   hayat: { topik: 'keluarga (hayat)', title: `Senarai ${n} pelan takaful keluarga (hayat)` },
   'penyakit-kritikal': { topik: 'penyakit kritikal', title: `Senarai ${n} pelan takaful penyakit kritikal` },
-  'simpanan-pelaburan': { topik: 'simpanan dan pelaburan', title: `Senarai ${n} takaful simpanan dan pelaburan` },
-  'kemalangan-diri': { topik: 'kemalangan diri (PA)', title: `Senarai ${n} pelan takaful kemalangan diri` },
+  'simpanan-pelaburan': { topik: 'simpanan dan pelaburan', title: `Senarai ${n} pelan takaful simpanan dan pelaburan` },
+  'kemalangan-diri': { topik: 'kemalangan diri (PA)', title: `Senarai ${n} pelan takaful kemalangan diri (PA)` },
   rumah: { topik: 'rumah dan harta', title: `Senarai ${n} pelan takaful rumah dan harta` },
   perjalanan: { topik: 'perjalanan', title: `Senarai ${n} pelan takaful perjalanan` },
 };
@@ -50,10 +50,11 @@ const { topik, title } = TOPIK[kat.slug] ?? { topik: kat.label.toLowerCase(), ti
 const h1 = `Senarai ${n} pelan takaful ${topik} di Malaysia`;
 const noun = `pelan takaful ${topik}`;
 
-const columnNames = columns.map((c) => c.label.toLowerCase().replace(/\s*\(.*?\)/g, '')).slice(0, 3).join(', ');
-const description = buildDescription(
-  `${n} pelan takaful ${topik} daripada ${operators} pengendali takaful, dengan ${columnNames} bagi setiap pelan. Diekstrak daripada dokumen rasmi pada ${diekstrak}.`,
+const description = descriptionBySentence(
+  `${n} pelan takaful ${topik} daripada ${operators} pengendali takaful.`
+  + (BANDING[kat.slug] ? ` Bandingkan ${BANDING[kat.slug]} jika dokumen pelan menyatakannya.` : ` Data diekstrak daripada dokumen rasmi pada ${diekstrak}.`),
 );
+const fitted = fitTitle([title]);
 const path = takafulPath(kat.slug);
 const crumbs = [
   { label: 'Utama', href: '/' },
@@ -70,7 +71,8 @@ const cukai =!['motor', 'rumah', 'perjalanan'].includes(kat.slug);
 ---
 
 <Base
-  title={buildTitle(title)}
+  title={fitted.title}
+  siteSuffix={fitted.siteSuffix}
   description={description}
   schema={schema}
   modifiedTime={META.scrapedAt}

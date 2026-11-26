@@ -163,7 +163,7 @@ function setup(form: HTMLFormElement): void {
     title.textContent = label;
     const count = document.createElement('span');
     count.className = 'dc-gc';
-    count.textContent = list.length > MAX ? `${list.length} ${noun} sepadan, ${MAX} yang pertama` : `${list.length} ${noun} sepadan`;
+    count.textContent = list.length > MAX ? `${list.length} ${noun} ditemui (${MAX} teratas)` : `${list.length} ${noun} ditemui`;
     head.append(title, ' ', count);
     const ul = document.createElement('ul');
     ul.className = 'dc-l';

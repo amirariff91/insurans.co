@@ -14,7 +14,7 @@ import { BRANDS, CONTACTS_CHECKED, brandPath, type ContactNumber } from '../../.
 import { tarikhDokumen } from '../../../lib/direktori/format';
 import { robotsProps, talianHubIndexable } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
-import { buildDescription } from '../../../lib/seo';
+import { descriptionBySentence } from '../../../lib/seo';
 
 const path = '/direktori/talian/';
 const checked = CONTACTS_CHECKED ? tarikhDokumen(CONTACTS_CHECKED) : '';
@@ -41,14 +41,14 @@ const rows: JadualRow[] = BRANDS.map((b) => ({
     // A general assistance line the insurer does not call a towing line is shown as such, never as towing.
     tunda: !b.entities.some((e) => /General/.test(e.license_type)) ? 'Tidak berkenaan'
       : b.verified.some((n) => n.role === 'tunda') ? cell(b.verified, 'tunda')
-        : b.verified.some((n) => n.role === 'bantuan') ? `${cell(b.verified, 'bantuan')} (talian bantuan; laman rasmi tidak menyebut tunda)` : BELUM,
+        : b.verified.some((n) => n.role === 'bantuan') ? `${cell(b.verified, 'bantuan')} (talian bantuan; laman rasmi tidak menyebut towing)` : BELUM,
   },
 }));
 
 const h1 = 'Hotline syarikat insurans dan takaful: towing, claim, khidmat pelanggan';
 const title = 'Hotline insurans & takaful: towing, claim, khidmat pelanggan';
-const description = buildDescription(
-  `Nombor khidmat pelanggan, tuntutan dan tunda ${withNumbers.length} jenama insurans dan takaful di Malaysia, setiap satu disahkan di laman rasmi syarikat pada ${checked}.`,
+const description = descriptionBySentence(
+  `Nombor khidmat pelanggan, claim dan towing ${withNumbers.length} jenama insurans dan takaful di Malaysia. Setiap nombor disahkan di laman rasmi syarikat pada ${checked}.`,
 );
 const crumbs: Crumb[] = [
   { label: 'Utama', href: '/' },
@@ -73,7 +73,7 @@ const crumbs: Crumb[] = [
       finding={`Nombor ${withNumbers.length} jenama, disahkan di laman rasmi masing-masing`}
       facts={[
         { label: 'Jenama dengan nombor disahkan', value: `${withNumbers.length} daripada ${BRANDS.length}` },
-        { label: 'Jenama dengan talian tunda disahkan', value: String(withTowing.length) },
+        { label: 'Jenama dengan talian towing disahkan', value: String(withTowing.length) },
         ...(checked ? [{ label: 'Tarikh semakan', value: checked }] : []),
       ]}
       note="Nombor yang tidak dapat kami temui di laman rasmi syarikat ditanda Belum disahkan dan tidak dipaparkan."
@@ -81,7 +81,7 @@ const crumbs: Crumb[] = [
     <div slot="description" class="th-intro">
       <p>
         Kereta rosak atau kemalangan? Cari jenama pada polisi atau sijil takaful anda, kemudian hubungi talian
-        tundanya. Halaman setiap jenama menunjukkan sumber setiap nombor.
+        towing jenama itu. Halaman setiap jenama memaparkan sumber setiap nombor.
       </p>
     </div>
   </Hero>
@@ -94,8 +94,8 @@ const crumbs: Crumb[] = [
         caption={`Talian ${BRANDS.length} jenama insurans dan takaful`}
         nameLabel="Jenama"
         columns={[
-          { key: 'tunda', label: 'Tunda (towing) dan bantuan jalan raya' },
-          { key: 'tuntutan', label: 'Tuntutan (claim)' },
+          { key: 'tunda', label: 'Towing (tunda) dan bantuan jalan raya' },
+          { key: 'tuntutan', label: 'Claim (tuntutan)' },
           { key: 'pelanggan', label: 'Khidmat pelanggan' },
         ]}
         rows={rows}
@@ -107,7 +107,7 @@ const crumbs: Crumb[] = [
             Setiap nombor dibaca di laman rasmi syarikat{checked && <> pada <time datetime={CONTACTS_CHECKED!}>{checked}</time></>}.
             Halaman jenama memaparkan pautan sumber bagi setiap nombor.
           </li>
-          <li>"Tidak berkenaan" pada lajur tunda bermaksud jenama itu tidak mempunyai entiti insurans am atau takaful am, iaitu jenis yang melindungi kenderaan.</li>
+          <li>"Tidak berkenaan" pada lajur towing bermaksud jenama itu tidak mempunyai entiti insurans am atau takaful am, iaitu jenis yang melindungi kenderaan.</li>
           <li>Syarikat boleh menukar nombor tanpa notis. Jika nombor di sini tidak dapat dihubungi, guna nombor pada polisi, sijil atau kad anda.</li>
           <li>
             Insurans.co bukan ejen, broker atau wakil mana-mana syarikat. Nampak kesilapan?
@@ -116,7 +116,7 @@ const crumbs: Crumb[] = [
         </ul>
       </aside>
       <p class="th-text">
-        Untuk fakta pendaftaran dan lesen setiap entiti, lihat <a href="/direktori/syarikat/">direktori syarikat berlesen BNM</a>.
+        Untuk fakta pendaftaran dan lesen setiap entiti, lihat <a href="/direktori/syarikat/">direktori syarikat berlesen</a>.
       </p>
     </div>
   </div>

@@ -15,20 +15,20 @@ const { rows, kategori } = Astro.props;
 ---
 {rows.length > 0 && (
   <section class="mod" aria-labelledby="konteks-tajuk">
-    <h2 class="mod-bar" id="konteks-tajuk">Angka pelan ini berbanding kategori</h2>
+    <h2 class="mod-bar" id="konteks-tajuk">Angka pelan ini berbanding dengan kategori</h2>
     <dl class="dk">
       {rows.map((row) => (
         <div>
           <dt>{row.label}</dt>
           <dd>
             {row.value}
-            <span class="dj-sub">Median {row.n} pelan dalam kategori {kategori}: {row.median}</span>
+            <span class="dj-sub">Median {row.n} pelan dalam kategori {kategori.toLowerCase()}: {row.median}</span>
           </dd>
         </div>
       ))}
     </dl>
     <p class="dm">
-      Median dikira daripada pelan dalam direktori ini yang mempunyai angka tersebut sahaja. Ia bukan penarafan
+      Median hanya dikira daripada pelan dalam direktori ini yang mempunyai angka tersebut. Ia bukan penarafan
       dan bukan cadangan.
     </p>
   </section>

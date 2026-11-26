@@ -19,7 +19,7 @@ import { META, kategoriPath, productPath, type ProductRow } from '../../lib/dire
 import { labelKategori, premiumTeks, rm } from '../../lib/direktori/format';
 import { robotsProps } from '../../lib/direktori/policy';
 import { breadcrumbNode, graph } from '../../lib/direktori/schema';
-import { buildDescription, buildTitle } from '../../lib/seo';
+import { buildTitle, descriptionBySentence } from '../../lib/seo';
 
 interface Props {
   path: string;
@@ -76,7 +76,7 @@ const schema = graph(breadcrumbNode(crumbs, path));
 
 <Base
   title={buildTitle(title)}
-  description={buildDescription(description)}
+  description={descriptionBySentence(description)}
   schema={schema}
   modifiedTime={META.scrapedAt}
   {...robotsProps(indexable)}

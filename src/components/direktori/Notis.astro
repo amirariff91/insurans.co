@@ -2,7 +2,8 @@
 /**
  * The notice every /direktori/ page carries: how the data was made, what to check before buying, PIDM and
  * LHDN context, and that the site is not an agent or adviser. Do not shorten it per page; pass `cukai={false}`
- * only where tax relief cannot apply (general insurance lists, insurer and fund pages keep it).
+ * where tax relief does not apply to what the page lists: general insurance lists, products with no relief
+ * category, the insurer pages and their index, and the fund screener.
  * Styles: Gaya.astro (.dn).
  */
 import { META } from '../../lib/direktori/data';
@@ -19,7 +20,7 @@ const { cukai = true, dana = false, id = 'notis' } = Astro.props;
 const diekstrak = tarikh(META.scrapedAt);
 ---
 <aside class="mod dn" id={id} aria-labelledby={`${id}-tajuk`}>
-  <p class="mod-bar" id={`${id}-tajuk`}>Baca dulu sebelum guna maklumat ini</p>
+  <p class="mod-bar" id={`${id}-tajuk`}>Baca dahulu sebelum guna maklumat ini</p>
   <ul>
     <li>
       Maklumat direktori ini diekstrak secara automatik daripada laman dan dokumen rasmi syarikat pada
@@ -28,9 +29,11 @@ const diekstrak = tarikh(META.scrapedAt);
       itu tidak menawarkannya.
     </li>
     <li>
-      Guna untuk perbandingan umum sahaja. Sebelum membeli, semak terma, harga dan pengecualian dalam Helaian
-      Pendedahan Produk (PDS) rasmi syarikat. Syarikat insurans dan pengendali takaful dilesenkan oleh
-      <a href="https://www.bnm.gov.my/regulations/fsp-directory" rel="noopener">BNM (Bank Negara Malaysia)</a>.
+      Gunakan maklumat ini untuk perbandingan umum sahaja. Sebelum membeli, semak terma, harga dan pengecualian
+      dalam Helaian Pendedahan Produk (PDS) rasmi syarikat. Syarikat insurans dan pengendali takaful dilesenkan di
+      bawah Akta Perkhidmatan Kewangan 2013 atau Akta Perkhidmatan Kewangan Islam 2013.
+      <a href="https://www.bnm.gov.my/regulations/fsp-directory" rel="noopener">BNM (Bank Negara Malaysia)</a>
+      mengawal selia semua syarikat ini.
     </li>
     {dana && (
       <li>
@@ -45,10 +48,10 @@ const diekstrak = tarikh(META.scrapedAt);
     </li>
     {cukai && (
       <li>
-        Pelepasan cukai <a href="https://www.hasil.gov.my/" rel="noopener">LHDN</a> bagi tahun taksiran 2025 dan
-        2026: sehingga RM4,000 untuk insurans pendidikan dan perubatan, sehingga RM3,000 untuk insurans hayat atau
-        takaful keluarga, dan sehingga RM3,000 untuk anuiti tertunda atau PRS. Jumlah sebenar bergantung pada
-        keadaan anda.
+        Bagi tahun taksiran 2025 dan 2026, had pelepasan cukai <a href="https://www.hasil.gov.my/" rel="noopener">LHDN</a>
+        untuk insurans atau takaful pendidikan dan perubatan ialah RM4,000. Had untuk insurans hayat atau takaful
+        keluarga ialah RM3,000. Had untuk anuiti tertunda atau PRS juga ialah RM3,000. Jumlah sebenar bergantung pada
+        kelayakan anda dan jumlah premium atau sumbangan yang anda bayar.
       </li>
     )}
     <li>

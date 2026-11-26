@@ -26,7 +26,7 @@ const allCols: Col[] = [
   { key: 'room_and_board_rm', label: 'Bilik sehari' },
   { key: 'annual_limit_rm', label: 'Had tahunan' },
   { key: 'lifetime_limit_text', label: 'Had seumur hidup', text: true },
-  { key: 'sum_insured_or_death_rm', label: 'Jumlah diinsuranskan atau manfaat kematian' },
+  { key: 'sum_insured_or_death_rm', label: `${takaful ? 'Jumlah perlindungan' : 'Jumlah diinsuranskan'} atau manfaat kematian` },
   { key: 'medical_expenses_rm', label: 'Kos perubatan' },
   { key: 'annual_premium_rm', label: takaful ? 'Sumbangan tahunan (harga contoh, bukan sebut harga)' : 'Premium tahunan (harga contoh, bukan sebut harga)' },
   { key: 'deductible_rm', label: 'Deductible' },
@@ -46,7 +46,7 @@ const tableId = `tier-${id}`;
     <h2 class="mod-bar" id="tier-tajuk">Jadual manfaat mengikut pelan dalam dokumen</h2>
     <p class="jt-note">
       Petikan daripada jadual manfaat (Schedule of Benefits) dalam dokumen produk. Nama pelan kekal seperti dalam
-      dokumen. Angka premium ialah harga contoh dalam dokumen, bukan sebut harga.
+      dokumen. Angka {takaful ? 'sumbangan' : 'premium'} ialah harga contoh dalam dokumen, bukan sebut harga.
     </p>
     <div class="dj-wrap jt-wrap" role="region" aria-labelledby={`${tableId}-kapsyen`} tabindex="0">
       <table class="dj" id={tableId}>

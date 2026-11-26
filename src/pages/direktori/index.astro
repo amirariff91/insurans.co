@@ -18,7 +18,7 @@ import {
 } from '../../lib/direktori/data';
 import { FAMILY, robotsProps } from '../../lib/direktori/policy';
 import { breadcrumbNode, graph, type Crumb } from '../../lib/direktori/schema';
-import { buildDescription, buildTitle } from '../../lib/seo';
+import { buildTitle, descriptionBySentence } from '../../lib/seo';
 
 const path = '/direktori/';
 const nf = (n: number) => n.toLocaleString('en-MY');
@@ -53,8 +53,8 @@ const tiles = [
 
 const h1 = 'Direktori insurans dan takaful Malaysia';
 const title = buildTitle(`Direktori insurans: ${nf(nProduk)} pelan, ${nSyarikat} syarikat`);
-const description = buildDescription(
-  `Cari ${nf(nProduk)} pelan insurans dan takaful, ${nSyarikat} syarikat berlesen BNM dan ${nDana} dana ILP. Data diekstrak automatik daripada dokumen rasmi pada ${diekstrak}.`,
+const description = descriptionBySentence(
+  `Cari ${nf(nProduk)} pelan insurans dan takaful, ${nSyarikat} syarikat berlesen dan ${nDana} dana ILP. Data diekstrak secara automatik daripada dokumen rasmi pada ${diekstrak}.`,
 );
 const crumbs: Crumb[] = [{ label: 'Utama', href: '/' }, { label: 'Direktori' }];
 const schema = graph(breadcrumbNode(crumbs, path), {
@@ -79,14 +79,14 @@ const schema = graph(breadcrumbNode(crumbs, path), {
     <Breadcrumbs items={crumbs} />
     <h1 class="ea-h1">{h1}</h1>
     <PageAnswer
-      finding="Satu tempat untuk cari pelan, syarikat dan dana insurans di Malaysia"
+      finding="Satu tempat untuk mencari pelan, syarikat dan dana insurans atau takaful di Malaysia"
       facts={[
         { label: 'Pelan insurans dan takaful', value: nf(nProduk) },
-        { label: 'Entiti berlesen BNM', value: String(nSyarikat) },
+        { label: 'Entiti berlesen', value: String(nSyarikat) },
         { label: 'Dana ILP', value: String(nDana) },
         { label: 'Data diekstrak', value: diekstrak },
       ]}
-      note="Diekstrak secara automatik daripada dokumen rasmi, belum disemak rekod demi rekod oleh editor."
+      note="Data diekstrak secara automatik daripada dokumen rasmi dan belum disemak satu per satu oleh editor."
     />
   </section>
 
@@ -139,7 +139,7 @@ const schema = graph(breadcrumbNode(crumbs, path), {
             <li>
               <a href={brandPath(b.slug)}>
                 <span class="dh-n">Hotline {b.name}</span>
-                <span class="dh-s">{b.verified.length ? 'Khidmat pelanggan, tuntutan dan tunda, disahkan di laman rasmi' : 'Nombor belum disahkan'}</span>
+                <span class="dh-s">{b.verified.length ? 'Khidmat pelanggan, claim dan towing, disahkan di laman rasmi' : 'Nombor belum disahkan'}</span>
               </a>
             </li>
           ))}
@@ -170,7 +170,7 @@ const schema = graph(breadcrumbNode(crumbs, path), {
         </h3>
         <p class="dh-text">
           Dana pelaburan bagi pelan berkaitan pelaburan (ILP) daripada {META.fundOperators} syarikat: kelas aset,
-          profil risiko dan sama ada dana patuh Syariah.
+          profil risiko dan status patuh Syariah.
         </p>
         <p class="dh-all"><a href="/direktori/dana-ilp/">Lihat semua {nDana} dana ILP</a></p>
       </section>
@@ -183,7 +183,7 @@ const schema = graph(breadcrumbNode(crumbs, path), {
     <h2 class="h2-bar" id="cara">Cara direktori ini dibuat</h2>
     <p class="dh-prose">
       Data diekstrak secara automatik daripada laman dan dokumen rasmi {nSyarikat} syarikat insurans dan pengendali
-      takaful pada {diekstrak}. Editor belum menyemak setiap rekod, jadi ada medan yang kosong atau silap, dan
+      takaful pada {diekstrak}. Editor belum menyemak setiap rekod, jadi ada medan yang kosong atau silap.
       "Tidak dikesan" bermaksud sistem tidak menemui ciri itu dalam dokumen. Senarai disusun ikut nama, bukan ikut
       kedudukan atau harga; baca kaedah penuh di <a href="/kaedah-editorial/#direktori">Kaedah editorial</a>.
     </p>

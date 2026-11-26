@@ -296,7 +296,7 @@ function specForKategori(kat: Kategori, rows: ProductRow[]): Spec {
           { key: 'tanpahad', label: 'Tanpa had tahunan', type: 'check' },
           { key: 'tunai', label: 'Ada elaun tunai hospital', type: 'check' },
           { key: 'deductible', label: 'Ada pilihan deductible', type: 'check' },
-          { key: 'copay', label: 'Ada pilihan co-payment (BNM)', type: 'check' },
+          { key: 'copay', label: 'Ada pilihan co-payment', type: 'check' },
           { key: 'cukai', label: 'Kategori pelepasan cukai LHDN RM4,000', type: 'check' },
           { key: 'had', label: 'Had tahunan minimum', type: 'select', match: 'min', options: minOptions([100000, 500000, 1000000, 2000000], rm) },
           { key: 'bilik', label: 'Bilik sehari minimum', type: 'select', match: 'min', options: minOptions([150, 250, 400], rm) },
@@ -336,7 +336,7 @@ function specForKategori(kat: Kategori, rows: ProductRow[]): Spec {
           { key: 'banjir', label: 'Special perils (banjir)' },
           { key: 'ev', label: 'EV atau hibrid' },
           { key: 'ehailing', label: 'E-hailing' },
-          { key: 'tunda', label: 'Tunda tanpa had jarak' },
+          { key: 'tunda', label: 'Towing tanpa had jarak' },
           { key: 'online', label: 'Beli online' },
         ],
         filters: [
@@ -345,7 +345,7 @@ function specForKategori(kat: Kategori, rows: ProductRow[]): Spec {
           { key: 'banjir', label: 'Special perils (banjir)', type: 'check' },
           { key: 'ev', label: 'Perlindungan EV atau hibrid', type: 'check' },
           { key: 'ehailing', label: 'Perlindungan e-hailing', type: 'check' },
-          { key: 'tunda', label: 'Tunda tanpa had jarak', type: 'check' },
+          { key: 'tunda', label: 'Towing (tunda) tanpa had jarak', type: 'check' },
           { key: 'online', label: 'Boleh beli online', type: 'check' },
         ],
         sorts: BASE_SORTS,
@@ -431,6 +431,24 @@ export function senarai(kat: Kategori, all: ProductRow[], opts: { takafulOnly?: 
 /** Takaful products in a category. */
 export const takafulIn = (all: ProductRow[]) => all.filter((r) => r.takaful);
 /** A takaful sub-list exists for a category with a spec table and at least this many takaful products. */
+/**
+ * What a reader can compare on a category list, for its meta description. Hand-written: these are things some
+ * plans' documents state, so descriptions add "jika dokumen pelan menyatakannya" rather than imply every plan has them.
+ */
+export const BANDING: Record<string, string> = {
+  'kad-perubatan': 'had tahunan, bilik dan deductible',
+  motor: 'jenis perlindungan, special perils dan towing',
+  hayat: 'struktur pelan, TPD dan GIO',
+  'penyakit-kritikal': 'bilangan penyakit dan perlindungan peringkat awal',
+  'simpanan-pelaburan': 'struktur pelan dan jumlah perlindungan',
+  'kemalangan-diri': 'had kematian, kos perubatan dan elaun hospital',
+  rumah: 'perlindungan banjir, kecurian dan paip pecah',
+  perjalanan: 'had kos perubatan, pembatalan dan bagasi',
+  perniagaan: 'jenis perlindungan dan saiz perniagaan',
+  mikro: 'manfaat dan harga contoh',
+  'gaya-hidup': 'jenis pelan dan manfaat',
+};
+
 export const TAKAFUL_MIN = 12;
 export const hasTakafulList = (_kat: Kategori, all: ProductRow[]) => takafulIn(all).length >= TAKAFUL_MIN;
 export const takafulPath = (slug: string) => `/direktori/${slug}/takaful/`;
