@@ -118,7 +118,9 @@ const insurerSlug = (legalName) => slugify(
 );
 
 /** Text hygiene shared by every string that reaches a page (site check 4: no doubled full stops, no braces). */
-const clean = (value) => String(value ?? '')
+/** Placeholder text left on an insurer's own page ("Lorem ipsum dolor sit amet"): the whole value is dropped. */
+const PLACEHOLDER = /lorem\s+ipsum/i;
+const clean = (value) => PLACEHOLDER.test(String(value ?? '')) ? '' : String(value ?? '')
   .replace(/[{}]/g, '')
   .replace(/\.{2,}/g, '.')
   .replace(/\s+/g, ' ')
@@ -232,7 +234,7 @@ function run() {
       const lower = line.toLowerCase();
       if (seen.has(lower)) return false;
       seen.add(lower);
-      if (line.split(' ').length < 3 || CHROME.test(line)) return false;
+      if (!line || line.split(' ').length < 3 || CHROME.test(line)) return false;
       if ((benefitUse.get(lineKey(p.company_group, line)) ?? 0) >= 4) return false;
       // The scraper sometimes files an exclusion under benefits; a line that also opens an exclusion is dropped.
       if (exclusionStarts.some((start) => start.length >= 12 && lower.startsWith(start))) return false;
@@ -338,7 +340,7 @@ function run() {
     }
 
     const benefits = cleanBenefits(raw);
-    const exclusions = [...new Set(raw.major_exclusions.map(clean))].filter((line) => line.split(' ').length >= 2);
+    const exclusions = [...new Set(raw.major_exclusions.map(clean))].filter((line) => line && line.split(' ').length >= 2);
     const genericDescription = (descriptionUse.get(raw.short_description) ?? 0) > 1;
     const spec = specOf.get(id);
     const editorialUrl = editorialFor(raw);
