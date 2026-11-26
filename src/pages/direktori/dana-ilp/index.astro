@@ -14,7 +14,7 @@ import JadualProduk, { type JadualColumn, type JadualRow } from '../../../compon
 import Notis from '../../../components/direktori/Notis.astro';
 import Penapis, { type PenapisFilter, type PenapisSort } from '../../../components/direktori/Penapis.astro';
 import { tarikh } from '../../../components/edisi/ProductFormat';
-import { FUNDS, INSURERS, META, type DirFund } from '../../../lib/direktori/data';
+import { FUNDS, INSURERS, META, kadKongsi, type DirFund } from '../../../lib/direktori/data';
 import { pct, tarikhDokumen } from '../../../lib/direktori/format';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph } from '../../../lib/direktori/schema';
@@ -153,6 +153,7 @@ const schema = graph(breadcrumbNode(crumbs, path));
   description={description}
   schema={schema}
   modifiedTime={META.scrapedAt}
+  {...kadKongsi('dana-ilp')}
   {...robotsProps(FAMILY.danaIlp)}
 >
   <Gaya />

@@ -20,7 +20,7 @@ import PageAnswer from '../../../components/edisi/PageAnswer.astro';
 import Gaya from '../../../components/direktori/Gaya.astro';
 import Kongsi from '../../../components/direktori/Kongsi.astro';
 import {
-  BRANDS, CONTACTS_CHECKED, brandPath, insurerBySlug, insurerPath, type Brand, type ContactNumber,
+  BRANDS, CONTACTS_CHECKED, brandPath, insurerBySlug, insurerPath, kadKongsi, type Brand, type ContactNumber,
 } from '../../../lib/direktori/data';
 import { LESEN, tarikhDokumen } from '../../../lib/direktori/format';
 import { brandIndexable, robotsProps } from '../../../lib/direktori/policy';
@@ -146,6 +146,7 @@ const schema = graph(
   schema={schema}
   siteSuffix={false}
   modifiedTime={CONTACTS_CHECKED ?? undefined}
+  {...kadKongsi(`talian/${brand.slug}`)}
   {...robotsProps(indexable)}
 >
   <Gaya />

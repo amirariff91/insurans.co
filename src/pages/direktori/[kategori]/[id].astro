@@ -246,7 +246,7 @@ const schema = graph(productNode(product, insurer, description), breadcrumbNode(
           </section>
         )}
 
-        <Konteks rows={konteksRows} kategori={katLabel} />
+        <Konteks rows={konteksRows} kategori={katLabel} kategoriSlug={product.kategori} />
 
         {product.tiers > 0 && <JadualTier id={product.product_id} insurer={insurer.slug} takaful={takaful} />}
 

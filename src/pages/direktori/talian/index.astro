@@ -9,8 +9,9 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Hero from '../../../components/Hero.astro';
 import PageAnswer from '../../../components/edisi/PageAnswer.astro';
 import Gaya from '../../../components/direktori/Gaya.astro';
+import Aliran from '../../../components/direktori/Aliran.astro';
 import JadualProduk, { type JadualRow } from '../../../components/direktori/JadualProduk.astro';
-import { BRANDS, CONTACTS_CHECKED, brandPath, type ContactNumber } from '../../../lib/direktori/data';
+import { BRANDS, CONTACTS_CHECKED, brandPath, kadKongsi, type ContactNumber } from '../../../lib/direktori/data';
 import { tarikhDokumen } from '../../../lib/direktori/format';
 import { robotsProps, talianHubIndexable } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
@@ -63,6 +64,7 @@ const crumbs: Crumb[] = [
   schema={graph(breadcrumbNode(crumbs, path))}
   siteSuffix={false}
   modifiedTime={CONTACTS_CHECKED ?? undefined}
+  {...kadKongsi('talian')}
   {...robotsProps(indexable)}
 >
   <Gaya />
@@ -99,6 +101,15 @@ const crumbs: Crumb[] = [
           { key: 'pelanggan', label: 'Khidmat pelanggan' },
         ]}
         rows={rows}
+      />
+      <Aliran
+        kecil
+        label="Hotline dalam angka"
+        items={[
+          { value: BRANDS.length, label: 'jenama dalam direktori' },
+          { value: withNumbers.length, label: 'jenama dengan nombor disahkan' },
+          { value: withTowing.length, label: 'jenama dengan talian towing disahkan' },
+        ]}
       />
       <aside class="mod dn" aria-labelledby="cara">
         <p class="mod-bar" id="cara">Cara nombor ini disemak</p>

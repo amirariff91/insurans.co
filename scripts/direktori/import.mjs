@@ -523,14 +523,19 @@ function run() {
   const productsIn = (slug) => kit.products.filter((p) => categoryByName.get(p.category).slug === slug);
   const specsIn = (table, slug) => kit[table].filter((r) => listById.get(r.product_id).kategori === slug);
   const medians = {};
+  // The same values, sorted low to high, for the position strip on product pages (same rule: at least 10).
+  const distributions = {};
+  const sortedOf = (rows, key) => { const values = numeric(rows, key); return values.length >= 10 ? values.sort((a, b) => a - b) : null; };
   for (const c of CATEGORIES) {
+    const d = { sum_assured_max_rm: sortedOf(productsIn(c.slug), 'sum_assured_max_rm') };
     const m = { sum_assured_max_rm: medianOf(productsIn(c.slug), 'sum_assured_max_rm'), indicative_premium_rm: null };
     if (c.table) {
       const rows = specsIn(c.table, c.slug);
       const keys = Object.keys(rows[0] ?? {}).filter((k) => rows.some((r) => typeof r[k] === 'number'));
-      for (const key of keys) m[key] = medianOf(rows, key);
+      for (const key of keys) { m[key] = medianOf(rows, key); d[key] = sortedOf(rows, key); }
     }
     medians[c.slug] = Object.fromEntries(Object.entries(m).filter(([, v]) => v));
+    distributions[c.slug] = Object.fromEntries(Object.entries(d).filter(([, v]) => v));
   }
 
   // --- Write --------------------------------------------------------------------------------------------------
@@ -586,6 +591,7 @@ function run() {
     medians,
   };
   write('meta.json', meta);
+  write('distributions.json', distributions);
   finish();
 
   console.log(`Wrote ${OUT}`);

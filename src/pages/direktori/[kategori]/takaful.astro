@@ -12,6 +12,8 @@ import Gaya from '../../../components/direktori/Gaya.astro';
 import JadualProduk from '../../../components/direktori/JadualProduk.astro';
 import Notis from '../../../components/direktori/Notis.astro';
 import Penapis from '../../../components/direktori/Penapis.astro';
+import Diketahui from '../../../components/direktori/Diketahui.astro';
+import { diketahui } from '../../../lib/direktori/rajah';
 import { tarikh } from '../../../components/edisi/ProductFormat';
 import { KATEGORI, META, PRODUCTS, kategoriPath, productsIn, type Kategori } from '../../../lib/direktori/data';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
@@ -105,6 +107,7 @@ const cukai =!['motor', 'rumah', 'perjalanan'].includes(kat.slug);
       Klik nama pelan untuk ringkasan, dokumen rasmi dan semua ciri yang dikesan. "Tidak dikesan" bermaksud sistem
       tidak menemui ciri itu dalam dokumen.
     </p>
+    <Diketahui items={diketahui(kat, rows)} total={n} />
 
     <h2 class="h2-bar" id="takaful-lain">Senarai takaful lain dalam direktori</h2>
     <ul class="dl">

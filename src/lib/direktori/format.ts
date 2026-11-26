@@ -361,7 +361,11 @@ export function deskripsiProduk(product: ProductDetail, insurer: DirInsurer): st
   return descriptionBySentence(`${product.product_name} ialah ${rider ? 'rider' : 'pelan'} ${kind} daripada ${brand}.${rest}`);
 }
 
-export interface KonteksRow { label: string; value: string; median: string; n: number }
+export interface KonteksRow {
+  label: string; value: string; median: string; n: number;
+  /** Field key in META.medians and DISTRIBUTIONS, and this product's raw figure (for the position strip). */
+  key: string; raw: number;
+}
 
 /**
  * Where this product's figures sit against the category: its value beside the median of the products in the
@@ -374,7 +378,7 @@ export function konteks(product: ProductDetail): KonteksRow[] {
   const add = (key: string, label: string, value: unknown, kind: FieldKind) => {
     const m = medians[key];
     if (!m || typeof value !== 'number') return;
-    rows.push({ label, value: specValue(value, kind)!, median: specValue(m.median, kind)!, n: m.n });
+    rows.push({ label, value: specValue(value, kind)!, median: specValue(m.median, kind)!, n: m.n, key, raw: value });
   };
   if (spec) for (const f of spec.fields) if (['rm', 'pct', 'days', 'age', 'num'].includes(f.kind)) add(f.key, f.label, spec.row[f.key], f.kind);
   if (!rows.some((r) => /had tahunan|tertinggi/i.test(r.label))) add('sum_assured_max_rm', 'Jumlah perlindungan (tertinggi)', product.sum_assured_max_rm, 'rm');

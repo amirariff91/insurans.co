@@ -11,10 +11,12 @@ import PageAnswer from '../../components/edisi/PageAnswer.astro';
 import Carian from '../../components/direktori/Carian.astro';
 import Gaya from '../../components/direktori/Gaya.astro';
 import Notis from '../../components/direktori/Notis.astro';
+import Aliran from '../../components/direktori/Aliran.astro';
+import { NOMBOR_DISAHKAN } from '../../lib/direktori/rajah';
 import { tarikh } from '../../components/edisi/ProductFormat';
 import {
   BRANDS, DETAILS, EPF_ILINDUNG, FUNDS, INSURERS, KATEGORI, META, PERLINDUNGAN_TENANG, PRODUCTS, brandPath, insurerPath,
-  kategoriPath, productPath,
+  kadKongsi, kategoriPath, productPath,
 } from '../../lib/direktori/data';
 import { FAMILY, robotsProps } from '../../lib/direktori/policy';
 import { breadcrumbNode, graph, type Crumb } from '../../lib/direktori/schema';
@@ -72,6 +74,7 @@ const schema = graph(breadcrumbNode(crumbs, path), {
   canonical={`https://insurans.co${path}`}
   schema={schema}
   modifiedTime={META.scrapedAt}
+  {...kadKongsi('hub')}
   {...robotsProps(FAMILY.hub)}
 >
   <Gaya />
@@ -181,6 +184,14 @@ const schema = graph(breadcrumbNode(crumbs, path), {
     </ul>
 
     <h2 class="h2-bar" id="cara">Cara direktori ini dibuat</h2>
+    <Aliran
+      label="Cara direktori ini dibuat, dalam angka"
+      items={[
+        { value: META.documents, label: 'dokumen rasmi' },
+        { value: nProduk, label: 'pelan diekstrak' },
+        { value: NOMBOR_DISAHKAN, label: 'nombor telefon disahkan di laman syarikat' },
+      ]}
+    />
     <p class="dh-prose">
       Data diekstrak secara automatik daripada laman dan dokumen rasmi {nSyarikat} syarikat insurans dan pengendali
       takaful pada {diekstrak}. Editor belum menyemak setiap rekod, jadi ada medan yang kosong atau silap.

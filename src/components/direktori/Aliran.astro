@@ -1,0 +1,45 @@
+---
+/**
+ * Three figures in a row joined by arrows: how the directory (or the hotline list) was made, from its own
+ * counts. The last figure sits on the mark. An ordered list, so it reads as "4,291 dokumen rasmi, 1,513 pelan,
+ * ..." without CSS; the arrows are aria-hidden SVG. On a phone the figures stack and the arrows turn down.
+ * `kecil` draws the smaller version (the hotline hub).
+ */
+interface Item { value: number; label: string }
+interface Props { items: Item[]; kecil?: boolean; label: string }
+const { items, kecil = false, label } = Astro.props;
+const nf = (n: number) => n.toLocaleString('en-MY');
+---
+<ol class:list={['da', { 'da-kecil': kecil }]} aria-label={label}>
+  {items.map((item, i) => (
+    <li class="da-i">
+      {i > 0 && (
+        <svg class="da-arrow" viewBox="0 0 32 16" aria-hidden="true" focusable="false">
+          <path d="M2 8h26M21 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      )}
+      <span class="da-fig">
+        <span class:list={['da-num', { 'da-mark': i === items.length - 1 }]}>{nf(item.value)}</span>
+        <span class="da-lbl">{item.label}</span>
+      </span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .da { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--ink); }
+  .da-i { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; min-inline-size: 0; }
+  .da-fig { display: grid; justify-items: center; gap: 0.25rem; text-align: center; }
+  .da-num { font: 800 2.25rem/1 var(--fd); letter-spacing: -0.02em; padding: 0.25rem 0.5rem; border-radius: var(--r-1); font-variant-numeric: tabular-nums; }
+  .da-mark { background: var(--mark); color: var(--mark-ink); }
+  .da-lbl { font: 600 1.125rem/1.25 var(--fd); color: var(--mute); max-inline-size: 14rem; text-wrap: balance; }
+  .da-arrow { inline-size: 2rem; block-size: 1rem; transform: rotate(90deg); margin-block: 0.25rem; }
+  .da-kecil .da-num { font-size: 1.75rem; }
+  .da-kecil .da-lbl { font-size: 1rem; }
+  @media (min-width: 48rem) {
+    .da { flex-direction: row; justify-content: flex-start; align-items: flex-start; gap: 1rem; }
+    .da-i { flex-direction: row; align-items: flex-start; gap: 1rem; }
+    .da-arrow { transform: none; margin-block: 0; margin-block-start: 0.75rem; }
+    .da-kecil .da-arrow { margin-block-start: 0.5rem; }
+  }
+</style>

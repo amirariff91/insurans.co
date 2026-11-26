@@ -16,6 +16,7 @@ import microSpecialtyJson from '../../data/direktori/micro-specialty.json';
 import fundsJson from '../../data/direktori/ilp-funds.json';
 import tiersJson from '../../data/direktori/plan-tiers.json';
 import metaJson from '../../data/direktori/meta.json';
+import distributionsJson from '../../data/direktori/distributions.json';
 
 export type DocKind = 'pds' | 'brochure' | 'wording' | 'other';
 
@@ -125,6 +126,12 @@ export const META = metaJson as unknown as {
   gate: { indexable: number; noindex: number; reasons: Record<string, number> };
   medians: Record<string, Record<string, { median: number; n: number }>>;
 };
+
+/**
+ * Per category slug and field key: the positive values of every product that states the field, sorted low to
+ * high. Only where at least 10 products state it (the rule behind META.medians). Drawn as the position strip.
+ */
+export const DISTRIBUTIONS = distributionsJson as unknown as Record<string, Record<string, number[]>>;
 
 export const INSURERS = insurersJson as unknown as DirInsurer[];
 export const PRODUCTS = productsJson as unknown as ProductRow[];
@@ -265,3 +272,12 @@ export const brandPath = (slug: string) => `/direktori/talian/${slug}/`;
 /** Confirmed numbers that apply to one entity (its own, or the whole brand's). */
 export const verifiedNumbersFor = (insurer: DirInsurer): ContactNumber[] =>
   brandOf(insurer).verified.filter((n) => n.entities.length === 0 || n.entities.includes(insurer.slug));
+
+// --- Share cards (scripts/generate-og-direktori.mjs) ----------------------------------------------------
+const kadFiles = import.meta.glob<{ default: Record<string, { image: string; alt: string }> }>('../../data/direktori/kad-kongsi.json', { eager: true });
+const kadKongsiMap = Object.values(kadFiles)[0]?.default ?? {};
+/** Base.astro props for a page's share card ("hub", "kategori/<slug>", "talian/<slug>"), or none (default image). */
+export const kadKongsi = (key: string): { ogImage?: string; ogImageAlt?: string } => {
+  const kad = kadKongsiMap[key];
+  return kad ? { ogImage: kad.image, ogImageAlt: kad.alt } : {};
+};
