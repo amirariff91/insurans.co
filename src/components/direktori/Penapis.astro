@@ -1,0 +1,111 @@
+---
+/**
+ * Filter and sort bar for a /direktori/ list page. Config-driven; the client script
+ * (src/scripts/direktori-penapis.ts) reads the `data-*` attributes JadualProduk puts on each row.
+ * The form ships with `hidden`: without JavaScript the reader sees the full table and no dead controls.
+ *
+ *   <Penapis
+ *     target="jadual" kategori="kad-perubatan" total={188}
+ *     filters={[
+ *       { key: 'seumur', label: 'Tiada had seumur hidup', type: 'check' },
+ *       { key: 'had', label: 'Had tahunan minimum', type: 'select', match: 'min',
+ *         options: [{ value: '1000000', label: 'RM1,000,000' }] },
+ *     ]}
+ *     sorts={[{ key: 'nama', label: 'Nama pelan' }, { key: 'had', label: 'Had tahunan', type: 'num' }]}
+ *   />
+ *
+ * check: keeps rows whose data-<key> is "1" (the feature was detected). A false value is "not detected", so
+ *        a check never selects it.
+ * select: match "min" compares numerically and an empty value never matches; otherwise the value must equal.
+ * sorts: "nama" (server order) and "syarikat" are built in; type "num" sorts high to low with empty values last.
+ */
+export interface PenapisOption { value: string; label: string; lang?: string }
+export interface PenapisFilter {
+  key: string;
+  label: string;
+  type: 'check' | 'select';
+  options?: PenapisOption[];
+  match?: 'eq' | 'min';
+}
+export interface PenapisSort { key: string; label: string; type?: 'text' | 'num' }
+
+interface Props {
+  /** id of the JadualProduk table. */
+  target: string;
+  kategori: string;
+  total: number;
+  filters: PenapisFilter[];
+  sorts: PenapisSort[];
+  /** Noun for the count line ("pelan"). */
+  noun?: string;
+}
+const { target, kategori, total, filters, sorts, noun = 'pelan' } = Astro.props;
+const checks = filters.filter((f) => f.type === 'check');
+const selects = filters.filter((f) => f.type === 'select');
+---
+<form class="dp" hidden data-dj-penapis data-target={target} data-kategori={kategori} data-noun={noun} aria-label="Tapis dan susun senarai">
+  <p class="dp-tajuk">Tapis dan susun</p>
+  {checks.length > 0 && (
+    <fieldset class="dp-set">
+      <legend class="dp-legend">Ciri yang dikesan dalam dokumen</legend>
+      <div class="dp-checks">
+        {checks.map((f) => (
+          <label class="dp-check">
+            <input type="checkbox" name={f.key} value="1" />
+            <span>{f.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+  <div class="dp-selects">
+    {selects.map((f) => (
+      <label class="dp-field">
+        <span>{f.label}</span>
+        <select name={f.key} data-dp-filter data-match={f.match ?? 'eq'}>
+          <option value="">Semua</option>
+          {(f.options ?? []).map((o) => <option value={o.value} lang={o.lang}>{o.label}</option>)}
+        </select>
+      </label>
+    ))}
+    <label class="dp-field">
+      <span>Susun ikut</span>
+      <select name="susun">
+        {sorts.map((s) => <option value={s.key} data-type={s.type ?? 'text'}>{s.label}</option>)}
+      </select>
+    </label>
+  </div>
+  <div class="dp-foot">
+    <p class="dp-kira" aria-live="polite" data-dj-kira>Menunjukkan semua {total} {noun}</p>
+    <button type="reset" class="dp-reset">Set semula</button>
+  </div>
+</form>
+
+<script>
+  import { initPenapis } from '../../scripts/direktori-penapis';
+  initPenapis();
+</script>
+
+<style>
+  .dp { display: grid; gap: 1rem; margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--rule); border-radius: var(--r-2); background: var(--paper); color: var(--ink); }
+  .dp[hidden] { display: none; }
+  .dp-tajuk { margin: 0; font: 800 1.125rem/1.2 var(--fd); }
+  .dp-set { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .dp-legend { padding: 0; margin-block-end: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--mute); }
+  .dp-checks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .dp-check { display: inline-flex; align-items: center; gap: 0.5rem; min-block-size: 2.75rem; padding: 0.25rem 0.75rem; border: 1px solid var(--mute); border-radius: var(--r-pill); font-size: 0.875rem; line-height: 1.3; cursor: pointer; }
+  .dp-check:hover { background: var(--mark); }
+  .dp-check input { inline-size: 1rem; block-size: 1rem; margin: 0; flex: none; accent-color: var(--magenta); }
+  .dp-check:has(input:checked) { border-color: var(--magenta); box-shadow: inset 0 0 0 1px var(--magenta); font-weight: 600; }
+  .dp-check:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .dp-selects { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+  .dp-field { display: grid; gap: 0.25rem; align-content: start; font-size: 0.875rem; font-weight: 600; min-inline-size: 0; }
+  .dp-field select { inline-size: 100%; min-block-size: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--mute); border-radius: var(--r-1); background: var(--paper); color: var(--ink); font-size: 1rem; font-weight: 400; }
+  .dp-field select:has(option:checked:not([value=""])):not([name="susun"]) { border-color: var(--magenta); box-shadow: inset 0 0 0 1px var(--magenta); }
+  .dp-field select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .dp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .dp-kira { margin: 0; font-size: 1rem; font-weight: 600; }
+  .dp-reset { min-block-size: 2.75rem; padding: 0 1rem; border: 1px solid var(--ink); border-radius: var(--r-pill); background: var(--paper); color: var(--ink); font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .dp-reset:hover { background: var(--mark); }
+  .dp-reset:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+</style>
