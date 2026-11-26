@@ -11,6 +11,7 @@ import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import PageAnswer from '../../../components/edisi/PageAnswer.astro';
 import Gaya from '../../../components/direktori/Gaya.astro';
+import Kongsi from '../../../components/direktori/Kongsi.astro';
 import Notis from '../../../components/direktori/Notis.astro';
 import Konteks from '../../../components/direktori/Konteks.astro';
 import JadualTier from '../../../components/direktori/JadualTier.astro';
@@ -367,6 +368,7 @@ const schema = graph(productNode(product, insurer, description), breadcrumbNode(
           </ul>
         </section>
 
+        <Kongsi title={`${product.product_name} (${product.company_group})`} path={path} />
         <Notis cukai={product.lhdn_tax_relief_max_rm !== 0} />
       </div>
     </div>

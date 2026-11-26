@@ -10,6 +10,7 @@ import Hero from '../../../components/Hero.astro';
 import LogoTile from '../../../components/LogoTile.astro';
 import PageAnswer from '../../../components/edisi/PageAnswer.astro';
 import Gaya from '../../../components/direktori/Gaya.astro';
+import Kongsi from '../../../components/direktori/Kongsi.astro';
 import Notis from '../../../components/direktori/Notis.astro';
 import {
   INSURERS, KATEGORI, META, fundsFor, insurerPath, isDirectoryOnly, kategoriPath, productPath, productsOf,
@@ -309,6 +310,7 @@ const schema = graph(insurerNode(insurer), breadcrumbNode(crumbs, path));
         </section>
       )}
 
+      <Kongsi title={`${name}: talian dan butiran lesen`} path={path} />
       <Notis cukai={false} />
     </div>
   </div>
