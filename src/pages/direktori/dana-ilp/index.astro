@@ -1,0 +1,205 @@
+---
+/**
+ * Screener for the 221 investment-linked (ILP) funds in the directory. The page is about what the funds are
+ * (asset class, risk profile, Shariah status, operator, fee); the unit prices are a dated snapshot, never
+ * "today's price", and the page sends readers to each operator's own fund price page for that.
+ * Dataset text (fund name, asset class, risk profile) is English and printed verbatim with lang="en".
+ * Funds are not marked up as products: breadcrumb schema only.
+ */
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PageAnswer from '../../../components/edisi/PageAnswer.astro';
+import Gaya from '../../../components/direktori/Gaya.astro';
+import JadualProduk, { type JadualColumn, type JadualRow } from '../../../components/direktori/JadualProduk.astro';
+import Notis from '../../../components/direktori/Notis.astro';
+import Penapis, { type PenapisFilter, type PenapisSort } from '../../../components/direktori/Penapis.astro';
+import { tarikh } from '../../../components/edisi/ProductFormat';
+import { FUNDS, INSURERS, META, type DirFund } from '../../../lib/direktori/data';
+import { pct, tarikhDokumen } from '../../../lib/direktori/format';
+import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
+import { breadcrumbNode, graph } from '../../../lib/direktori/schema';
+import { buildDescription, buildTitle } from '../../../lib/seo';
+
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+const funds = FUNDS.slice().sort((a, b) => collator.compare(a.fund_name, b.fund_name));
+
+/** Malay labels for the dataset's asset classes; the English value stays in brackets. */
+const KELAS: Record<string, string> = {
+  'Global / Regional Equity': 'Ekuiti global atau serantau',
+  'Domestic / General Equity': 'Ekuiti domestik atau umum',
+  'Fixed Income / Bond': 'Pendapatan tetap atau bon',
+  'Sukuk / Islamic Fixed Income': 'Sukuk atau pendapatan tetap Islam',
+  'Balanced / Multi-Asset': 'Seimbang atau pelbagai aset',
+  'Multi-Asset / Managed': 'Pelbagai aset atau terurus',
+  'Managed / Tactical Multi-Asset': 'Pelbagai aset terurus atau taktikal',
+  'Sector / Thematic': 'Sektor atau tematik',
+  'ESG / Sustainable Thematic': 'Tematik ESG atau mampan',
+  'Money Market': 'Pasaran wang',
+};
+/** Risk profiles, low to high. */
+const RISIKO: [string, string][] = [
+  ['Low', 'Rendah'],
+  ['Low to Moderate', 'Rendah hingga sederhana'],
+  ['Moderate', 'Sederhana'],
+  ['Moderate to High', 'Sederhana hingga tinggi'],
+  ['High', 'Tinggi'],
+];
+const label = (malay: string | undefined, english: string) => (malay ? `${malay} (${english})` : english);
+
+const hasNav = (f: DirFund) => typeof f.nav_price_rm === 'number';
+const navTeks = (f: DirFund) => {
+  if (!hasNav(f)) return null;
+  const value = f.nav_price_rm!.toLocaleString('en-MY', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  return f.currency === 'MYR' || !f.currency ? `RM${value}` : `${f.currency} ${value}`;
+};
+const tarikhTeks = (f: DirFund) => (!hasNav(f) ? null : f.nav_as_of_date ? tarikhDokumen(f.nav_as_of_date) : 'Tarikh tidak dinyatakan');
+const dated = (f: DirFund) => hasNav(f) && !!f.nav_as_of_date;
+const fee = (f: DirFund) => (typeof f.fund_management_fee_pct === 'number' ? f.fund_management_fee_pct : null);
+
+const columns: JadualColumn[] = [
+  { key: 'kelas', label: 'Kelas aset' },
+  { key: 'risiko', label: 'Profil risiko' },
+  { key: 'mata', label: 'Mata wang' },
+  { key: 'nav', label: 'Harga unit (NAV)' },
+  { key: 'tarikh', label: 'Tarikh harga' },
+  { key: 'yuran', label: 'Yuran pengurusan setahun' },
+];
+
+const tableRows: JadualRow[] = funds.map((f) => ({
+  href: f.fact_sheet_url || f.source_url || undefined,
+  directInsurer: f.insurer,
+  name: f.fund_name,
+  lang: 'en',
+  sub: f.company_legal_name,
+  ...(f.shariah_compliant ? { tag: 'Syariah' } : {}),
+  cells: {
+    kelas: f.asset_class ? { text: f.asset_class, lang: 'en' } : null,
+    risiko: f.risk_profile ? { text: f.risk_profile, lang: 'en' } : null,
+    mata: f.currency || null,
+    nav: navTeks(f),
+    tarikh: tarikhTeks(f),
+    yuran: fee(f) == null ? null : pct(fee(f)),
+  },
+  data: {
+    jenis: f.shariah_compliant ? 'syariah' : 'konvensional',
+    kelas: f.asset_class ? slug(f.asset_class) : null,
+    risiko: f.risk_profile ? slug(f.risk_profile) : null,
+    operator: slug(f.company_group),
+    bertarikh: dated(f),
+    nav: hasNav(f) ? f.nav_price_rm : null,
+    yuran: fee(f),
+  },
+}));
+
+const n = funds.length;
+const groups = [...new Set(funds.map((f) => f.company_group))].sort((a, b) => collator.compare(a, b));
+const classes = [...new Set(funds.map((f) => f.asset_class).filter(Boolean))].sort((a, b) => collator.compare(KELAS[a] ?? a, KELAS[b] ?? b));
+const risks = new Set(funds.map((f) => f.risk_profile).filter(Boolean));
+const shariah = funds.filter((f) => f.shariah_compliant).length;
+const withDatedNav = funds.filter(dated).length;
+const withFee = funds.filter((f) => fee(f) != null).length;
+const diekstrak = tarikh(META.scrapedAt);
+
+const filters: PenapisFilter[] = [
+  { key: 'jenis', label: 'Syariah atau konvensional', type: 'select', options: [{ value: 'syariah', label: 'Patuh Syariah' }, { value: 'konvensional', label: 'Konvensional' }] },
+  { key: 'kelas', label: 'Kelas aset', type: 'select', options: classes.map((c) => ({ value: slug(c), label: label(KELAS[c], c) })) },
+  {
+    key: 'risiko', label: 'Profil risiko', type: 'select',
+    options: [
+      ...RISIKO.filter(([en]) => risks.has(en)).map(([en, ms]) => ({ value: slug(en), label: label(ms, en) })),
+      ...[...risks].filter((r) => !RISIKO.some(([en]) => en === r)).map((r) => ({ value: slug(r), label: r, lang: 'en' })),
+    ],
+  },
+  { key: 'operator', label: 'Syarikat', type: 'select', options: groups.map((g) => ({ value: slug(g), label: g })) },
+  { key: 'bertarikh', label: 'Ada harga unit bertarikh', type: 'check' },
+];
+const sorts: PenapisSort[] = [
+  { key: 'nama', label: 'Nama dana (A hingga Z)' },
+  { key: 'syarikat', label: 'Syarikat (A hingga Z)' },
+  { key: 'nav', label: 'Harga unit (tinggi ke rendah)', type: 'num' },
+  { key: 'yuran', label: 'Yuran pengurusan (rendah ke tinggi)', type: 'num', order: 'asc' },
+];
+
+/** Each operator's own fund price page (one link per address), for today's price. */
+const fundInsurers = new Set(funds.map((f) => f.insurer));
+const priceLinks = (() => {
+  const byUrl = new Map<string, { url: string; group: string; legal: string }>();
+  for (const i of INSURERS) {
+    if (!fundInsurers.has(i.slug) || !i.fund_prices_url || byUrl.has(i.fund_prices_url)) continue;
+    byUrl.set(i.fund_prices_url, { url: i.fund_prices_url, group: i.company_group, legal: i.company_legal_name });
+  }
+  const links = [...byUrl.values()];
+  const shared = (group: string) => links.filter((l) => l.group === group).length > 1;
+  return links
+    .map((l) => ({ ...l, text: shared(l.group) ? `${l.group} (${l.legal.replace(/\.$/, '')})` : l.group }))
+    .sort((a, b) => collator.compare(a.text, b.text));
+})();
+const insurerByUrl = new Map(INSURERS.map((i) => [i.fund_prices_url, i.slug]));
+
+const title = `Senarai ${n} dana ILP: aset, risiko, Syariah`;
+const h1 = `Senarai ${n} dana berkaitan pelaburan (ILP) insurans dan takaful`;
+const description = buildDescription(
+  `${n} dana berkaitan pelaburan (ILP) daripada ${groups.length} syarikat insurans dan takaful: kelas aset, profil risiko, status Syariah, harga unit bertarikh dan yuran pengurusan. Diekstrak pada ${diekstrak}.`,
+);
+const path = '/direktori/dana-ilp/';
+const crumbs = [{ label: 'Utama', href: '/' }, { label: 'Direktori', href: '/direktori/' }, { label: 'Dana ILP' }];
+const schema = graph(breadcrumbNode(crumbs, path));
+---
+
+<Base
+  title={buildTitle(title)}
+  description={description}
+  schema={schema}
+  modifiedTime={META.scrapedAt}
+  {...robotsProps(FAMILY.danaIlp)}
+>
+  <Gaya />
+  <section class="container-wide pt-6 pb-4 sm:pt-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="ea-h1">{h1}</h1>
+    <PageAnswer
+      finding={`${n} dana ILP daripada ${groups.length} syarikat`}
+      facts={[
+        { label: 'Dana patuh Syariah', value: `${shariah} daripada ${n}` },
+        { label: 'Ada harga unit bertarikh', value: `${withDatedNav} daripada ${n}` },
+        { label: 'Menyatakan yuran pengurusan', value: `${withFee} daripada ${n}` },
+        { label: 'Data diekstrak', value: diekstrak },
+      ]}
+      note="Senarai disusun ikut nama dana, bukan ikut prestasi atau harga."
+    />
+  </section>
+
+  <div class="container-wide pb-12">
+    <Penapis target="jadual" kategori="dana-ilp" total={n} noun="dana" filters={filters} sorts={sorts} />
+    <JadualProduk id="jadual" caption={`${n} dana ILP`} nameLabel="Dana" columns={columns} rows={tableRows} />
+    <p class="dj-nota">
+      Nama dana dipautkan ke helaian fakta dana di laman syarikat, atau ke halaman sumbernya jika helaian fakta
+      tidak ditemui. Harga unit ialah harga pada tarikh yang dinyatakan, bukan harga hari ini.
+    </p>
+
+    <h2 class="h2-bar" id="cara-membaca">Cara membaca jadual ini</h2>
+    <div class="dj-teks">
+      <p>
+        Harga unit (NAV) ialah harga satu unit dana pada tarikh yang dinyatakan di sebelahnya. Harga ini berubah
+        setiap hari urus niaga, jadi angka dalam jadual ini sudah lama apabila anda membacanya.
+      </p>
+      <p>Untuk harga hari ini, semak halaman harga dana syarikat sendiri:</p>
+    </div>
+    <ul class="dl">
+      {priceLinks.map((l) => (
+        <li><a href={l.url} rel="noopener" data-direct-insurer={insurerByUrl.get(l.url)}>{l.text}</a></li>
+      ))}
+    </ul>
+
+    <div class="ds">
+      <Notis dana cukai={false} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .dj-nota { max-inline-size: var(--measure); margin-block: 1rem 0; color: var(--mute); font-size: 0.875rem; line-height: 1.5; }
+  .dj-teks { max-inline-size: var(--measure); font-size: 1rem; line-height: 1.5; }
+  .dj-teks p { margin-block: 0 0.75rem; }
+</style>

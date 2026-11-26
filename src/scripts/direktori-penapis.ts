@@ -4,7 +4,8 @@
 //   input[type=checkbox][name=K]        keeps rows whose data-K is "1" (a feature that was detected)
 //   select[data-dp-filter][name=K]      data-match="min": data-K >= value (an empty data-K never matches);
 //                                       otherwise data-K must equal the value
-//   select[name=susun]                  option data-type="num" sorts by data-<value>, high to low, empty last;
+//   select[name=susun]                  option data-type="num" sorts by data-<value>, high to low (low to high
+//                                       with data-order="asc"), empty last;
 //                                       "nama" is the server order, "syarikat" sorts by the insurer under the name
 // State is kept in the query string (history.replaceState) and restored on load.
 import { track } from '../lib/track';
@@ -78,13 +79,14 @@ function setup(form: HTMLFormElement): void {
         const n = raw === '' ? Number.NaN : Number(raw);
         return Number.isFinite(n) ? n : null;
       };
+      const asc = option.dataset.order === 'asc';
       rows = original.slice().sort((a, b) => {
         const x = num(a);
         const y = num(b);
         if (x === null && y === null) return position.get(a)! - position.get(b)!;
         if (x === null) return 1;
         if (y === null) return -1;
-        return y - x || position.get(a)! - position.get(b)!;
+        return (asc ? x - y : y - x) || position.get(a)! - position.get(b)!;
       });
     }
     tbody!.append(...rows);

@@ -1,0 +1,125 @@
+---
+/**
+ * Takaful sub-list of a category (/direktori/<kategori>/takaful/): a real, crawlable list (search demand for
+ * "medical card takaful" and similar), not a filter state. Only for categories with a spec table and at least
+ * 12 takaful products (lib/direktori/senarai.ts hasTakafulList). Same table and filters as the full list, minus
+ * the Takaful/Konvensional filter. Data rules as on the full list: "Tidak dikesan", "Tiada data", no ranking.
+ */
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PageAnswer from '../../../components/edisi/PageAnswer.astro';
+import Gaya from '../../../components/direktori/Gaya.astro';
+import JadualProduk from '../../../components/direktori/JadualProduk.astro';
+import Notis from '../../../components/direktori/Notis.astro';
+import Penapis from '../../../components/direktori/Penapis.astro';
+import { tarikh } from '../../../components/edisi/ProductFormat';
+import { KATEGORI, META, PRODUCTS, kategoriPath, productsIn, type Kategori } from '../../../lib/direktori/data';
+import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
+import { breadcrumbNode, graph, itemListNode } from '../../../lib/direktori/schema';
+import { hasTakafulList, senarai, takafulPath } from '../../../lib/direktori/senarai';
+import { buildDescription, buildTitle } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  // /direktori/<kategori>/takaful/ would shadow a product page with that id.
+  const clash = PRODUCTS.find((p) => p.id === 'takaful');
+  if (clash) throw new Error(`direktori: product id "takaful" (${clash.kategori}) clashes with the takaful sub-list path`);
+  return KATEGORI.filter((k) => hasTakafulList(k, productsIn(k.slug))).map((k) => ({ params: { kategori: k.slug }, props: { kat: k } }));
+}
+
+interface Props { kat: Kategori }
+const { kat } = Astro.props as Props;
+
+const all = productsIn(kat.slug);
+const { columns, filters, sorts, rows, tableRows } = senarai(kat, all, { takafulOnly: true });
+const n = rows.length;
+const operators = new Set(rows.map((r) => r.insurer)).size;
+const diekstrak = tarikh(META.scrapedAt);
+
+/** Topic words: "pelan takaful <topik>" in the h1 and description; `title` fits 46 characters before the suffix. */
+const TOPIK: Record<string, { topik: string; title: string }> = {
+  'kad-perubatan': { topik: 'perubatan', title: `Senarai ${n} medical card takaful: had, bilik` },
+  motor: { topik: 'motor', title: `Senarai ${n} pelan takaful motor di Malaysia` },
+  hayat: { topik: 'keluarga (hayat)', title: `Senarai ${n} pelan takaful keluarga (hayat)` },
+  'penyakit-kritikal': { topik: 'penyakit kritikal', title: `Senarai ${n} pelan takaful penyakit kritikal` },
+  'simpanan-pelaburan': { topik: 'simpanan dan pelaburan', title: `Senarai ${n} takaful simpanan dan pelaburan` },
+  'kemalangan-diri': { topik: 'kemalangan diri (PA)', title: `Senarai ${n} pelan takaful kemalangan diri` },
+  rumah: { topik: 'rumah dan harta', title: `Senarai ${n} pelan takaful rumah dan harta` },
+  perjalanan: { topik: 'perjalanan', title: `Senarai ${n} pelan takaful perjalanan` },
+};
+const { topik, title } = TOPIK[kat.slug] ?? { topik: kat.label.toLowerCase(), title: `Senarai ${n} pelan takaful ${kat.label.toLowerCase()}` };
+const h1 = `Senarai ${n} pelan takaful ${topik} di Malaysia`;
+const noun = `pelan takaful ${topik}`;
+
+const columnNames = columns.map((c) => c.label.toLowerCase().replace(/\s*\(.*?\)/g, '')).slice(0, 3).join(', ');
+const description = buildDescription(
+  `${n} pelan takaful ${topik} daripada ${operators} pengendali takaful, dengan ${columnNames} bagi setiap pelan. Diekstrak daripada dokumen rasmi pada ${diekstrak}.`,
+);
+const path = takafulPath(kat.slug);
+const crumbs = [
+  { label: 'Utama', href: '/' },
+  { label: 'Direktori', href: '/direktori/' },
+  { label: kat.label, href: kategoriPath(kat.slug) },
+  { label: 'Takaful' },
+];
+const schema = graph(itemListNode(h1, rows), breadcrumbNode(crumbs, path));
+const others = KATEGORI.filter((k) => k.slug !== kat.slug)
+  .map((k) => ({ kat: k, all: productsIn(k.slug) }))
+  .filter((o) => hasTakafulList(o.kat, o.all))
+  .map((o) => ({ kat: o.kat, n: o.all.filter((r) => r.takaful).length }));
+const cukai =!['motor', 'rumah', 'perjalanan'].includes(kat.slug);
+---
+
+<Base
+  title={buildTitle(title)}
+  description={description}
+  schema={schema}
+  modifiedTime={META.scrapedAt}
+  {...robotsProps(FAMILY.kategori)}
+>
+  <Gaya />
+  <section class="container-wide pt-6 pb-4 sm:pt-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="ea-h1">{h1}</h1>
+    <PageAnswer
+      finding={`${n} pelan takaful daripada ${operators} pengendali`}
+      facts={[
+        { label: 'Bilangan pelan takaful', value: `${n}` },
+        { label: 'Pengendali takaful', value: `${operators}` },
+        { label: 'Data diekstrak', value: diekstrak },
+      ]}
+      note="Senarai disusun ikut nama pelan, bukan ikut kedudukan atau harga."
+    />
+    <p class="dj-hub">
+      Senarai ini memuatkan pelan takaful sahaja. Baca <a href="/takaful/">beza insurans dan takaful</a>, atau
+      lihat <a href={kategoriPath(kat.slug)}>semua {all.length} pelan {kat.label.toLowerCase()}</a> termasuk
+      insurans konvensional.
+    </p>
+  </section>
+
+  <div class="container-wide pb-12">
+    <Penapis target="jadual" kategori={`${kat.slug}-takaful`} total={n} filters={filters} sorts={sorts} />
+    <JadualProduk id="jadual" caption={`${n} ${noun}`} columns={columns} rows={tableRows} />
+    <p class="dj-nota">
+      Klik nama pelan untuk ringkasan, dokumen rasmi dan semua ciri yang dikesan. "Tidak dikesan" bermaksud sistem
+      tidak menemui ciri itu dalam dokumen.
+    </p>
+
+    <h2 class="h2-bar" id="takaful-lain">Senarai takaful lain dalam direktori</h2>
+    <ul class="dl">
+      {others.map((o) => (
+        <li><a href={takafulPath(o.kat.slug)}>{o.kat.label}</a> <small>({o.n} pelan takaful)</small></li>
+      ))}
+      <li><a href="/direktori/syarikat/">Semua syarikat insurans dan pengendali takaful</a></li>
+    </ul>
+
+    <div class="ds">
+      <Notis cukai={cukai} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .dj-hub, .dj-nota { max-inline-size: var(--measure); margin-block: 1rem 0; font-size: 1rem; line-height: 1.5; }
+  .dj-nota { color: var(--mute); font-size: 0.875rem; }
+  .dj-hub a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+</style>
