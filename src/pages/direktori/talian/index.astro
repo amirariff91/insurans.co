@@ -1,0 +1,128 @@
+---
+/**
+ * All insurer brands' confirmed phone numbers in one table: customer service, claims, towing.
+ * Same rule as the brand pages: a number is printed only when it was read on the insurer's own website
+ * (src/data/direktori/contacts.json). An unconfirmed cell says so and the row still links to the brand page.
+ */
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Hero from '../../../components/Hero.astro';
+import PageAnswer from '../../../components/edisi/PageAnswer.astro';
+import Gaya from '../../../components/direktori/Gaya.astro';
+import JadualProduk, { type JadualRow } from '../../../components/direktori/JadualProduk.astro';
+import { BRANDS, CONTACTS_CHECKED, brandPath, type ContactNumber } from '../../../lib/direktori/data';
+import { tarikhDokumen } from '../../../lib/direktori/format';
+import { robotsProps } from '../../../lib/direktori/policy';
+import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
+import { buildDescription } from '../../../lib/seo';
+
+const path = '/direktori/talian/';
+const checked = CONTACTS_CHECKED ? tarikhDokumen(CONTACTS_CHECKED) : '';
+const withNumbers = BRANDS.filter((b) => b.verified.length > 0);
+const withTowing = BRANDS.filter((b) => b.verified.some((n) => n.role === 'tunda'));
+// The hub is useful, and indexed, only once numbers have been confirmed.
+const indexable = withNumbers.length > 0;
+
+const BELUM = 'Belum disahkan';
+const cell = (numbers: ContactNumber[], role: ContactNumber['role']) => {
+  const found = numbers.filter((n) => n.role === role);
+  if (!found.length) return BELUM;
+  return [...new Set(found.map((n) => `${n.number}${n.hours ? ` (${n.hours})` : ''}`))].join('; ');
+};
+const rows: JadualRow[] = BRANDS.map((b) => ({
+  href: brandPath(b.slug),
+  name: `Talian ${b.name}`,
+  sub: b.subBrands.length ? `Termasuk ${b.subBrands.join(', ')}` : undefined,
+  cells: {
+    pelanggan: cell(b.verified, 'khidmat_pelanggan'),
+    tuntutan: cell(b.verified, 'tuntutan'),
+    tunda: b.entities.some((e) => /General/.test(e.license_type)) ? cell(b.verified, 'tunda') : 'Tidak berkenaan',
+  },
+}));
+
+const h1 = 'Talian syarikat insurans dan takaful: khidmat pelanggan, tuntutan, tunda';
+const title = 'Talian insurans & takaful: hotline, tuntutan dan tunda';
+const description = buildDescription(
+  `Nombor khidmat pelanggan, tuntutan dan tunda ${withNumbers.length} jenama insurans dan takaful di Malaysia, setiap satu disahkan di laman rasmi syarikat pada ${checked}.`,
+);
+const crumbs: Crumb[] = [
+  { label: 'Utama', href: '/' },
+  { label: 'Direktori', href: '/direktori/' },
+  { label: 'Talian syarikat' },
+];
+---
+<Base
+  title={title}
+  description={description}
+  canonical={`https://insurans.co${path}`}
+  schema={graph(breadcrumbNode(crumbs, path))}
+  siteSuffix={false}
+  modifiedTime={CONTACTS_CHECKED ?? undefined}
+  {...robotsProps(indexable)}
+>
+  <Gaya />
+  <Hero title={h1}>
+    <Breadcrumbs slot="breadcrumbs" items={crumbs} />
+    <PageAnswer
+      slot="answer"
+      finding={`Nombor ${withNumbers.length} jenama, disahkan di laman rasmi masing-masing`}
+      facts={[
+        { label: 'Jenama dengan nombor disahkan', value: `${withNumbers.length} daripada ${BRANDS.length}` },
+        { label: 'Jenama dengan talian tunda disahkan', value: String(withTowing.length) },
+        ...(checked ? [{ label: 'Tarikh semakan', value: checked }] : []),
+      ]}
+      note="Nombor yang tidak dapat kami temui di laman rasmi syarikat ditanda Belum disahkan dan tidak dipaparkan."
+    />
+    <div slot="description" class="th-intro">
+      <p>
+        Kereta rosak atau kemalangan? Cari jenama pada polisi atau sijil takaful anda, kemudian hubungi talian
+        tundanya. Halaman setiap jenama menunjukkan sumber setiap nombor.
+      </p>
+    </div>
+  </Hero>
+
+  <div class="container-wide pb-10">
+    <div class="ds th-col">
+      <h2 class="th-h2">Nombor mengikut jenama</h2>
+      <JadualProduk
+        id="jadual-talian"
+        caption={`Talian ${BRANDS.length} jenama insurans dan takaful`}
+        nameLabel="Jenama"
+        columns={[
+          { key: 'tunda', label: 'Tunda dan bantuan jalan raya' },
+          { key: 'tuntutan', label: 'Tuntutan' },
+          { key: 'pelanggan', label: 'Khidmat pelanggan' },
+        ]}
+        rows={rows}
+      />
+      <aside class="mod dn" aria-labelledby="cara">
+        <p class="mod-bar" id="cara">Cara nombor ini disemak</p>
+        <ul>
+          <li>
+            Setiap nombor dibaca di laman rasmi syarikat{checked && <> pada <time datetime={CONTACTS_CHECKED!}>{checked}</time></>}.
+            Halaman jenama memaparkan pautan sumber bagi setiap nombor.
+          </li>
+          <li>"Tidak berkenaan" pada lajur tunda bermaksud jenama itu tidak mempunyai entiti insurans am atau takaful am, iaitu jenis yang melindungi kenderaan.</li>
+          <li>Syarikat boleh menukar nombor tanpa notis. Jika nombor di sini tidak dapat dihubungi, guna nombor pada polisi, sijil atau kad anda.</li>
+          <li>
+            Insurans.co bukan ejen, broker atau wakil mana-mana syarikat. Nampak kesilapan?
+            <a href="/hubungi/">Beritahu kami</a>; pembetulan direkodkan dalam <a href="/kaedah-editorial/#pembetulan">log pembetulan</a>.
+          </li>
+        </ul>
+      </aside>
+      <p class="th-text">
+        Untuk fakta pendaftaran dan lesen setiap entiti, lihat <a href="/direktori/syarikat/">direktori syarikat berlesen BNM</a>.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .th-intro { font-size: 1rem; line-height: 1.5; color: var(--ink-2); max-inline-size: 40rem; }
+  .th-intro p { margin: 0; }
+  .th-col { margin-block-start: 0; }
+  .th-h2 { margin: 0; font: 800 1.375rem/1.2 var(--fd); color: var(--ink); }
+  .th-text { margin: 0; font-size: 1rem; line-height: 1.5; max-inline-size: 48rem; }
+  .th-text a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
+  .th-text a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+</style>

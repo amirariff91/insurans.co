@@ -164,3 +164,79 @@ export const productPath = (p: { id: string; kategori: string } | { product_id: 
   `/direktori/${p.kategori}/${'id' in p ? p.id : p.product_id}/`;
 export const kategoriPath = (slug: string) => `/direktori/${slug}/`;
 export const insurerPath = (slug: string) => `/direktori/syarikat/${slug}/`;
+
+// --- Brand contact numbers (/direktori/talian/) ----------------------------------------------------------
+// Unlike the rest of the directory, these numbers are checked by hand: each was read on the insurer's own
+// website on `checkedOn`, and `sourceUrl` is the page that showed it. src/data/direktori/contacts.json is
+// written by that check, not by the importer. A number that could not be confirmed is never shown as a number.
+
+export type ContactRole = 'khidmat_pelanggan' | 'tuntutan' | 'tunda' | 'whatsapp';
+export interface ContactNumber {
+  role: ContactRole;
+  number: string;
+  hours: string | null;
+  /** Entity slugs the number applies to; empty = the whole brand. */
+  entities: string[];
+  /** verified = seen on the insurer's site; corrected = seen there and different from the scrape. */
+  status: 'verified' | 'corrected' | 'unverified';
+  kit_value: string | null;
+  sourceUrl: string | null;
+  quote: string | null;
+  note: string | null;
+}
+export interface ContactLink { url: string; status: 'ok' | 'moved' | 'broken' }
+export interface BrandContacts {
+  group: string;
+  numbers: ContactNumber[];
+  panelHospital: ContactLink | null;
+  panelWorkshop: ContactLink | null;
+}
+interface ContactsFile { checkedOn: string; method: string; brands: BrandContacts[] }
+
+const contactFiles = import.meta.glob<{ default: ContactsFile }>('../../data/direktori/contacts.json', { eager: true });
+const contactsFile: ContactsFile | null = Object.values(contactFiles)[0]?.default ?? null;
+/** ISO date the numbers were checked on, or null before the first check. */
+export const CONTACTS_CHECKED: string | null = contactsFile?.checkedOn ?? null;
+
+const BRAND_NAME: Record<string, string> = {
+  'Liberty General Insurance': 'Liberty',
+  'Berjaya Sompo Insurance': 'Berjaya Sompo',
+  'Lonpac Insurance': 'Lonpac',
+  'Syarikat Takaful Malaysia': 'Takaful Malaysia',
+};
+const slugify = (text: string) => text.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+export interface Brand {
+  /** `company_group` in the dataset. */
+  group: string;
+  /** Short name people search for: "Etiqa", "Takaful Malaysia", "Liberty". */
+  name: string;
+  slug: string;
+  entities: DirInsurer[];
+  /** Other names the brand sells under (Kurnia Insurans, AmAssurance, Kaotim). */
+  subBrands: string[];
+  /** Numbers confirmed on the insurer's own site (verified or corrected), in display order. */
+  verified: ContactNumber[];
+  contacts: BrandContacts | null;
+}
+
+const ROLE_ORDER: ContactRole[] = ['tunda', 'tuntutan', 'khidmat_pelanggan', 'whatsapp'];
+/** The 33 brand groups, by name. */
+export const BRANDS: Brand[] = [...new Set(INSURERS.map((i) => i.company_group))]
+  .map((group) => {
+    const entities = INSURERS.filter((i) => i.company_group === group);
+    const name = BRAND_NAME[group] ?? group.replace(/ Malaysia$/, '');
+    const contacts = contactsFile?.brands.find((b) => b.group === group) ?? null;
+    const verified = (contacts?.numbers ?? [])
+      .filter((n) => (n.status === 'verified' || n.status === 'corrected') && n.number && n.sourceUrl)
+      .sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
+    return { group, name, slug: slugify(name), entities, subBrands: [...new Set(entities.flatMap((e) => e.sub_brands))], verified, contacts };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+const brandByGroup = new Map(BRANDS.map((b) => [b.group, b]));
+export const brandOf = (insurer: Pick<DirInsurer, 'company_group'>) => brandByGroup.get(insurer.company_group)!;
+export const brandPath = (slug: string) => `/direktori/talian/${slug}/`;
+/** Confirmed numbers that apply to one entity (its own, or the whole brand's). */
+export const verifiedNumbersFor = (insurer: DirInsurer): ContactNumber[] =>
+  brandOf(insurer).verified.filter((n) => n.entities.length === 0 || n.entities.includes(insurer.slug));
