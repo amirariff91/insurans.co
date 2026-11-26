@@ -4,12 +4,13 @@
 // Static-only run (checks 1-5, no browser): bun run check:site:static  (same as --static or CHECKS=1,2,3,4,5).
 // Options (env): DIST (default ./dist), CHROME_PATH (Chromium/Chrome binary), PLAYWRIGHT_CORE (path to a
 // playwright-core package if the project has none), CHECKS=1,2,6 (subset: only those run, and must not skip),
-// ALLOWLIST (alternative allowlist file). Writes scripts/checks/report.json; exits 1 on any failure or required skip.
+// ALLOWLIST (alternative allowlist file), DIRECTORY_SAMPLE=all (checks 6 and 10 visit every /direktori/ page). Writes scripts/checks/report.json; exits 1 on any failure or required skip.
 // See docs/checks.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as S from './static.mjs';
+import { directorySample, meta } from './lib.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../..');
@@ -50,14 +51,17 @@ if (process.argv.includes('--approve-faq')) {
 const results = [];
 const { pages, idsByFile } = S.loadAll(DIST);
 if (want(1)) results.push((await S.contract(DIST, baseline, allow, REPO, faq)).r);
-if (want(2)) results.push(S.adsIndexing(DIST, baseline, pages));
+if (want(2)) results.push(S.adsIndexing(DIST, baseline, pages, REPO));
 if (want(3)) results.push(S.structure(DIST, pages, idsByFile));
 if (want(4)) results.push(S.copyHygiene(pages));
 if (want(5)) results.push(S.photoCredits(DIST, pages, REPO));
 
 if ([6, 7, 8, 9, 10].some(want)) {
   const { browserChecks } = await import('./browser.mjs');
-  results.push(...(await browserChecks({ DIST, REPO, pages: pages.filter((p) => !S.isRedirectPage(p.html)).map((p) => p.url), want })));
+  const live = pages.filter((p) => !S.isRedirectPage(p.html));
+  // Checks 6 and 10 visit a fixed sample of /direktori/ product pages (lib.mjs directorySample); DIRECTORY_SAMPLE=all visits all.
+  const directory = directorySample(live.map((p) => ({ url: p.url, noindex: /noindex/.test(meta(p.root, 'robots') || '') })), process.env.DIRECTORY_SAMPLE === 'all');
+  results.push(...(await browserChecks({ DIST, REPO, pages: live.map((p) => p.url), directory, want })));
 }
 
 const status = (r) => (r.skipped ? 'SKIPPED' : r.fails.length ? 'FAIL' : 'PASS');
