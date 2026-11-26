@@ -437,7 +437,18 @@ function run() {
   const cleanRows = (rows) => rows.map((row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === 'string' ? clean(v) : v])));
 
   const productCount = (slug) => list.filter((p) => p.insurer === slug).length;
+  // Sub-brands an entity sells under (Kurnia and AmAssurance are Liberty General; Kaotim is Takaful Malaysia).
+  // People search for these names, so the entity page states them.
+  const subBrandsOf = new Map();
+  for (const p of kit.products) {
+    const sub = clean(p.sub_brand);
+    if (!sub || sub === p.company_group || /^Great Eastern/.test(sub)) continue;
+    const slug = slugByLegal.get(p.company_legal_name);
+    if (!subBrandsOf.has(slug)) subBrandsOf.set(slug, new Map());
+    subBrandsOf.get(slug).set(sub, (subBrandsOf.get(slug).get(sub) ?? 0) + 1);
+  }
   for (const insurer of insurers) {
+    insurer.sub_brands = [...(subBrandsOf.get(insurer.slug) ?? new Map())].sort((x, y) => y[1] - x[1]).map(([name]) => name);
     insurer.products_listed = productCount(insurer.slug);
     assert(insurer.products_listed === insurer.products_scraped, `${insurer.slug}: products_scraped ${insurer.products_scraped} != ${insurer.products_listed}`);
   }

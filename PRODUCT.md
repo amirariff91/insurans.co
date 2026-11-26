@@ -52,6 +52,7 @@ A build of this branch (`bun run build`, 15 Nov 2026) produces 182 pages from 66
 | Online insurance (`/insurans-online/`) | 7 | hub with the buy-direct table, platform reviews |
 | Tools (`/tools/`) | 6 | index plus five calculators: NCD, car road tax, motorcycle road tax, home insurance, life cover |
 | Short guides (`/panduan/`), government schemes (`/bantuan-insurans/`) | 4, 4 | |
+| Directory (`/direktori/`) | about 1,580 | hub, 11 category lists, 1,517 product pages, 49 insurer pages, fund screener, two scheme lists; see "Direktori" below |
 | Single pages | 13 | home, takaful, life and health hubs, i-Lindung, trust pages, photo credits, 404 |
 
 ## YMYL rules
@@ -63,6 +64,35 @@ Insurance prices are "your money or your life" content, so:
 - Every estimate is labelled "Anggaran" with the date it was checked.
 - Road tax figures are for Peninsular Malaysia (Semenanjung) unless the page says otherwise.
 - A change that removes or alters a price must be caught by site check 1 and signed off by the editor.
+
+## Direktori (`/direktori/`)
+
+A second kind of content, added 26 Nov 2026, with a lower verification standard than the rest of the site. It
+must always say so on the page.
+
+- **What it is.** A directory of 1,517 products, 48 BNM-licensed entities, 221 investment-linked funds and 172
+  plan tiers, from the v7.0 dataset kit: one automated scrape of insurers' sites and PDFs (24 Nov 2026). The raw
+  kit is not in the repository; `scripts/direktori/import.mjs` writes `src/data/direktori/`.
+- **What it is not.** It is not checked record by record by the editor, and it does not meet the two-extraction
+  rule of the published-price lookup below. The YMYL rules above still bind every page the editor writes. The
+  directory is the stated exception: the owner chose to publish single-extraction data (and to commit it to the
+  public repository) before the lawyer's answer to question 3.
+- **How pages make up for it.** Every directory page carries the notice (`src/components/direktori/Notis.astro`):
+  extracted automatically, date of extraction, check the insurer's PDS, PIDM, LHDN relief caps for YA 2025 and
+  2026, not an agent or adviser, how to report an error. A flag the scraper did not find prints "Tidak dikesan",
+  never "Tiada". An empty value prints "Tiada data", never zero. Dataset text is shown as an extract in English,
+  not translated. A premium is labelled "Harga contoh dalam dokumen (bukan sebut harga)". No rankings.
+- **Indexing** is decided in `src/lib/direktori/policy.ts`. Lists, the hub, the fund screener and insurer pages
+  are indexed. A product page is indexed only when it passes the importer's richness gate (170 of 1,517 on
+  26 Nov 2026); the rest are `noindex, follow` and out of the sitemap. The i-Lindung and Perlindungan Tenang
+  lists are `noindex, follow` because `/i-lindung/` and `/bantuan-insurans/perlindungan-tenang/` answer those
+  searches. A product with an editorial plan page defers to it.
+- **Ads** are off on every directory page.
+- **Insurer documents and images.** With `PUBLIC_ASSETS_CDN_URL` set at build time, document links go to copies on
+  the site's own asset CDN, with a second link to the insurer's original, and a product's own image is shown with
+  a credit. Without it, links go to the insurer and no product image is shown. Mirroring is the owner's
+  decision and is also ahead of the lawyer's answer.
+- **Corrections.** A reported error is fixed in the importer or the kit and logged on `/kaedah-editorial/`.
 
 ## Ads
 

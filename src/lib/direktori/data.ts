@@ -38,6 +38,8 @@ export interface DirInsurer extends Omit<Insurer, 'base_url' | 'status'> {
   bnm_regulatory_act: 'FSA 2013' | 'IFSA 2013';
   pidm_tips_member: boolean;
   country_code: string;
+  /** Other brand names this entity sells under, most products first (e.g. Kurnia Insurans, AmAssurance). */
+  sub_brands: string[];
   /** Products in this directory under this entity. Zero = directory-only (the scraper was blocked). */
   products_listed: number;
 }
