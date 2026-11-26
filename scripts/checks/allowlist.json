@@ -1,4 +1,12 @@
 {
   "_doc": "Allowed differences from the baseline (check 1), each exact. An entry matches a difference when every field it gives matches: check, kind (pageAdded|pageRemoved|changed|added|removed), field (page|title|h1|description|canonical|robots|ads|rm|pct|phones|jsonld), url and path (regex), value (regex on the difference text), old/new (exact sides of a change; null = absent), values (exact list of added/removed values). Figures are compared by value (ranges keep both ends; K/ribu/juta/bilion expanded). Not listed here because the check derives them: NCD figures computed from car-models.json with the site helpers, and FAQ wording edits that equal the visible FAQ and carry the same figures. Every entry needs a reason. See docs/checks.md.",
-  "entries": []
+  "entries": [
+    {
+      "check": "contract",
+      "kind": "pageAdded",
+      "field": "page",
+      "url": "^/direktori/",
+      "reason": "New directory section /direktori/ (hub, category lists and takaful sub-lists, product, entity, brand contact, fund and scheme pages), added 26 Nov 2026; see PRODUCT.md section \"Direktori\". New pages only: any change to an existing page still fails."
+    }
+  ]
 }
