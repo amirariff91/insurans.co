@@ -437,7 +437,9 @@ function run() {
   }
 
   // --- Write --------------------------------------------------------------------------------------------------
-  rmSync(OUT, { recursive: true, force: true });
+  // Clear only what this script writes. contacts.json in the same folder is hand-checked phone data
+  // (see src/lib/direktori/data.ts, "Brand contact numbers") and must survive a re-import.
+  rmSync(join(OUT, 'details'), { recursive: true, force: true });
   mkdirSync(join(OUT, 'details'), { recursive: true });
   const write = (file, data) => writeFileSync(join(OUT, file), `${JSON.stringify(data, null, 1)}\n`);
   const cleanRows = (rows) => rows.map((row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === 'string' ? clean(v) : v])));
