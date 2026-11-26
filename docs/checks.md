@@ -76,7 +76,7 @@ Directory cases, counted under check 9 (`results[].cases`, tool `direktori-*`):
 
 - **Filter** (`src/scripts/direktori-penapis.ts`) on `/direktori/kad-perubatan/`: choosing "Had tahunan minimum
   RM1,000,000" leaves exactly the rows whose `data-had` is at least 1,000,000 (the expected count is read from the built
-  HTML), the count line reads "Menunjukkan N daripada T", the query string carries `had=1000000`, and "Set semula"
+  HTML), the count line reads "Memaparkan N daripada T", the query string carries `had=1000000`, and "Set semula"
   restores every row and clears the query. With JavaScript off the filter form is not shown and every row is.
 - **Search** (`src/scripts/direktori-carian.ts`) on `/direktori/`: typing `mediflex` lists
   `/direktori/kad-perubatan/aia-a-life-mediflex/` under Pelan; `/direktori/?q=kurnia` lists

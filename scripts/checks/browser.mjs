@@ -226,14 +226,14 @@ async function directoryCases({ newCtx, base, DIST, REPO, r }) {
       await page.goto(base + DIR_LIST);
       await page.waitForFunction(() => !document.querySelector('form[data-dj-penapis]')?.hidden, null, { timeout: 4000 }).catch(() => {});
       await page.selectOption('form[data-dj-penapis] select[name="had"]', String(DIR_HAD));
-      await page.waitForFunction((n) => /Menunjukkan \d+ daripada/.test(document.querySelector('[data-dj-kira]')?.textContent || '') || n === 0, expected, { timeout: 4000 }).catch(() => {});
+      await page.waitForFunction((n) => /Memaparkan \d+ daripada/.test(document.querySelector('[data-dj-kira]')?.textContent || '') || n === 0, expected, { timeout: 4000 }).catch(() => {});
       const s = await page.evaluate(rowState, `#${target}`);
-      const ok = total > 0 && s.total === total && s.shown === expected && s.below === 0 && s.kira.includes(`Menunjukkan ${expected} daripada ${total}`) && new URLSearchParams(s.q).get('had') === String(DIR_HAD);
+      const ok = total > 0 && s.total === total && s.shown === expected && s.below === 0 && s.kira.includes(`Memaparkan ${expected} daripada ${total}`) && new URLSearchParams(s.q).get('had') === String(DIR_HAD);
       record('direktori-filter', `had>=${DIR_HAD}`, ok, `expected ${expected} of ${total} rows; shown ${s.shown} of ${s.total}, ${s.below} below the minimum; count "${s.kira}"; query "${s.q}"`, DIR_LIST, `filter had >= RM1,000,000 leaves ${expected} rows, count text and query string match`, SRC_F);
       await page.click('form[data-dj-penapis] [type="reset"]');
-      await page.waitForFunction(() => /Menunjukkan semua/.test(document.querySelector('[data-dj-kira]')?.textContent || ''), null, { timeout: 4000 }).catch(() => {});
+      await page.waitForFunction(() => /Memaparkan semua/.test(document.querySelector('[data-dj-kira]')?.textContent || ''), null, { timeout: 4000 }).catch(() => {});
       const s2 = await page.evaluate(rowState, `#${target}`);
-      const ok2 = s2.shown === total && s2.kira.includes(`Menunjukkan semua ${total}`) && !new URLSearchParams(s2.q).has('had');
+      const ok2 = s2.shown === total && s2.kira.includes(`Memaparkan semua ${total}`) && !new URLSearchParams(s2.q).has('had');
       record('direktori-filter', 'Set semula', ok2, `shown ${s2.shown} of ${total}; count "${s2.kira}"; query "${s2.q}"`, DIR_LIST, '"Set semula" restores every row and clears the query', SRC_F);
     } catch (e) { record('direktori-filter', 'js on', false, 'ERROR ' + e.message, DIR_LIST, 'filter case threw', SRC_F); }
     // Search, JavaScript on.
