@@ -30,7 +30,10 @@ export function tarikhDokumen(value: string | null | undefined): string {
   if (!value) return '';
   const monthOnly = /^(\d{4})-(\d{2})$/.exec(value);
   if (monthOnly) return `${BULAN[Number(monthOnly[2]) - 1] ?? ''} ${monthOnly[1]}`.trim();
-  return tarikh(value.slice(0, 10));
+  // Not tarikh(): Intl's ms-MY short month for August is "Ogo"; the house style is "Ogos".
+  const full = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  if (!full || !BULAN[Number(full[2]) - 1]) return tarikh(value.slice(0, 10));
+  return `${Number(full[3])} ${BULAN[Number(full[2]) - 1]} ${full[1]}`;
 }
 /** ISO date (YYYY-MM-DD) for datetime attributes and article:modified_time; month-only dates take day 01. */
 export const isoTarikh = (value: string | null | undefined): string | undefined =>
@@ -105,7 +108,7 @@ export interface SpecField { key: string; label: string; kind: FieldKind }
 export const SPEC_FIELDS: Record<string, SpecField[]> = {
   medical_health_specs: [
     { key: 'annual_limit_max_rm', label: 'Had tahunan (tertinggi)', kind: 'rm' },
-    { key: 'lifetime_limit_unlimited', label: 'Tiada had seumur hidup', kind: 'bool' },
+    { key: 'lifetime_limit_unlimited', label: 'Tanpa had seumur hidup', kind: 'bool' },
     { key: 'lifetime_limit_rm', label: 'Had seumur hidup', kind: 'rm' },
     { key: 'room_and_board_min_rm', label: 'Bilik dan penginapan sehari (terendah)', kind: 'rm' },
     { key: 'room_and_board_max_rm', label: 'Bilik dan penginapan sehari (tertinggi)', kind: 'rm' },
@@ -262,7 +265,9 @@ export function ringkasan(product: ProductDetail, insurer: DirInsurer): string {
   const factSentence = facts.length ? ` Dokumennya menyatakan ${facts.join('; ')}.` : '';
   const docDate = tarikhDokumen(product.latest_document_date);
   const source = docDate ? ` Dokumen terkini yang kami temui bertarikh ${docDate}.` : '';
-  return `${product.product_name} ialah ${noun} ${kind} daripada ${insurer.company_legal_name}${rider}.${factSentence}${source}`;
+  // A legal name can end in a full stop ("AIA Bhd."): never print two.
+  const legal = rider ? insurer.company_legal_name : insurer.company_legal_name.replace(/\.$/, '');
+  return `${product.product_name} ialah ${noun} ${kind} daripada ${legal}${rider}.${factSentence}${source}`;
 }
 
 /** Title for a product page. The entity is added only when the same name exists under another arm of the brand. */

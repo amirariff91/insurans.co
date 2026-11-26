@@ -355,6 +355,8 @@ function run() {
     if (docs.length === 0) why.push('no documents');
     if (genericDescription) why.push('shared description');
     if (nameClashOf(raw) || /^(show me|view all|our products|comprehensive insurance and takaful service)/i.test(raw.product_name)) why.push('name not unique');
+    // The scraper sometimes took a page heading or FAQ question for the product name.
+    if (/^\d+\s*\.\s|\?\s*$|^(what|how|why|who|ensuring|finance your)\b| is a simple way /i.test(raw.product_name)) why.push('name is a heading');
     const indexable = why.length === 0;
     for (const reason of why) reasons[reason] = (reasons[reason] ?? 0) + 1;
 
