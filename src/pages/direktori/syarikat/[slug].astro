@@ -18,7 +18,9 @@ import {
 import { JENIS, LESEN, TIDAK_DIKESAN } from '../../../lib/direktori/format';
 import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
 import { breadcrumbNode, graph, insurerNode, type Crumb } from '../../../lib/direktori/schema';
-import { buildDescription, buildTitle } from '../../../lib/seo';
+import { buildDescription } from '../../../lib/seo';
+import comparisons from '../../../data/comparisons.json';
+import companies from '../../../data/companies.json';
 
 export function getStaticPaths() {
   return INSURERS.map((insurer) => ({ params: { slug: insurer.slug }, props: { insurer } }));
@@ -54,19 +56,43 @@ const host = (url: string) => {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
 };
 
-// Title: the legal name is never cut. Drop fact words first, then Base's suffix, to stay within 60 characters.
-const SUFFIX = ' | Insurans.co';
-const tails = [': no. SSM, lesen, talian tuntutan', ': no. SSM, lesen, talian', ': no. SSM dan lesen', ': no. SSM', ''];
+// Title: the legal name is never cut, and the site suffix is dropped to make room for the facts people search
+// for. Searches for an insurer are for its name plus "customer service", "hotline" or "contact number" (Ahrefs,
+// Malaysia, 26 Nov 2026: e.g. "prudential customer service" 2,200 a month, "etiqa hotline" 350), so the contact
+// words come first and are dropped last. Longest tail that fits 60 characters wins.
 const name = insurer.company_legal_name;
-const withSuffix = tails.find((tail) => `${name}${tail}${SUFFIX}`.length <= 60);
-const siteSuffix = withSuffix !== undefined;
-const titleText = siteSuffix
-  ? buildTitle(`${name}${withSuffix}`)
-  : `${name}${tails.find((tail) => `${name}${tail}`.length <= 60) ?? ''}`;
+const hasPhone = Boolean(insurer.customer_service_phone || insurer.roadside_or_claims_hotline);
+const tails = hasPhone
+  ? [': talian pelanggan, tuntutan & no. SSM', ': talian pelanggan & tuntutan', ': talian pelanggan', ': no. SSM', '']
+  : [': no. SSM dan lesen BNM', ': no. SSM', ''];
+const siteSuffix = false;
+// An entity that sells under other brand names carries them in the title: people search the brand
+// ("kurnia insurance" 10,000 a month), not "Liberty General Insurance Berhad".
+const alias = insurer.sub_brands.length ? ` (${insurer.sub_brands.join(', ')})` : '';
+const firstAlias = insurer.sub_brands.length > 1 ? ` (${insurer.sub_brands[0]})` : '';
+const candidates = [
+  ...(alias ? tails.map((tail) => `${name}${alias}${tail}`) : []),
+  ...(firstAlias ? tails.map((tail) => `${name}${firstAlias}${tail}`) : []),
+  ...tails.map((tail) => `${name}${tail}`),
+];
+const titleText = candidates.find((title) => title.length <= 60) ?? name;
+// Brand names the legal name does not contain (MCIS Life for MCIS Insurance Berhad; Kurnia for Liberty General).
+const brand = insurer.company_group.replace(/ Malaysia$/, '');
+const otherNames = [...new Set([brand, ...insurer.sub_brands])]
+  .filter((n) => !name.toLowerCase().includes(n.toLowerCase()));
 const description = buildDescription(
-  `${name}: ${finding.toLowerCase().replace('bnm', 'BNM')}. No. SSM ${insurer.ssm_reg_no_12digit}.`
-  + (insurer.customer_service_phone ? ` Talian khidmat pelanggan ${insurer.customer_service_phone}.` : ''),
+  `${name}${otherNames.length ? ` (${otherNames.join(', ')})` : ''}: `
+  + (insurer.customer_service_phone ? `talian khidmat pelanggan ${insurer.customer_service_phone}, ` : '')
+  + `no. SSM ${insurer.ssm_reg_no_12digit}, ${finding.toLowerCase().replace('bnm', 'BNM')}.`,
 );
+
+// Brand comparisons on the site that involve this entity's brand (/perbandingan/<a>-vs-<b>/).
+const brandNames = new Map(companies.map((c) => [c.slug, c.name]));
+const banding = insurer.brandPage
+  ? comparisons
+    .filter((c) => c.company1 === insurer.brandPage || c.company2 === insurer.brandPage)
+    .map((c) => ({ href: `/perbandingan/${c.slug}/`, label: `${brandNames.get(c.company1) ?? c.company1} vs ${brandNames.get(c.company2) ?? c.company2}` }))
+  : [];
 
 // Products in the directory, grouped by category in the directory's category order.
 const products = productsOf(insurer.slug);
@@ -97,6 +123,7 @@ const answerFacts = [
 const daftar = [
   { label: 'Nama sah', value: name },
   { label: 'Kumpulan jenama', value: insurer.company_group },
+  { label: 'Jenama lain yang digunakan', value: insurer.sub_brands.join(', ') },
   { label: 'No. pendaftaran SSM', value: insurer.ssm_registration_no },
   { label: 'No. SSM (12 digit)', value: insurer.ssm_reg_no_12digit },
   { label: 'Kod MSIC', value: insurer.msic_code ? `${insurer.msic_code}${MSIC[insurer.msic_code] ? ` (${MSIC[insurer.msic_code]})` : ''}` : '' },
@@ -145,7 +172,7 @@ const schema = graph(insurerNode(insurer), breadcrumbNode(crumbs, path));
     <Breadcrumbs slot="breadcrumbs" items={crumbs} />
     <Fragment slot="answer">
       <p class="ent-tags">
-        <span>Kumpulan {insurer.company_group}</span>
+        <span>Kumpulan {insurer.company_group}{insurer.sub_brands.length > 0 && `. Juga menjual di bawah jenama ${insurer.sub_brands.join(' dan ')}`}</span>
         <span class="dt">{lesen}</span>
         <span class="dt">{jenis}</span>
       </p>
@@ -252,6 +279,19 @@ const schema = graph(insurerNode(insurer), breadcrumbNode(crumbs, path));
             ))}
           </ul>
           <p class="dm"><a class="tap-link" href="/direktori/dana-ilp/">Bandingkan semua dana berkaitan pelaburan</a></p>
+        </section>
+      )}
+
+      {banding.length > 0 && (
+        <section class="mod" aria-labelledby="banding">
+          <h2 class="mod-bar" id="banding">Perbandingan jenama {brand}</h2>
+          <ul class="dl">
+            {banding.map((b) => <li><a class="tap-link" href={b.href}>{b.label}</a></li>)}
+          </ul>
+          <p class="dm">
+            Perbandingan ditulis dan disemak oleh editor.
+            <a class="tap-link" href={`/companies/${insurer.brandPage}/`}>Ulasan jenama {insurer.company_group}</a>
+          </p>
         </section>
       )}
 
