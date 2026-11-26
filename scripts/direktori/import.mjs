@@ -121,6 +121,8 @@ const insurerSlug = (legalName) => slugify(
 /** Placeholder text left on an insurer's own page ("Lorem ipsum dolor sit amet"): the whole value is dropped. */
 const PLACEHOLDER = /lorem\s+ipsum/i;
 const clean = (value) => PLACEHOLDER.test(String(value ?? '')) ? '' : String(value ?? '')
+  // Scraped text is plain text: markup is removed, so no tag from the dataset can reach a page or JSON-LD.
+  .replace(/<\/?[a-z][^>]*>/gi, ' ')
   .replace(/[{}]/g, '')
   .replace(/\.{2,}/g, '.')
   .replace(/\s+/g, ' ')

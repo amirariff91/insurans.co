@@ -61,6 +61,8 @@ const robotsContent = noindex
   ? (noindexFollow ? 'noindex, follow' : 'noindex, nofollow')
   : 'index, follow, max-snippet:-1, max-image-preview:large';
 const resolvedSchema = schema ? withAuthor(schema) : undefined;
+// JSON-LD is written with "<" escaped (\u003c): page data can come from third-party text (the directory), and a
+// "</script>" inside a string would otherwise end the script block. The parsed JSON is identical.
 
 ---
 
@@ -117,7 +119,7 @@ const resolvedSchema = schema ? withAuthor(schema) : undefined;
     <link rel="preload" as="image" href={preloadImage.href} imagesrcset={preloadImage.srcset} imagesizes={preloadImage.sizes} fetchpriority="high" />
   )}
   {resolvedSchema && (
-    <script type="application/ld+json" set:html={JSON.stringify(resolvedSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(resolvedSchema).replace(/</g, '\\u003c')} />
   )}
 
   <!-- Organization schema on every page -->
