@@ -29,6 +29,19 @@ export function initGlobalTracking(): void {
       });
     }
 
+    // A tap on a phone number. On the hotline pages this is the visit's whole purpose, and it is not an
+    // http link, so the outbound handler below never sees it. The number is the company's public line.
+    const phone = target.closest<HTMLAnchorElement>('a[href^="tel:"]');
+    if (phone) {
+      track('tel_click', {
+        company: phone.dataset.directInsurer ?? '',
+        role: phone.dataset.role ?? '',
+        tel: phone.getAttribute('href')?.slice(4) ?? '',
+        location: phone.closest<HTMLElement>('[data-section]')?.dataset.section ?? 'body',
+      });
+      return;
+    }
+
     const link = target.closest<HTMLAnchorElement>('a[href^="http"]');
     if (!link) return;
 

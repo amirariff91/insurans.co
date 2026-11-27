@@ -186,7 +186,7 @@ const schema = graph(
                   {entityNames(n).length > 0 && <span class="dj-sub">{entityNames(n).join(', ')}</span>}
                 </dt>
                 <dd>
-                  <a class="tl-num" href={link(n)} rel="noopener" data-direct-insurer={brand.slug}>{n.number}</a>
+                  <a class="tl-num" href={link(n)} rel="noopener" data-direct-insurer={brand.slug} data-role={n.role}>{n.number}</a>
                   {n.hours && <span class="dj-sub">Waktu: {n.hours}</span>}
                   {n.scope && <span class="dj-sub tl-scope">{n.scope}</span>}
                   <span class="dj-sub">
