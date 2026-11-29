@@ -1,4 +1,5 @@
 ---
+import TrustStrip from '../../components/edisi/TrustStrip.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Ikon from '../../components/Ikon.astro';
@@ -6,6 +7,7 @@ import Ikon from '../../components/Ikon.astro';
 const guides = [
   { href: '/guides/renew-car-insurance/', title: 'Cara renew insurans kereta online', blurb: 'Langkah demi langkah: semak NCD, banding quotation, bayar, renew roadtax.' },
   { href: '/guides/ncd-explained/', title: 'NCD (No Claim Discount): panduan lengkap', blurb: 'Jadual NCD 25%–55%, bila reset, dan bila lebih jimat bayar sendiri.' },
+  { href: '/guides/cara-semak-ncd/', title: 'Cara semak NCD kereta di MyCarInfo', blurb: 'Lima langkah semakan, maksud peratus pada rekod dan pihak yang perlu dihubungi jika rekod salah.' },
   { href: '/guides/how-to-claim/', title: 'Cara buat claim insurans kereta', blurb: 'Apa yang perlu dibuat selepas kemalangan, dokumen yang diperlukan, dan tempoh proses claim.' },
   { href: '/guides/cara-turun-premium-insurans-kereta/', title: '10 cara turunkan premium insurans kereta', blurb: 'NCD, sum insured ikut nilai pasaran, add-on yang perlu sahaja, dan lain-lain.' },
   { href: '/guides/insurans-komprehensif-vs-pihak-ketiga/', title: 'Komprehensif vs pihak ketiga', blurb: 'Apa yang dilindungi, berapa beza harga, dan bila polisi pihak ketiga memadai.' },
@@ -44,6 +46,7 @@ const schema = {
     <div class="container-wide py-8 sm:py-12">
       <Breadcrumbs items={[{ label: 'Utama', href: '/' }, { label: 'Panduan' }]} />
       <h1 class="ea-h1 mb-1">Panduan insurans kereta</h1>
+      <TrustStrip />
       <section class="mod gl-list" aria-labelledby="senarai-panduan">
         <h2 id="senarai-panduan" class="mod-bar">{guides.length} panduan insurans kereta: mulakan dengan renew dan NCD</h2>
         <ul class="gl-rows">

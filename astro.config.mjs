@@ -46,26 +46,35 @@ function pageContentDate(url) {
   return undefined;
 }
 
-function isNoindexDirectoryPage(url) {
-  const path = new URL(url).pathname;
-  if (!path.startsWith('/direktori/')) return false;
+// True when the built page at this path declares robots noindex. Runs after the HTML is written.
+function builtPageIsNoindex(path, requireRobotsMeta = false) {
   const file = join(distDir, path, 'index.html');
-  if (!existsSync(file)) throw new Error(`sitemap: ${path} is not built (looked in ${file})`);
-  // Any attribute order: find the robots meta tag first, then read its content.
+  if (!existsSync(file)) throw new Error(`sitemap filter: no built page for ${path} (looked in ${file})`);
   const robots = readFileSync(file, 'utf8').match(/<meta\b[^>]*\bname="robots"[^>]*>/i)?.[0];
-  if (!robots) throw new Error(`sitemap: ${path} has no robots meta`);
-  return /\bcontent="[^"]*noindex/i.test(robots);
+  if (requireRobotsMeta && !robots) throw new Error(`sitemap: ${path} has no robots meta`);
+  return robots ? /\bcontent="[^"]*noindex/i.test(robots) : false;
 }
 
 export default defineConfig({
   site: 'https://insurans.co',
   integrations: [
     sitemap({
-      // The 16 /negeri/<state>/ pages are noindex (their facts live in the /negeri/ hub table);
-      // the hub itself stays in the sitemap.
-      // /direktori/ pages decide their own indexing (src/lib/direktori/policy.ts): a page built with a
-      // noindex robots meta stays out of the sitemap, so the sitemap never disagrees with the page.
-      filter: (page) => !/\/negeri\/[^/]+\/$/.test(new URL(page).pathname) && !isNoindexDirectoryPage(page),
+      // Noindex pages stay reachable but leave the sitemap; each hub stays in it.
+      // - The 16 /negeri/<state>/ pages: their facts live in the /negeri/ hub table.
+      // - The /motorcycle-insurance/<product>/ pages: near-duplicates of each other; their facts live in the
+      //   comparison table on /motorcycle-insurance/ (AdSense "low-value content" review, November 2026).
+      // - /terkini/<entry>/ pages under TERKINI_INDEX_MIN_WORDS (src/lib/terkini.ts): too short to stand
+      //   alone; /terkini/ lists and links them all.
+      // - /direktori/ pages decide their own indexing (src/lib/direktori/policy.ts): a page built with a
+      //   noindex robots meta stays out of the sitemap, so the sitemap never disagrees with the page.
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        if (/^\/negeri\/[^/]+\/$/.test(path)) return false;
+        if (/^\/motorcycle-insurance\/[^/]+\/$/.test(path)) return false;
+        if (/^\/terkini\/[^/]+\/$/.test(path)) return !builtPageIsNoindex(path);
+        if (path.startsWith('/direktori/')) return !builtPageIsNoindex(path, true);
+        return true;
+      },
       serialize(item) {
         const date = pageContentDate(item.url);
         // Content dates are Malaysian calendar dates: midnight MYT, not midnight UTC, so a page
