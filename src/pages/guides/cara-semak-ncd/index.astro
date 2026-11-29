@@ -1,13 +1,31 @@
 ---
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Base from '../../../layouts/Base.astro';
-import Byline from '../../../components/Byline.astro';
+import TrustStrip from '../../../components/edisi/TrustStrip.astro';
 import PageAnswer from '../../../components/edisi/PageAnswer.astro';
 import { NCD_TIERS } from '../../../lib/ncd';
 
 const PUBLISHED = '2026-11-15';
 const CHECKED = '15 Nov 2026';
 const MYCARINFO_NCD = 'https://www.mycarinfo.com.my/ncdcheck/online';
+
+const sources = [
+  {
+    id: 'rujukan-piam',
+    url: 'https://piam.org.my/news-media/stay-ahead/articles/page/how-to-check-your-car-insurance-expiry-and-ncd-online-2026/',
+    label: 'PIAM: langkah semakan NCD di MyCarInfo, maklumat yang dipaparkan, semakan tarikh tamat di MyJPJ dan pembetulan rekod.',
+  },
+  {
+    id: 'rujukan-ism',
+    url: 'https://www.ism.net.my/',
+    label: 'ISM (Insurance Services Malaysia): MyCarInfo sebagai laman awam ISM untuk maklumat NCD dan insurans kenderaan.',
+  },
+  {
+    id: 'rujukan-zurich',
+    url: 'https://www.zurich.com.my/knowledge-hub/articles/2023/getting-to-know-ncd-no-claim-discount',
+    label: 'Zurich Malaysia: jadual NCD kereta, kesan tuntutan, pautan semakan MyCarInfo dan semakan melalui syarikat insurans.',
+  },
+];
 
 // Next rate after one more claim-free year, from the same step list the calculator uses.
 const rows = NCD_TIERS.map((tier, i) => {
@@ -61,6 +79,7 @@ const schema = {
     <div class="container-wide pt-6 pb-4 sm:pt-8 sm:pb-6">
       <Breadcrumbs items={[{ label: 'Utama', href: '/' }, { label: 'Panduan', href: '/guides/' }, { label: 'Cara semak NCD' }]} />
       <h1 class="ea-h1 mb-1">Cara semak NCD kereta di MyCarInfo</h1>
+      <TrustStrip date={PUBLISHED} sources={sources} />
       <PageAnswer
         finding="Semak NCD di MyCarInfo, portal awam yang membaca pangkalan data NCD pusat ISM."
         facts={[
@@ -69,8 +88,7 @@ const schema = {
           { label: 'Rekod salah', value: 'hubungi syarikat insurans semasa' },
         ]}
       />
-      <Byline dateModified={PUBLISHED} />
-      <p class="text-lg text-stone-600 max-w-2xl leading-relaxed" id="jawapan-ringkas">
+      <p class="text-lg text-stone-900 max-w-2xl leading-relaxed" id="jawapan-ringkas">
         NCD (diskaun tanpa tuntutan) anda boleh disemak sendiri di <a href={MYCARINFO_NCD} target="_blank" rel="noopener noreferrer">MyCarInfo</a>. Laman itu dikendalikan oleh ISM (Insurance Services Malaysia) untuk orang awam. Anda perlukan nombor pendaftaran kereta dan nombor kad pengenalan pemilik. Pemilik tanpa MyKad boleh guna nombor pasport atau nombor pendaftaran syarikat. <a href="#rujukan-piam">[1]</a> <a href="#rujukan-ism">[2]</a>
       </p>
       <p class="text-sm text-stone-600 max-w-2xl mt-3">Insurans.co tidak meminta nombor plat atau nombor kad pengenalan anda. Masukkan maklumat itu di MyCarInfo sahaja.</p>
@@ -99,9 +117,9 @@ const schema = {
       <p>
         Kereta persendirian mempunyai enam kadar NCD. Kadar naik satu anak tangga selepas setiap tahun insurans berterusan tanpa tuntutan, sehingga kadar maksimum. Satu tuntutan boleh menjadikan NCD 0% pada renew seterusnya. PIAM menyatakan tuntutan OD-KFK (Own Damage Knock-for-Knock) bagi kemalangan yang berpunca daripada pihak ketiga mengekalkan NCD, tertakluk pada syarat rangka kerja itu. <a href="#rujukan-piam">[1]</a> Panduan NCD kami menyenaraikan tuntutan lain yang tidak menjejaskan NCD, seperti windscreen cover, bersama sumbernya.
       </p>
-      <div class="overflow-x-auto my-8">
+      <div class="overflow-x-auto my-8" role="region" tabindex="0" aria-labelledby="jadual-ncd-semak">
         <table class="table-editorial">
-          <caption class="text-left text-sm text-stone-600 mb-3">Kadar NCD kereta persendirian dan kesannya pada renew</caption>
+          <caption id="jadual-ncd-semak" class="text-left text-sm text-stone-600 mb-3">Kadar NCD kereta persendirian dan kesannya pada renew</caption>
           <thead>
             <tr><th scope="col">NCD pada rekod</th><th scope="col">Tempoh tanpa tuntutan</th><th scope="col">Premium asas yang anda bayar</th><th scope="col">Renew seterusnya jika tiada tuntutan</th></tr>
           </thead>
@@ -137,9 +155,9 @@ const schema = {
         <h2 id="tajuk-rujukan">Rujukan</h2>
         <p class="text-sm text-stone-600">Semua sumber disemak pada {CHECKED}.</p>
         <ol class="list-decimal pl-5 space-y-2">
-          <li id="rujukan-piam"><a href="https://piam.org.my/news-media/stay-ahead/articles/page/how-to-check-your-car-insurance-expiry-and-ncd-online-2026/" target="_blank" rel="noopener noreferrer">PIAM: langkah semakan NCD di MyCarInfo, maklumat yang dipaparkan, semakan tarikh tamat di MyJPJ dan pembetulan rekod.</a></li>
-          <li id="rujukan-ism"><a href="https://www.ism.net.my/" target="_blank" rel="noopener noreferrer">ISM (Insurance Services Malaysia): MyCarInfo sebagai laman awam ISM untuk maklumat NCD dan insurans kenderaan.</a></li>
-          <li id="rujukan-zurich"><a href="https://www.zurich.com.my/knowledge-hub/articles/2023/getting-to-know-ncd-no-claim-discount" target="_blank" rel="noopener noreferrer">Zurich Malaysia: jadual NCD kereta, kesan tuntutan, pautan semakan MyCarInfo dan semakan melalui syarikat insurans.</a></li>
+          {sources.map((s) => (
+            <li id={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></li>
+          ))}
         </ol>
       </section>
     </article>
