@@ -60,7 +60,7 @@ function readPage(html, route) {
   if (!h1) return null;
   const title = text(h1[1]);
   const before = html.slice(html.indexOf('<main') > -1 ? html.indexOf('<main') : 0, h1.index);
-  const nav = html.match(/<nav aria-label="Jejak navigasi"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  const nav = html.match(/<nav aria-label="(?:Jejak navigasi|Breadcrumb)"[\s\S]*?<\/nav>/)?.[0] ?? '';
   const crumbs = [...nav.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => text(m[1]).replace(/^›\s*/, ''));
   const family = crumbs.length >= 3 ? crumbs[1] : null;
   const logo = before.match(/<img class="lt-img"[^>]*src="([^"]+)"[^>]*alt="([^"]+)"/);

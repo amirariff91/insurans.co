@@ -3,6 +3,7 @@
 // (src/lib/ncd.ts) and the same arithmetic (src/lib/ncd-calculator.ts) as the Malay page, the same ids, so the site
 // checks run the same cases on both: every figure here is computed, never typed.
 import Base from '../../../../layouts/Base.astro';
+import TrustStrip from '../../../../components/edisi/TrustStrip.astro';
 import carModels from '../../../../data/car-models.json';
 import { NCD_TIERS, rm, simulate } from '../../../../lib/ncd';
 import { NCD_EXAMPLE, NCD_MAX, claimCheck, ncdTableRows, rmPlain } from '../../../../lib/ncd-calculator';
@@ -113,6 +114,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       ]}
     />
     <h1 class="et-h1">{h1}</h1>
+    <TrustStrip lang="en" sources={Object.values(sources).map((url) => ({ url }))} />
     <p class="mt-1 text-sm"><a href={msPath} hreflang="ms" lang="ms" class={`inline-flex min-h-11 items-center ${link}`}>Versi Bahasa Melayu</a></p>
   </div>
 
@@ -236,7 +238,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           <div class="et-bar"><h2 id="tangga-h" class="et-bar-t">Each year without a claim moves your NCD up one step, to {NCD_MAX}%</h2></div>
           <p class="et-next" id="ncd-next" aria-live="polite">Pick how many years you have gone without a claim. Each claim-free year moves your NCD up one step, to {NCD_MAX}%. A usual own damage claim can take your NCD to 0% at the next renewal. An eligible OD-KfK claim, and a windscreen claim under that add-on cover, can keep your NCD.</p>
           <p class="text-sm leading-5 text-stone-700">
-            Not sure what your NCD is? Check it on <a href={sources.mycarinfo} {...ext} class={link}>MyCarInfo</a> or ask your insurer. <a href={sources.zurich} {...ext} class={link}>Zurich reference</a>.
+            Not sure what your NCD is? Check it on <a href={sources.mycarinfo} {...ext} class={link}>MyCarInfo</a> or ask your insurer. <a href={sources.zurich} {...ext} class={link}>Zurich reference</a>. Step-by-step instructions are in our <a href="/guides/cara-semak-ncd/" hreflang="ms" class={link}>MyCarInfo NCD check guide (in Malay)</a>.
           </p>
         </section>
 

@@ -25,15 +25,20 @@ interface Props {
   date?: string;
   /** The page's own list of cited sources, if it has one. */
   sources?: Source[];
+  /** 'en' on the /en/ pages. */
+  lang?: string;
 }
 
-const { date, sources } = Astro.props;
+const { date, sources, lang } = Astro.props;
+const en = lang === 'en';
 
 function formatDate(value: string): string | undefined {
   const d = new Date(`${value}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return undefined;
   // Explicit month names: Intl's ms-MY short form prints "Ogo", and docs/gaya-bahasa.md wants "Ogos".
-  const bulan = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+  const bulan = en
+    ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    : ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
   return `${d.getUTCDate()} ${bulan[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
@@ -45,10 +50,21 @@ const docCount = Array.isArray(sources)
 ---
 
 <p class="ts" data-trust-strip>
-  <span>Ditulis oleh <a href={`/penulis/${AUTHOR_SLUG}/`}>Amir Ariff</a></span>
-  {dateText && <span>Dikemas kini <time datetime={date}>{dateText}</time></span>}
-  {docCount > 0 && <span>{docCount} dokumen sumber</span>}
-  <span><a href="/kaedah-editorial/">Cara kami semak</a></span>
+  {en ? (
+    <>
+      <span>By <a href={`/penulis/${AUTHOR_SLUG}/`} hreflang="ms">Amir Ariff</a></span>
+      {dateText && <span>Updated <time datetime={date}>{dateText}</time></span>}
+      {docCount > 0 && <span>{docCount} source {docCount === 1 ? 'document' : 'documents'}</span>}
+      <span><a href="/kaedah-editorial/" hreflang="ms">How we check</a></span>
+    </>
+  ) : (
+    <>
+      <span>Ditulis oleh <a href={`/penulis/${AUTHOR_SLUG}/`}>Amir Ariff</a></span>
+      {dateText && <span>Dikemas kini <time datetime={date}>{dateText}</time></span>}
+      {docCount > 0 && <span>{docCount} dokumen sumber</span>}
+      <span><a href="/kaedah-editorial/">Cara kami semak</a></span>
+    </>
+  )}
 </p>
 
 <style>

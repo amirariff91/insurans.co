@@ -32,7 +32,10 @@ export function readerDateEn(value: string): string {
 
 /** English names for the source documents the English pages cite. */
 const DOC_NAMES_EN: Record<string, string> = {
-  'https://www.jpj.gov.my/wp-content/uploads/2022/11/Garis-Panduan-Pengiraan-LKM-Bajet-20092.pdf': 'JPJ: Garis Panduan Pengiraan LKM, road tax calculation guidelines (PDF, in Malay)',
+  'https://www.jpj.gov.my/wp-content/uploads/2026/07/Lampiran-A-Garis_Panduan_Pengiraan_LKM_Bajet_20092-2.pdf': 'JPJ: Garis Panduan Pengiraan LKM, road tax calculation guidelines (PDF, in Malay)',
+  'https://www.jpj.gov.my/panduan-pengiraan-kadar-lkm': 'JPJ: Motor Vehicle Licence (LKM) rate guide (in Malay)',
+  'https://www.jpj.gov.my/pusat-media-3/informasi-perkhidmatan-jpj/kenderaan/panduan-pembaharuan-lesen-kenderaan-motor-lkm/': 'JPJ: LKM road tax renewal guide (in Malay)',
+  'https://www.jpj.gov.my/wp-content/uploads/2024/12/FAQ-Pembaharuan-eLKM-eLMM-Melalui-MyJPJ_kemaskini-02.01.2024.pdf': 'JPJ: MyJPJ e-LKM renewal FAQ (PDF, in Malay)',
 };
 export function docNameEn(url: string): string {
   return DOC_NAMES_EN[url] ?? docName(url);
