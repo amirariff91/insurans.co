@@ -124,7 +124,7 @@ export function readEngineSize(raw: string): EngineSizeReading {
   if (/^\d{1,3}(,\d{3})+$/.test(text)) normalised = text.replace(/,/g, '');
   else if (/^\d+,\d+$/.test(text)) normalised = text.replace(',', '.');
   const value = /^\d+(\.\d+)?$/.test(normalised) ? Number(normalised) : Number.NaN;
-  if (!Number.isFinite(value) || value <= 0) return { kind: 'empty' };
+  if (!Number.isFinite(value) || value <= 0) return { kind: 'invalid' };
   const asLitres = unit === 'l' || (unit === null && value >= 0.5 && value <= 9.9);
   const asCc = unit === 'cc' || (unit === null && value >= 50 && value <= 9999);
   if (asLitres && value >= 0.5 && value <= 9.9) return { kind: 'litres', litres: value, cc: Math.round(value * 1000) };

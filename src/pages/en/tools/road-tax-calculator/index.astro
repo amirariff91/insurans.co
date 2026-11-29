@@ -1,6 +1,6 @@
 ---
 // English twin of /tools/kalkulator-roadtax/ (the site's first English page, a ranking test; docs/english-style.md).
-// Same rate data, same arithmetic (src/lib/roadtax.ts) and same tables (src/lib/roadtax-tables.ts) as the Malay page:
+// Reads the same roadtax-rates.json and car-models.json data and calcRoadtax() formula as the Malay page:
 // every figure here is rendered from data or computed, never typed.
 import '../../../../components/edisi-tools/edisi-tools.css';
 import Base from '../../../../layouts/Base.astro';
@@ -155,7 +155,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
                   <span>Non-saloon (MPV, SUV, pickup)</span>
                 </label>
               </div>
-              <p class="mt-2 text-sm leading-5 text-stone-700">Saloon covers sedans, hatchbacks, coupes, wagons and convertibles, such as the Myvi, Saga and City. Non-saloon means MPVs, SUVs and pickups, such as the Alza, X50 and Hilux.</p>
+              <p class="mt-2 text-sm leading-5 text-stone-700">Saloon usually means sedans and hatchbacks, such as the Myvi, Saga and City. Non-saloon means MPVs, SUVs and pickups, such as the Alza, X50 and Hilux. JPJ's PDF does not define saloon, so follow the category shown on your geran or VOC.</p>
             </fieldset>
 
             <fieldset>
@@ -280,11 +280,11 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
           <h3>Motorcycles</h3>
           <p>Motorcycles have their own rate table, so this car calculator does not cover them. <a href="/tools/kalkulator-roadtax-motosikal/" hreflang="ms">Motorcycle road tax by cc (in Malay) →</a></p>
           <h3>Sabah, Sarawak and the duty-free islands</h3>
-          <p>Sabah and Sarawak share one table. It matches Peninsular Malaysia up to {cc(sameUpTo)}cc and is lower in every band above that. The calculator above works out Langkawi, Pangkor and Labuan from their home region's table. Four-wheel-drive diesel vehicles in Sabah stay on a separate existing rate not printed in JPJ's PDF, so check with JPJ Sabah for those.</p>
-          <p>On Langkawi, Pangkor and Labuan, a car of {cc(DUTY_FREE.flatMaxCc)}cc or less pays a flat {rm(DUTY_FREE.flatRate)}. Above {cc(DUTY_FREE.flatMaxCc)}cc, it pays {DUTY_FREE.sharePct}% of the home region's rate: Langkawi and Pangkor follow Peninsular Malaysia, and Labuan follows Sabah. Check with JPJ before you pay.</p>
+          <p>Sabah and Sarawak share one table. It matches Peninsular Malaysia up to {cc(sameUpTo)}cc and is lower in every band above that. The calculator above works out Langkawi, Pangkor and Labuan for individual private cars from their home region's table. Four-wheel-drive diesel vehicles in Sabah stay on a separate existing rate not printed in JPJ's PDF, so this calculator does not cover them (including on Labuan); check with JPJ Sabah.</p>
+          <p>On Langkawi, Pangkor and Labuan, a car of {cc(DUTY_FREE.flatMaxCc)}cc or less pays a flat {rm(DUTY_FREE.flatRate)}. Above {cc(DUTY_FREE.flatMaxCc)}cc, it pays {DUTY_FREE.sharePct}% of the home region's petrol rate: Langkawi and Pangkor follow Peninsular Malaysia, and Labuan follows Sabah. For company-registered saloons on Langkawi or Pangkor, JPJ's PDF does not state whether the {DUTY_FREE.sharePct}% applies to the individual or company table. Check with JPJ before you pay.</p>
           <h3>Company cars and engines above {cc(over3000.minCc - 1)}cc</h3>
           <ul>
-            <li>A saloon registered to a company in Peninsular Malaysia has its own higher rate table (printed on our <a href={msPath} hreflang="ms">Malay road tax page</a>); Sabah and Sarawak saloons and all non-saloons pay the same rate as individual private cars. This calculator covers individual private cars only.</li>
+            <li>A company-registered saloon in Peninsular Malaysia has a higher table, printed on our <a href={msPath} hreflang="ms">Malay road tax page</a>. Sabah and Sarawak saloons and all non-saloons pay individual rates. This calculator covers individual private cars only.</li>
             <li>Above {cc(over3000.minCc - 1)}cc, a private saloon in Peninsular Malaysia pays {rm(over3000.base)} plus {rm(over3000.perCc)} for each cc over {cc(over3000.minCc - 1)}cc, as the official JPJ table sets out.</li>
           </ul>
 
@@ -359,7 +359,7 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
     return element instanceof HTMLInputElement ? element : null;
   };
   const formatCc = (value: number) => value.toLocaleString('en-MY');
-  // Half of a Sabah rate can end in half a sen; that digit is shown rather than rounded away.
+  // Rounded to two decimals (half a sen from island halving is rounded half up in calcCarRoadtax).
   const formatRate = (value: number) => `RM ${value.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}`;
 
   function engineSize(raw: string): { cc: number; note: string } {
@@ -415,9 +415,9 @@ const link = 'text-hijau-700 underline decoration-hijau-300 underline-offset-2 h
       steps.push(`Total: ${formatRate(band.base)} + ${formatRate(w.extra)} = ${formatRate(w.homeRate)}.`);
     }
     if (w.island === 'flat') {
-      steps.push(`${placeLabels[place]}: engines of ${formatCc(DUTY_FREE.flatMaxCc)}cc and below pay a flat ${formatRate(w.rate)}.`);
+      steps.push(`${placeLabels[place]}: individual private cars of ${formatCc(DUTY_FREE.flatMaxCc)}cc and below pay a flat ${formatRate(w.rate)}. Confirm with JPJ.`);
     } else if (w.island === 'half') {
-      steps.push(`${placeLabels[place]}: ${DUTY_FREE.sharePct}% of the ${placeLabels[home]} rate of ${formatRate(w.homeRate)} = ${formatRate(w.rate)}${w.rounded ? ' (rounded to the nearest sen)' : ''}.`);
+      steps.push(`${placeLabels[place]}: ${DUTY_FREE.sharePct}% of the ${placeLabels[home]} petrol rate of ${formatRate(w.homeRate)} = ${formatRate(w.rate)}${w.rounded ? ' (rounded to the nearest sen)' : ''} for individual private cars (excludes Sabah 4WD diesel and company saloons; confirm with JPJ).`);
     }
     return { rate: w.rate, steps, band, rounded: w.rounded };
   }

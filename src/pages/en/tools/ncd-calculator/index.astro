@@ -114,7 +114,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
       ]}
     />
     <h1 class="et-h1">{h1}</h1>
-    <TrustStrip lang="en" sources={Object.values(sources).map((url) => ({ url }))} />
+    <TrustStrip lang="en" sources={Object.entries(sources).filter(([k]) => k !== 'mycarinfo').map(([, url]) => ({ url }))} />
     <p class="mt-1 text-sm"><a href={msPath} hreflang="ms" lang="ms" class={`inline-flex min-h-11 items-center ${link}`}>Versi Bahasa Melayu</a></p>
   </div>
 
@@ -209,9 +209,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
         <section class="et-panel" data-tint="sky" aria-labelledby="jadual-h">
           <div class="et-bar"><h2 id="jadual-h" class="et-bar-t">NCD table: up to {NCD_MAX}% for private cars</h2></div>
           <p class="text-base leading-6 text-stone-900 max-w-[60ch]">Your NCD goes up with each policy year without a claim, to a maximum of {NCD_MAX}% for a private car. Source: <a href={sources.zurich} {...ext} class={link}>Zurich Malaysia's NCD table</a>.</p>
-          <div class="overflow-x-auto mt-4">
+          <div class="overflow-x-auto mt-4" role="region" tabindex="0" aria-labelledby="jadual-ncd-en">
             <table class="tg-table">
-              <caption class="sr-only">NCD table for private cars in Malaysia, 2026</caption>
+              <caption id="jadual-ncd-en" class="sr-only">NCD table for private cars in Malaysia, 2026</caption>
               <thead>
                 <tr>
                   <th scope="col"><span class="tg-long">Years without a claim</span><span class="tg-short" aria-hidden="true">Years</span></th>

@@ -176,7 +176,7 @@ const CALC = [
 ];
 // The English road tax calculator (/en/tools/road-tax-calculator/) shares the Malay page's arithmetic: the same nine
 // inputs must give the same amounts, read from the same #roadtax-value element.
-CALC.push(...CALC.filter((c) => c.tool === 'roadtax').map((c) => ({ ...c, tool: 'roadtax-en' })), { tool: 'roadtax-en', in: ['2354', 'langkawi', 'saloon'], expect: ['RM 367.00'] }, { tool: 'roadtax-en', in: ['1799', 'labuan', 'nonSaloon'], expect: ['RM 99.42'] });
+CALC.push(...CALC.filter((c) => c.tool === 'roadtax').map((c) => ({ ...c, tool: 'roadtax-en' })), { tool: 'roadtax-en', in: ['1000', 'langkawi', 'saloon'], expect: ['RM 20.00'] }, { tool: 'roadtax-en', in: ['2354', 'langkawi', 'saloon'], expect: ['RM 367.00'] }, { tool: 'roadtax-en', in: ['1799', 'labuan', 'nonSaloon'], expect: ['RM 99.42'] });
 // The English NCD calculator (/en/tools/ncd-calculator/) shares the Malay page's arithmetic (src/lib/ncd-calculator.ts):
 // the same NCD and claim inputs must give the same amounts. The claim verdict is worded in English.
 const CLAIM_EN = { 'tidak melebihi ambang dua tahun': 'not above the two-year threshold', 'Bayaran bersih melebihi ambang dua tahun': 'The net payout is above the two-year threshold' };

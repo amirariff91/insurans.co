@@ -1,6 +1,5 @@
-// Build-time tables for the car road tax calculators (Malay /tools/kalkulator-roadtax/ and English
-// /en/tools/road-tax-calculator/). Numbers only: each page writes its own words around them, so a figure
-// cannot differ between the two languages. Not shipped to the browser.
+// Build-time table helpers for /en/tools/road-tax-calculator/, built from the same roadtax-rates.json
+// and car-models.json data files as the Malay /tools/kalkulator-roadtax/ page. Not shipped to the browser.
 import rates from '../data/roadtax-rates.json';
 import carModels from '../data/car-models.json';
 import type { RoadtaxBand, RoadtaxRegion } from './roadtax';
