@@ -1,0 +1,92 @@
+---
+/**
+ * A comparison table, rendered in full on the server so it reads with JavaScript off. It scrolls sideways
+ * inside its own box (the page never scrolls sideways). Each body row carries `data-*` attributes; the filter
+ * script (Penapis) hides rows by setting `data-dj-hidden` and never removes them.
+ *
+ *   <JadualProduk
+ *     id="jadual"
+ *     caption="136 pelan perubatan"
+ *     columns={[{ key: 'had', label: 'Had tahunan' }, { key: 'bilik', label: 'Bilik sehari' }]}
+ *     rows={[{ href: '/direktori/kad-perubatan/x/', name: 'X', sub: 'AIA Bhd.', tag: 'Takaful',
+ *              cells: { had: 'RM1,000,000', bilik: null }, data: { takaful: true, had: 1000000 } }]}
+ *   />
+ *
+ * cells: a string prints as is; `true` prints "Ada" in bold; null, undefined or false prints the muted
+ * "Tiada data" (or `emptyText`). For a boolean feature pass true or false: false reads "Tidak dikesan".
+ * data: values for filtering and sorting; booleans become "1"/"0", null becomes "".
+ * Styles: Gaya.astro (.dj-wrap, table.dj).
+ */
+import { TIADA_DATA, TIDAK_DIKESAN } from '../../lib/direktori/format';
+
+export interface JadualColumn { key: string; label: string }
+export interface JadualRow {
+  href?: string;
+  name: string;
+  sub?: string;
+  tag?: string;
+  /** Marks the name cell's language when the name is not Malay (product names are left as is). */
+  lang?: string;
+  /** The name links to an insurer's site: the link gets rel="noopener" and data-direct-insurer (outbound tracking). */
+  directInsurer?: string;
+  /** A `{ text, lang }` cell marks dataset text that is not Malay (lang="en"). */
+  cells: Record<string, string | boolean | null | undefined | { text: string; lang: string }>;
+  data?: Record<string, string | number | boolean | null | undefined>;
+}
+
+interface Props {
+  id: string;
+  caption: string;
+  /** Header of the first (name) column. */
+  nameLabel?: string;
+  columns: JadualColumn[];
+  rows: JadualRow[];
+}
+const { id, caption, nameLabel = 'Pelan', columns, rows } = Astro.props;
+const attr = (value: string | number | boolean | null | undefined) =>
+  value == null ? '' : typeof value === 'boolean' ? (value ? '1' : '0') : String(value);
+const dataAttrs = (data: JadualRow['data']) =>
+  Object.fromEntries(Object.entries(data ?? {}).map(([key, value]) => [`data-${key}`, attr(value)]));
+---
+<div class="dj-wrap" role="region" aria-labelledby={`${id}-kapsyen`} tabindex="0">
+  <table class="dj" id={id}>
+    <caption id={`${id}-kapsyen`}>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{nameLabel}</th>
+        {columns.map((column) => <th scope="col" data-col={column.key}>{column.label}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr data-dj-row {...dataAttrs(row.data)}>
+          <th scope="row" class="dj-name">
+            {row.href && row.directInsurer ? (
+              <a href={row.href} lang={row.lang} rel="noopener" data-direct-insurer={row.directInsurer}>{row.name}</a>
+            ) : row.href ? (
+              <a href={row.href} lang={row.lang}>{row.name}</a>
+            ) : (
+              <strong lang={row.lang}>{row.name}</strong>
+            )}
+            {row.sub && <span class="dj-sub">{row.sub}</span>}
+            {row.tag && <span class="dt">{row.tag}</span>}
+          </th>
+          {columns.map((column) => {
+            const value = row.cells[column.key];
+            return value === true ? (
+              <td class="dj-ya">Ada</td>
+            ) : value === false ? (
+              <td class="dj-tiada">{TIDAK_DIKESAN}</td>
+            ) : value == null || value === '' || (typeof value === 'object' && !value.text) ? (
+              <td class="dj-tiada">{TIADA_DATA}</td>
+            ) : typeof value === 'object' ? (
+              <td lang={value.lang}>{value.text}</td>
+            ) : (
+              <td>{value}</td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,126 @@
+---
+/**
+ * The official documents of one product (docLinks), grouped by kind: PDS, brochure, policy wording, other.
+ * Each item: the file name as the link, then language, pages and date when known.
+ * - With the asset CDN set, the main link is insurans.co's mirrored copy and a second link goes to the insurer's
+ *   original. Without it, the single link goes to the insurer's URL.
+ * - Links to the insurer's site carry data-direct-insurer and rel="noopener".
+ * - More than 8 "other" documents: the rest sit in a <details>.
+ * Renders nothing when the product has no documents. Styles: Gaya.astro (.dl) plus the rules below.
+ */
+import { docLinks, type DocLink } from '../../lib/direktori/assets';
+import { BAHASA, JENIS_DOKUMEN, tarikhDokumen } from '../../lib/direktori/format';
+import type { DocKind, ProductDetail } from '../../lib/direktori/data';
+
+interface Props {
+  product: Pick<ProductDetail, 'docs'>;
+  /** Insurer slug, for data-direct-insurer. */
+  insurer: string;
+}
+const { product, insurer } = Astro.props;
+const docs = docLinks(product);
+const MAX_OTHER = 8;
+
+function fileName(url: string): string {
+  try {
+    const last = new URL(url).pathname.split('/').filter(Boolean).pop() ?? '';
+    // "Brochure_JAN2026..pdf" exists; one dot is enough (site check: no doubled full stops).
+    const name = decodeURIComponent(last).replace(/(?<!\.)\.\.(?!\.)/g, '.').trim();
+    return name || new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
+function bahasa(lang: string | null): string {
+  if (!lang) return '';
+  const names = lang.split('+').map((code) => BAHASA[code.trim()]).filter(Boolean);
+  return names.length ? `Bahasa ${names.join(' dan ')}` : '';
+}
+function meta(doc: DocLink): string {
+  return [
+    bahasa(doc.lang),
+    doc.pages ? `${doc.pages} halaman` : '',
+    doc.date ? `bertarikh ${tarikhDokumen(doc.date)}` : '',
+  ].filter(Boolean).join(', ');
+}
+// "PDF" only when the address ends in .pdf: many document links are web pages or download scripts.
+function isPdf(url: string): boolean {
+  try { return /\.pdf$/i.test(new URL(url, 'https://insurans.co').pathname); } catch { return false; }
+}
+function sumber(doc: DocLink): string {
+  if (doc.mirrored) return isPdf(doc.href) ? 'Salinan PDF yang disimpan oleh insurans.co' : 'Salinan dokumen yang disimpan oleh insurans.co';
+  return isPdf(doc.url) ? 'PDF di laman syarikat' : 'Dokumen di laman syarikat';
+}
+const order: DocKind[] = ['pds', 'brochure', 'wording', 'other'];
+const groups = order
+  .map((kind) => {
+    const items = docs.filter((doc) => doc.kind === kind).map((doc) => ({ doc, name: fileName(doc.url), meta: meta(doc) }));
+    const cut = kind === 'other' && items.length > MAX_OTHER;
+    return { kind, label: JENIS_DOKUMEN[kind], shown: cut ? items.slice(0, MAX_OTHER) : items, rest: cut ? items.slice(MAX_OTHER) : [] };
+  })
+  .filter((group) => group.shown.length > 0);
+---
+{groups.length > 0 && (
+  <div class="pd">
+    {groups.map((group) => (
+      <div class="pd-g">
+        <h3 class="pd-h">{group.label}</h3>
+        <ul class="dl pd-l">
+          {group.shown.map(({ doc, name, meta }) => (
+            <li>
+              {doc.mirrored ? (
+                <a class="pd-a" href={doc.href} rel="noopener"><span lang="en">{name}</span></a>
+              ) : (
+                <a class="pd-a" href={doc.href} rel="noopener" data-direct-insurer={insurer}><span lang="en">{name}</span></a>
+              )}
+              <small class="pd-m">
+                {sumber(doc)}{meta && `; ${meta}`}
+              </small>
+              {doc.mirrored && (
+                <a class="pd-a pd-o" href={doc.url} rel="noopener" data-direct-insurer={insurer}>Salinan asal di laman syarikat</a>
+              )}
+            </li>
+          ))}
+        </ul>
+        {group.rest.length > 0 && (
+          <details class="pd-more">
+            <summary>Lihat {group.rest.length} lagi dokumen</summary>
+            <ul class="dl pd-l">
+              {group.rest.map(({ doc, name, meta }) => (
+                <li>
+                  {doc.mirrored ? (
+                    <a class="pd-a" href={doc.href} rel="noopener"><span lang="en">{name}</span></a>
+                  ) : (
+                    <a class="pd-a" href={doc.href} rel="noopener" data-direct-insurer={insurer}><span lang="en">{name}</span></a>
+                  )}
+                  <small class="pd-m">
+                    {sumber(doc)}{meta && `; ${meta}`}
+                  </small>
+                  {doc.mirrored && (
+                    <a class="pd-a pd-o" href={doc.url} rel="noopener" data-direct-insurer={insurer}>Salinan asal di laman syarikat</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
+    ))}
+  </div>
+)}
+
+<style>
+  .pd { display: grid; gap: 0; }
+  .pd-g + .pd-g { border-block-start: 1px solid var(--rule); }
+  .pd-h { margin: 0; padding: 0.75rem 1rem 0; font: 800 1rem/1.3 var(--fd); }
+  .pd-l { padding-block: 0.25rem 0.75rem; }
+  .pd-l li { overflow-wrap: anywhere; }
+  .pd-a { display: flex; align-items: center; min-block-size: 2.75rem; overflow-wrap: anywhere; }
+  .pd-a span { min-inline-size: 0; }
+  .pd-m { display: block; }
+  .pd-o { font-size: 0.875rem; }
+  .pd-more { margin: 0 1rem 0.75rem; }
+  .pd-more > summary { display: flex; align-items: center; min-block-size: 2.75rem; cursor: pointer; font-weight: 600; }
+  .pd-more > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pd-more .dl { padding-inline-start: 1rem; }
+</style>

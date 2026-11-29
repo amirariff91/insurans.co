@@ -1,0 +1,96 @@
+---
+/**
+ * The Schedule-of-Benefits tier table of one product (plan-tiers.json via tiersFor). 52 products have tiers.
+ * Shows only the columns that carry at least one value; an empty cell in a shown column reads "Tiada data".
+ * Each row links its source PDF: the mirrored copy on the asset CDN when one is configured, else the insurer's URL.
+ * Renders nothing when the product has no tiers. Styles: Gaya.astro (.dj-wrap, table.dj) plus the rules below.
+ *
+ *   <JadualTier id="aia-a-life-mediflex" insurer="aia" takaful={false} />
+ */
+import { tiersFor, type DirTier } from '../../lib/direktori/data';
+import { cdnUrl } from '../../lib/direktori/assets';
+import { rm, TIADA_DATA } from '../../lib/direktori/format';
+
+interface Props {
+  /** product_id */
+  id: string;
+  /** Insurer slug, for data-direct-insurer on links to the insurer's own site. */
+  insurer: string;
+  takaful: boolean;
+}
+const { id, insurer, takaful } = Astro.props;
+const tiers = tiersFor(id);
+
+type Col = { key: keyof DirTier; label: string; text?: boolean };
+const allCols: Col[] = [
+  { key: 'room_and_board_rm', label: 'Bilik sehari' },
+  { key: 'annual_limit_rm', label: 'Had tahunan' },
+  { key: 'lifetime_limit_text', label: 'Had seumur hidup', text: true },
+  { key: 'sum_insured_or_death_rm', label: `${takaful ? 'Jumlah perlindungan' : 'Jumlah diinsuranskan'} atau manfaat kematian` },
+  { key: 'medical_expenses_rm', label: 'Kos perubatan' },
+  { key: 'annual_premium_rm', label: takaful ? 'Sumbangan tahunan (harga contoh, bukan sebut harga)' : 'Premium tahunan (harga contoh, bukan sebut harga)' },
+  { key: 'deductible_rm', label: 'Deductible' },
+];
+const filled = (value: unknown) => value != null && value !== '';
+const cols = allCols.filter((col) => tiers.some((tier) => filled(tier[col.key])));
+const rows = tiers.map((tier) => {
+  const mirror = cdnUrl(tier.source_path);
+  const href = mirror ?? tier.source_url;
+  return { tier, href, mirrored: Boolean(mirror) };
+});
+const anySource = rows.some((row) => row.href);
+const tableId = `tier-${id}`;
+---
+{tiers.length > 0 && (
+  <section class="mod" aria-labelledby="tier-tajuk">
+    <h2 class="mod-bar" id="tier-tajuk">Jadual manfaat mengikut pelan dalam dokumen</h2>
+    <p class="jt-note">
+      Petikan daripada jadual manfaat (Schedule of Benefits) dalam dokumen produk. Nama pelan kekal seperti dalam
+      dokumen. Angka {takaful ? 'sumbangan' : 'premium'} ialah harga contoh dalam dokumen, bukan sebut harga.
+    </p>
+    <div class="dj-wrap jt-wrap" role="region" aria-labelledby={`${tableId}-kapsyen`} tabindex="0">
+      <table class="dj" id={tableId}>
+        <caption id={`${tableId}-kapsyen`}>{tiers.length} pelan dalam jadual manfaat</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pelan</th>
+            {cols.map((col) => <th scope="col">{col.label}</th>)}
+            {anySource && <th scope="col">Sumber</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ tier, href, mirrored }) => (
+            <tr>
+              <th scope="row" lang="en">{tier.tier_name}</th>
+              {cols.map((col) => {
+                const value = tier[col.key];
+                if (!filled(value)) return <td class="dj-tiada">{TIADA_DATA}</td>;
+                return col.text ? <td lang="en">{String(value)}</td> : <td>{rm(value as number)}</td>;
+              })}
+              {anySource && (
+                <td>
+                  {href ? (
+                    mirrored ? (
+                      <a class="jt-a" href={href} rel="noopener" aria-label={`PDF sumber untuk ${tier.tier_name} (salinan insurans.co)`}>PDF</a>
+                    ) : (
+                      <a class="jt-a" href={href} rel="noopener" data-direct-insurer={insurer} aria-label={`PDF sumber untuk ${tier.tier_name} di laman syarikat`}>PDF</a>
+                    )
+                  ) : (
+                    <span class="dj-tiada">{TIADA_DATA}</span>
+                  )}
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+<style>
+  .jt-note { margin: 0; padding: 0.75rem 1rem; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+  .jt-wrap { margin: 0 1rem 1rem; }
+  .jt-wrap table.dj thead th { white-space: normal; min-inline-size: 6rem; }
+  .jt-a { display: inline-flex; align-items: center; min-block-size: 2.75rem; min-inline-size: 2.75rem; font-weight: 600; }
+</style>

@@ -1,0 +1,370 @@
+---
+/**
+ * One page per licensed legal entity regulated by BNM (48). Registration, licence and contact facts from the v7.1 dataset,
+ * plus the entity's products in the directory. The editorial brand review lives at /companies/<brand>/ and is
+ * linked, never repeated. Empty fields are left out (one automated scrape, not checked by an editor).
+ */
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Hero from '../../../components/Hero.astro';
+import LogoTile from '../../../components/LogoTile.astro';
+import PageAnswer from '../../../components/edisi/PageAnswer.astro';
+import Gaya from '../../../components/direktori/Gaya.astro';
+import Kongsi from '../../../components/direktori/Kongsi.astro';
+import Notis from '../../../components/direktori/Notis.astro';
+import {
+  INSURERS, KATEGORI, META, brandOf, brandPath, fundsFor, insurerPath, isDirectoryOnly, kategoriPath, productPath,
+  productsOf, verifiedNumbersFor, type DirInsurer,
+} from '../../../lib/direktori/data';
+import { JENIS, LESEN, TIDAK_DIKESAN } from '../../../lib/direktori/format';
+import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
+import { breadcrumbNode, graph, insurerNode, type Crumb } from '../../../lib/direktori/schema';
+import { descriptionBySentence } from '../../../lib/seo';
+import comparisons from '../../../data/comparisons.json';
+import companies from '../../../data/companies.json';
+
+export function getStaticPaths() {
+  return INSURERS.map((insurer) => ({ params: { slug: insurer.slug }, props: { insurer } }));
+}
+
+const { insurer } = Astro.props as { insurer: DirInsurer };
+const path = insurerPath(insurer.slug);
+const canonical = `https://insurans.co${path}`;
+
+const PENEMUAN: Record<string, string> = {
+  'Life Insurance': 'Syarikat insurans hayat berlesen',
+  'General Insurance': 'Syarikat insurans am berlesen',
+  'Family Takaful': 'Pengendali takaful keluarga berlesen',
+  'General Takaful': 'Pengendali takaful am berlesen',
+};
+const MSIC: Record<string, string> = {
+  '65111': 'insurans hayat',
+  '65112': 'takaful keluarga',
+  '65121': 'insurans am',
+  '65122': 'takaful am',
+};
+const AKTA_NAMA: Record<string, string> = {
+  'FSA 2013': 'Akta Perkhidmatan Kewangan 2013',
+  'IFSA 2013': 'Akta Perkhidmatan Kewangan Islam 2013',
+};
+const AKTA: Record<string, string> = {
+  'FSA 2013': 'Akta Perkhidmatan Kewangan 2013 (FSA 2013)',
+  'IFSA 2013': 'Akta Perkhidmatan Kewangan Islam 2013 (IFSA 2013)',
+};
+
+const lesen = LESEN[insurer.license_type] ?? insurer.license_type;
+const jenis = JENIS[insurer.insurance_type] ?? insurer.insurance_type;
+const finding = PENEMUAN[insurer.license_type] ?? `${lesen} berlesen`;
+const directoryOnly = isDirectoryOnly(insurer);
+const tel = (number: string) => `tel:${number.replace(/[^0-9+]/g, '')}`;
+const contactHref = (n: { role: string; number: string }) => {
+  if (n.role !== 'whatsapp') return tel(n.number);
+  const d = n.number.replace(/[^0-9+]/g, '').replace(/^\+/, '');
+  return `https://wa.me/${d.startsWith('0') ? `6${d}` : d}`;
+};
+const host = (url: string) => {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
+};
+
+// Title: the legal name is never cut, and the site suffix is dropped to make room. This page answers searches
+// for the legal entity ("etiqa general takaful berhad", 1,500 a month in Malaysia, Ahrefs, 26 Nov 2026) with its
+// registration and licence facts. Searches for a brand's hotline, customer service or towing number are answered
+// by the brand's contact page (/direktori/talian/<brand>/), so those words stay out of this title.
+// Longest tail that fits 60 characters wins.
+const name = insurer.company_legal_name;
+const tails = [': no. SSM, lesen & talian hubungi', ': no. SSM & jenis lesen', ': no. SSM', ''];
+const brandEntry = brandOf(insurer);
+// Phone numbers: the ones confirmed on the insurer's own site when there are any for this entity; otherwise
+// the scraped ones, which the page marks as not yet confirmed.
+const confirmed = verifiedNumbersFor(insurer).filter((n) => n.role !== 'whatsapp');
+const PERANAN: Record<string, string> = { tunda: 'Towing (tunda) dan bantuan jalan raya', bantuan: 'Talian bantuan', tuntutan: 'Claim (tuntutan)', khidmat_pelanggan: 'Khidmat pelanggan' };
+const siteSuffix = false;
+// An entity that sells under other brand names carries them in the title: people search the brand
+// ("kurnia insurance" 10,000 a month), not "Liberty General Insurance Berhad".
+const alias = insurer.sub_brands.length ? ` (${insurer.sub_brands.join(', ')})` : '';
+const firstAlias = insurer.sub_brands.length > 1 ? ` (${insurer.sub_brands[0]})` : '';
+const candidates = [
+  ...(alias ? tails.map((tail) => `${name}${alias}${tail}`) : []),
+  ...(firstAlias ? tails.map((tail) => `${name}${firstAlias}${tail}`) : []),
+  ...tails.map((tail) => `${name}${tail}`),
+];
+const titleText = candidates.find((title) => title.length <= 60) ?? name;
+// Brand names the legal name does not contain (MCIS Life for MCIS Insurance Berhad; Kurnia for Liberty General).
+const brand = insurer.company_group.replace(/ Malaysia$/, '');
+const otherNames = [...new Set([brand, ...insurer.sub_brands])]
+  .filter((n) => !name.toLowerCase().includes(n.toLowerCase()));
+const description = descriptionBySentence(
+  `${name}${otherNames.length ? ` (${otherNames.join(', ')})` : ''}: `
+  + `${finding.toLowerCase()} dan dikawal selia oleh BNM. No. SSM ${insurer.ssm_reg_no_12digit}.`
+  + (confirmed[0] ? ` ${PERANAN[confirmed[0].role]} ${confirmed[0].number}.` : ''),
+);
+
+// Brand comparisons on the site that involve this entity's brand (/perbandingan/<a>-vs-<b>/).
+const brandNames = new Map(companies.map((c) => [c.slug, c.name]));
+const banding = insurer.brandPage
+  ? comparisons
+    .filter((c) => c.company1 === insurer.brandPage || c.company2 === insurer.brandPage)
+    .map((c) => ({ href: `/perbandingan/${c.slug}/`, label: `${brandNames.get(c.company1) ?? c.company1} vs ${brandNames.get(c.company2) ?? c.company2}` }))
+  : [];
+
+// Products in the directory, grouped by category in the directory's category order.
+const products = productsOf(insurer.slug);
+const groups = KATEGORI
+  .map((k) => ({
+    kategori: k,
+    rows: products.filter((p) => p.kategori === k.slug).sort((a, b) => a.name.localeCompare(b.name, 'en')),
+  }))
+  .filter((g) => g.rows.length > 0);
+const collapse = products.length > 40;
+const funds = fundsFor(insurer.slug).slice().sort((a, b) => a.fund_name.localeCompare(b.fund_name, 'en'));
+const siblings = INSURERS
+  .filter((i) => i.company_group === insurer.company_group && i.slug !== insurer.slug)
+  .sort((a, b) => a.company_legal_name.localeCompare(b.company_legal_name, 'en'));
+
+const sameLine = insurer.customer_service_phone && insurer.customer_service_phone === insurer.roadside_or_claims_hotline;
+const answerFacts = [
+  { label: 'No. pendaftaran SSM', value: insurer.ssm_reg_no_12digit },
+  ...(confirmed.length
+    ? confirmed.slice(0, 2).map((n) => ({ label: `${PERANAN[n.role]} (disahkan)`, value: n.number, href: contactHref(n) }))
+    : sameLine
+    ? [{ label: 'Khidmat pelanggan dan tuntutan (belum disahkan)', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }]
+    : [
+      ...(insurer.customer_service_phone ? [{ label: 'Talian khidmat pelanggan (belum disahkan)', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }] : []),
+      ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya (belum disahkan)', value: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline) }] : []),
+    ]),
+  { label: 'Pelan dalam direktori', value: products.length ? `${products.length} pelan` : 'Belum ada' },
+].slice(0, 4);
+
+const daftar = [
+  { label: 'Nama berdaftar', value: name },
+  { label: 'Kumpulan jenama', value: insurer.company_group },
+  { label: 'Jenama lain yang digunakan', value: insurer.sub_brands.join(', ') },
+  { label: 'No. pendaftaran SSM', value: insurer.ssm_registration_no },
+  { label: 'No. SSM (12 digit)', value: insurer.ssm_reg_no_12digit },
+  { label: 'Kod MSIC (kod industri Jabatan Perangkaan)', value: insurer.msic_code ? `${insurer.msic_code}${MSIC[insurer.msic_code] ? ` (${MSIC[insurer.msic_code]})` : ''}` : '' },
+  { label: 'Jenis lesen', value: lesen },
+  { label: 'Akta kawal selia', value: AKTA[insurer.bnm_regulatory_act] ?? insurer.bnm_regulatory_act },
+  { label: 'Persatuan industri', value: insurer.industry_association },
+  { label: 'Ahli FMOS (Ombudsman Perkhidmatan Kewangan)', value: insurer.fmos_member ? 'Ya' : TIDAK_DIKESAN },
+  { label: 'Ahli PIDM', value: insurer.pidm_tips_member ? 'Ya' : TIDAK_DIKESAN },
+  { label: 'Negara kumpulan induk', value: insurer.parent_group_country },
+].filter((row) => row.value);
+
+type Contact = { label: string; text: string; href?: string; role?: string };
+// A panel link the check found broken (a 404, or a general page that is not a panel list) is left out.
+const panelUrl = (url: string, checked: { url: string; status: string } | null | undefined) =>
+  !url || !checked ? url : checked.status === 'broken' ? '' : checked.url;
+const pautan = (label: string, url: string, what: string): Contact[] => (url ? [{ label, text: `${what} (${host(url)})`, href: url }] : []);
+const hubungi: Contact[] = [
+  ...(confirmed.length
+    ? confirmed.map((n) => ({ label: `${PERANAN[n.role]}${n.hours ? ` (${n.hours})` : ''}`, text: n.number, href: contactHref(n), role: n.role }))
+    : [
+      ...(insurer.customer_service_phone ? [{ label: 'Telefon khidmat pelanggan (belum disahkan)', text: insurer.customer_service_phone, href: tel(insurer.customer_service_phone), role: 'khidmat_pelanggan' }] : []),
+      ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya (belum disahkan)', text: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline), role: 'tuntutan' }] : []),
+    ]),
+  // A plain address only: anything else (spaces, "?cc=") is shown as text, not as a mailto link.
+  ...(insurer.customer_service_email ? [{ label: 'E-mel', text: insurer.customer_service_email, ...(/^[^\s@?&]+@[^\s@?&]+\.[a-z]{2,}$/i.test(insurer.customer_service_email) ? { href: `mailto:${insurer.customer_service_email}` } : {}) }] : []),
+  ...(insurer.headquarters_address ? [{ label: 'Alamat ibu pejabat', text: insurer.headquarters_address }] : []),
+  ...pautan('Laman rasmi', insurer.website, 'Laman rasmi'),
+  ...pautan('Portal tuntutan', insurer.claims_portal_url, 'Laman tuntutan'),
+  ...pautan('Senarai hospital panel', panelUrl(insurer.panel_hospital_url, brandEntry.contacts?.panelHospital), 'Senarai hospital panel'),
+  ...pautan('Senarai bengkel panel', panelUrl(insurer.panel_workshop_url, brandEntry.contacts?.panelWorkshop), 'Senarai bengkel panel'),
+  ...pautan('Harga dana', insurer.fund_prices_url, 'Harga dana'),
+];
+
+const crumbs: Crumb[] = [
+  { label: 'Utama', href: '/' },
+  { label: 'Direktori', href: '/direktori/' },
+  { label: 'Syarikat', href: '/direktori/syarikat/' },
+  { label: name },
+];
+// Only a number confirmed on the insurer's own site is marked up as the entity's telephone.
+const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khidmat_pelanggan')?.number), breadcrumbNode(crumbs, path));
+---
+<Base
+  title={titleText}
+  description={description}
+  canonical={canonical}
+  schema={schema}
+  siteSuffix={siteSuffix}
+  modifiedTime={META.scrapedAt}
+  {...robotsProps(FAMILY.syarikat)}
+>
+  <Gaya />
+  <Hero title={name}>
+    {insurer.logoKey && <LogoTile slot="mark" company={insurer.logoKey} size="l" eager />}
+    <Breadcrumbs slot="breadcrumbs" items={crumbs} />
+    <Fragment slot="answer">
+      <p class="ent-tags">
+        <span>Kumpulan {insurer.company_group}{insurer.sub_brands.length > 0 && `. Entiti ini juga menawarkan pelan dengan jenama ${insurer.sub_brands.join(' dan ')}`}</span>
+        <span class="dt">{lesen}</span>
+        <span class="dt">{jenis}</span>
+      </p>
+      <PageAnswer finding={finding} facts={answerFacts} />
+    </Fragment>
+    <div slot="description" class="ent-intro">
+      <p>
+        Berikut ialah fakta pendaftaran, lesen dan maklumat hubungan entiti berlesen ini, serta senarai pelannya.
+      </p>
+      {insurer.brandPage && (
+        <p><a class="tap-link" href={`/companies/${insurer.brandPage}/`}>Ulasan jenama {insurer.company_group}</a></p>
+      )}
+    </div>
+  </Hero>
+
+  <div class="container-wide pb-10">
+    <div class="ds ent-col">
+      {directoryOnly && (
+        <div class="mod" role="note" aria-labelledby="belum-tajuk">
+          <p class="mod-bar" id="belum-tajuk">Produk entiti ini belum ada dalam direktori</p>
+          <div class="mod-in ent-text">
+            <p>
+              {name} dilesenkan di bawah {AKTA_NAMA[insurer.bnm_regulatory_act] ?? insurer.bnm_regulatory_act} dan
+              dikawal selia oleh BNM (Bank Negara Malaysia). Produk entiti ini belum ada dalam direktori.
+            </p>
+            {insurer.website && (
+              <p>
+                Lihat produknya di{' '}
+                <a class="tap-link" href={insurer.website} rel="noopener" data-direct-insurer={insurer.slug}>laman rasmi syarikat ({host(insurer.website)})</a>.
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      <section class="mod" aria-labelledby="pendaftaran">
+        <h2 class="mod-bar" id="pendaftaran">Pendaftaran dan lesen</h2>
+        <dl class="dk">
+          {daftar.map((row) => (
+            <div><dt>{row.label}</dt><dd>{row.value}</dd></div>
+          ))}
+        </dl>
+        <p class="dm">
+          Sahkan lesen dalam <a href="https://www.bnm.gov.my/regulations/fsp-directory" rel="noopener">direktori penyedia perkhidmatan kewangan BNM</a>.
+        </p>
+      </section>
+
+      {hubungi.length > 0 && (
+        <section class="mod" aria-labelledby="hubungi">
+          <h2 class="mod-bar" id="hubungi">Maklumat hubungan dan tuntutan</h2>
+          <dl class="dk">
+            {hubungi.map((row) => (
+              <div>
+                <dt>{row.label}</dt>
+                <dd>{row.href ? <a href={row.href} rel="noopener" data-direct-insurer={insurer.slug} data-role={row.role}>{row.text}</a> : row.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="dm">
+            {confirmed.length > 0
+              ? 'Nombor telefon di atas disahkan di laman rasmi syarikat. '
+              : 'Nombor telefon di atas diambil daripada data automatik dan belum disahkan. '}
+            <a class="tap-link" href={brandPath(brandEntry.slug)}>Hotline {brandEntry.name}: nombor dan sumbernya</a>
+          </p>
+        </section>
+      )}
+
+      <section class="mod" aria-labelledby="produk">
+        <h2 class="mod-bar" id="produk">Pelan dalam direktori</h2>
+        {groups.length === 0 ? (
+          <p class="mod-in ent-text">Belum ada pelan entiti ini dalam direktori.</p>
+        ) : (
+          <div class="ent-groups">
+            {groups.map((g, index) => {
+              const list = (
+                <>
+                  <p class="ent-more"><a class="tap-link" href={kategoriPath(g.kategori.slug)}>Semua pelan {g.kategori.label.toLowerCase()} dalam direktori</a></p>
+                  <ul class="dl">
+                    {g.rows.map((p) => <li><a class="tap-link" href={productPath(p)}>{p.name}</a></li>)}
+                  </ul>
+                </>
+              );
+              return collapse && index > 0 ? (
+                <details class="ent-group">
+                  <summary><h3 class="ent-h3">{g.kategori.label} <span class="ent-n">({g.rows.length})</span></h3></summary>
+                  {list}
+                </details>
+              ) : (
+                <div class="ent-group">
+                  <h3 class="ent-h3">{g.kategori.label} <span class="ent-n">({g.rows.length})</span></h3>
+                  {list}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      {funds.length > 0 && (
+        <section class="mod" aria-labelledby="dana">
+          <h2 class="mod-bar" id="dana">Dana berkaitan pelaburan ({funds.length})</h2>
+          <ul class="dl">
+            {funds.map((f) => (
+              <li>
+                <span lang="en">{f.fund_name}</span>
+                {f.asset_class && <small> · <span lang="en">{f.asset_class}</span></small>}
+                {f.shariah_compliant && <small> · patuh Syariah</small>}
+              </li>
+            ))}
+          </ul>
+          <p class="dm"><a class="tap-link" href="/direktori/dana-ilp/">Bandingkan semua dana berkaitan pelaburan</a></p>
+        </section>
+      )}
+
+      {banding.length > 0 && (
+        <section class="mod" aria-labelledby="banding">
+          <h2 class="mod-bar" id="banding">Perbandingan jenama {brand}</h2>
+          <ul class="dl">
+            {banding.map((b) => <li><a class="tap-link" href={b.href}>{b.label}</a></li>)}
+          </ul>
+          <p class="dm">
+            Perbandingan ditulis dan disemak oleh editor.
+            <a class="tap-link" href={`/companies/${insurer.brandPage}/`}>Ulasan jenama {insurer.company_group}</a>
+          </p>
+        </section>
+      )}
+
+      {siblings.length > 0 && (
+        <section class="mod" aria-labelledby="kumpulan">
+          <h2 class="mod-bar" id="kumpulan">Entiti lain dalam kumpulan yang sama</h2>
+          <ul class="dl">
+            {siblings.map((s) => (
+              <li>
+                <a class="tap-link" href={insurerPath(s.slug)}>{s.company_legal_name}</a>
+                <small> · {LESEN[s.license_type] ?? s.license_type}</small>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <Kongsi title={`${name}: talian dan butiran lesen`} path={path} />
+      <Notis cukai={false} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .ent-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.75rem 0 1rem; font-size: 1rem; line-height: 1.4; color: var(--ink-2); }
+  .ent-intro { display: grid; gap: 0.5rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); max-inline-size: 40rem; }
+  .ent-intro a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
+  .ent-intro a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .ent-col { max-inline-size: 48rem; margin-block-start: 0; }
+  .ent-text { font-size: 1rem; line-height: 1.5; }
+  .ent-text p { margin: 0; }
+  .ent-groups { display: grid; }
+  .ent-group { border-block-end: 1px solid var(--rule); }
+  .ent-group:last-child { border-block-end: 0; }
+  .ent-h3 { display: inline; margin: 0; font: 800 1.125rem/1.3 var(--fd); }
+  div.ent-group > .ent-h3 { display: block; padding: 0.75rem 1rem 0; }
+  .ent-n { font-weight: 400; color: var(--ink-2); }
+  .ent-group summary { display: flex; align-items: center; min-block-size: 2.75rem; padding: 0.5rem 1rem; cursor: pointer; list-style-position: inside; }
+  .ent-group summary::before { content: '+'; display: inline-block; inline-size: 1rem; font-weight: 800; }
+  .ent-group[open] summary::before { content: '−'; }
+  .ent-group summary::-webkit-details-marker { display: none; }
+  .ent-group summary { list-style: none; }
+  .ent-group summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .ent-more { margin: 0; padding: 0.25rem 1rem 0; font-size: 0.875rem; }
+  .dl li, .dl a { overflow-wrap: anywhere; }
+  .dm .tap-link { font-size: 1rem; }
+</style>

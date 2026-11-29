@@ -1,0 +1,20 @@
+---
+/** Plans the dataset flags as EPF i-Lindung. noindex, follow: /i-lindung/ answers the search (policy.ts). */
+import SenaraiSkim from '../../../components/direktori/SenaraiSkim.astro';
+import { EPF_ILINDUNG } from '../../../lib/direktori/data';
+import { FAMILY } from '../../../lib/direktori/policy';
+
+const n = EPF_ILINDUNG.length;
+const insurers = new Set(EPF_ILINDUNG.map((r) => r.insurer)).size;
+---
+
+<SenaraiSkim
+  path="/direktori/epf-i-lindung/"
+  crumb="i-Lindung KWSP"
+  rows={EPF_ILINDUNG}
+  indexable={FAMILY.epfILindung}
+  h1={`${n} pelan i-Lindung KWSP dalam direktori`}
+  title={`${n} pelan i-Lindung KWSP dalam direktori`}
+  description={`${n} pelan insurans dan takaful yang ditanda i-Lindung KWSP, daripada ${insurers} syarikat. Semak kategori dan jumlah perlindungan jika dokumen pelan menyatakannya.`}
+  guide={{ href: '/i-lindung/', text: 'Panduan penuh: i-Lindung KWSP' }}
+/>

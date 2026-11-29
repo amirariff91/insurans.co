@@ -1,0 +1,25 @@
+---
+/**
+ * "Kongsi di WhatsApp": a plain link (no script) that opens WhatsApp with the page title and URL.
+ * Readers of this site pass links on WhatsApp (PRODUCT.md, "Operating context"). The click is recorded by the
+ * site-wide outbound_click event (src/lib/track.ts). Styles: global.css .tap-link.
+ */
+interface Props {
+  /** What is being shared, e.g. the product or insurer name. */
+  title: string;
+  /** Site path of the page, with the trailing slash. */
+  path: string;
+}
+const { title, path } = Astro.props;
+const url = `https://insurans.co${path}`;
+const href = `https://wa.me/?text=${encodeURIComponent(`${title}: ${url}`)}`;
+---
+<p class="kongsi">
+  <a class="tap-link" href={href} rel="noopener" data-kongsi="whatsapp">Kongsi halaman ini di WhatsApp</a>
+</p>
+
+<style>
+  .kongsi { margin: 0; font-size: 1rem; line-height: 1.4; }
+  .kongsi a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
+  .kongsi a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+</style>

@@ -207,8 +207,99 @@ async function runCalc(page, base, c) {
   if (c.tool === 'nyawa') { await page.goto(T + 'kalkulator-coverage-nyawa/'); const ins = await page.$$('#coverage-form input:not([type=radio])'); for (let i = 0; i < ins.length && i < c.in.length; i++) await ins[i].fill(c.in[i]); await page.click('#coverage-form button[type=submit]'); await until('#coverage-result', e0); return txt('#coverage-result'); }
 }
 
-export async function browserChecks({ DIST, REPO, pages, want }) {
-  const names = { 6: 'Layout (320/390/1280)', 7: 'First screen at 390×844', 8: 'NCD control', 9: 'Calculators', 10: 'Console and requests' };
+// ---- DIRECTORY: behaviour cases for /direktori/ (counted under check 9, tool "direktori-*" in results[].cases) ----
+// List filter (src/scripts/direktori-penapis.ts) on /direktori/kad-perubatan/: the "had tahunan minimum RM1,000,000"
+// choice leaves exactly the rows whose data-had >= 1000000 (expected count read from the built HTML), the count line
+// says so, the query string carries had=1000000, and "Set semula" restores every row; with JavaScript off the form
+// stays hidden and every row shows. Search (src/scripts/direktori-carian.ts) on /direktori/: "mediflex" finds the
+// AIA A-Life Mediflex page; ?q=kurnia finds Liberty General Insurance under Syarikat; a nonsense query shows the
+// empty message; with JavaScript off the fallback links show; /direktori/cari.json holds the counts in meta.json.
+const DIR_LIST = '/direktori/kad-perubatan/';
+const DIR_HAD = 1000000;
+const DIR_CASES = [
+  { q: 'mediflex', href: '/direktori/kad-perubatan/aia-a-life-mediflex/', group: 'Pelan' },
+  { url: '/direktori/?q=kurnia', href: '/direktori/syarikat/liberty-general-insurance/', group: 'Syarikat' },
+];
+const DIR_NONSENSE = 'qzxjvw';
+async function directoryCases({ newCtx, base, DIST, REPO, r }) {
+  r.cases = r.cases || [];
+  const record = (tool, input, ok, got, page, check, source) => {
+    r.cases.push({ tool, in: [input], ok, got: String(got).slice(0, 160) });
+    if (ok) r.passes++; else r.fails.push({ page, check, value: String(got).slice(0, 200), source });
+  };
+  // Expected rows from the built HTML: every row of the filtered table, and those with data-had >= 1,000,000.
+  const { parse } = await import('./lib.mjs');
+  const doc = parse(fs.readFileSync(path.join(DIST, DIR_LIST.slice(1), 'index.html'), 'utf8'));
+  const target = doc.querySelector('form[data-dj-penapis]')?.getAttribute('data-target');
+  const rowsHtml = target ? doc.querySelectorAll(`#${target} tbody tr[data-dj-row]`) : [];
+  const total = rowsHtml.length;
+  const expected = rowsHtml.filter((t) => { const v = t.getAttribute('data-had'); return v != null && v !== '' && Number(v) >= DIR_HAD; }).length;
+  const rowState = (sel) => { const rows = [...document.querySelectorAll(sel + ' tbody tr[data-dj-row]')]; const vis = rows.filter((x) => x.getBoundingClientRect().height > 0); return { total: rows.length, shown: vis.length, below: vis.filter((x) => !(Number(x.dataset.had) >= 1000000) || x.dataset.had === '').length, kira: (document.querySelector('[data-dj-kira]')?.textContent || '').replace(/\s+/g, ' ').trim(), formShown: !!document.querySelector('form[data-dj-penapis]')?.getBoundingClientRect().height, q: location.search }; };
+  const SRC_F = 'src/scripts/direktori-penapis.ts / src/components/direktori/Penapis.astro';
+  const SRC_C = 'src/scripts/direktori-carian.ts / src/components/direktori/Carian.astro';
+  const ctx = await newCtx({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  try {
+    // Filter, JavaScript on.
+    try {
+      await page.goto(base + DIR_LIST);
+      await page.waitForFunction(() => !document.querySelector('form[data-dj-penapis]')?.hidden, null, { timeout: 4000 }).catch(() => {});
+      await page.selectOption('form[data-dj-penapis] select[name="had"]', String(DIR_HAD));
+      await page.waitForFunction((n) => /Memaparkan \d+ daripada/.test(document.querySelector('[data-dj-kira]')?.textContent || '') || n === 0, expected, { timeout: 4000 }).catch(() => {});
+      const s = await page.evaluate(rowState, `#${target}`);
+      const ok = total > 0 && s.total === total && s.shown === expected && s.below === 0 && s.kira.includes(`Memaparkan ${expected} daripada ${total}`) && new URLSearchParams(s.q).get('had') === String(DIR_HAD);
+      record('direktori-filter', `had>=${DIR_HAD}`, ok, `expected ${expected} of ${total} rows; shown ${s.shown} of ${s.total}, ${s.below} below the minimum; count "${s.kira}"; query "${s.q}"`, DIR_LIST, `filter had >= RM1,000,000 leaves ${expected} rows, count text and query string match`, SRC_F);
+      await page.click('form[data-dj-penapis] [type="reset"]');
+      await page.waitForFunction(() => /Memaparkan semua/.test(document.querySelector('[data-dj-kira]')?.textContent || ''), null, { timeout: 4000 }).catch(() => {});
+      const s2 = await page.evaluate(rowState, `#${target}`);
+      const ok2 = s2.shown === total && s2.kira.includes(`Memaparkan semua ${total}`) && !new URLSearchParams(s2.q).has('had');
+      record('direktori-filter', 'Set semula', ok2, `shown ${s2.shown} of ${total}; count "${s2.kira}"; query "${s2.q}"`, DIR_LIST, '"Set semula" restores every row and clears the query', SRC_F);
+    } catch (e) { record('direktori-filter', 'js on', false, 'ERROR ' + e.message, DIR_LIST, 'filter case threw', SRC_F); }
+    // Search, JavaScript on.
+    const link = (href, group) => page.evaluate(([h, g]) => { const a = document.querySelector(`[data-dc-hasil] a[href="${h}"]`); const head = a?.closest('.dc-g')?.querySelector('.dc-gh span')?.textContent?.trim(); return { found: !!a && a.getBoundingClientRect().height > 0, group: head || null, ok: !!a && head === g, status: document.querySelector('[data-dc-status]')?.textContent?.trim() || '' }; }, [href, group]);
+    for (const c of DIR_CASES) {
+      try {
+        if (c.q) { await page.goto(base + '/direktori/'); await page.fill('form[data-dc-carian] input[type="search"]', c.q); } else await page.goto(base + c.url);
+        await page.waitForSelector(`[data-dc-hasil] a[href="${c.href}"]`, { timeout: 5000 }).catch(() => {});
+        const o = await link(c.href, c.group);
+        record('direktori-search', c.q || c.url, o.ok, `${c.href} found=${o.found} group=${o.group} (want ${c.group}); status "${o.status}"`, '/direktori/', `search ${c.q || c.url} lists ${c.href} under ${c.group}`, SRC_C);
+      } catch (e) { record('direktori-search', c.q || c.url, false, 'ERROR ' + e.message, '/direktori/', 'search case threw', SRC_C); }
+    }
+    try {
+      await page.goto(base + '/direktori/');
+      await page.fill('form[data-dc-carian] input[type="search"]', DIR_NONSENSE);
+      await page.waitForFunction(() => { const e = document.querySelector('[data-dc-kosong]'); return e && !e.hidden; }, null, { timeout: 5000 }).catch(() => {});
+      const o = await page.evaluate(() => ({ empty: !!document.querySelector('[data-dc-kosong]')?.getBoundingClientRect().height, links: document.querySelectorAll('[data-dc-hasil] a').length, status: document.querySelector('[data-dc-status]')?.textContent?.trim() || '' }));
+      record('direktori-search', DIR_NONSENSE, o.empty && o.links === 0, JSON.stringify(o), '/direktori/', 'nonsense query shows the empty-result message and no results', SRC_C);
+    } catch (e) { record('direktori-search', DIR_NONSENSE, false, 'ERROR ' + e.message, '/direktori/', 'empty-result case threw', SRC_C); }
+  } finally { await ctx.close(); }
+  // JavaScript off: no filter form, every row; search fallback links visible.
+  const nctx = await newCtx({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
+  const np = await nctx.newPage();
+  try {
+    await np.goto(base + DIR_LIST);
+    const s = await np.evaluate(rowState, `#${target}`);
+    record('direktori-filter', 'js off', !s.formShown && s.shown === total && total > 0, `form shown=${s.formShown}; rows shown ${s.shown} of ${total}`, DIR_LIST, 'JS off: filter form hidden and every row shown', SRC_F);
+    await np.goto(base + '/direktori/');
+    const o = await np.evaluate(() => { const links = [...document.querySelectorAll('.dc-alt a[href]')].filter((a) => a.getBoundingClientRect().height > 0).map((a) => a.getAttribute('href')); return links; });
+    record('direktori-search', 'js off', o.length >= 2 && o.includes('/direktori/syarikat/'), `visible fallback links: ${o.join(', ') || 'none'}`, '/direktori/', 'JS off: search fallback links visible', SRC_C);
+  } catch (e) { record('direktori-filter', 'js off', false, 'ERROR ' + e.message, DIR_LIST, 'JS-off case threw', SRC_F); }
+  finally { await nctx.close(); }
+  // Search index: valid JSON, counts equal src/data/direktori/meta.json.
+  try {
+    const counts = JSON.parse(fs.readFileSync(path.join(REPO, 'src/data/direktori/meta.json'), 'utf8')).counts;
+    const res = await fetch(base + '/direktori/cari.json');
+    const j = JSON.parse(await res.text());
+    const got = { products: j.p?.length, insurers: j.i?.length, funds: j.f?.length };
+    const want = { products: counts.products, insurers: counts.insurers, funds: counts.ilp_funds };
+    record('direktori-index', '/direktori/cari.json', res.ok && JSON.stringify(got) === JSON.stringify(want), `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`, '/direktori/cari.json', 'search index counts equal meta.json', 'src/pages/direktori/cari.json.ts');
+  } catch (e) { record('direktori-index', '/direktori/cari.json', false, 'ERROR ' + e.message, '/direktori/cari.json', 'search index is not valid JSON or not served', 'src/pages/direktori/cari.json.ts'); }
+  const d = r.cases.filter((c) => c.tool.startsWith('direktori-'));
+  r.info = `directory cases: ${d.filter((c) => c.ok).length} of ${d.length} pass (filter, search, index)`;
+}
+
+export async function browserChecks({ DIST, REPO, pages, directory = null, want }) {
+  const names = { 6: 'Layout (320/390/1280)', 7: 'First screen at 390×844', 8: 'NCD control', 9: 'Calculators and directory controls', 10: 'Console and requests' };
   const R = Object.fromEntries([6, 7, 8, 9, 10].filter(want).map((n) => [n, mk(n, names[n])]));
   const pw = loadPlaywright(REPO);
   const exe = process.env.CHROME_PATH || DEFAULT_CHROME;
@@ -227,12 +318,19 @@ export async function browserChecks({ DIST, REPO, pages, want }) {
     srv = await serve(DIST);
     base = `http://127.0.0.1:${srv.address().port}`;
     browser = await pw.chromium.launch({ executablePath: exe });
-    // ---- 6 + 10: every page at three widths ----
+    // ---- 6 + 10: every page at three widths (directory: the sample from lib.mjs directorySample) ----
     if (R[6] || R[10]) {
       const ctxs = await Promise.all([320, 390, 1280].map((w) => newCtx({ viewport: { width: w, height: 900 } })));
       const targetAgg = {};
       const smallAgg = {};
-      await pool(content.flatMap((u) => [0, 1, 2].map((i) => [u, i])), 6, async ([u, i]) => {
+      const visit = directory ? content.filter((u) => !u.startsWith('/direktori/') || directory.keep.has(u)) : content;
+      if (directory) {
+        const nDir = visit.filter((u) => u.startsWith('/direktori/')).length;
+        const info = `directory: ${nDir} of ${directory.total} pages visited (${directory.all ? 'DIRECTORY_SAMPLE=all' : `every non-product page + ${directory.sampledProducts} of ${directory.products} product pages; DIRECTORY_SAMPLE=all visits all`}); ${visit.length - nDir} other pages`;
+        for (const n of [6, 10]) if (R[n]) R[n].info = info;
+      }
+      const t6 = Date.now();
+      await pool(visit.flatMap((u) => [0, 1, 2].map((i) => [u, i])), 6, async ([u, i]) => {
         const w = [320, 390, 1280][i];
         const page = await ctxs[i].newPage();
         const errs = [];
@@ -262,6 +360,8 @@ export async function browserChecks({ DIST, REPO, pages, want }) {
         for (const [k, v] of Object.entries(targetAgg).sort((a, b) => b[1].n - a[1].n)) R[6].warns.push({ check: 'target under 44×44 at 390', value: `${k}: ${v.n} on ${v.pages.size} pages`, page: [...v.pages][0] });
       }
       await Promise.all(ctxs.map((c) => c.close()));
+      for (const n of [6, 10]) if (R[n]) R[n].runtimeSec = Math.round((Date.now() - t6) / 100) / 10; // checks 6 and 10 share one pass
+      for (const n of [6, 10]) if (R[n]) R[n].info = `${R[n].info ? R[n].info + '; ' : ''}6+10 pass ${R[n].runtimeSec}s`;
     }
 
     // ---- 7: first screen per template family ----
@@ -269,7 +369,16 @@ export async function browserChecks({ DIST, REPO, pages, want }) {
       const ctx = await newCtx({ viewport: { width: 390, height: 844 } });
       const fam = (u) => (u === '/' ? '(home)' : u.split('/').filter(Boolean).length > 1 ? u.split('/')[1] + '/*' : u.split('/')[1]);
       const reps = new Map();
-      for (const u of content) { if (/^\/car-insurance\/[^/]+\/$/.test(u) || u === '/') { reps.set(u, u); continue; } const f = fam(u); if (![...reps.values()].includes(f)) reps.set(u, f); }
+      for (const u of content) { if (u.startsWith('/direktori/')) continue; if (/^\/car-insurance\/[^/]+\/$/.test(u) || u === '/') { reps.set(u, u); continue; } const f = fam(u); if (![...reps.values()].includes(f)) reps.set(u, f); }
+      // Directory: one page per template family (a single "direktori/*" family would cover only one template).
+      const firstOf = (re) => content.find((u) => re.test(u));
+      const dirReps = [
+        ['direktori: hub', '/direktori/'], ['direktori: category list', '/direktori/kad-perubatan/'],
+        ['direktori: takaful sub-list', '/direktori/kad-perubatan/takaful/'], ['direktori: product', '/direktori/kad-perubatan/aia-a-life-mediflex/'],
+        ['direktori: entity', firstOf(/^\/direktori\/syarikat\/[^/]+\/$/)], ['direktori: brand contact', firstOf(/^\/direktori\/talian\/[^/]+\/$/)],
+        ['direktori: fund list', '/direktori/dana-ilp/'], ['direktori: scheme list', '/direktori/epf-i-lindung/'],
+      ];
+      if (content.some((u) => u.startsWith('/direktori/'))) for (const [f, u] of dirReps) { if (u && content.includes(u)) reps.set(u, f); else R[7].fails.push({ page: u || f, check: 'directory template representative not built', value: f }); }
       const page = await ctx.newPage();
       await page.goto(base + '/');
       const homeH1 = await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.ea-h1') || document.querySelector('h1')).fontSize));
@@ -414,6 +523,7 @@ export async function browserChecks({ DIST, REPO, pages, want }) {
       const evRows = await np.evaluate(() => document.querySelectorAll('.ev-table-box tbody tr').length);
       if (evRows === 98) R[9].passes++; else R[9].fails.push({ page: '/tools/kalkulator-roadtax-ev/', check: 'JS off: 98-row EV table present', value: `rows=${evRows}`, source: 'src/pages/tools/kalkulator-roadtax-ev/index.astro' });
       await nctx.close();
+      if (pages.some((u) => u.startsWith('/direktori/'))) await directoryCases({ newCtx, base, DIST, REPO, r: R[9] });
     }
   } finally {
     if (browser) await browser.close().catch(() => {});

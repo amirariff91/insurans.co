@@ -207,7 +207,7 @@ async function contextual(dist, cur, repo, r) {
 }
 
 // ---------- 2. ads and indexing ----------
-export function adsIndexing(dist, baseline, pages) {
+export function adsIndexing(dist, baseline, pages, repo = null) {
   const r = mk(2, 'Ads and indexing');
   const baseAds = new Set(Object.entries(baseline.pages).filter(([, p]) => p.ads).map(([u]) => u));
   const curAds = new Set();
@@ -237,8 +237,49 @@ export function adsIndexing(dist, baseline, pages) {
   for (const u of baseAds) if (!curAds.has(u) && !adsOff.has(u)) r.fails.push({ page: u, check: 'AdSense no longer loads (baseline loads it)', source: 'src/layouts/Base.astro / ads gate' });
   for (const u of adsOff.keys()) if (curAds.has(u) || !baseAds.has(u)) r.fails.push({ page: u, check: 'stale entry in ads-changes.json (page loads ads, or never did)', source: 'scripts/checks/ads-changes.json' });
   for (const u of curAds) if (!baseAds.has(u)) r.fails.push({ page: u, check: 'AdSense now loads (baseline does not)', source: 'src/layouts/Base.astro / ads gate' });
-  r.info = `AdSense pages: baseline ${baseAds.size}, current ${curAds.size}; sitemap URLs ${sitemap.size}`;
+  const dir = repo ? directoryIndexPolicy(pages, sitemap, repo, r) : '';
+  r.info = `AdSense pages: baseline ${baseAds.size}, current ${curAds.size}; sitemap URLs ${sitemap.size}${dir}`;
   return r;
+}
+
+// Directory index policy (src/lib/direktori/policy.ts), checked on the output: no /direktori/ page loads AdSense; the
+// sitemap holds exactly the indexable /direktori/ pages (the generic rule above, counted here); both scheme lists are
+// "noindex, follow"; a brand contact page (/direktori/talian/<brand>/) is noindex exactly when its brand has no
+// confirmed number in src/data/direktori/contacts.json (an entry with status verified or corrected, a number and a
+// sourceUrl). The page's brand is found from the entity pages it links to (insurers.json slug -> company_group).
+const SCHEMES = ['/direktori/epf-i-lindung/', '/direktori/perlindungan-tenang/'];
+function directoryIndexPolicy(pages, sitemap, repo, r) {
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(repo, 'src/data/direktori', f), 'utf8'));
+  const contacts = read('contacts.json');
+  const groupOf = new Map(read('insurers.json').map((i) => [i.slug, i.company_group]));
+  const confirmed = new Set(contacts.brands.filter((b) => b.numbers.some((n) => (n.status === 'verified' || n.status === 'corrected') && n.number && n.sourceUrl)).map((b) => b.group));
+  let n = 0, idx = 0, brands = 0;
+  const fail = (url, check, value, source) => r.fails.push({ page: url, check, value, source });
+  for (const { url, html, root } of pages) {
+    if (!url.startsWith('/direktori/') || isRedirect(html)) continue;
+    n++;
+    const robots = norm(meta(root, 'robots') || '');
+    const noindex = /noindex/.test(robots);
+    if (!noindex) idx++;
+    let ok = true;
+    if (loadsAds(html)) { ok = false; fail(url, 'directory page loads AdSense', null, 'src/lib/direktori/policy.ts / Base.astro'); }
+    if (noindex === sitemap.has(url)) ok = false; // reported by the generic sitemap rule above
+    if (SCHEMES.includes(url) && robots !== 'noindex, follow') { ok = false; fail(url, 'scheme list robots', robots, 'src/lib/direktori/policy.ts'); }
+    if (/^\/direktori\/talian\/[^/]+\/$/.test(url)) {
+      brands++;
+      const groups = new Set(root.querySelectorAll('a[href^="/direktori/syarikat/"]').map((a) => groupOf.get(a.getAttribute('href').split('/')[3])).filter(Boolean));
+      if (groups.size !== 1) { ok = false; fail(url, 'brand page: cannot tell its brand from its entity links', [...groups].join(' | ') || 'no entity links'); }
+      else {
+        const g = [...groups][0];
+        const want = confirmed.has(g) ? 'index' : 'noindex, follow';
+        const got = noindex ? robots : 'index';
+        if (want !== got) { ok = false; fail(url, 'brand page robots vs confirmed number', `${g}: ${confirmed.has(g) ? 'has' : 'no'} confirmed number, robots "${got}"`, 'src/data/direktori/contacts.json / src/lib/direktori/policy.ts'); }
+      }
+    }
+    if (ok) r.passes++;
+  }
+  for (const u of SCHEMES) if (!pages.some((p) => p.url === u)) fail(u, 'scheme list not built', null, 'src/pages/direktori/');
+  return `; directory: ${n} pages, ${idx} indexable (all in sitemap), ${brands} brand pages (${confirmed.size} brands with a confirmed number), no AdSense`;
 }
 
 // ---------- 3. structure ----------
@@ -375,6 +416,14 @@ export function copyHygiene(pages) {
       for (const a of root.querySelectorAll('a[href]')) {
         const h = a.getAttribute('href');
         if (/bjak\.my|policystreet\.com|fincrew/i.test(h)) { bad = true; r.fails.push({ page: url, check: 'aggregator link outside /insurans-online/', value: h }); }
+      }
+    }
+    // Directory data rule: a boolean feature prints "Ada" or "Tidak dikesan", and missing data prints "Tiada data"
+    // (JadualProduk.astro); a cell whose whole text is "Tiada" means a false or missing value leaked as a word.
+    // Exact match on the whole cell, so "Tiada data" and labels such as "Tiada had seumur hidup" never match.
+    if (url.startsWith('/direktori/')) {
+      for (const c of root.querySelectorAll('td, dd, th')) {
+        if (/^Tiada\.?$/i.test(norm(decode(c.textContent)))) { bad = true; r.fails.push({ page: url, check: 'directory cell reads "Tiada" (boolean leaked as a word)', value: norm(c.parentNode?.textContent || '').slice(0, 100), source: 'src/components/direktori/JadualProduk.astro' }); }
       }
     }
     if (!url.startsWith('/en/')) for (const w of EN) if (visible.includes(w)) r.warns.push({ page: url, check: 'English leftover', value: w });

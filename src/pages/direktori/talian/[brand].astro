@@ -1,0 +1,287 @@
+---
+/**
+ * One page per insurer brand (33): the phone numbers people look for when something has gone wrong
+ * (customer service, claims, 24-hour towing), plus panel hospital and panel workshop links.
+ *
+ * Unlike the rest of /direktori/, a number appears here only after it was read on the insurer's own website
+ * (src/data/direktori/contacts.json: role, number, hours, the page that showed it, the words around it).
+ * A wrong towing number is the worst error this site could make, so an unconfirmed number is never printed:
+ * the page says it is unconfirmed and links to the insurer. A brand with no confirmed number is noindex.
+ *
+ * Search demand (Ahrefs, Malaysia, 26 Nov 2026) is on "<brand> hotline", "<brand> customer service" and
+ * "<brand> towing"; the title and H1 use those words. The legal-entity pages (/direktori/syarikat/<slug>/)
+ * keep the registration and licence facts and link here for numbers.
+ */
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Hero from '../../../components/Hero.astro';
+import LogoTile from '../../../components/LogoTile.astro';
+import PageAnswer from '../../../components/edisi/PageAnswer.astro';
+import Gaya from '../../../components/direktori/Gaya.astro';
+import Kongsi from '../../../components/direktori/Kongsi.astro';
+import {
+  BRANDS, CONTACTS_CHECKED, brandPath, insurerBySlug, insurerPath, kadKongsi, type Brand, type ContactNumber,
+} from '../../../lib/direktori/data';
+import { LESEN, tarikhDokumen } from '../../../lib/direktori/format';
+import { brandIndexable, robotsProps } from '../../../lib/direktori/policy';
+import { insurerId } from '../../../lib/direktori/schema';
+import { breadcrumbNode, graph, type Crumb } from '../../../lib/direktori/schema';
+import { descriptionBySentence } from '../../../lib/seo';
+import comparisons from '../../../data/comparisons.json';
+import companies from '../../../data/companies.json';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({ params: { brand: brand.slug }, props: { brand } }));
+}
+
+const { brand } = Astro.props as { brand: Brand };
+const path = brandPath(brand.slug);
+const indexable = brandIndexable(brand);
+const checked = CONTACTS_CHECKED ? tarikhDokumen(CONTACTS_CHECKED) : '';
+
+const PERANAN: Record<ContactNumber['role'], { label: string; short: string; schema: string }> = {
+  tunda: { label: 'Towing (tunda) dan bantuan jalan raya', short: 'Towing', schema: 'roadside assistance' },
+  tuntutan: { label: 'Claim (tuntutan)', short: 'Claim', schema: 'claims' },
+  khidmat_pelanggan: { label: 'Khidmat pelanggan (customer service)', short: 'Khidmat pelanggan', schema: 'customer service' },
+  bantuan: { label: 'Talian bantuan', short: 'Talian bantuan', schema: 'customer service' },
+  whatsapp: { label: 'WhatsApp rasmi', short: 'WhatsApp', schema: 'customer service' },
+};
+const digits = (number: string) => number.replace(/[^0-9+]/g, '');
+const link = (n: ContactNumber) => {
+  if (n.role !== 'whatsapp') return `tel:${digits(n.number)}`;
+  const d = digits(n.number).replace(/^\+/, '');
+  return `https://wa.me/${d.startsWith('0') ? `6${d}` : d}`;
+};
+const host = (url: string) => {
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
+};
+const tidy = (text: string) => text.replace(/[{}]/g, '').replace(/\.{2,}/g, '.').replace(/\s+/g, ' ').trim();
+const entityNames = (n: ContactNumber) =>
+  n.entities.map((slug) => insurerBySlug(slug)?.company_legal_name).filter((name): name is string => Boolean(name));
+
+const numbers = brand.verified;
+const roles = [...new Set(numbers.map((n) => n.role))];
+const has = (role: ContactNumber['role']) => roles.includes(role);
+// Roles the check looked for and could not confirm, so the page can say so instead of staying silent.
+const unconfirmed = (brand.contacts?.numbers ?? [])
+  .filter((n) => n.status === 'unverified' && !has(n.role))
+  .map((n) => n.role)
+  .filter((role, index, all) => all.indexOf(role) === index);
+const motor = brand.entities.some((e) => /General/.test(e.license_type));
+const website = brand.entities.find((e) => e.website)?.website ?? '';
+
+const alias = brand.subBrands.length ? ` (${brand.subBrands.map((s) => s.replace(/ Insurans$/, '')).join(', ')})` : '';
+// "24 jam" is claimed only when the insurer's page states it for the towing line.
+const towing24 = numbers.some((n) => n.role === 'tunda' && /24/.test(n.hours ?? ''));
+// Title and H1 use the words people type: "<brand> hotline", "<brand> towing", "<brand> customer service"
+// (docs/gaya-bahasa.md: the everyday word first, as with "claim" and "roadtax"). Towing leads: it is the urgent one.
+// "claim" only for a general claims line: one limited to medical claims does not earn the word in a title.
+const generalClaims = numbers.some((n) => n.role === 'tuntutan' && !n.scope);
+const words = [has('tunda') && (towing24 ? 'towing 24 jam' : 'towing'), generalClaims && 'claim', has('khidmat_pelanggan') && 'khidmat pelanggan', has('bantuan') && 'talian bantuan']
+  .filter((w): w is string => Boolean(w));
+const tails = words.length
+  ? [`: ${words.join(', ')}`, `: ${words.slice(0, 2).join(' & ')}`, `: ${words[0]}`, '']
+  : [': nombor telefon', ''];
+const shortAlias = brand.subBrands.length ? ` (${brand.subBrands[0].replace(/ Insurans$/, '')})` : '';
+const title = [
+  ...tails.map((t) => `Hotline ${brand.name}${alias}${t}`),
+  ...tails.map((t) => `Hotline ${brand.name}${shortAlias}${t}`),
+  ...tails.map((t) => `Hotline ${brand.name}${t}`),
+].find((t) => t.length <= 60) ?? `Hotline ${brand.name}`;
+const h1 = numbers.length ? `Hotline ${brand.name}${alias}: nombor telefon rasmi` : `Hotline ${brand.name}${alias}: nombor belum disahkan`;
+const first = numbers[0];
+const description = descriptionBySentence(
+  numbers.length
+    ? `Nombor ${brand.name}${alias} yang disahkan di laman rasminya pada ${checked}: ${numbers.slice(0, 3).map((n) => `${PERANAN[n.role].short.toLowerCase()} ${n.number}`).join(', ')}.`
+    : `Nombor telefon ${brand.name} belum dapat kami sahkan di laman rasminya. Pautan ke laman rasmi syarikat dan entiti berlesennya.`,
+);
+
+const facts = numbers.slice(0, 4).map((n) => ({
+  label: `${n.scope === 'Tuntutan perubatan sahaja.' ? 'Claim perubatan' : PERANAN[n.role].short}${n.hours ? ` (${n.hours})` : ''}`,
+  value: n.number,
+  href: link(n),
+}));
+
+const brandPage = brand.entities.find((e) => e.brandPage)?.brandPage ?? null;
+const brandNames = new Map(companies.map((c) => [c.slug, c.name]));
+const banding = brandPage
+  ? comparisons
+    .filter((c) => c.company1 === brandPage || c.company2 === brandPage)
+    .map((c) => ({ href: `/perbandingan/${c.slug}/`, label: `${brandNames.get(c.company1) ?? c.company1} vs ${brandNames.get(c.company2) ?? c.company2}` }))
+  : [];
+const panels = [
+  { label: 'Senarai hospital panel', link: brand.contacts?.panelHospital ?? null },
+  { label: 'Senarai bengkel panel', link: brand.contacts?.panelWorkshop ?? null },
+].filter((p): p is { label: string; link: { url: string; status: 'ok' | 'moved' | 'broken' } } => Boolean(p.link && p.link.status !== 'broken'));
+
+const crumbs: Crumb[] = [
+  { label: 'Utama', href: '/' },
+  { label: 'Direktori', href: '/direktori/' },
+  { label: 'Hotline syarikat', href: '/direktori/talian/' },
+  { label: brand.name },
+];
+const schema = graph(
+  breadcrumbNode(crumbs, path),
+  ...(numbers.length
+    ? [{
+      '@type': 'Organization',
+      '@id': `https://insurans.co${path}#jenama`,
+      name: brand.name,
+      subOrganization: brand.entities.map((e) => ({ '@id': insurerId(e.slug) })),
+      ...(website ? { url: website } : {}),
+      contactPoint: numbers.filter((n) => n.role !== 'whatsapp').map((n) => ({
+        '@type': 'ContactPoint',
+        telephone: n.number,
+        contactType: PERANAN[n.role].schema,
+        areaServed: 'MY',
+      })),
+    }]
+    : []),
+);
+---
+<Base
+  title={title}
+  description={description}
+  canonical={`https://insurans.co${path}`}
+  schema={schema}
+  siteSuffix={false}
+  modifiedTime={CONTACTS_CHECKED ?? undefined}
+  {...kadKongsi(`talian/${brand.slug}`)}
+  {...robotsProps(indexable)}
+>
+  <Gaya />
+  <Hero title={h1}>
+    {brand.entities[0].logoKey && <LogoTile slot="mark" company={brand.entities[0].logoKey} size="l" eager />}
+    <Breadcrumbs slot="breadcrumbs" items={crumbs} />
+    <PageAnswer
+      slot="answer"
+      finding={numbers.length ? `Nombor ${brand.name} yang disahkan pada ${checked}` : `Nombor ${brand.name} belum disahkan`}
+      facts={facts}
+      sentence={numbers.length ? undefined : `Kami belum dapat mengesahkan nombor telefon ${brand.name} di laman rasminya, jadi tiada nombor dipaparkan di sini. Semak terus di laman rasmi syarikat.`}
+      note={numbers.length ? 'Setiap nombor dibaca sendiri di laman rasmi syarikat. Sumbernya ada di bawah.' : undefined}
+    />
+    <div slot="description" class="tl-intro">
+      {first && has('tunda') && (
+        <p>
+          Kereta rosak atau kemalangan? Hubungi talian towing di atas dahulu. Sediakan nombor pendaftaran kenderaan
+          dan nombor polisi atau sijil takaful.
+        </p>
+      )}
+      {brand.subBrands.length > 0 && (
+        <p>{brand.name} juga menawarkan pelan dengan jenama {brand.subBrands.join(' dan ')}.</p>
+      )}
+    </div>
+  </Hero>
+
+  <div class="container-wide pb-10">
+    <div class="ds tl-col">
+      {numbers.length > 0 && (
+        <section class="mod" aria-labelledby="nombor">
+          <h2 class="mod-bar" id="nombor">Nombor yang disahkan dan sumbernya</h2>
+          <dl class="dk">
+            {numbers.map((n) => (
+              <div>
+                <dt>
+                  {PERANAN[n.role].label}
+                  {entityNames(n).length > 0 && <span class="dj-sub">{entityNames(n).join(', ')}</span>}
+                </dt>
+                <dd>
+                  <a class="tl-num" href={link(n)} rel="noopener" data-direct-insurer={brand.slug} data-role={n.role}>{n.number}</a>
+                  {n.hours && <span class="dj-sub">Waktu: {n.hours}</span>}
+                  {n.scope && <span class="dj-sub tl-scope">{n.scope}</span>}
+                  <span class="dj-sub">
+                    Sumber: <a href={n.sourceUrl!} rel="noopener">{host(n.sourceUrl!)}</a>, dilihat {checked}
+                  </span>
+                  {n.quote && <span class="dj-sub">Petikan laman rasmi: <q lang="en">{tidy(n.quote)}</q></span>}
+                  {n.status === 'corrected' && n.kit_value && (
+                    <span class="dj-sub">Data automatik kami mencatat {n.kit_value}; laman rasmi menyatakan nombor di atas.</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {(unconfirmed.length > 0 || (motor && !has('tunda'))) && (
+        <section class="mod" aria-labelledby="belum">
+          <h2 class="mod-bar" id="belum">Yang belum dapat disahkan</h2>
+          <div class="mod-in tl-text">
+            <p>
+              Kami tidak menemui nombor
+              {' '}{[...new Set([...unconfirmed, ...(motor && !has('tunda') ? ['tunda' as const] : [])])].map((role) => PERANAN[role].short.toLowerCase()).join(', ')}{' '}
+              {brand.name} di laman rasminya semasa semakan, jadi kami tidak memaparkannya.
+              {website && <> Semak terus di <a class="tap-link" href={website} rel="noopener" data-direct-insurer={brand.slug}>laman rasmi {brand.name} ({host(website)})</a>.</>}
+            </p>
+          </div>
+        </section>
+      )}
+
+      {panels.length > 0 && (
+        <section class="mod" aria-labelledby="panel">
+          <h2 class="mod-bar" id="panel">Hospital panel dan bengkel panel</h2>
+          <ul class="dl">
+            {panels.map((p) => (
+              <li><a class="tap-link" href={p.link.url} rel="noopener" data-direct-insurer={brand.slug}>{p.label} {brand.name} ({host(p.link.url)})</a></li>
+            ))}
+          </ul>
+          <p class="dm">Pautan ke laman rasmi syarikat, disemak masih aktif pada {checked}.</p>
+        </section>
+      )}
+
+      <section class="mod" aria-labelledby="entiti">
+        <h2 class="mod-bar" id="entiti">Entiti berlesen {brand.name}</h2>
+        <ul class="dl">
+          {brand.entities.map((e) => (
+            <li>
+              <a class="tap-link" href={insurerPath(e.slug)}>{e.company_legal_name}</a>
+              <small> · {LESEN[e.license_type] ?? e.license_type}, no. SSM {e.ssm_reg_no_12digit}</small>
+            </li>
+          ))}
+        </ul>
+        <p class="dm">Pastikan nama entiti pada polisi atau sijil anda sama dengan entiti yang anda hubungi.</p>
+      </section>
+
+      {(banding.length > 0 || brandPage) && (
+        <section class="mod" aria-labelledby="lagi">
+          <h2 class="mod-bar" id="lagi">Lagi tentang {brand.name}</h2>
+          <ul class="dl">
+            {brandPage && <li><a class="tap-link" href={`/companies/${brandPage}/`}>Ulasan jenama {brand.name}</a></li>}
+            {banding.map((b) => <li><a class="tap-link" href={b.href}>{b.label}</a></li>)}
+            <li><a class="tap-link" href="/guides/how-to-claim/">Cara membuat tuntutan insurans kereta</a></li>
+          </ul>
+        </section>
+      )}
+
+      <Kongsi title={`Hotline ${brand.name}`} path={path} />
+
+      <aside class="mod dn" aria-labelledby="cara">
+        <p class="mod-bar" id="cara">Cara nombor ini disemak</p>
+        <ul>
+          <li>
+            Setiap nombor di halaman ini dibaca di laman rasmi syarikat{checked && <> pada <time datetime={CONTACTS_CHECKED!}>{checked}</time></>},
+            dan pautan sumbernya dipaparkan. Nombor yang tidak dapat kami temui di laman rasmi tidak dipaparkan.
+          </li>
+          <li>Syarikat boleh menukar nombor tanpa notis. Jika nombor di sini tidak dapat dihubungi, guna nombor pada polisi, sijil atau kad anda.</li>
+          <li>
+            Insurans.co bukan ejen, broker atau wakil mana-mana syarikat, dan tidak mengendalikan tuntutan.
+            Nampak kesilapan? <a href="/hubungi/">Beritahu kami</a>; pembetulan direkodkan dalam
+            <a href="/kaedah-editorial/#pembetulan">log pembetulan</a>.
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .tl-intro { display: grid; gap: 0.5rem; font-size: 1rem; line-height: 1.5; color: var(--ink-2); max-inline-size: 40rem; }
+  .tl-intro p { margin: 0; }
+  .tl-col { max-inline-size: 48rem; margin-block-start: 0; }
+  .tl-text { font-size: 1rem; line-height: 1.5; }
+  .tl-text p { margin: 0; }
+  .tl-num { display: inline-flex; align-items: center; min-block-size: 2.75rem; font: 800 1.375rem/1.2 var(--fd); color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  .tl-scope { color: var(--ink); }
+  .tl-num:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .dk q { quotes: '“' '”'; }
+</style>

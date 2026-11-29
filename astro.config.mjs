@@ -19,6 +19,10 @@ const dataDatesByPath = {
   '/tools/kalkulator-roadtax-ev/': readJson('./src/data/roadtax-ev.json').asAt,
 };
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const direktoriDates = {
+  scraped: readJson('./src/data/direktori/meta.json').scrapedAt,
+  contacts: readJson('./src/data/direktori/contacts.json').checkedOn,
+};
 
 function pageContentDate(url) {
   const path = new URL(url).pathname;
@@ -29,7 +33,10 @@ function pageContentDate(url) {
       ?? html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})/)?.[1];
     if (date) return date;
   }
-  const dataDate = dataDatesByPath[path];
+  // Directory pages other than product pages carry no article date: their content date is the dataset's scrape
+  // date, or for the contact pages the day the phone numbers were checked.
+  const dataDate = dataDatesByPath[path]
+    ?? (path.startsWith('/direktori/talian/') ? direktoriDates.contacts : path.startsWith('/direktori/') ? direktoriDates.scraped : undefined);
   if (isoDate.test(dataDate ?? '')) return dataDate;
   // Every model page and Terkini page (index and items) carries a content date. If one has none, the
   // reader above no longer matches the built HTML (output folder, attribute order or JSON spacing changed):
@@ -41,10 +48,12 @@ function pageContentDate(url) {
 }
 
 // True when the built page at this path declares robots noindex. Runs after the HTML is written.
-function builtPageIsNoindex(path) {
+function builtPageIsNoindex(path, requireRobotsMeta = false) {
   const file = join(distDir, path, 'index.html');
   if (!existsSync(file)) throw new Error(`sitemap filter: no built page for ${path} (looked in ${file})`);
-  return /<meta name="robots" content="noindex/.test(readFileSync(file, 'utf8'));
+  const robots = readFileSync(file, 'utf8').match(/<meta\b[^>]*\bname="robots"[^>]*>/i)?.[0];
+  if (requireRobotsMeta && !robots) throw new Error(`sitemap: ${path} has no robots meta`);
+  return robots ? /\bcontent="[^"]*noindex/i.test(robots) : false;
 }
 
 export default defineConfig({
@@ -56,13 +65,15 @@ export default defineConfig({
       // - The /motorcycle-insurance/<product>/ pages: near-duplicates of each other; their facts live in the
       //   comparison table on /motorcycle-insurance/ (AdSense "low-value content" review, November 2026).
       // - /terkini/<entry>/ pages under TERKINI_INDEX_MIN_WORDS (src/lib/terkini.ts): too short to stand
-      //   alone; /terkini/ lists and links them all. The word count is decided in the page, so this reads
-      //   the built page's robots meta instead of repeating the rule.
+      //   alone; /terkini/ lists and links them all.
+      // - /direktori/ pages decide their own indexing (src/lib/direktori/policy.ts): a page built with a
+      //   noindex robots meta stays out of the sitemap, so the sitemap never disagrees with the page.
       filter: (page) => {
         const path = new URL(page).pathname;
         if (/^\/negeri\/[^/]+\/$/.test(path)) return false;
         if (/^\/motorcycle-insurance\/[^/]+\/$/.test(path)) return false;
         if (/^\/terkini\/[^/]+\/$/.test(path)) return !builtPageIsNoindex(path);
+        if (path.startsWith('/direktori/')) return !builtPageIsNoindex(path, true);
         return true;
       },
       serialize(item) {
