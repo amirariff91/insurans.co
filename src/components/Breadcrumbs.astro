@@ -6,13 +6,15 @@ interface BreadcrumbItem {
 
 interface Props {
   items: BreadcrumbItem[];
+  /** 'en' on the /en/ pages. */
+  lang?: string;
 }
 
-const { items } = Astro.props;
+const { items, lang } = Astro.props;
 const lastIndex = items.length - 1;
 ---
 
-<nav aria-label="Jejak navigasi" class="mb-5 text-sm text-stone-400">
+<nav aria-label={lang === 'en' ? 'Breadcrumb' : 'Jejak navigasi'} class="mb-5 text-sm text-stone-400">
   <ol class="flex flex-wrap items-center gap-x-1">
     {items.map((item, index) => (
       <li class="flex min-w-0 items-center">

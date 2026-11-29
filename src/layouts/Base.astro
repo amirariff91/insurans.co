@@ -30,6 +30,8 @@ interface Props {
   rss?: { href: string; title: string };
   /** Preload one above-the-fold image (e.g. a model page's car photo); srcset and sizes must match the <img>. */
   preloadImage?: { href: string; srcset: string; sizes: string };
+  /** A page with a twin in the other language: site paths of both. Emits hreflang ms-MY, en-MY and x-default (the Malay page). */
+  alternates?: { ms: string; en: string };
 }
 
 const {
@@ -50,7 +52,10 @@ const {
   siteSuffix = true,
   rss,
   preloadImage,
+  alternates,
 } = Astro.props;
+const en = lang === 'en';
+const absolute = (p: string) => new URL(p, 'https://insurans.co').href;
 
 // A page that passes no ogImage uses its own drawn card when one exists, else the site default.
 const pageCard = ogImageProp ? undefined : (ogPages as Record<string, { image: string; alt: string }>)[Astro.url.pathname];
@@ -82,6 +87,13 @@ const resolvedSchema = schema ? withAuthor(schema) : undefined;
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={robotsContent} />
+  {alternates && (
+    <>
+      <link rel="alternate" hreflang="ms-MY" href={absolute(alternates.ms)} />
+      <link rel="alternate" hreflang="en-MY" href={absolute(alternates.en)} />
+      <link rel="alternate" hreflang="x-default" href={absolute(alternates.ms)} />
+    </>
+  )}
 
   <!-- Open Graph -->
   <meta property="og:type" content={ogType} />
@@ -93,7 +105,8 @@ const resolvedSchema = schema ? withAuthor(schema) : undefined;
   {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
   {hasOgImageDimensions && <meta property="og:image:width" content="1200" />}
   {hasOgImageDimensions && <meta property="og:image:height" content="630" />}
-  <meta property="og:locale" content="ms_MY" />
+  <meta property="og:locale" content={en ? 'en_MY' : 'ms_MY'} />
+  {alternates && <meta property="og:locale:alternate" content={en ? 'ms_MY' : 'en_MY'} />}
   {ogType === 'article' && publishedTime && (
     <meta property="article:published_time" content={publishedTime} />
   )}
@@ -142,7 +155,9 @@ const resolvedSchema = schema ? withAuthor(schema) : undefined;
       "contactType": "customer support",
       "email": "hello@insurans.co"
     },
-    "description": "Panduan insurans Malaysia: anggaran harga, perbandingan syarikat dan panduan dalam Bahasa Malaysia.",
+    "description": en
+      ? "A Malaysian insurance guide: price estimates, insurer comparisons and guides, mostly in Malay."
+      : "Panduan insurans Malaysia: anggaran harga, perbandingan syarikat dan panduan dalam Bahasa Malaysia.",
     "inLanguage": ["ms", "en"],
     "knowsAbout": ["Insurance", "Takaful", "Car Insurance Malaysia", "Health Insurance Malaysia", "Insurans Kereta", "Insurans Kesihatan"],
     "areaServed": {
@@ -181,18 +196,18 @@ const resolvedSchema = schema ? withAuthor(schema) : undefined;
   })} />
 </head>
 <body class="min-h-screen flex flex-col bg-edisi-paper text-edisi-ink" data-page-type={pageType}>
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded-lg focus:bg-edisi-ink focus:px-4 focus:py-3 focus:font-semibold focus:text-white">Langkau ke kandungan</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[60] focus:rounded-lg focus:bg-edisi-ink focus:px-4 focus:py-3 focus:font-semibold focus:text-white">{en ? 'Skip to content' : 'Langkau ke kandungan'}</a>
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T3LMP78G"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
-  <SiteHeader />
+  <SiteHeader lang={lang} />
 
   <main id="main-content" tabindex="-1" class="flex-1">
     <slot />
   </main>
 
-  <SiteFooter />
+  <SiteFooter lang={lang} />
 
   <script>
     import { initGlobalTracking } from '../lib/track';

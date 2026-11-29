@@ -1,55 +1,82 @@
+---
+interface Props {
+  /** 'en' on the /en/ pages: headings, labels and small print in English; links still go to the Malay pages. */
+  lang?: string;
+}
+const en = Astro.props.lang === 'en';
+const t = en
+  ? {
+      home: 'Insurans.co — Home',
+      id: 'An insurance guide for ordinary Malaysians. Not an agent, not a broker, and we do not sell policies.',
+      small: 'General information only, not financial advice. For your own situation, ask a licensed insurance agent. Insurers do not pay for what this site says. Most pages on this site are in Malay.',
+      start: 'Start here',
+      reference: 'Reference',
+      legal: 'Legal links',
+      privacySettings: 'Privacy settings',
+    }
+  : {
+      home: 'Insurans.co — Utama',
+      id: 'Panduan insurans untuk rakyat Malaysia biasa. Bukan ejen, bukan broker, dan tidak menjual polisi sendiri.',
+      small: 'Maklumat am sahaja, bukan nasihat kewangan. Rujuk ejen insurans berlesen untuk situasi khusus. Kandungan laman ini tidak dibayar oleh syarikat insurans.',
+      start: 'Mulakan',
+      reference: 'Rujukan',
+      legal: 'Pautan undang-undang',
+      privacySettings: 'Tetapan privasi',
+    };
+---
+
 <!-- Edisi site-map footer: identity and disclaimers, then the map, then the legal row. -->
 <footer class="foot">
   <div class="foot-in">
     <div class="foot-id">
-      <a href="/" aria-label="Insurans.co — Utama" class="foot-wm">insurans.co</a>
-      <p>Panduan insurans untuk rakyat Malaysia biasa. Bukan ejen, bukan broker, dan tidak menjual polisi sendiri.</p>
-      <p class="foot-tm">Maklumat am sahaja, bukan nasihat kewangan. Rujuk ejen insurans berlesen untuk situasi khusus. Kandungan laman ini tidak dibayar oleh syarikat insurans.</p>
+      <a href="/" aria-label={t.home} class="foot-wm">insurans.co</a>
+      <p>{t.id}</p>
+      <p class="foot-tm">{t.small}</p>
     </div>
     <div class="foot-map">
       <nav aria-labelledby="footer-start-heading" class="fm-g fm-wide">
-        <h3 id="footer-start-heading">Mulakan</h3>
+        <h3 id="footer-start-heading">{t.start}</h3>
         <ul>
-            <li><a href="/car-insurance/">Harga insurans kereta</a></li>
-            <li><a href="/life-insurance/">Insurans nyawa</a></li>
-            <li><a href="/health-insurance/">Insurans kesihatan</a></li>
-            <li><a href="/medical-cards/">Medical Card</a></li>
-            <li><a href="/bantuan-insurans/">Bantuan &amp; i-Lindung</a></li>
-            <li><a href="/i-lindung/">i-Lindung KWSP</a></li>
-            <li><a href="/travel-insurance/">Insurans travel</a></li>
-            <li><a href="/insurans-online/">Banding insurans online</a></li>
-            <li><a href="/home-insurance/">Insurans rumah</a></li>
-            <li><a href="/personal-accident/">Insurans kemalangan diri</a></li>
-            <li><a href="/motorcycle-insurance/">Insurans motosikal</a></li>
-            <li><a href="/tools/ncd-calculator/">Kalkulator NCD</a></li>
-            <li><a href="/perbandingan/">Perbandingan syarikat</a></li>
-            <li><a href="/companies/">Direktori syarikat</a></li>
+            <li><a href="/car-insurance/">{en ? 'Car insurance prices' : 'Harga insurans kereta'}</a></li>
+            <li><a href="/life-insurance/">{en ? 'Life insurance' : 'Insurans nyawa'}</a></li>
+            <li><a href="/health-insurance/">{en ? 'Health insurance' : 'Insurans kesihatan'}</a></li>
+            <li><a href="/medical-cards/">{en ? 'Medical card' : 'Medical Card'}</a></li>
+            <li><a href="/bantuan-insurans/">{en ? 'Help & i-Lindung' : 'Bantuan & i-Lindung'}</a></li>
+            <li><a href="/i-lindung/">{en ? 'EPF i-Lindung' : 'i-Lindung KWSP'}</a></li>
+            <li><a href="/travel-insurance/">{en ? 'Travel insurance' : 'Insurans travel'}</a></li>
+            <li><a href="/insurans-online/">{en ? 'Compare online insurance' : 'Banding insurans online'}</a></li>
+            <li><a href="/home-insurance/">{en ? 'Home insurance' : 'Insurans rumah'}</a></li>
+            <li><a href="/personal-accident/">{en ? 'Personal accident insurance' : 'Insurans kemalangan diri'}</a></li>
+            <li><a href="/motorcycle-insurance/">{en ? 'Motorcycle insurance' : 'Insurans motosikal'}</a></li>
+            <li><a href={en ? '/en/tools/ncd-calculator/' : '/tools/ncd-calculator/'}>{en ? 'NCD calculator' : 'Kalkulator NCD'}</a></li>
+            <li><a href="/perbandingan/">{en ? 'Insurer comparisons' : 'Perbandingan syarikat'}</a></li>
+            <li><a href="/companies/">{en ? 'Insurer directory' : 'Direktori syarikat'}</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="footer-reference-heading" class="fm-g">
-        <h3 id="footer-reference-heading">Rujukan</h3>
+        <h3 id="footer-reference-heading">{t.reference}</h3>
         <ul>
-            <li><a href="/guides/renew-car-insurance/">Renew online</a></li>
-            <li><a href="/guides/how-to-claim/">Cara claim</a></li>
-            <li><a href="/critical-illness/">Penyakit kritikal</a></li>
-            <li><a href="/literasi-kewangan/">Literasi kewangan</a></li>
-            <li><a href="/panduan/">Panduan &amp; checklist</a></li>
-            <li><a href="/takaful/">Takaful</a></li>
-            <li><a href="/kaedah-editorial/">Kaedah editorial</a></li>
-            <li><a href="/terkini/">Terkini</a></li>
+            <li><a href="/guides/renew-car-insurance/">{en ? 'Renew online' : 'Renew online'}</a></li>
+            <li><a href="/guides/how-to-claim/">{en ? 'How to claim' : 'Cara claim'}</a></li>
+            <li><a href="/critical-illness/">{en ? 'Critical illness' : 'Penyakit kritikal'}</a></li>
+            <li><a href="/literasi-kewangan/">{en ? 'Financial literacy' : 'Literasi kewangan'}</a></li>
+            <li><a href="/panduan/">{en ? 'Guides & checklists' : 'Panduan & checklist'}</a></li>
+            <li><a href="/takaful/">{en ? 'Takaful' : 'Takaful'}</a></li>
+            <li><a href="/kaedah-editorial/">{en ? 'Editorial method' : 'Kaedah editorial'}</a></li>
+            <li><a href="/terkini/">{en ? 'Latest' : 'Terkini'}</a></li>
         </ul>
       </nav>
     </div>
     <div class="foot-legal">
       <p>© 2026 Insurans.co</p>
-      <nav aria-label="Pautan undang-undang">
-        <a href="/privacy/">Dasar Privasi</a>
-        <a href="/terms/">Terma Penggunaan</a>
-        <a href="/about/">Tentang Kami</a>
-        <a href="/hubungi/">Hubungi Kami</a>
-        <a href="/kredit-foto/">Kredit foto</a>
-        <a href="/kredit-foto/#tanda-dagangan">Tanda dagangan</a>
-        <button type="button" data-privacy-settings>Tetapan privasi</button>
+      <nav aria-label={t.legal}>
+        <a href="/privacy/">{en ? 'Privacy policy' : 'Dasar Privasi'}</a>
+        <a href="/terms/">{en ? 'Terms of use' : 'Terma Penggunaan'}</a>
+        <a href="/about/">{en ? 'About us' : 'Tentang Kami'}</a>
+        <a href="/hubungi/">{en ? 'Contact us' : 'Hubungi Kami'}</a>
+        <a href="/kredit-foto/">{en ? 'Photo credits' : 'Kredit foto'}</a>
+        <a href="/kredit-foto/#tanda-dagangan">{en ? 'Trademarks' : 'Tanda dagangan'}</a>
+        <button type="button" data-privacy-settings>{t.privacySettings}</button>
       </nav>
     </div>
   </div>

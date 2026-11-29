@@ -21,3 +21,22 @@ export function readerDate(value: string): string {
   if (Number.isNaN(date.getTime())) return value;
   return new Intl.DateTimeFormat('ms-MY', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(date);
 }
+
+// English pages: "12 Sep 2026" (docs/english-style.md). Written out because en-GB prints "Sept".
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export function readerDateEn(value: string): string {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return `${date.getUTCDate()} ${MONTHS_EN[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+/** English names for the source documents the English pages cite. */
+const DOC_NAMES_EN: Record<string, string> = {
+  'https://www.jpj.gov.my/wp-content/uploads/2026/07/Lampiran-A-Garis_Panduan_Pengiraan_LKM_Bajet_20092-2.pdf': 'JPJ: Garis Panduan Pengiraan LKM, road tax calculation guidelines (PDF, in Malay)',
+  'https://www.jpj.gov.my/panduan-pengiraan-kadar-lkm': 'JPJ: Motor Vehicle Licence (LKM) rate guide (in Malay)',
+  'https://www.jpj.gov.my/pusat-media-3/informasi-perkhidmatan-jpj/kenderaan/panduan-pembaharuan-lesen-kenderaan-motor-lkm/': 'JPJ: LKM road tax renewal guide (in Malay)',
+  'https://www.jpj.gov.my/wp-content/uploads/2024/12/FAQ-Pembaharuan-eLKM-eLMM-Melalui-MyJPJ_kemaskini-02.01.2024.pdf': 'JPJ: MyJPJ e-LKM renewal FAQ (PDF, in Malay)',
+};
+export function docNameEn(url: string): string {
+  return DOC_NAMES_EN[url] ?? docName(url);
+}
