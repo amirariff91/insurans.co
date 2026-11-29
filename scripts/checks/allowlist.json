@@ -80,46 +80,6 @@
         "RM970"
       ],
       "reason": "Bar figure (illustration direction B) on the car hub, screen-reader text of each bar: RM970 = Perodua Myvi premiumNCD55Max in src/data/car-models.json (comprehensive premium at NCD 55%, the same record the hub's model list prints as a range)."
-    },
-    {
-      "check": "contract",
-      "kind": "added",
-      "field": "rm",
-      "url": "^/tools/kalkulator-roadtax/$",
-      "values": [
-        "RM70"
-      ],
-      "reason": "Bar figure (illustration direction B) on the road tax calculator, screen-reader text of each bar: Semenanjung saloon roadtax for 1,300cc (band 1,201-1,400cc), computed at build time by the calculator's own calcRoadtax() from src/data/roadtax-rates.json (JPJ rate table; site check 9 tests that function)."
-    },
-    {
-      "check": "contract",
-      "kind": "added",
-      "field": "rm",
-      "url": "^/tools/kalkulator-roadtax/$",
-      "values": [
-        "RM90"
-      ],
-      "reason": "Bar figure (illustration direction B) on the road tax calculator, screen-reader text of each bar: Semenanjung saloon roadtax for 1,500cc (band 1,401-1,600cc), computed at build time by the calculator's own calcRoadtax() from src/data/roadtax-rates.json (JPJ rate table; site check 9 tests that function)."
-    },
-    {
-      "check": "contract",
-      "kind": "added",
-      "field": "rm",
-      "url": "^/tools/kalkulator-roadtax/$",
-      "values": [
-        "RM380"
-      ],
-      "reason": "Bar figure (illustration direction B) on the road tax calculator, screen-reader text of each bar: Semenanjung saloon roadtax for 2,000cc (RM280 + RM0.50 x 200cc), computed at build time by the calculator's own calcRoadtax() from src/data/roadtax-rates.json (JPJ rate table; site check 9 tests that function)."
-    },
-    {
-      "check": "contract",
-      "kind": "added",
-      "field": "rm",
-      "url": "^/tools/kalkulator-roadtax/$",
-      "values": [
-        "RM880"
-      ],
-      "reason": "Bar figure (illustration direction B) on the road tax calculator, screen-reader text of each bar: Semenanjung saloon roadtax for 2,500cc (RM380 + RM1.00 x 500cc), computed at build time by the calculator's own calcRoadtax() from src/data/roadtax-rates.json (JPJ rate table; site check 9 tests that function)."
     }
   ]
 }
