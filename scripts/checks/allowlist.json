@@ -80,6 +80,16 @@
         "RM970"
       ],
       "reason": "Bar figure (illustration direction B) on the car hub, screen-reader text of each bar: RM970 = Perodua Myvi premiumNCD55Max in src/data/car-models.json (comprehensive premium at NCD 55%, the same record the hub's model list prints as a range)."
+    },
+    {
+      "check": "contract",
+      "kind": "pageAdded",
+      "field": "page",
+      "url": "^/guides/cara-semak-ncd/$",
+      "values": [
+        "/guides/cara-semak-ncd/"
+      ],
+      "reason": "New guide on checking your own NCD at MyCarInfo (steps and result fields from PIAM, operator from ISM, re-checked 29 Nov 2026); the NCD table is rendered from NCD_TIERS in src/lib/ncd.ts; ads off; no lookup or form."
     }
   ]
 }
