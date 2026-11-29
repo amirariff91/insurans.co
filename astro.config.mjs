@@ -14,6 +14,7 @@ const readJson = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url
 const dataDatesByPath = {
   '/tools/kalkulator-insurans-rumah/': readJson('./src/data/home-insurance.json').asAt,
   '/tools/kalkulator-roadtax/': readJson('./src/data/roadtax-rates.json').asAt,
+  '/en/tools/road-tax-calculator/': readJson('./src/data/roadtax-rates.json').asAt,
   '/tools/kalkulator-roadtax-motosikal/': readJson('./src/data/roadtax-motorcycle.json').asAt,
   '/tools/kalkulator-roadtax-ev/': readJson('./src/data/roadtax-ev.json').asAt,
 };

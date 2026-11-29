@@ -4,15 +4,20 @@ import { AUTHOR_SLUG } from '../lib/schema';
 interface Props {
   dateModified?: string;
   readMinutes?: number;
+  /** 'en' on the /en/ pages. */
+  lang?: string;
 }
 
-const { dateModified } = Astro.props;
+const { dateModified, lang } = Astro.props;
+const en = lang === 'en';
 const authorHref = `/penulis/${AUTHOR_SLUG}/`;
 
 function formatDate(value: string): string {
   const date = new Date(`${value}T00:00:00Z`);
   if (Number.isNaN(date.getTime())) return value;
 
+  // English: "15 Nov 2026" (docs/english-style.md); en-GB would print "Sept".
+  if (en) return `${date.getUTCDate()} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][date.getUTCMonth()]} ${date.getUTCFullYear()}`;
   return new Intl.DateTimeFormat('ms-MY', {
     day: 'numeric',
     month: 'short',
@@ -23,4 +28,8 @@ function formatDate(value: string): string {
 ---
 
 <!-- The link keeps a 44px target with vertical padding (inline, so a wrapped date line stays 20px tall). -->
+{en ? (
+<p class="mb-3 text-sm leading-5 text-stone-600">By <a href={authorHref} class="py-3 text-hijau-700 underline decoration-hijau-300 underline-offset-2 hover:decoration-ink">Amir Ariff</a>, Founder and Editor.{dateModified && <> Updated <time datetime={dateModified}>{formatDate(dateModified)}</time></>}</p>
+) : (
 <p class="mb-3 text-sm leading-5 text-stone-600">Oleh <a href={authorHref} class="py-3 text-hijau-700 underline decoration-hijau-300 underline-offset-2 hover:decoration-ink">Amir Ariff</a>, Pengasas &amp; Editor.{dateModified && <> Dikemas kini <time datetime={dateModified}>{formatDate(dateModified)}</time></>}</p>
+)}

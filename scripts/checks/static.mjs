@@ -73,7 +73,7 @@ async function derivedSets(repo) {
 
 // ---------- 1. contract against live ----------
 export async function contract(dist, baseline, allow, repo, faq, pending = null) {
-  const r = mk(1, 'Contract against live (0562a03)');
+  const r = mk(1, 'Contract against live (25831c7)');
   const cur = snapshot(dist, true);
   const base = baseline.pages;
   const derived = await derivedSets(repo);
@@ -289,13 +289,46 @@ function resolveTarget(dist, pathname) {
   for (const c of cands) { const f = path.join(dist, c); if (fs.existsSync(f) && fs.statSync(f).isFile()) return f; }
   return null;
 }
+// hreflang pairs (English test pages and their Malay twins): every page that names alternates must name itself, an
+// x-default, only absolute https insurans.co URLs of built pages, and each partner must name the same set back.
+function hreflangErrors(dist, pages) {
+  const alts = new Map();
+  for (const { url, root } of pages) {
+    const links = root.querySelectorAll('link[rel="alternate"][hreflang]');
+    if (links.length) alts.set(url, links.map((l) => [l.getAttribute('hreflang'), l.getAttribute('href')]));
+  }
+  const errs = new Map();
+  const add = (url, e) => errs.set(url, [...(errs.get(url) || []), e]);
+  const key = (set) => set.map(([h, u]) => `${h} ${u}`).sort().join(' | ');
+  for (const [url, set] of alts) {
+    const self = `https://insurans.co${url}`;
+    if (!set.some(([h, u]) => h !== 'x-default' && u === self)) add(url, { check: 'hreflang: no self-reference', value: key(set) });
+    if (!set.some(([h]) => h === 'x-default')) add(url, { check: 'hreflang: no x-default', value: key(set) });
+    for (const [h, u] of set) {
+      let t;
+      try { t = new URL(u); } catch { add(url, { check: 'hreflang: href not a URL', value: `${h} ${u}` }); continue; }
+      if (t.protocol !== 'https:' || t.hostname !== 'insurans.co') { add(url, { check: 'hreflang: href not absolute https://insurans.co', value: `${h} ${u}` }); continue; }
+      if (t.pathname === url) continue;
+      if (!resolveTarget(dist, t.pathname)) { add(url, { check: 'hreflang: partner page not built', value: `${h} ${u}` }); continue; }
+      const back = alts.get(t.pathname);
+      if (!back) add(url, { check: 'hreflang: partner names no alternates (not reciprocal)', value: `${h} ${u}` });
+      else if (key(back) !== key(set)) add(url, { check: 'hreflang: partner names a different set (not reciprocal)', value: `${t.pathname}: ${key(back)}` });
+    }
+  }
+  return { errs, pairs: alts.size };
+}
+
 export function structure(dist, pages, idsByFile) {
   const r = mk(3, 'Structure');
+  const hreflang = hreflangErrors(dist, pages);
+  r.info = `${hreflang.pairs} pages with hreflang alternates`;
   for (const { url, file, root, visible } of pages) {
     if (url === '/404.html' || isRedirect(root.toString())) continue;
-    const errs = [];
+    const errs = [...(hreflang.errs.get(url) || [])];
     const html = root.querySelector('html');
-    if (html?.getAttribute('lang') !== 'ms') errs.push({ check: 'lang', value: html?.getAttribute('lang') });
+    // English test pages live under /en/ and only there; every other page is Malay.
+    const wantLang = url.startsWith('/en/') ? 'en' : 'ms';
+    if (html?.getAttribute('lang') !== wantLang) errs.push({ check: `lang (expected ${wantLang})`, value: html?.getAttribute('lang') });
     const h1 = root.querySelectorAll('h1');
     if (h1.length !== 1) errs.push({ check: 'h1 count', value: h1.length });
     let prev = 0;
@@ -393,7 +426,7 @@ export function copyHygiene(pages) {
         if (/^Tiada\.?$/i.test(norm(decode(c.textContent)))) { bad = true; r.fails.push({ page: url, check: 'directory cell reads "Tiada" (boolean leaked as a word)', value: norm(c.parentNode?.textContent || '').slice(0, 100), source: 'src/components/direktori/JadualProduk.astro' }); }
       }
     }
-    for (const w of EN) if (visible.includes(w)) r.warns.push({ page: url, check: 'English leftover', value: w });
+    if (!url.startsWith('/en/')) for (const w of EN) if (visible.includes(w)) r.warns.push({ page: url, check: 'English leftover', value: w });
     for (const m of visible.matchAll(/\b20\d\d-\d\d-\d\d\b/g)) r.warns.push({ page: url, check: 'ISO date in visible text', value: visible.slice(Math.max(0, m.index - 30), m.index + 20) });
     if (!bad) r.passes++;
   }
