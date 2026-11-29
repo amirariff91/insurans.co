@@ -132,5 +132,5 @@ export function readEngineSize(raw: string): EngineSizeReading {
   return { kind: 'invalid' };
 }
 
-// Self-check: every rates.testCases entry should match calcRoadtax exactly.
+// rates.testCases are checked at build time by the roadtax page (src/pages/tools/kalkulator-roadtax/index.astro).
 export { rm } from './ncd';

@@ -2,7 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import { homeFacts } from '../../../data/home-facts';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
-import Byline from '../../../components/Byline.astro';
+import TrustStrip from '../../../components/edisi/TrustStrip.astro';
 import EditorialStamp from '../../../components/EditorialStamp.astro';
 import Hero from '../../../components/Hero.astro';
 import PageAnswer from '../../../components/edisi/PageAnswer.astro';
@@ -80,7 +80,7 @@ const schema = {
   ads={true}
 >
   <Hero title="mySalam 2026 — Kelayakan, Manfaat & Cara Tuntutan">
-    <Byline slot="byline" dateModified={asAt} />
+    <TrustStrip slot="trust" date={asAt} sources={sourceLinks} />
     <Breadcrumbs
       slot="breadcrumbs"
       items={[
@@ -89,7 +89,7 @@ const schema = {
         { label: 'mySalam' },
       ]}
     />
-    <p slot="description" class="max-w-2xl text-lg leading-7 text-stone-600">
+    <p slot="description" class="max-w-2xl text-lg leading-7 text-stone-900">
       Penerima STR tidak perlu mendaftar atau mencarum untuk mySalam 2026. Skim ini membayar RM8,000 tunai sekali seumur hidup apabila disahkan salah satu daripada 50 penyakit kritikal, dan RM50 sehari untuk kemasukan hospital panel.
     </p>
 

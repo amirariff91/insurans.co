@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import LogoTile from '../../components/LogoTile.astro';
-import Byline from '../../components/Byline.astro';
+import TrustStrip from '../../components/edisi/TrustStrip.astro';
 import PageAnswer from '../../components/edisi/PageAnswer.astro';
 import ProductCss from '../../components/edisi/ProductCss.astro';
 import Ikon from '../../components/Ikon.astro';
@@ -10,6 +10,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import TypeChips from '../../components/edisi/TypeChips.astro';
 import medicalCards from '../../data/medical-cards.json';
 import { buildDescription, buildTitle } from '../../lib/seo';
+import MultiValueCell from '../../components/edisi/MultiValueCell.astro';
 
 const cards = medicalCards.records;
 const updatedAt = '2026-10-10';
@@ -48,7 +49,7 @@ const faqs = [
   },
   {
     q: "Kaotim MediKad okay ke?",
-    a: "Kaotim MediKad ialah sijil takaful perubatan langsung dalam talian tanpa komisen ejen. Kelayakan bilik Standard, Pro dan Max ialah RM100, RM150 dan RM200 sehari. Had bersama MediBooster ialah RM550,000, RM825,000 dan RM1,100,000; rider hanya boleh dipilih ketika permohonan. PDS semasa menggunakan nilai templat untuk had tahunan, jadi dapatkan had asas pada sebut harga individu. Pilihan Full Coverage RM0 atau deductible RM2,000/RM3,000 setiap disability mempunyai struktur bayaran sendiri berbeza. Elaun hospital kerajaan RM100 sehari tersedia bagi semua pelan. Perlindungan sehingga 85 ANB, dengan tempoh menunggu dan pengecualian dalam sijil.",
+    a: "Kaotim MediKad ialah sijil takaful perubatan langsung dalam talian tanpa komisen ejen. Kelayakan bilik Standard, Pro dan Max ialah RM100, RM150 dan RM200 sehari. Had bersama MediBooster ialah RM550,000, RM825,000 dan RM1,100,000; rider hanya boleh dipilih ketika permohonan. Tanpa rider, brosur Kaotim menyatakan had tahunan RM50,000, RM75,000 dan RM100,000. PDS semasa tidak mencetak angka had tahunan, jadi sahkan had pelan anda pada sebut harga. Pilihan Full Coverage RM0 atau deductible RM2,000/RM3,000 setiap disability mempunyai struktur bayaran sendiri berbeza. Elaun hospital kerajaan RM100 sehari tersedia bagi semua pelan. Perlindungan sehingga 85 ANB, dengan tempoh menunggu dan pengecualian dalam sijil.",
   },
   {
     q: "Anak umur berapa boleh masuk medical card keluarga?",
@@ -106,13 +107,13 @@ const schema = {
         ]}
       />
       <h1 class="ea-h1">Medical Card Malaysia 2026</h1>
+      <TrustStrip date={updatedAt} />
       <PageAnswer
         finding={`${cards.length} pelan medical card: standalone, rider, takaful`}
         sentence="Mulakan dengan had tahunan, kemudian semak room & board, co-payment atau deductible dan tempoh menunggu."
         note="Kami tidak menganggarkan premium; semak quotation dan syarat terkini dengan penyedia."
       />
-      <Byline dateModified={updatedAt} />
-      <p class="max-w-2xl text-lg leading-7 text-stone-600">
+      <p class="max-w-2xl text-lg leading-7 text-stone-900">
         Manfaat di halaman ini diambil daripada PDS atau brosur rasmi.
       </p>
     </div>
@@ -129,9 +130,9 @@ const schema = {
           <h2 id="jadual-perbandingan">Jadual perbandingan medical card</h2>
           <TypeChips class="not-prose mt-5" label="Jenis pelan" groups={cardGroups.map((group) => ({ id: group.type, label: group.label }))} />
           <ProductCss />
-          <div class="pp-plans overflow-x-auto my-8">
+          <div class="pp-plans overflow-x-auto my-8" role="region" tabindex="0" aria-labelledby="jadual-perbandingan">
             <table role="table" class="table-editorial plan-table min-w-[60rem]">
-              <caption class="caption-top pb-3 text-left text-sm leading-5 text-stone-600">
+              <caption id="jadual-pelan" class="caption-top pb-3 text-left text-sm leading-5 text-stone-600">
                 Dikemas kini <time datetime={updatedAt}>{tarikh(updatedAt)}</time>
               </caption>
               <thead role="rowgroup">
@@ -153,8 +154,8 @@ const schema = {
                     </th>
                     <td role="cell" data-label="Penyedia" data-sub>{card.insurer || 'Tidak dinyatakan'}</td>
                     <td role="cell" data-label="Jenis pelan" data-chip><span class="plan-chip">{typeLabels[card.type] ?? 'Tidak dinyatakan'}</span></td>
-                    <td role="cell" data-label="Had tahunan">{card.annualLimit || 'Tidak dinyatakan'}</td>
-                    <td role="cell" data-label="Room &amp; board">{card.roomBoard || 'Tidak dinyatakan'}</td>
+                    <td role="cell" data-label="Had tahunan" data-wide><MultiValueCell text={card.annualLimit || 'Tidak dinyatakan'} /></td>
+                    <td role="cell" data-label="Room &amp; board" data-wide><MultiValueCell text={card.roomBoard || 'Tidak dinyatakan'} /></td>
                     <td role="cell" data-label="Ciri utama" data-wide>{card.standoutFeature || 'Tidak dinyatakan'}</td>
                     <td role="cell" data-label="Sumber" data-wide>
                       {card.sources[0] ? (
@@ -182,6 +183,7 @@ const schema = {
             <li>Baca pengecualian, syarat pembaharuan dan PDS setiap pelan. Jangan bandingkan premium sahaja.</li>
             <li>Sahkan deductible, co-payment dan syarat pembaharuan melalui pautan sumber rasmi sebelum memilih pelan.</li>
           </ol>
+          <p>Untuk jadual premium dan sumbangan yang syarikat terbitkan ikut umur, baca <a href="/medical-cards/harga-ikut-umur/">harga medical card ikut umur</a>.</p>
         </article>
 
         <details class="pp-more mt-8 sm:mt-10">
@@ -206,7 +208,7 @@ const schema = {
                         <h3 class="font-semibold text-stone-900 group-hover:text-hijau-700">{card.planName}</h3>
                         <p class="mt-1 text-xs leading-5 text-stone-500">{card.insurer}</p>
                       </div>
-                      <span class="max-w-[50%] rounded-full bg-edisi-chip px-2.5 py-1 text-center text-xs font-semibold text-edisi-ink">{group.label}</span>
+                      <span class="max-w-[50%] rounded-full border border-stone-200 bg-edisi-chip px-2.5 py-1 text-center text-xs font-semibold text-edisi-ink">{group.label}</span>
                     </div>
                     <dl class="mt-5 space-y-2 text-sm">
                       <div class="flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-stone-200 pt-2">
@@ -249,9 +251,9 @@ const schema = {
           <div class="card-editorial">
             <h2 class="font-semibold text-sm text-stone-900">Baca juga</h2>
             <ul class="mt-3 space-y-2.5 text-sm">
-              <li><a href="/health-insurance/" class="text-hijau-700 hover:text-hijau-600">Panduan insurans kesihatan</a></li>
-              <li><a href="/takaful/" class="text-hijau-700 hover:text-hijau-600">Insurans vs takaful</a></li>
-              <li><a href="/companies/" class="text-hijau-700 hover:text-hijau-600">Direktori syarikat insurans</a></li>
+              <li><a href="/health-insurance/" class="text-hijau-700 underline">Panduan insurans kesihatan</a></li>
+              <li><a href="/takaful/" class="text-hijau-700 underline">Insurans vs takaful</a></li>
+              <li><a href="/companies/" class="text-hijau-700 underline">Direktori syarikat insurans</a></li>
             </ul>
           </div>
         </div>

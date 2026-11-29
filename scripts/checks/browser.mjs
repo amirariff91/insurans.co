@@ -162,10 +162,6 @@ const CALC = [
   // Band edge, Semenanjung saloon: 1600cc is the top of the flat RM90 band; 1601cc opens the next band, 200 + 0.40 × 1 = 200.40.
   { tool: 'roadtax', in: ['1600', 'semenanjung', 'saloon'], expect: ['RM 90.00'] },
   { tool: 'roadtax', in: ['1601', 'semenanjung', 'saloon'], expect: ['RM 200.40'] },
-  // Langkawi/Pangkor (displayNotes.dutyFree): 50% of the Semenanjung rate, 2354cc saloon 734 × 0.5 = 367.
-  { tool: 'roadtax', in: ['2354', 'langkawi', 'saloon'], expect: ['RM 367.00'] },
-  // Labuan (50% of Sabah): non-saloon 1799cc, Sabah 165 + 0.17 × 199 = 198.83; half = 99.415, rounded half up to 99.42.
-  { tool: 'roadtax', in: ['1799', 'labuan', 'nonSaloon'], expect: ['RM 99.42'] },
   { tool: 'motor', in: ['150', 'semenanjung'], expect: ['Kadar sedia ada'] },
   { tool: 'motor', in: ['250', 'sabahSarawak'], expect: ['RM 12.00'] },
   { tool: 'motor', in: ['600', 'semenanjung'], expect: ['RM 250.00'] },
@@ -180,7 +176,7 @@ const CALC = [
 ];
 // The English road tax calculator (/en/tools/road-tax-calculator/) shares the Malay page's arithmetic: the same nine
 // inputs must give the same amounts, read from the same #roadtax-value element.
-CALC.push(...CALC.filter((c) => c.tool === 'roadtax').map((c) => ({ ...c, tool: 'roadtax-en' })));
+CALC.push(...CALC.filter((c) => c.tool === 'roadtax').map((c) => ({ ...c, tool: 'roadtax-en' })), { tool: 'roadtax-en', in: ['2354', 'langkawi', 'saloon'], expect: ['RM 367.00'] }, { tool: 'roadtax-en', in: ['1799', 'labuan', 'nonSaloon'], expect: ['RM 99.42'] });
 // The English NCD calculator (/en/tools/ncd-calculator/) shares the Malay page's arithmetic (src/lib/ncd-calculator.ts):
 // the same NCD and claim inputs must give the same amounts. The claim verdict is worded in English.
 const CLAIM_EN = { 'tidak melebihi ambang dua tahun': 'not above the two-year threshold', 'Bayaran bersih melebihi ambang dua tahun': 'The net payout is above the two-year threshold' };
