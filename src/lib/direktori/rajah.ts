@@ -22,6 +22,9 @@ export interface Jalur {
   /** Position of the median: the middle rank, by definition. */
   median: number;
   sampled: boolean;
+  /** 1-based rank range (low to high) of this plan's value in the category distribution. */
+  first: number;
+  last: number;
 }
 
 /** The strip for one figure of one product, or null when the category has no distribution for it. */
@@ -37,7 +40,7 @@ export function jalur(kategoriSlug: string, key: string, value: number): Jalur |
   const dots = sampled
     ? Array.from({ length: JALUR_MAX }, (_, i) => i / (JALUR_MAX - 1))
     : values.map((_, i) => at(i));
-  return { n, dots, self: at((first + last) / 2), median: 0.5, sampled };
+  return { n, dots, self: at((first + last) / 2), median: 0.5, sampled, first: first + 1, last: last + 1 };
 }
 
 // --- "Apa yang direktori tahu" (category lists and takaful sub-lists) ------------------------------------
@@ -150,7 +153,9 @@ export function diketahui(kat: Kategori, rows: ProductRow[]): Diketahui[] {
   const specs = rows.map((r) => lookup(r.id) as Record<string, unknown> | undefined);
   return (MEDAN_DIKETAHUI[kat.slug] ?? []).flatMap(({ key, label }) => {
     const field = fields.find((f) => f.key === key);
-    if (!field) return [];
+    if (!field) {
+      throw new Error(`MEDAN_DIKETAHUI: unknown spec field "${key}" in table "${kat.table}" (category "${kat.slug}")`);
+    }
     const bool = field.kind === 'bool';
     const base = label ?? field.label;
     return [{

@@ -30,7 +30,10 @@ const pctOf = (f: number) => `${((xOf(f) / W) * 100).toFixed(2)}%`;
 const items = rows.map((row) => {
   const j = jalur(kategoriSlug, row.key, row.raw);
   if (!j) return { row, j: null, label: '' };
-  const label = `${row.label}: pelan ini ${row.value}, median ${row.median}. ${j.n} pelan dalam kategori ini menyatakan angka ini; titik disusun ikut angka, rendah ke tinggi.`
+  const kedudukan = j.first === j.last
+    ? `kedudukan ${j.first} daripada ${j.n}`
+    : `kedudukan ${j.first}–${j.last} daripada ${j.n}`;
+  const label = `${row.label}: pelan ini ${row.value} (${kedudukan}, rendah ke tinggi), median ${row.median}. ${j.n} pelan dalam kategori ini menyatakan angka ini; jarak titik ikut kedudukan, bukan beza angka.`
     + (j.sampled ? ` Rajah melukis ${j.dots.length} titik sampel yang mewakili kesemua ${j.n} pelan.` : '');
   const edge = j.self < 0.35 ? 'start' : j.self > 0.65 ? 'end' : 'mid';
   return { row, j, label, edge };
@@ -73,8 +76,8 @@ const items = rows.map((row) => {
       ))}
     </dl>
     <p class="dm">
-      Median hanya dikira daripada pelan dalam direktori ini yang mempunyai angka tersebut. Ia bukan penarafan
-      dan bukan cadangan.
+      Median hanya dikira daripada pelan dalam direktori ini yang mempunyai angka tersebut. Jarak titik pada jalur
+      ikut kedudukan (rendah ke tinggi), bukan beza angka. Ia bukan penarafan dan bukan cadangan.
     </p>
   </section>
 )}

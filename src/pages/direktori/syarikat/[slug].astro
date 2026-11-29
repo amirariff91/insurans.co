@@ -57,6 +57,11 @@ const jenis = JENIS[insurer.insurance_type] ?? insurer.insurance_type;
 const finding = PENEMUAN[insurer.license_type] ?? `${lesen} berlesen`;
 const directoryOnly = isDirectoryOnly(insurer);
 const tel = (number: string) => `tel:${number.replace(/[^0-9+]/g, '')}`;
+const contactHref = (n: { role: string; number: string }) => {
+  if (n.role !== 'whatsapp') return tel(n.number);
+  const d = n.number.replace(/[^0-9+]/g, '').replace(/^\+/, '');
+  return `https://wa.me/${d.startsWith('0') ? `6${d}` : d}`;
+};
 const host = (url: string) => {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; }
 };
@@ -120,7 +125,7 @@ const sameLine = insurer.customer_service_phone && insurer.customer_service_phon
 const answerFacts = [
   { label: 'No. pendaftaran SSM', value: insurer.ssm_reg_no_12digit },
   ...(confirmed.length
-    ? confirmed.slice(0, 2).map((n) => ({ label: `${PERANAN[n.role]} (disahkan)`, value: n.number, href: tel(n.number) }))
+    ? confirmed.slice(0, 2).map((n) => ({ label: `${PERANAN[n.role]} (disahkan)`, value: n.number, href: contactHref(n) }))
     : sameLine
     ? [{ label: 'Khidmat pelanggan dan tuntutan (belum disahkan)', value: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }]
     : [
@@ -145,17 +150,17 @@ const daftar = [
   { label: 'Negara kumpulan induk', value: insurer.parent_group_country },
 ].filter((row) => row.value);
 
-type Contact = { label: string; text: string; href?: string };
+type Contact = { label: string; text: string; href?: string; role?: string };
 // A panel link the check found broken (a 404, or a general page that is not a panel list) is left out.
 const panelUrl = (url: string, checked: { url: string; status: string } | null | undefined) =>
   !url || !checked ? url : checked.status === 'broken' ? '' : checked.url;
 const pautan = (label: string, url: string, what: string): Contact[] => (url ? [{ label, text: `${what} (${host(url)})`, href: url }] : []);
 const hubungi: Contact[] = [
   ...(confirmed.length
-    ? confirmed.map((n) => ({ label: `${PERANAN[n.role]}${n.hours ? ` (${n.hours})` : ''}`, text: n.number, href: tel(n.number) }))
+    ? confirmed.map((n) => ({ label: `${PERANAN[n.role]}${n.hours ? ` (${n.hours})` : ''}`, text: n.number, href: contactHref(n), role: n.role }))
     : [
-      ...(insurer.customer_service_phone ? [{ label: 'Telefon khidmat pelanggan (belum disahkan)', text: insurer.customer_service_phone, href: tel(insurer.customer_service_phone) }] : []),
-      ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya (belum disahkan)', text: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline) }] : []),
+      ...(insurer.customer_service_phone ? [{ label: 'Telefon khidmat pelanggan (belum disahkan)', text: insurer.customer_service_phone, href: tel(insurer.customer_service_phone), role: 'khidmat_pelanggan' }] : []),
+      ...(insurer.roadside_or_claims_hotline ? [{ label: 'Talian tuntutan atau bantuan jalan raya (belum disahkan)', text: insurer.roadside_or_claims_hotline, href: tel(insurer.roadside_or_claims_hotline), role: 'tuntutan' }] : []),
     ]),
   // A plain address only: anything else (spaces, "?cc=") is shown as text, not as a mailto link.
   ...(insurer.customer_service_email ? [{ label: 'E-mel', text: insurer.customer_service_email, ...(/^[^\s@?&]+@[^\s@?&]+\.[a-z]{2,}$/i.test(insurer.customer_service_email) ? { href: `mailto:${insurer.customer_service_email}` } : {}) }] : []),
@@ -246,7 +251,7 @@ const schema = graph(insurerNode(insurer, confirmed.find((n) => n.role === 'khid
             {hubungi.map((row) => (
               <div>
                 <dt>{row.label}</dt>
-                <dd>{row.href ? <a href={row.href} rel="noopener" data-direct-insurer={insurer.slug}>{row.text}</a> : row.text}</dd>
+                <dd>{row.href ? <a href={row.href} rel="noopener" data-direct-insurer={insurer.slug} data-role={row.role}>{row.text}</a> : row.text}</dd>
               </div>
             ))}
           </dl>

@@ -139,7 +139,7 @@ async function main() {
     await chmod(out, 0o644);
     total += png.length;
     largest = Math.max(largest, png.length);
-    manifest[c.key] = { image: `/og/direktori/${c.file}`, alt: `${c.title}. ${c.mark ? `${c.mark} ${c.line}` : c.line}.` };
+    manifest[c.key] = { image: `/og/direktori/${c.file}`, alt: `${c.title}. ${c.mark ? `${c.mark}, ${c.line}` : c.line}.` };
   }
   await writeFile(path.join(DATA, 'kad-kongsi.json'), `${JSON.stringify(manifest, null, 1)}\n`);
   console.log(`Generated ${cards.length} direktori share cards (total ${total} bytes, largest ${largest} bytes).`);

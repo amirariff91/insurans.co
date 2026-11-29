@@ -6,11 +6,11 @@
  * `kecil` draws the smaller version (the hotline hub).
  */
 interface Item { value: number; label: string }
-interface Props { items: Item[]; kecil?: boolean; label: string }
-const { items, kecil = false, label } = Astro.props;
+interface Props { items: Item[]; kecil?: boolean }
+const { items, kecil = false } = Astro.props;
 const nf = (n: number) => n.toLocaleString('en-MY');
 ---
-<ol class:list={['da', { 'da-kecil': kecil }]} aria-label={label}>
+<ol class:list={['da', { 'da-kecil': kecil }]}>
   {items.map((item, i) => (
     <li class="da-i">
       {i > 0 && (
