@@ -1,0 +1,159 @@
+---
+/**
+ * One list page per directory category (11). The table is rendered in full on the server; Penapis adds
+ * filters and sorting with JavaScript. Columns, filters and rows come from lib/direktori/senarai.ts, which the
+ * takaful sub-list (takaful.astro) shares.
+ */
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PageAnswer from '../../../components/edisi/PageAnswer.astro';
+import Gaya from '../../../components/direktori/Gaya.astro';
+import JadualProduk from '../../../components/direktori/JadualProduk.astro';
+import Notis from '../../../components/direktori/Notis.astro';
+import Penapis from '../../../components/direktori/Penapis.astro';
+import Diketahui from '../../../components/direktori/Diketahui.astro';
+import { diketahui } from '../../../lib/direktori/rajah';
+import { tarikh } from '../../../components/edisi/ProductFormat';
+import { KATEGORI, META, kadKongsi, kategoriPath, productsIn, type Kategori } from '../../../lib/direktori/data';
+import { KATA_NAMA } from '../../../lib/direktori/format';
+import { FAMILY, robotsProps } from '../../../lib/direktori/policy';
+import { breadcrumbNode, graph, itemListNode } from '../../../lib/direktori/schema';
+import { BANDING, hasTakafulList, senarai, takafulPath } from '../../../lib/direktori/senarai';
+import { descriptionBySentence, fitTitle } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return KATEGORI.map((k) => ({ params: { kategori: k.slug }, props: { kat: k } }));
+}
+
+interface Props { kat: Kategori }
+const { kat } = Astro.props as Props;
+
+const { columns, filters, sorts, rows, tableRows } = senarai(kat, productsIn(kat.slug));
+const spec = { columns, filters, sorts };
+
+const n = rows.length;
+const insurers = new Set(rows.map((r) => r.insurer)).size;
+const takaful = rows.filter((r) => r.takaful).length;
+const noun = KATA_NAMA[kat.slug] ?? 'pelan';
+const diekstrak = tarikh(META.scrapedAt);
+
+const TAJUK: Record<string, { title: string; h1: string }> = {
+  // "kad perubatan" / "medical card" belongs to the editorial /medical-cards/ page, linked below.
+  'kad-perubatan': { title: `Senarai ${n} pelan perubatan: had, deductible`, h1: `Senarai ${n} pelan perubatan dalam direktori` },
+  motor: { title: `Senarai ${n} pelan insurans motor dan takaful`, h1: `Senarai ${n} pelan insurans dan takaful motor di Malaysia` },
+  hayat: { title: `Senarai ${n} pelan insurans hayat dan takaful`, h1: `Senarai ${n} pelan insurans hayat dan takaful keluarga di Malaysia` },
+  'penyakit-kritikal': { title: `Senarai ${n} pelan penyakit kritikal di Malaysia`, h1: `Senarai ${n} pelan insurans dan takaful penyakit kritikal di Malaysia` },
+  'simpanan-pelaburan': { title: `Senarai ${n} pelan simpanan dan pelaburan`, h1: `Senarai ${n} pelan simpanan, pelaburan dan ILP di Malaysia` },
+  'kemalangan-diri': { title: `Senarai ${n} pelan kemalangan diri (PA)`, h1: `Senarai ${n} pelan kemalangan diri (PA) di Malaysia` },
+  rumah: { title: `Senarai ${n} pelan insurans rumah dan harta`, h1: `Senarai ${n} pelan insurans dan takaful rumah di Malaysia` },
+  perjalanan: { title: `Senarai ${n} pelan insurans perjalanan`, h1: `Senarai ${n} pelan insurans dan takaful perjalanan di Malaysia` },
+  perniagaan: { title: `Senarai ${n} pelan insurans perniagaan`, h1: `Senarai ${n} pelan insurans perniagaan dan komersial di Malaysia` },
+  mikro: { title: `Senarai ${n} pelan insurans mikro`, h1: `Senarai ${n} pelan insurans dan takaful mikro di Malaysia` },
+  'gaya-hidup': { title: `Senarai ${n} pelan khusus dan gaya hidup`, h1: `Senarai ${n} pelan insurans khusus dan gaya hidup di Malaysia` },
+};
+const tajuk = TAJUK[kat.slug] ?? { title: `Senarai ${n} ${noun}`, h1: `Senarai ${n} ${noun} di Malaysia` };
+
+const HUB: Record<string, { href: string; text: string }[]> = {
+  'kad-perubatan': [{ href: '/medical-cards/', text: 'Panduan memilih medical card' }],
+  motor: [{ href: '/car-insurance/', text: 'Harga insurans kereta' }, { href: '/motorcycle-insurance/', text: 'Insurans motosikal' }],
+  hayat: [{ href: '/life-insurance/', text: 'Insurans hayat' }],
+  'simpanan-pelaburan': [{ href: '/life-insurance/', text: 'Insurans hayat' }],
+  'penyakit-kritikal': [{ href: '/critical-illness/', text: 'Insurans penyakit kritikal' }],
+  perjalanan: [{ href: '/travel-insurance/', text: 'Insurans perjalanan' }],
+  rumah: [{ href: '/home-insurance/', text: 'Insurans rumah' }],
+  'kemalangan-diri': [{ href: '/personal-accident/', text: 'Insurans kemalangan diri (PA)' }],
+  mikro: [{ href: '/bantuan-insurans/perlindungan-tenang/', text: 'Perlindungan Tenang' }],
+};
+const hub = HUB[kat.slug] ?? [];
+const takafulList = hasTakafulList(kat, rows) ? takafulPath(kat.slug) : null;
+
+/** Who the plans are: the category's plans in the words of its H1, for the description's first sentence. */
+const SIAPA: Record<string, string> = {
+  'kad-perubatan': 'pelan perubatan',
+  motor: 'pelan insurans dan takaful motor',
+  hayat: 'pelan insurans hayat dan takaful keluarga',
+  'penyakit-kritikal': 'pelan penyakit kritikal',
+  'simpanan-pelaburan': 'pelan simpanan, pelaburan dan ILP',
+  'kemalangan-diri': 'pelan kemalangan diri (PA)',
+  rumah: 'pelan insurans dan takaful rumah',
+  perjalanan: 'pelan insurans dan takaful perjalanan',
+  perniagaan: 'pelan insurans perniagaan dan komersial',
+  mikro: 'pelan insurans dan takaful mikro',
+  'gaya-hidup': 'pelan insurans khusus dan gaya hidup',
+};
+const description = descriptionBySentence(
+  `${n} ${SIAPA[kat.slug] ?? noun} daripada ${insurers} syarikat insurans dan takaful.`
+  + (BANDING[kat.slug] ? ` Bandingkan ${BANDING[kat.slug]} jika dokumen pelan menyatakannya.` : ` Data diekstrak daripada dokumen rasmi pada ${diekstrak}.`),
+);
+const fitted = fitTitle([tajuk.title]);
+const path = kategoriPath(kat.slug);
+const crumbs = [{ label: 'Utama', href: '/' }, { label: 'Direktori', href: '/direktori/' }, { label: kat.label }];
+const schema = graph(itemListNode(tajuk.h1, rows), breadcrumbNode(crumbs, path));
+const others = KATEGORI.filter((k) => k.slug !== kat.slug);
+const cukai = !['motor', 'rumah', 'perjalanan', 'perniagaan', 'gaya-hidup'].includes(kat.slug);
+---
+
+<Base
+  title={fitted.title}
+  siteSuffix={fitted.siteSuffix}
+  description={description}
+  schema={schema}
+  modifiedTime={META.scrapedAt}
+  {...kadKongsi(`kategori/${kat.slug}`)}
+  {...robotsProps(FAMILY.kategori)}
+>
+  <Gaya />
+  <section class="container-wide pt-6 pb-4 sm:pt-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="ea-h1">{tajuk.h1}</h1>
+    <PageAnswer
+      finding={`${n} ${noun} daripada ${insurers} syarikat`}
+      facts={[
+        { label: 'Bilangan pelan', value: `${n}` },
+        { label: 'Syarikat insurans dan takaful', value: `${insurers}` },
+        { label: 'Pelan takaful', value: `${takaful} daripada ${n}` },
+        { label: 'Data diekstrak', value: diekstrak },
+      ]}
+      note="Senarai disusun ikut nama pelan, bukan ikut kedudukan atau harga."
+    />
+    {takafulList && (
+      <p class="dj-hub"><a href={takafulList}>Lihat {takaful} pelan takaful sahaja</a></p>
+    )}
+    {hub.length > 0 && (
+      <p class="dj-hub">
+        Untuk panduan memilih pelan, baca:{' '}
+        {hub.map((h, i) => (
+          <>{i > 0 && ' dan '}<a href={h.href}>{h.text}</a></>
+        ))}.
+      </p>
+    )}
+  </section>
+
+  <div class="container-wide pb-12">
+    <Penapis target="jadual" kategori={kat.slug} total={n} filters={spec.filters} sorts={spec.sorts} />
+    <JadualProduk id="jadual" caption={`${n} ${noun}`} columns={spec.columns} rows={tableRows} />
+    <p class="dj-nota">
+      Klik nama pelan untuk ringkasan, dokumen rasmi dan semua ciri yang dikesan. "Tidak dikesan" bermaksud sistem
+      tidak menemui ciri itu dalam dokumen.
+    </p>
+    <Diketahui items={diketahui(kat, rows)} total={n} />
+
+    <h2 class="h2-bar" id="kategori-lain">Kategori lain dalam direktori</h2>
+    <ul class="dl">
+      {others.map((k) => (
+        <li><a href={kategoriPath(k.slug)}>{k.label}</a> <small>({k.count} pelan)</small></li>
+      ))}
+      <li><a href="/direktori/syarikat/">Semua syarikat insurans dan pengendali takaful</a></li>
+    </ul>
+
+    <div class="ds">
+      <Notis cukai={cukai} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .dj-hub, .dj-nota { max-inline-size: var(--measure); margin-block: 1rem 0; font-size: 1rem; line-height: 1.5; }
+  .dj-nota { color: var(--mute); font-size: 0.875rem; }
+  .dj-hub a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

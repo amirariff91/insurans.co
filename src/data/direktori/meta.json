@@ -1,0 +1,303 @@
+{
+ "schemaVersion": "7.1",
+ "generatedAt": "2026-11-26T17:39:08Z",
+ "scrapedAt": "2026-11-24",
+ "counts": {
+  "products": 1513,
+  "insurers": 48,
+  "medical_health_specs": 136,
+  "motor_specs": 121,
+  "life_ci_investment_specs": 502,
+  "travel_home_pa_specs": 268,
+  "business_commercial_specs": 465,
+  "micro_specialty_specs": 21,
+  "ilp_funds": 221,
+  "plan_tiers": 172
+ },
+ "documents": 4291,
+ "categories": [
+  {
+   "slug": "kad-perubatan",
+   "name": "Medical & Health",
+   "label": "Perubatan dan kesihatan",
+   "table": "medical_health_specs",
+   "count": 136,
+   "indexable": 20
+  },
+  {
+   "slug": "motor",
+   "name": "Motor",
+   "label": "Motor",
+   "table": "motor_specs",
+   "count": 121,
+   "indexable": 33
+  },
+  {
+   "slug": "hayat",
+   "name": "Life",
+   "label": "Hayat",
+   "table": "life_ci_investment_specs",
+   "count": 186,
+   "indexable": 20
+  },
+  {
+   "slug": "penyakit-kritikal",
+   "name": "Critical Illness",
+   "label": "Penyakit kritikal",
+   "table": "life_ci_investment_specs",
+   "count": 118,
+   "indexable": 8
+  },
+  {
+   "slug": "simpanan-pelaburan",
+   "name": "Savings & Investment",
+   "label": "Simpanan dan pelaburan",
+   "table": "life_ci_investment_specs",
+   "count": 198,
+   "indexable": 31
+  },
+  {
+   "slug": "kemalangan-diri",
+   "name": "Personal Accident",
+   "label": "Kemalangan diri",
+   "table": "travel_home_pa_specs",
+   "count": 133,
+   "indexable": 19
+  },
+  {
+   "slug": "rumah",
+   "name": "Home & Property",
+   "label": "Rumah dan harta",
+   "table": "travel_home_pa_specs",
+   "count": 86,
+   "indexable": 25
+  },
+  {
+   "slug": "perjalanan",
+   "name": "Travel",
+   "label": "Perjalanan",
+   "table": "travel_home_pa_specs",
+   "count": 49,
+   "indexable": 16
+  },
+  {
+   "slug": "perniagaan",
+   "name": "Business & Commercial",
+   "label": "Perniagaan dan komersial",
+   "table": "business_commercial_specs",
+   "count": 465,
+   "indexable": 145
+  },
+  {
+   "slug": "mikro",
+   "name": "Microinsurance / Perlindungan Tenang",
+   "label": "Insurans mikro",
+   "table": "micro_specialty_specs",
+   "count": 11,
+   "indexable": 4
+  },
+  {
+   "slug": "gaya-hidup",
+   "name": "Specialty & Lifestyle",
+   "label": "Khusus dan gaya hidup",
+   "table": "micro_specialty_specs",
+   "count": 10,
+   "indexable": 5
+  }
+ ],
+ "directoryOnly": [
+  "allianz-general-insurance",
+  "allianz-life-insurance-malaysia",
+  "qbe-insurance",
+  "tokio-marine-insurans",
+  "tokio-marine-life-insurance-malaysia"
+ ],
+ "fundOperators": 16,
+ "gate": {
+  "indexable": 326,
+  "noindex": 1187,
+  "reasons": {
+   "few benefits": 495,
+   "sparse specs": 768,
+   "no PDS summary": 539,
+   "few exclusions": 573,
+   "no documents": 134,
+   "name not unique": 24,
+   "name is a heading": 33,
+   "editorial page exists": 26,
+   "rider": 128,
+   "shared description": 49,
+   "near-duplicate of a sibling": 22
+  }
+ },
+ "medians": {
+  "kad-perubatan": {
+   "sum_assured_max_rm": {
+    "median": 100000,
+    "n": 76
+   },
+   "annual_limit_max_rm": {
+    "median": 1000000,
+    "n": 88
+   },
+   "lifetime_limit_rm": {
+    "median": 510000,
+    "n": 18
+   },
+   "room_and_board_min_rm": {
+    "median": 150,
+    "n": 73
+   },
+   "room_and_board_max_rm": {
+    "median": 450,
+    "n": 73
+   },
+   "hospital_cash_daily_rm": {
+    "median": 275,
+    "n": 26
+   },
+   "copayment_pct": {
+    "median": 10,
+    "n": 37
+   },
+   "pre_hosp_days": {
+    "median": 60,
+    "n": 37
+   },
+   "post_hosp_days": {
+    "median": 90,
+    "n": 50
+   },
+   "renewable_up_to_age": {
+    "median": 85,
+    "n": 80
+   },
+   "waiting_period_general_days": {
+    "median": 30,
+    "n": 49
+   },
+   "waiting_period_specific_days": {
+    "median": 120,
+    "n": 59
+   },
+   "plan_tier_count": {
+    "median": 3,
+    "n": 26
+   }
+  },
+  "motor": {
+   "sum_assured_max_rm": {
+    "median": 20000,
+    "n": 88
+   },
+   "ncd_max_pct": {
+    "median": 55,
+    "n": 84
+   },
+   "compulsory_excess_rm": {
+    "median": 400,
+    "n": 30
+   },
+   "free_towing_km": {
+    "median": 75,
+    "n": 11
+   }
+  },
+  "hayat": {
+   "sum_assured_max_rm": {
+    "median": 450000,
+    "n": 92
+   },
+   "ci_conditions_count": {
+    "median": 43.5,
+    "n": 20
+   },
+   "accidental_death_multiplier_pct": {
+    "median": 300,
+    "n": 23
+   },
+   "maturity_age": {
+    "median": 80,
+    "n": 83
+   }
+  },
+  "penyakit-kritikal": {
+   "sum_assured_max_rm": {
+    "median": 100000,
+    "n": 64
+   },
+   "ci_conditions_count": {
+    "median": 45,
+    "n": 48
+   },
+   "maturity_age": {
+    "median": 80,
+    "n": 56
+   }
+  },
+  "simpanan-pelaburan": {
+   "sum_assured_max_rm": {
+    "median": 500000,
+    "n": 84
+   },
+   "ci_conditions_count": {
+    "median": 43.5,
+    "n": 32
+   },
+   "accidental_death_multiplier_pct": {
+    "median": 250,
+    "n": 30
+   },
+   "maturity_age": {
+    "median": 90,
+    "n": 97
+   }
+  },
+  "kemalangan-diri": {
+   "sum_assured_max_rm": {
+    "median": 50000,
+    "n": 73
+   },
+   "pa_death_disablement_max_rm": {
+    "median": 100000,
+    "n": 75
+   },
+   "pa_medical_reimbursement_max_rm": {
+    "median": 3000,
+    "n": 45
+   },
+   "pa_hospital_income_per_day_rm": {
+    "median": 115,
+    "n": 30
+   }
+  },
+  "rumah": {
+   "sum_assured_max_rm": {
+    "median": 240000,
+    "n": 53
+   }
+  },
+  "perjalanan": {
+   "sum_assured_max_rm": {
+    "median": 300000,
+    "n": 28
+   },
+   "travel_medical_max_rm": {
+    "median": 300000,
+    "n": 17
+   }
+  },
+  "perniagaan": {
+   "sum_assured_max_rm": {
+    "median": 200000,
+    "n": 122
+   },
+   "max_limit_of_indemnity_rm": {
+    "median": 200000,
+    "n": 122
+   }
+  },
+  "mikro": {},
+  "gaya-hidup": {}
+ }
+}

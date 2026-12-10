@@ -1,0 +1,120 @@
+---
+/**
+ * A scheme list (/direktori/epf-i-lindung/, /direktori/perlindungan-tenang/): the plans the dataset flags for a
+ * scheme, in one table with no filter bar (10 and 12 rows). Both lists are noindex, follow by policy: the
+ * editorial page passed as `guide` answers the search, and the page answer's first fact links to it.
+ *
+ *   <SenaraiSkim path="/direktori/epf-i-lindung/" crumb="i-Lindung KWSP" rows={EPF_ILINDUNG}
+ *     indexable={FAMILY.epfILindung} h1="10 pelan i-Lindung KWSP dalam direktori" title="..." description="..."
+ *     guide={{ href: '/i-lindung/', text: 'Panduan penuh: i-Lindung KWSP' }} />
+ */
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import PageAnswer from '../edisi/PageAnswer.astro';
+import Gaya from './Gaya.astro';
+import JadualProduk, { type JadualColumn, type JadualRow } from './JadualProduk.astro';
+import Notis from './Notis.astro';
+import { tarikh } from '../edisi/ProductFormat';
+import { META, kategoriPath, productPath, type ProductRow } from '../../lib/direktori/data';
+import { labelKategori, premiumTeks, rm } from '../../lib/direktori/format';
+import { robotsProps } from '../../lib/direktori/policy';
+import { breadcrumbNode, graph } from '../../lib/direktori/schema';
+import { buildTitle, descriptionBySentence } from '../../lib/seo';
+
+interface Props {
+  path: string;
+  crumb: string;
+  rows: ProductRow[];
+  indexable: boolean;
+  h1: string;
+  title: string;
+  description: string;
+  guide: { href: string; text: string };
+  /** Show the LHDN tax relief line in the notice. */
+  cukai?: boolean;
+}
+const { path, crumb, rows: input, indexable, h1, title, description, guide, cukai = true } = Astro.props;
+
+const rows = input.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base', numeric: true }));
+const n = rows.length;
+const insurers = new Set(rows.map((r) => r.insurer)).size;
+const takaful = rows.filter((r) => r.takaful).length;
+const diekstrak = tarikh(META.scrapedAt);
+
+const columns: JadualColumn[] = [
+  { key: 'kategori', label: 'Kategori' },
+  { key: 'jumlah', label: 'Jumlah perlindungan tertinggi' },
+  { key: 'harga', label: 'Harga contoh dalam dokumen (bukan sebut harga)' },
+];
+const tableRows: JadualRow[] = rows.map((r) => ({
+  href: productPath(r),
+  name: r.name,
+  lang: 'en',
+  sub: r.group,
+  ...(r.takaful ? { tag: 'Takaful' } : {}),
+  cells: {
+    kategori: labelKategori(r.kategori),
+    jumlah: typeof r.sumMax === 'number' && r.sumMax > 0 ? rm(r.sumMax) : null,
+    harga: r.premium == null ? null : premiumTeks(r),
+  },
+}));
+
+/** The other scheme list, then the category lists these plans sit in, then insurers. */
+const SKIM = [
+  { href: '/direktori/epf-i-lindung/', text: 'Pelan i-Lindung KWSP dalam direktori' },
+  { href: '/direktori/perlindungan-tenang/', text: 'Pelan Perlindungan Tenang dalam direktori' },
+];
+const related = [
+  ...SKIM.filter((s) => s.href !== path),
+  ...[...new Set(rows.map((r) => r.kategori))].map((k) => ({ href: kategoriPath(k), text: `Semua pelan ${labelKategori(k).toLowerCase()}` })),
+  { href: '/direktori/syarikat/', text: 'Semua syarikat insurans dan pengendali takaful' },
+];
+
+const crumbs = [{ label: 'Utama', href: '/' }, { label: 'Direktori', href: '/direktori/' }, { label: crumb }];
+const schema = graph(breadcrumbNode(crumbs, path));
+---
+
+<Base
+  title={buildTitle(title)}
+  description={descriptionBySentence(description)}
+  schema={schema}
+  modifiedTime={META.scrapedAt}
+  {...robotsProps(indexable)}
+>
+  <Gaya />
+  <section class="container-wide pt-6 pb-4 sm:pt-8">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="ea-h1">{h1}</h1>
+    <PageAnswer
+      finding={`${n} pelan daripada ${insurers} syarikat`}
+      facts={[
+        { label: 'Cara memilih dan syarat skim', value: guide.text, href: guide.href },
+        { label: 'Bilangan pelan', value: `${n}` },
+        { label: 'Pelan takaful', value: `${takaful} daripada ${n}` },
+        { label: 'Data diekstrak', value: diekstrak },
+      ]}
+      note="Senarai disusun ikut nama pelan, bukan ikut kedudukan atau harga."
+    />
+  </section>
+
+  <div class="container-wide pb-12">
+    <JadualProduk id="jadual" caption={`${n} pelan ${crumb}`} columns={columns} rows={tableRows} />
+    <p class="dj-nota">
+      Klik nama pelan untuk ringkasan, dokumen rasmi dan semua ciri yang dikesan. Harga contoh ialah angka yang
+      ditemui dalam dokumen syarikat, bukan sebut harga untuk anda.
+    </p>
+
+    <h2 class="h2-bar" id="senarai-lain">Senarai lain dalam direktori</h2>
+    <ul class="dl">
+      {related.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
+    </ul>
+
+    <div class="ds">
+      <Notis cukai={cukai} />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .dj-nota { max-inline-size: var(--measure); margin-block: 1rem 0; color: var(--mute); font-size: 0.875rem; line-height: 1.5; }
+</style>

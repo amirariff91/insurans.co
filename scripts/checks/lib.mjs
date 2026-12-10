@@ -117,6 +117,37 @@ export const ADS_JS = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 export const loadsAds = (html) => html.replace(/<!--[\s\S]*?-->/g, '').includes(ADS_JS);
 export const isRedirect = (html) => /http-equiv="refresh"/i.test(html);
 
+// ---- directory sample (checks 6 and 10) ----
+// /direktori/ has ~1,620 pages, 1,513 of them product pages built from one template. Checks 6 and 10 visit every
+// directory page that is NOT a product page (hub, lists, takaful sub-lists, entity, brand contact, fund and scheme
+// pages), plus a fixed sample of product pages, so a run stays short and its result is reproducible:
+//   - per category, in sorted URL order: the first 3 indexable and the first 3 noindex product pages;
+//   - the product page with the longest URL (first in sorted order on a tie);
+//   - /direktori/kad-perubatan/aia-a-life-mediflex/ (has a tier table).
+// A product page is /direktori/<kategori>/<id>/ with <kategori> not syarikat/talian and <id> not "takaful".
+// all = true (DIRECTORY_SAMPLE=all) keeps every directory page. Pages outside /direktori/ are not touched.
+export const DIRECTORY_FIXED = ['/direktori/kad-perubatan/aia-a-life-mediflex/'];
+export const isDirectoryProduct = (u) => { const m = /^\/direktori\/([^/]+)\/([^/]+)\/$/.exec(u); return !!m && !['syarikat', 'talian'].includes(m[1]) && m[2] !== 'takaful'; };
+/** pages: [{url, noindex}]. Returns {keep: Set of directory URLs to visit, total, products, sampledProducts, all}. */
+export function directorySample(pages, all = false) {
+  const dir = pages.filter((p) => p.url.startsWith('/direktori/')).sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
+  const products = dir.filter((p) => isDirectoryProduct(p.url));
+  const keep = new Set(dir.filter((p) => all || !isDirectoryProduct(p.url)).map((p) => p.url));
+  if (!all) {
+    const byCat = new Map();
+    for (const p of products) { const k = p.url.split('/')[2]; if (!byCat.has(k)) byCat.set(k, []); byCat.get(k).push(p); }
+    for (const list of byCat.values()) {
+      for (const p of list.filter((x) => !x.noindex).slice(0, 3)) keep.add(p.url);
+      for (const p of list.filter((x) => x.noindex).slice(0, 3)) keep.add(p.url);
+    }
+    const longest = products.reduce((a, p) => (!a || p.url.length > a.url.length ? p : a), null);
+    if (longest) keep.add(longest.url);
+    for (const u of DIRECTORY_FIXED) if (products.some((p) => p.url === u)) keep.add(u);
+  }
+  const sampledProducts = products.filter((p) => keep.has(p.url)).length;
+  return { keep, total: dir.length, products: products.length, sampledProducts, all };
+}
+
 /** keep: also return each page's visible text and parsed root (not stored in a baseline). */
 export function snapshot(dist, keep = false) {
   const pages = {};

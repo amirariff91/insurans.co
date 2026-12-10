@@ -1,0 +1,63 @@
+---
+/**
+ * The notice every /direktori/ page carries: how the data was made, what to check before buying, PIDM and
+ * LHDN context, and that the site is not an agent or adviser. Do not shorten it per page; pass `cukai={false}`
+ * where tax relief does not apply to what the page lists: general insurance lists, products with no relief
+ * category, the insurer pages and their index, and the fund screener.
+ * Styles: Gaya.astro (.dn).
+ */
+import { META } from '../../lib/direktori/data';
+import { tarikh } from '../edisi/ProductFormat';
+
+interface Props {
+  /** Show the LHDN tax relief line. */
+  cukai?: boolean;
+  /** Extra line for fund pages: unit prices move daily. */
+  dana?: boolean;
+  id?: string;
+}
+const { cukai = true, dana = false, id = 'notis' } = Astro.props;
+const diekstrak = tarikh(META.scrapedAt);
+---
+<aside class="mod dn" id={id} aria-labelledby={`${id}-tajuk`}>
+  <p class="mod-bar" id={`${id}-tajuk`}>Baca dahulu sebelum guna maklumat ini</p>
+  <ul>
+    <li>
+      Maklumat direktori ini diekstrak secara automatik daripada laman dan dokumen rasmi syarikat pada
+      <time datetime={META.scrapedAt}>{diekstrak}</time>. Editor belum menyemak setiap rekod, jadi ada medan yang
+      kosong atau silap. "Tidak dikesan" bermaksud sistem tidak menemuinya dalam dokumen, bukan bermaksud produk
+      itu tidak menawarkannya.
+    </li>
+    <li>
+      Gunakan maklumat ini untuk perbandingan umum sahaja. Sebelum membeli, semak terma, harga dan pengecualian
+      dalam Helaian Pendedahan Produk (PDS) rasmi syarikat. Syarikat insurans dan pengendali takaful dilesenkan di
+      bawah Akta Perkhidmatan Kewangan 2013 atau Akta Perkhidmatan Kewangan Islam 2013.
+      <a href="https://www.bnm.gov.my/regulations/fsp-directory" rel="noopener">BNM (Bank Negara Malaysia)</a>
+      mengawal selia semua syarikat ini.
+    </li>
+    {dana && (
+      <li>
+        Harga unit dana (NAV) berubah setiap hari urus niaga. Angka di sini ialah harga pada tarikh yang
+        dinyatakan di sebelahnya, bukan harga hari ini. Prestasi lalu bukan petunjuk prestasi akan datang.
+      </li>
+    )}
+    <li>
+      Semua syarikat dalam direktori ini ialah ahli <a href="https://www.pidm.gov.my/" rel="noopener">PIDM</a>.
+      Sistem Perlindungan Manfaat Takaful dan Insurans (TIPS) melindungi manfaat yang layak sehingga RM500,000
+      jika syarikat gagal, tertakluk pada syarat PIDM.
+    </li>
+    {cukai && (
+      <li>
+        Bagi tahun taksiran 2025 dan 2026, had pelepasan cukai <a href="https://www.hasil.gov.my/" rel="noopener">LHDN</a>
+        untuk insurans atau takaful pendidikan dan perubatan ialah RM4,000. Had untuk insurans hayat atau takaful
+        keluarga ialah RM3,000. Had untuk anuiti tertunda atau PRS juga ialah RM3,000. Jumlah sebenar bergantung pada
+        kelayakan anda dan jumlah premium atau sumbangan yang anda bayar.
+      </li>
+    )}
+    <li>
+      Insurans.co bukan ejen, broker atau penasihat kewangan berlesen, dan tidak menjual apa-apa produk.
+      Nampak kesilapan? <a href="/hubungi/">Beritahu kami</a>; pembetulan direkodkan dalam
+      <a href="/kaedah-editorial/#pembetulan">log pembetulan</a>.
+    </li>
+  </ul>
+</aside>

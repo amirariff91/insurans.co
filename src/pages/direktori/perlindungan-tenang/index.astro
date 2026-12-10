@@ -1,0 +1,24 @@
+---
+/**
+ * Plans the dataset flags as Perlindungan Tenang. noindex, follow: /bantuan-insurans/perlindungan-tenang/
+ * answers the search (policy.ts).
+ */
+import SenaraiSkim from '../../../components/direktori/SenaraiSkim.astro';
+import { PERLINDUNGAN_TENANG } from '../../../lib/direktori/data';
+import { FAMILY } from '../../../lib/direktori/policy';
+
+const n = PERLINDUNGAN_TENANG.length;
+const insurers = new Set(PERLINDUNGAN_TENANG.map((r) => r.insurer)).size;
+---
+
+<SenaraiSkim
+  path="/direktori/perlindungan-tenang/"
+  crumb="Perlindungan Tenang"
+  rows={PERLINDUNGAN_TENANG}
+  indexable={FAMILY.perlindunganTenang}
+  h1={`${n} pelan Perlindungan Tenang dalam direktori`}
+  title={`${n} pelan Perlindungan Tenang dalam direktori`}
+  description={`${n} pelan insurans dan takaful yang ditanda Perlindungan Tenang, daripada ${insurers} syarikat. Semak jumlah perlindungan dan harga contoh dalam dokumen (bukan sebut harga).`}
+  guide={{ href: '/bantuan-insurans/perlindungan-tenang/', text: 'Panduan penuh: Perlindungan Tenang' }}
+  cukai={false}
+/>
