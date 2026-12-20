@@ -35,14 +35,16 @@ const planName = ({
   'msig-travel-safeguard': 'Travel SafeGuard',
 } as Record<string, string>)[plan.slug] ?? plan.planName;
 const { analysis } = plan;
-// Built <main> text measured on 2026-10-10: >= 700 words and max sibling Jaccard < 0.35.
-// Ads stay off where official sources could not be independently fetched for verification (Allianz 403, Generali renamed PDS).
+// Reviewed on 2026-12-20. New slugs stay off until the built-page audit and editorial review.
+// Previously unavailable insurer documents are linked in docs/seo/ad-eligibility.md.
 const adsEnabledSlugs = new Set([
+  'allianz-travel-insurance',
   'etiqa-tripcare-360',
-  'zurich-z-travel-international',
-  'zurich-travel-takaful',
-  'tune-protect-travel-airasia',
+  'generali-smarttraveller-enhanced',
   'msig-travel-safeguard',
+  'tune-protect-travel-airasia',
+  'zurich-travel-takaful',
+  'zurich-z-travel-international',
 ]);
 const passesUniqueness = adsEnabledSlugs.has(plan.slug);
 const canonicalUrl = `https://insurans.co/travel-insurance/${plan.slug}/`;

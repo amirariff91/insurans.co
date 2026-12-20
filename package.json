@@ -17,6 +17,7 @@
     "astro": "astro",
     "check:site": "node scripts/checks/run.mjs",
     "check:site:static": "node scripts/checks/run.mjs --static",
+    "check:roadtax": "bun test tests/roadtax.test.js && node scripts/checks/roadtax.mjs",
     "docs:validate": "node scripts/docs/validate-register.mjs",
     "docs:watch": "node scripts/docs/watch.mjs",
     "docs:extract": "node scripts/docs/extract/run.mjs",

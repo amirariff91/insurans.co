@@ -93,6 +93,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
 <Base
+  ads={true}
   title={title}
   description={description}
   siteSuffix={false}
@@ -309,6 +310,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
           <p>
             The calculator takes your base premium before NCD and the step you pick. Take the base premium from your quote's breakdown, then pick the NCD that applies to you. The discount is <strong>base premium × NCD ÷ 100</strong>. The base premium after NCD is <strong>base premium × (1 − NCD ÷ 100)</strong>. <a href={sources.etiqaPds} {...ext}>Etiqa's product disclosure sheet</a> shows NCD coming off the base premium before add-on cover and other charges.
           </p>
+          <p>Budgeting for renewal? Add the <a href="/en/tools/road-tax-calculator/">annual road tax for your car</a> after applying NCD.</p>
           <p>
             As a worked example, a {rmPlain(EXAMPLE)} base premium with {NCD_MAX}% NCD gives a {rmPlain(exCutMax)} discount, leaving {rmPlain(exAfterMax)}. That does not include add-on cover, tax, stamp duty or road tax (the <a href="/en/tools/road-tax-calculator/">road tax calculator</a> works that part out). Ringgit amounts are rounded to the nearest ringgit. The 38.33% step uses that decimal. Your insurer may round differently on the final quote, especially if the contract states the rate as 38⅓%.
           </p>

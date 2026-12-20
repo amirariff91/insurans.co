@@ -9,6 +9,7 @@ import Ikon from '../../components/Ikon.astro';
 import PageAnswer from '../../components/edisi/PageAnswer.astro';
 import companies from '../../data/companies.json';
 import comparisons from '../../data/comparisons.json';
+import { companyChecks } from '../../data/company-checks';
 
 type CompanyRecord = (typeof companies)[number];
 
@@ -19,7 +20,23 @@ export function getStaticPaths() {
   }));
 }
 
+// Reviewed on 2026-12-20. New slugs stay off until the built-page audit and editorial review.
+const adsEnabledSlugs = new Set([
+  'aia',
+  'allianz',
+  'berjaya-sompo',
+  'etiqa',
+  'great-eastern',
+  'lonpac',
+  'msig',
+  'prudential',
+  'rhi',
+  'takaful-malaysia',
+  'tokio-marine',
+  'zurich',
+]);
 const { company } = Astro.props as { company: CompanyRecord };
+const companyCheck = companyChecks[company.slug];
 const relatedComparisons = comparisons.filter((comparison) =>
   comparison.company1 === company.slug || comparison.company2 === company.slug
 ).slice(0, 3);
@@ -117,6 +134,7 @@ const schema = {
 };
 ---
 <Base
+  ads={adsEnabledSlugs.has(company.slug)}
   title={title}
   description={description}
   canonical={canonicalUrl}
@@ -283,6 +301,17 @@ const schema = {
           <p class="mt-8">
             Cara umum memilih syarikat insurans, membandingkan produk dan membuat aduan ada dalam <a href="/companies/#panduan-am">panduan memilih syarikat insurans</a>.
           </p>
+
+          {companyCheck && (
+            <>
+              <h2 id="langkah-seterusnya">{companyCheck.heading}</h2>
+              <p>{companyCheck.intro}</p>
+              <ul>
+                {companyCheck.items.map((item) => <li>{item}</li>)}
+              </ul>
+              <p>{companyCheck.outro}</p>
+            </>
+          )}
 
           <h2 class="h2-quiet" id="sumber">Sumber</h2>
           <p>

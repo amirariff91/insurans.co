@@ -1,10 +1,12 @@
 ---
-import Ikon from '../../../components/Ikon.astro';
 import '../../../components/edisi-tools/edisi-tools.css';
 import Base from '../../../layouts/Base.astro';
 import TrustStrip from '../../../components/edisi/TrustStrip.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { docName, readerDate } from '../../../components/edisi-tools/labels';
+import CarRoadtax from '../../../components/edisi-tools/CarRoadtax.astro';
+import VariantTable from '../../../components/edisi-tools/VariantTable.astro';
+import { vehicleRows, vehicleDate, specSources } from '../../../lib/vehicle-roadtax';
 import ToolOpening from '../../../components/edisi-tools/ToolOpening.astro';
 import rates from '../../../data/roadtax-rates.json';
 import BarFigure from '../../../components/edisi/BarFigure.astro';
@@ -12,9 +14,9 @@ import { calcRoadtax, type RoadtaxBand, type RoadtaxBody, type RoadtaxRegion } f
 import { rtNum } from '../../../components/edisi/steps';
 
 const canonicalUrl = 'https://insurans.co/tools/kalkulator-roadtax/';
-const pageTitle = 'Harga roadtax kereta ikut cc 2026 + kalkulator JPJ';
-const description = 'Jadual harga roadtax kereta ikut cc daripada JPJ untuk Semenanjung, Sabah dan Sarawak. Semenanjung: saloon 1.5L RM90, 1,800cc RM280; bukan saloon (MPV/SUV) RM120 dan RM360. Kalkulator percuma.';
-const intro = 'Roadtax kereta persendirian di Semenanjung ialah RM20 setahun untuk enjin 1,000cc ke bawah. Saloon 1.3L membayar RM70 dan saloon 1.5L hingga 1,600cc RM90; bukan saloon (MPV, SUV, pikap) membayar RM100 dan RM120. Pada 1,800cc, saloon membayar RM280 dan bukan saloon RM360; pada 2,000cc, RM380 dan RM440. Di Sabah dan Sarawak, saloon 1.5L membayar RM72 dan bukan saloon RM60.';
+const pageTitle = 'Harga roadtax kereta ikut cc dan model | Kalkulator';
+const description = 'Kira harga roadtax kereta ikut cc atau varian Axia, Bezza dan Myvi. Bandingkan kadar JPJ di Semenanjung, Sabah, Sarawak dan pulau bebas cukai.';
+
 const faqs = [
   {
     q: 'Roadtax ini untuk kereta apa?',
@@ -30,7 +32,7 @@ const faqs = [
   },
   {
     q: 'Langkawi, Pangkor dan Labuan dikira di sini ke?',
-    a: 'Tidak. Wilayah duty-free bukan cabang kiraan dalam alat ini. Langkawi, Pangkor dan Labuan mempunyai aturan kadar khas; semak portal JPJ untuk pengesahan sebelum renew.',
+    a: 'Ya, untuk kereta persendirian milik individu. Pilih Langkawi dan Pangkor atau Labuan. Sahkan kelayakan kadar pulau dengan JPJ sebelum renew.',
   },
 ];
 
@@ -44,7 +46,7 @@ const schema = {
   operatingSystem: 'All',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'MYR' },
   inLanguage: 'ms',
-  dateModified: rates.asAt,
+  dateModified: [rates.asAt, vehicleDate].sort().at(-1),
   publisher: {
     '@type': 'Organization',
     name: 'Insurans.co',
@@ -125,6 +127,7 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
 ---
 
 <Base
+  ads={true}
   title={pageTitle}
   siteSuffix={false}
   description={description}
@@ -133,8 +136,8 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
   pageType="tool"
   alternates={{ ms: '/tools/kalkulator-roadtax/', en: '/en/tools/road-tax-calculator/' }}
 >
-  <ToolOpening title="Harga roadtax kereta ikut cc 2026 dan kalkulator">
-    <TrustStrip slot="trust" date={rates.asAt} sources={rates.sources.map((url) => ({ url }))} />
+  <ToolOpening title="Harga roadtax kereta ikut cc dan model">
+    <TrustStrip slot="trust" date={schema.dateModified} sources={[...rates.sources.map((url) => ({ url })), ...specSources]} />
     <Breadcrumbs
       slot="breadcrumbs"
       items={[
@@ -143,96 +146,19 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
         { label: 'Kalkulator Roadtax Kereta' },
       ]}
     />
-    <p class="et-lede">{intro}</p>
-    <p class="mt-2 text-sm"><a href="/en/tools/road-tax-calculator/" hreflang="en" lang="en" class="inline-flex min-h-11 items-center underline underline-offset-2">English version</a></p>
+    <p class="et-lede">Roadtax saloon persendirian 1,500cc setahun ialah <strong>{fmtRm(rt('semenanjung', 'saloon', 1500))} di Semenanjung</strong> dan {fmtRm(rt('sabahSarawak', 'saloon', 1500))} di Sabah dan Sarawak. Kira percuma ikut geran anda.</p>
+    <p class="mt-2 flex flex-wrap gap-x-4 text-sm">
+      <a class="inline-flex min-h-11 items-center underline underline-offset-2" href="#contoh-model">Jadual model</a>
+      <a class="inline-flex min-h-11 items-center underline underline-offset-2" href="#harga-ikut-cc">Kadar ikut cc</a>
+      <a href="/en/tools/road-tax-calculator/" hreflang="en" lang="en" class="inline-flex min-h-11 items-center underline underline-offset-2">English</a>
+    </p>
   </ToolOpening>
 
-  <div class="container-wide py-10 sm:py-14 et">
+  <div class="container-wide pb-10 sm:pb-14 et">
     <div class="grid gap-10 lg:grid-cols-3 lg:gap-14">
-      <div class="lg:col-span-2">
-        <noscript><style is:inline>.et .et-wait { display: none; }</style></noscript>
-        <section id="calculator" aria-labelledby="calculator-heading" class="et-panel et-calc">
-          <div class="et-bar"><h2 id="calculator-heading" class="et-bar-t">Roadtax kereta ikut cc, wilayah dan jenis badan: saloon {exBand.maxCc.toLocaleString("en-MY")}cc di Semenanjung RM{exRate.toFixed(2)}</h2></div>
-          <p class="label">Kalkulator percuma</p>
-          <p class="mt-2 text-sm leading-5 text-stone-600">Masukkan maklumat dalam geran atau VOC kereta. Pilih kategori yang paling tepat.</p>
-
-          <noscript><p class="mt-4 note-warn et-noscript">Kalkulator ini memerlukan JavaScript. Hidupkan JavaScript dalam pelayar anda.</p></noscript>
-          <form id="roadtax-form" method="dialog" class="mt-6 space-y-5">
-            <div>
-              <label for="engine-cc" class="mb-1.5 block text-sm font-semibold text-stone-700">
-                Kapasiti enjin (cc)
-              </label>
-              <p id="engine-cc-hint" class="et-hint">cth: 1498 atau 1.5</p>
-              <input
-                type="text"
-                id="engine-cc"
-                name="cc"
-                inputmode="decimal"
-                enterkeyhint="go"
-                autocomplete="off"
-                required
-                aria-describedby="engine-cc-hint engine-cc-help engine-cc-understood"
-                class="w-full px-4 py-3 text-lg font-medium text-stone-900"
-              />
-              <p id="engine-cc-help" class="mt-1.5 text-sm text-stone-700">Tengok dalam geran/VOC kereta anda. Tulis dalam cc (cth: 1496) atau liter (cth: 1.5).</p>
-              <p class="et-worked">Contoh: kereta saloon {exBand.maxCc.toLocaleString("en-MY")}cc di Semenanjung berada dalam band {exBand.minCc.toLocaleString("en-MY")}–{exBand.maxCc.toLocaleString("en-MY")}cc, iaitu RM{exBand.base} + RM{exBand.perCc.toFixed(2)} × {exBand.maxCc - (exBand.minCc - 1)}cc = <strong>RM{exRate.toFixed(2)}</strong>.</p>
-              <p id="engine-cc-understood" class="et-msg" aria-live="polite"></p>
-            </div>
-
-            <fieldset>
-              <legend class="mb-2 block text-sm font-semibold text-stone-700">Wilayah</legend>
-              <div class="grid gap-2 sm:grid-cols-2">
-                <label class="flex min-h-11 items-center gap-2 border border-stone-300 px-3 py-3 text-sm text-stone-700 transition-colors hover:border-hijau-500">
-                  <input type="radio" name="region" value="semenanjung" checked required class="h-4 w-4 accent-hijau-700" />
-                  <span>Semenanjung</span>
-                </label>
-                <label class="flex min-h-11 items-center gap-2 border border-stone-300 px-3 py-3 text-sm text-stone-700 transition-colors hover:border-hijau-500">
-                  <input type="radio" name="region" value="sabahSarawak" class="h-4 w-4 accent-hijau-700" />
-                  <span>Sabah &amp; Sarawak</span>
-                </label>
-              </div>
-              <p class="mt-2 et-note">
-                <strong>Nota:</strong> {rates.displayNotes.dutyFree}
-              </p>
-            </fieldset>
-
-            <fieldset>
-              <legend class="mb-2 block text-sm font-semibold text-stone-700">Jenis badan</legend>
-              <div class="grid gap-2 sm:grid-cols-2">
-                <label class="flex min-h-11 items-center gap-2 border border-stone-300 px-3 py-3 text-sm text-stone-700 transition-colors hover:border-hijau-500">
-                  <input type="radio" name="body" value="saloon" checked required class="h-4 w-4 accent-hijau-700" />
-                  <span>Saloon (sedan/hatchback)</span>
-                </label>
-                <label class="flex min-h-11 items-center gap-2 border border-stone-300 px-3 py-3 text-sm text-stone-700 transition-colors hover:border-hijau-500">
-                  <input type="radio" name="body" value="nonSaloon" class="h-4 w-4 accent-hijau-700" />
-                  <span>Bukan saloon (MPV/SUV/pikap)</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <button type="submit" class="w-full bg-stone-900 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-stone-800">
-              Kira Roadtax Saya
-            </button>
-          </form>
-
-          <div class="et-out" role="status" aria-live="polite" aria-atomic="true" style="min-height:10rem">
-<p class="et-wait" aria-hidden="true">Hasil kiraan akan muncul di sini.</p>
-<div
-            id="roadtax-result"
-            class="mt-6 hidden border border-hijau-200 bg-hijau-50 p-5"
-          >
-            <p id="roadtax-error" hidden class="border border-red-200 bg-red-50 p-4 text-sm text-red-700"></p>
-            <p id="roadtax-value" class="font-serif text-4xl font-bold text-hijau-700"></p>
-            <p id="roadtax-breakdown" class="mt-4 border-t border-hijau-200 pt-4 text-sm leading-5 text-stone-600"></p>
-          </div>
-</div>
-
-          <p class="mt-5 border-t border-stone-200 pt-4 text-sm leading-5 text-stone-700">
-            Roadtax + premium insurans (selepas NCD) = belanja renew tahun ini.
-            <a href="/tools/ncd-calculator/" class="font-semibold text-hijau-700 underline decoration-hijau-300 underline-offset-2 hover:decoration-ink">Semak NCD →</a>
-          </p>
-          <p id="roadtax-handoff-note" hidden role="alert" class="mt-4 et-note"></p>
-        </section>
+      <div class="min-w-0 lg:col-span-2">
+        <CarRoadtax />
+        <VariantTable rows={vehicleRows} />
 
         <div class="et-after">
           <p>Roadtax (cukai jalan) ialah Lesen Kenderaan Motor (LKM) yang dikeluarkan oleh JPJ. Angka di halaman ini roadtax sahaja, belum termasuk premium insurans. Semua kadar diambil daripada garis panduan kadar LKM yang JPJ terbitkan.</p>
@@ -302,15 +228,13 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
             </>
           ))}
 
-          <h2 id="contoh-model">Contoh roadtax untuk model popular</h2>
-          <p>Contoh ini menggunakan cc nominal model. Semak cc tepat dalam geran atau VOC kereta anda, kerana band ditentukan oleh angka itu.</p>
+          <h2 id="contoh-cc">Contoh lain jika anda tahu cc pada geran</h2>
+          <p>Gunakan angka sebenar dalam geran, walaupun nama model menyebut saiz enjin dalam liter. Contoh di bawah menunjukkan cara membaca jadual mengikut cc.</p>
           <ul>
-            <li><a href="/car-insurance/perodua-axia/">Perodua Axia</a> 998cc (saloon): {fmtRm(rt('semenanjung', 'saloon', 998))} di Semenanjung, {fmtRm(rt('sabahSarawak', 'saloon', 998))} di Sabah dan Sarawak.</li>
-            <li><a href="/car-insurance/perodua-myvi/">Perodua Myvi</a> 1.3L: {fmtRm(rt('semenanjung', 'saloon', 1300))} di Semenanjung, {fmtRm(rt('sabahSarawak', 'saloon', 1300))} di Sabah dan Sarawak. Myvi 1.5L: {fmtRm(rt('semenanjung', 'saloon', 1500))} dan {fmtRm(rt('sabahSarawak', 'saloon', 1500))}.</li>
             <li><a href="/car-insurance/proton-saga/">Proton Saga</a> 1,332cc: {fmtRm(rt('semenanjung', 'saloon', 1332))} di Semenanjung. Saga 1,499cc: {fmtRm(rt('semenanjung', 'saloon', 1499))}.</li>
             <li><a href="/car-insurance/proton-persona/">Proton Persona</a> 1,597cc: {fmtRm(rt('semenanjung', 'saloon', 1597))} di Semenanjung, {fmtRm(rt('sabahSarawak', 'saloon', 1597))} di Sabah dan Sarawak. Enjin ini masih dalam band rata 1,401–1,600cc.</li>
-            <li><a href="/car-insurance/toyota-vios/">Toyota Vios</a> 1.5L: {fmtRm(rt('semenanjung', 'saloon', 1500))} di Semenanjung, {fmtRm(rt('sabahSarawak', 'saloon', 1500))} di Sabah dan Sarawak.</li>
-            <li><a href="/car-insurance/toyota-hilux/">Toyota Hilux</a> (pikap diesel, bukan saloon): jika geran menunjukkan 2,400cc, roadtax di Semenanjung ialah {fmtRm(rt('semenanjung', 'nonSaloon', 2400))}. Pada 2,800cc, ia {fmtRm(rt('semenanjung', 'nonSaloon', 2800))}. Di Sarawak, angka itu {fmtRm(rt('sabahSarawak', 'nonSaloon', 2400))} dan {fmtRm(rt('sabahSarawak', 'nonSaloon', 2800))}. Untuk pacuan empat roda diesel di Sabah, lihat nota di bawah.</li>
+            <li><a href="/car-insurance/toyota-vios/">Toyota Vios</a> sebagai contoh saloon. Jika anda masukkan 1.5L, kalkulator menggunakan 1,500cc sebagai anggaran: {fmtRm(rt('semenanjung', 'saloon', 1500))} di Semenanjung, {fmtRm(rt('sabahSarawak', 'saloon', 1500))} di Sabah dan Sarawak.</li>
+            <li><a href="/car-insurance/toyota-hilux/">Toyota Hilux</a> ialah contoh pikap. Untuk latihan kiraan bukan saloon pada 2,400cc, roadtax di Semenanjung ialah {fmtRm(rt('semenanjung', 'nonSaloon', 2400))}. Pada 2,800cc, ia {fmtRm(rt('semenanjung', 'nonSaloon', 2800))}. Di Sarawak, angka itu {fmtRm(rt('sabahSarawak', 'nonSaloon', 2400))} dan {fmtRm(rt('sabahSarawak', 'nonSaloon', 2800))}. Untuk pacuan empat roda diesel di Sabah, lihat nota di bawah.</li>
           </ul>
 
           <h2 id="cara-kira">Cara JPJ mengira roadtax: kadar asas + kadar progresif</h2>
@@ -324,12 +248,12 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
 
           <h2 id="wilayah">Sabah, Sarawak, Langkawi, Pangkor dan Labuan ada kadar sendiri</h2>
           <ul>
-            <li><strong>Sabah dan Sarawak</strong> menggunakan jadual yang lebih rendah daripada Semenanjung. Saloon milik syarikat membayar kadar yang sama dengan saloon milik individu.</li>
+            <li><strong>Sabah dan Sarawak</strong> mengenakan kadar yang sama dengan Semenanjung sehingga 1,000cc. Bagi enjin lebih besar, kadarnya lebih rendah. Saloon milik syarikat membayar kadar yang sama dengan saloon milik individu.</li>
             <li><strong>Langkawi dan Pangkor:</strong> kereta 1,000cc ke bawah membayar RM20. Melebihi 1,000cc, kadarnya 50% daripada kadar petrol Semenanjung. Contoh: saloon 1.5L membayar {fmtRm(rt('semenanjung', 'saloon', 1500) / 2)}.</li>
             <li><strong>Labuan:</strong> kereta 1,000cc ke bawah membayar RM20. Melebihi 1,000cc, kadarnya 50% daripada kadar petrol Sabah. Contoh: saloon 1.5L membayar {fmtRm(rt('sabahSarawak', 'saloon', 1500) / 2)}.</li>
             <li><strong>Pacuan empat roda diesel di Sabah</strong> kekal pada kadar sedia ada, menurut PDF JPJ. Angkanya tidak tertera dalam PDF itu, jadi kalkulator ini tidak sesuai untuk kenderaan tersebut. Semak dengan JPJ Sabah.</li>
           </ul>
-          <p>Kalkulator di atas hanya mengira Semenanjung serta Sabah dan Sarawak. Untuk Sabah, Sarawak dan pulau bebas cukai, JPJ meminta borang perakuan kawasan pengisytiharan dan pengisytiharan kastam (K3) atau resit pelabuhan semasa renew di kaunter.</p>
+          <p>Pilih wilayah mengikut pendaftaran kereta. Untuk kadar pulau, semak kelayakan dengan JPJ. Untuk Sabah, Sarawak dan pulau bebas cukai, JPJ meminta borang perakuan kawasan pengisytiharan dan pengisytiharan kastam (K3) atau resit pelabuhan semasa renew di kaunter.</p>
 
           <h3>Perkara penting</h3>
           <ul>
@@ -352,12 +276,12 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
             <li>Jika roadtax terakhir luput lebih tiga tahun, kereta mesti lulus pemeriksaan PUSPAKOM dahulu.</li>
           </ul>
           <p>Saluran renew yang JPJ senaraikan: aplikasi MyJPJ, portal mySIKAP, kaunter JPJ, pejabat pos, MyEG, PUSPAKOM, kios JPJ dan JPJ Mobile. MyJPJ hanya untuk kereta persendirian milik individu warganegara Malaysia. Bayaran di MyJPJ guna kad kredit atau kad debit tempatan. Roadtax digital (e-LKM) dipaparkan dalam MyJPJ, dan anda tidak perlu melekatkan cakera roadtax pada cermin.</p>
-          <p>Insurans perlu dibeli dahulu. Langkah penuh ada dalam <a href="/panduan/renew-insurans-roadtax/">panduan renew insurans dan roadtax</a>, dan anda boleh <a href="/tools/ncd-calculator/">menyemak NCD (diskaun tanpa tuntutan)</a> sebelum membeli.</p>
+          <p>Insurans perlu dibeli dahulu. Langkah penuh ada dalam <a href="/panduan/renew-insurans-roadtax/">panduan renew insurans dan roadtax</a>, dan anda boleh <a href="/tools/ncd-calculator/">mengira kesan NCD pada premium</a> sebelum membeli.</p>
 
           <h2 id="tidak-pasti">Apa yang kami tidak pasti</h2>
           <ul>
             <li>PDF JPJ tidak mentakrifkan jenis badan "saloon". Kami anggap sedan dan hatchback sebagai saloon, serta MPV, SUV dan pikap sebagai bukan saloon. Ikut kategori dalam geran atau VOC anda.</li>
-            <li>PDF itu tidak menyatakan tarikh kuat kuasa. JPJ masih menerbitkannya di halaman panduan kadar LKM pada 27 Nov 2026.</li>
+            <li>PDF itu tidak menyatakan tarikh kuat kuasa. Jadual ini masih dipautkan pada halaman panduan kadar LKM JPJ semasa semakan pada {readerDate(rates.pilotBandsChecked)}.</li>
             <li>Kami tidak menemui jumlah denda atau kompaun untuk roadtax tamat tempoh dalam halaman JPJ yang kami baca. Kami tidak menerbitkan angka itu.</li>
             <li>Kadar renew enam bulan untuk kereta persendirian tidak dinyatakan dalam sumber yang kami baca, jadi kami tidak mengiranya.</li>
             <li>Untuk saloon syarikat di Langkawi dan Pangkor, PDF menyebut "50% dari kadar LKM petrol Semenanjung" tanpa menyatakan jadual individu atau syarikat.</li>
@@ -404,7 +328,7 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
             <ol class="mt-4 space-y-3 text-sm text-stone-600">
               <li class="flex gap-2.5">
                 <span class="flex h-5 w-5 shrink-0 items-center justify-center bg-stone-900 text-xs font-bold text-white">1</span>
-                <span>Semak kapasiti enjin dalam <strong>geran/VOC</strong>.</span>
+                <span>Pilih model dan varian atau semak cc dalam <strong>geran atau VOC</strong>.</span>
               </li>
               <li class="flex gap-2.5">
                 <span class="flex h-5 w-5 shrink-0 items-center justify-center bg-stone-900 text-xs font-bold text-white">2</span>
@@ -412,7 +336,7 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
               </li>
               <li class="flex gap-2.5">
                 <span class="flex h-5 w-5 shrink-0 items-center justify-center bg-stone-900 text-xs font-bold text-white">3</span>
-                <span>Pilih badan kereta dan tekan <strong>Kira Roadtax Saya</strong>.</span>
+                <span>Semak jenis badan dan tekan <strong>Kira roadtax saya</strong>.</span>
               </li>
             </ol>
           </div>
@@ -460,188 +384,3 @@ const exRate = exBand.base + exBand.perCc * (exBand.maxCc - (exBand.minCc - 1));
   .rt-table tbody th { font-weight: 600; }
   .rt-note { font-size: 0.875rem; color: var(--mute); margin-top: 0.25rem; }
 </style>
-
-<script>
-  import { calcRoadtax, type RoadtaxBody, type RoadtaxRegion } from '../../../lib/roadtax';
-  import { track } from '../../../lib/track';
-
-  const regionLabels: Record<RoadtaxRegion, string> = {
-    semenanjung: 'Semenanjung',
-    sabahSarawak: 'Sabah & Sarawak',
-  };
-
-  function getElement(id: string): HTMLElement | null {
-    const element = document.getElementById(id);
-    return element instanceof HTMLElement ? element : null;
-  }
-
-  function getInput(id: string): HTMLInputElement | null {
-    const element = document.getElementById(id);
-    return element instanceof HTMLInputElement ? element : null;
-  }
-
-  function getCheckedRadio(name: string): HTMLInputElement | null {
-    const element = document.querySelector(`input[name="${name}"]:checked`);
-    return element instanceof HTMLInputElement ? element : null;
-  }
-
-  function isRegion(value: string): value is RoadtaxRegion {
-    return value === 'semenanjung' || value === 'sabahSarawak';
-  }
-
-  function isBody(value: string): value is RoadtaxBody {
-    return value === 'saloon' || value === 'nonSaloon';
-  }
-
-  function formatCc(value: number): string {
-    return value.toLocaleString('ms-MY');
-  }
-
-  function formatRate(value: number): string {
-    return `RM\u00a0${value.toLocaleString('ms-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  }
-
-  /**
-   * Accepts the engine size as cc ("1496", "1,496", "1496cc") or litres ("1.5", "1,5", "1.5l", "1.5 liter").
-   * An explicit unit wins. A bare number from 0.5 to 9.9 is read as litres, from 50 to 9999 as cc;
-   * anything else (for example 15 or 15cc) is rejected and the reader is asked for cc.
-   */
-  function parseEngineSize(raw: string): { cc: number; note: string } {
-    const compact = raw.trim().replace(/\s+/g, '').toLowerCase();
-    if (compact === '') return { cc: Number.NaN, note: '' };
-    const unitMatch = compact.match(/^(.*?)(cc|liter|litre|l)?$/);
-    const text = unitMatch ? unitMatch[1] : compact;
-    const unit = unitMatch && unitMatch[2] ? (unitMatch[2] === 'cc' ? 'cc' : 'l') : null;
-    let normalised = text;
-    if (/^\d{1,3}(,\d{3})+$/.test(text)) normalised = text.replace(/,/g, '');
-    else if (/^\d+,\d+$/.test(text)) normalised = text.replace(',', '.');
-    const value = /^\d+(\.\d+)?$/.test(normalised) ? Number(normalised) : Number.NaN;
-    if (!Number.isFinite(value) || value <= 0) return { cc: Number.NaN, note: '' };
-    const asLitres = unit === 'l' || (unit === null && value >= 0.5 && value <= 9.9);
-    const asCc = unit === 'cc' || (unit === null && value >= 50 && value <= 9999);
-    if (asLitres && value >= 0.5 && value <= 9.9) {
-      const cc = Math.round(value * 1000);
-      return {
-        cc,
-        note: `Kami baca "${raw.trim()}" sebagai ${value.toLocaleString('ms-MY')} liter = ${formatCc(cc)}cc. Untuk band yang tepat, guna cc dalam geran (cth: 1,496cc).`,
-      };
-    }
-    if (asCc && value >= 50 && value <= 9999) {
-      const cc = Number.isInteger(value) ? value : Math.round(value);
-      return { cc, note: `Dikira sebagai ${formatCc(cc)}cc.` };
-    }
-    return {
-      cc: Number.NaN,
-      note: `Kami tidak dapat membaca "${raw.trim()}" sebagai kapasiti enjin kereta. Tulis dalam cc seperti dalam geran/VOC (cth: 1,496cc).`,
-    };
-  }
-
-  function showMessage(message: string): void {
-    const resultEl = getElement('roadtax-result');
-    const errorEl = getElement('roadtax-error');
-    const valueEl = getElement('roadtax-value');
-    const breakdownEl = getElement('roadtax-breakdown');
-    if (!resultEl || !errorEl || !valueEl || !breakdownEl) return;
-
-    resultEl.classList.remove('hidden');
-    errorEl.hidden = false;
-    errorEl.textContent = message;
-    valueEl.hidden = true;
-    breakdownEl.hidden = true;
-    valueEl.textContent = '';
-    breakdownEl.textContent = '';
-  }
-
-  function calculateFromForm(): void {
-    const engineInput = getInput('engine-cc');
-    const regionInput = getCheckedRadio('region');
-    const bodyInput = getCheckedRadio('body');
-    const resultEl = getElement('roadtax-result');
-    const errorEl = getElement('roadtax-error');
-    const valueEl = getElement('roadtax-value');
-    const breakdownEl = getElement('roadtax-breakdown');
-    if (!resultEl || !errorEl || !valueEl || !breakdownEl) return;
-
-    const parsed = parseEngineSize(engineInput ? engineInput.value : '');
-    const understoodEl = getElement('engine-cc-understood');
-    if (understoodEl) understoodEl.textContent = parsed.note;
-    const cc = parsed.cc;
-    if (!Number.isFinite(cc) || cc <= 0 || !regionInput || !bodyInput || !isRegion(regionInput.value) || !isBody(bodyInput.value)) {
-      showMessage('Sila isi kapasiti enjin yang sah dan pilih wilayah serta jenis badan.');
-      return;
-    }
-
-    const region = regionInput.value;
-    const body = bodyInput.value;
-    try {
-      const result = calcRoadtax(region, body, cc);
-      const maxCc = result.band.maxCc === 99999 ? '∞' : formatCc(result.band.maxCc);
-      const additionalCc = cc - (result.band.minCc - 1);
-
-      resultEl.classList.remove('hidden');
-      errorEl.hidden = true;
-      valueEl.hidden = false;
-      breakdownEl.hidden = false;
-      valueEl.textContent = `Roadtax setahun: ${formatRate(result.rate)}`;
-      breakdownEl.textContent = `Enjin ${formatCc(cc)}cc · ${regionLabels[region]} · band ${formatCc(result.band.minCc)}–${maxCc}cc · kadar ${formatRate(result.band.base)} asas + ${formatRate(result.band.perCc)} × ${formatCc(additionalCc)}cc`;
-
-      track('roadtax_calculate', {
-        region,
-        body,
-        cc,
-        rate: result.rate,
-        band_min_cc: result.band.minCc,
-        band_max_cc: result.band.maxCc,
-      });
-    } catch {
-      showMessage('Kapasiti enjin ini tidak sepadan dengan band kadar JPJ yang tersedia. Semak angka dalam geran/VOC.');
-    }
-  }
-
-  function setRadioValue(name: string, value: string): boolean {
-    const radios = Array.from(document.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`));
-    const radio = radios.find((candidate) => candidate.value === value);
-    if (!radio) return false;
-    radio.checked = true;
-    return true;
-  }
-
-  function applyUrlParams(): void {
-    const params = new URLSearchParams(window.location.search);
-    const invalidParams: string[] = [];
-    const engineInput = getInput('engine-cc');
-    const engineParamName = ['cc', 'engineCC', 'engineCc'].find((name) => params.has(name));
-
-    if (engineParamName) {
-      const raw = params.get(engineParamName);
-      const value = raw && raw.trim() !== '' ? Number(raw) : Number.NaN;
-      if (!Number.isFinite(value) || value <= 0) {
-        invalidParams.push(engineParamName);
-      } else if (engineInput) {
-        engineInput.value = String(value);
-      }
-    }
-
-    const regionParam = params.get('region');
-    if (regionParam !== null && !setRadioValue('region', regionParam)) invalidParams.push('region');
-
-    const bodyParam = params.get('body');
-    if (bodyParam !== null && !setRadioValue('body', bodyParam)) invalidParams.push('body');
-
-    const handoffNote = getElement('roadtax-handoff-note');
-    if (invalidParams.length > 0 && handoffNote) {
-      handoffNote.textContent = `Parameter ${invalidParams.join(' dan ')} tidak sah dan diabaikan.`;
-      handoffNote.hidden = false;
-    }
-  }
-
-  const form = document.getElementById('roadtax-form');
-  if (form instanceof HTMLFormElement) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      calculateFromForm();
-    });
-  }
-
-  applyUrlParams();
-</script>

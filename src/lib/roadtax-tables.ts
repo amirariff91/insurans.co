@@ -2,6 +2,7 @@
 // and car-models.json data files as the Malay /tools/kalkulator-roadtax/ page. Not shipped to the browser.
 import rates from '../data/roadtax-rates.json';
 import carModels from '../data/car-models.json';
+import { vehicleRows } from './vehicle-roadtax';
 import type { RoadtaxBand, RoadtaxRegion } from './roadtax';
 
 export { rates };
@@ -52,7 +53,9 @@ export interface ModelRoadtaxRow {
  * The engine column is the note's own variant text with its RM amounts taken out; no figure is derived from prose.
  */
 export function modelRoadtaxRows(): { rows: ModelRoadtaxRow[]; leftOut: string[] } {
+  const verified = new Set(vehicleRows.map(r => r.slug));
   const rows = carModels
+    .filter(m => !verified.has(m.slug))
     .filter((m) => typeof m.roadtaxMin === 'number' && typeof m.roadtaxMax === 'number' && typeof m.roadtaxNote === 'string')
     .map((m) => {
       const [, variants = ''] = m.roadtaxNote.match(/:\s*(.*?)\s*setahun, ikut jadual JPJ\s*$/) || [];
@@ -68,7 +71,7 @@ export function modelRoadtaxRows(): { rows: ModelRoadtaxRow[]; leftOut: string[]
       };
     })
     .sort((a, b) => a.brand.localeCompare(b.brand, 'ms') || a.model.localeCompare(b.model, 'ms'));
-  const leftOut = carModels.filter((m) => !rows.some((r) => r.slug === m.slug)).map((m) => m.slug);
+  const leftOut = carModels.filter((m) => !verified.has(m.slug) && !rows.some((r) => r.slug === m.slug)).map((m) => m.slug);
   return { rows, leftOut };
 }
 

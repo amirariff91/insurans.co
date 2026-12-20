@@ -86,3 +86,20 @@ If numeric calculator reporting is needed, register `base_premium`, `ncd_pct`, `
 3. On `/tools/ncd-calculator/`, enter a valid base premium, click an NCD tier, type and pause at least 500 ms, then submit valid claim inputs; verify numeric parameters and boolean `should_claim`. Submit invalid claim inputs and verify no `ncd_claim_check` event.
 4. Open and close an FAQ on the home page and calculator; verify `faq_open` fires only while opening and carries the correct question and `page_type`.
 5. Click Bjak, PolicyStreet, and MyEG inside the renew section; verify mapped partners and `location=renew`. Open a `/perbandingan/<slug>/` page and verify `compare_view` sends both companies; then confirm events in GA4 DebugView before publishing.
+
+## Road tax pilot
+
+The BM and English calculators queue these custom events through the existing consent-aware GTM setup. Validate exact-name triggers and GA4 receipt in Preview and DebugView before relying on counts. Map only fields present on each event to avoid stale data-layer values.
+
+| Event | When | Additional parameters |
+|---|---|---|
+| roadtax_model_selected | Explicit model choice | model |
+| roadtax_variant_selected | Explicit trim choice | model, variant |
+| roadtax_calculate | Successful submit only | model, variant, region, body, band_min_cc, band_max_cc |
+| roadtax_region_changed | Region radio change | region |
+| roadtax_manual_mode | Switch or override | — |
+| roadtax_result_copied | Clipboard write succeeded | — |
+| roadtax_related_model_clicked | Model link from directory or result | model |
+| roadtax_ncd_clicked | Result panel NCD link | — |
+
+Controller events also carry `page_lang` and `mode`. Table links send only the model slug. Keep the existing singular `roadtax_calculate`. Prefills and automatic region updates do not count as new submissions. Avoid forwarding raw cc, query parameters, shared text or clipboard contents. No GTM publication is part of this change.

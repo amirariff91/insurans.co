@@ -18,10 +18,13 @@ export interface RoadtaxResult {
 }
 
 export function calcRoadtax(region: RoadtaxRegion, body: RoadtaxBody, cc: number): RoadtaxResult {
-  if (!Number.isFinite(cc) || cc <= 0) {
-    throw new RangeError('Kapasiti enjin mesti lebih daripada 0cc.');
+  if (!Number.isSafeInteger(cc) || cc <= 0) {
+    throw new RangeError('Gunakan nombor bulat untuk cc melebihi sifar.');
   }
 
+  if ((region !== 'semenanjung' && region !== 'sabahSarawak') || !isRoadtaxBody(body)) {
+    throw new RangeError('Wilayah atau jenis badan tidak disokong.');
+  }
   const bands = rates[region][body] as readonly RoadtaxBand[];
   const band = bands.find(
     (candidate) =>
@@ -128,7 +131,7 @@ export function readEngineSize(raw: string): EngineSizeReading {
   const asLitres = unit === 'l' || (unit === null && value >= 0.5 && value <= 9.9);
   const asCc = unit === 'cc' || (unit === null && value >= 50 && value <= 9999);
   if (asLitres && value >= 0.5 && value <= 9.9) return { kind: 'litres', litres: value, cc: Math.round(value * 1000) };
-  if (asCc && value >= 50 && value <= 9999) return { kind: 'cc', cc: Number.isInteger(value) ? value : Math.round(value) };
+  if (asCc && Number.isInteger(value) && value >= 50 && value <= 9999) return { kind: 'cc', cc: value };
   return { kind: 'invalid' };
 }
 

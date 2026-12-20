@@ -1,5 +1,162 @@
 {
  "note": "Reviewed FAQ wording changes against the live baseline: exact old and new text per page and JSON-LD path. Regenerate only after reviewing: node scripts/checks/run.mjs --approve-faq (docs/checks.md).",
  "baseline": "25831c7",
- "entries": []
+ "entries": [
+  {
+   "url": "/car-insurance/mitsubishi-triton/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Besar: Triton yang digunakan untuk kerja/niaga perlu polisi komersial, bukan persendirian. Jika didaftarkan sebagai persendirian tetapi digunakan untuk mengangkut barang niaga, claim boleh ditolak. Isytiharkan penggunaan sebenar semasa renew. Ejen boleh terangkan kelas polisi yang betul.",
+   "new": "Semak dua perkara dahulu. Apakah kelas kenderaan yang dicatat pada geran Triton, dan apakah kegunaan yang dibenarkan dalam polisi? Jika kerja anda termasuk pengangkutan barang berbayar, minta pengesahan bertulis bahawa polisi sesuai untuk tugasan itu."
+  },
+  {
+   "url": "/car-insurance/mitsubishi-triton/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Tidak. Aksesori yang tidak diisytiharkan dan tidak dilindungi tidak dibayar semasa claim. Polisi hanya melindungi spesifikasi kilang. Isytiharkan semua aksesori, tambah accessories cover, dan simpan resit sebagai bukti nilai.",
+   "new": "Asingkan kelengkapan asal varian Triton anda daripada barang yang dipasang oleh pemilik terdahulu. Minta syarikat menamakan aksesori yang diterima serta had bayaran. Resit pembelian sahaja tidak mengesahkan skop perlindungan."
+  },
+  {
+   "url": "/car-insurance/mitsubishi-triton/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Hanya jika ada special perils, dan sengaja meredah banjir yang dalam masih boleh dipertikaikan sebagai kecuaian. Ground clearance tinggi bukan lesen untuk meredah air; jika air masuk ke enjin diesel, bil boleh mencecah puluhan ribu. Pertimbangkan special perils dan jangan meredah air melebihi had.",
+   "new": "Pacuan empat roda tidak menentukan kelayakan tuntutan. Semak perlindungan banjir, pengecualian dan kewajipan menjaga kenderaan dalam polisi anda. Elakkan meredah banjir."
+  },
+  {
+   "url": "/car-insurance/mitsubishi-xpander/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Beza kecil, ikut sum insured. Xpander di Malaysia hanya ada enjin 1.5 dengan transmisi automatik (4AT), tiada varian manual. Premium ikut tahun dan sum insured; bandingkan 2–3 quotation sebelum renew.",
+   "new": "Semak tahun pembuatan, jumlah diinsuranskan dan pemandu yang dinamakan untuk setiap Xpander. Minta pecahan tambahan seperti cermin dan tunda. Nama 1.5 AT sahaja belum cukup untuk menjelaskan beza harga."
+  },
+  {
+   "url": "/car-insurance/mitsubishi-xpander/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Bergantung pada siapa penumpangnya. Polisi asas tidak meliputi liabiliti anda terhadap penumpang kereta sendiri. Add-on passenger liability (RM35–RM60/tahun) meliputi tuntutan penumpang seperti kawan, jiran atau rakan sekerja, tetapi tidak meliputi ahli keluarga yang tinggal sebumbung dengan anda (pasangan, anak, ibu bapa, adik-beradik). Untuk keluarga sendiri, tanya tentang perlindungan kemalangan diri (PA) pemandu dan penumpang.",
+   "new": "Bezakan tuntutan liabiliti oleh penumpang dengan manfaat kemalangan diri. Terangkan siapa yang selalu menaiki Xpander dan tanya siapa yang dikecualikan. Anggaran RM35–RM60 setahun untuk liabiliti penumpang perlu disahkan dalam sebut harga."
+  },
+  {
+   "url": "/car-insurance/mitsubishi-xpander/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Ya. Clearance tinggi membantu dalam air cetek dan lopak, tetapi banjir kilat sebenar tetap boleh menenggelamkan ECU dan enjin. Special perils lazimnya sekitar 0.2%–0.5% daripada sum insured setahun; bandingkan dengan kos membaiki kereta yang rosak akibat banjir.",
+   "new": "Ketinggian MPV tidak menentukan perlindungan banjir. Bandingkan tawaran dengan dan tanpa special perils. Julat 0.2%–0.5% daripada jumlah diinsuranskan di sini ialah contoh kos tahunan. Elakkan laluan banjir."
+  },
+  {
+   "url": "/car-insurance/nissan-navara/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Ketara: sum insured PRO-4X sekitar RM30,000–RM50,000 lebih tinggi daripada V dengan kit off-road penuh, jadi premium beza RM300–RM600/tahun. Pastikan sum insured ikut varian sebenar dalam geran.",
+   "new": "Contoh perbandingan V dan PRO-4X ialah beza nilai RM30,000–RM50,000 dan beza premium RM300–RM600 setahun. Ia bukan kadar tetap untuk naik taraf. Minta pecahan premium bagi varian sebenar dengan NCD dan tambahan yang setara."
+  },
+  {
+   "url": "/car-insurance/nissan-navara/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Tidak. Aksesori yang tidak diisytiharkan tidak dibayar semasa claim. Isytiharkan semua kit, tambah accessories cover, dan simpan resit sebagai bukti nilai.",
+   "new": "Minta senarai bertulis bagi kelengkapan asal PRO-4X. Jika anda memasang kanopi kemudian, nyatakan tarikh pemasangan dan harga. Semak sama ada syarikat bersetuju melindunginya dan pada nilai berapa."
+  },
+  {
+   "url": "/car-insurance/nissan-navara/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Tidak. Jika Navara digunakan untuk kerja/niaga, anda perlu polisi komersial. Menggunakan polisi persendirian untuk kerja komersial boleh menyebabkan claim ditolak. Isytiharkan penggunaan sebenar semasa renew.",
+   "new": "Jika geran menunjukkan pendaftaran komersial, jangan gunakan anggaran persendirian di sini sebagai harga untuk Navara anda. Minta sebut harga yang menyatakan kegunaan sebenar dan pihak yang dibenarkan memandu."
+  },
+  {
+   "url": "/car-insurance/perodua-axia/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Ya jika nilai masih atas RM15,000. Axia E 2014–2016 yang nilainya RM22,000+ rugi jika ambil pihak ketiga sahaja. Sekali kemalangan, kos baiki bumper + lampu sudah RM2,000+. Tukar ke pihak ketiga hanya bila nilai bawah RM10,000–RM12,000 dan anda sanggup tanggung kos baiki sendiri.",
+   "new": "Tiada had automatik pada RM15,000. Jika nilai Axia E anda RM22,000, mampukah anda menggantikannya jika dicuri? Walaupun nilainya tinggal RM10,000–RM12,000, fikirkan juga kemampuan membayar bil pembaikan, misalnya RM2,000 selepas kemalangan. Polisi pihak ketiga sahaja tidak menanggung kedua-dua kerugian itu. Angka ini contoh untuk membuat keputusan."
+  },
+  {
+   "url": "/car-insurance/perodua-axia/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Tidak. Polisi persendirian standard tidak melindungi penggunaan e-hailing. Anda perlu isytiharkan penggunaan e-hailing dan ambil endorsement e-hailing (Etiqa ada pakej e-hailing). Jika tidak diisytiharkan, claim boleh ditolak walaupun kemalangan kecil.",
+   "new": "Jangan anggap polisi persendirian meliputi perjalanan berbayar. Maklumkan syarikat insurans sebelum mengambil penumpang dan minta pengesahan bertulis tentang perlindungan tambahan e-hailing serta waktu ia berkuat kuasa."
+  },
+  {
+   "url": "/car-insurance/perodua-axia/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Jika ada windscreen cover, claim cermin tidak menjejaskan NCD, jadi claim sahaja. Jika tiada perlindungan ini, minta harga baiki dahulu: untuk kos yang kecil, bayar sendiri boleh lebih jimat daripada hilang NCD 55% (jimat RM410–RM810/tahun).",
+   "new": "Tanya bengkel sama ada retak boleh dibaiki. Jika anda ada perlindungan cermin, semak baki had, kesan tuntutan pada NCD dan kos mengaktifkan semula perlindungan. Jika tuntutan kerosakan sendiri akan menjejaskan NCD 55%, bandingkan kos baiki dengan anggaran diskaun setahun RM410–RM810 di halaman ini."
+  },
+  {
+   "url": "/car-insurance/perodua-bezza/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Tidak besar: beza sum insured sekitar RM4,000–RM6,000, premium naik lebih kurang RM50–RM150/tahun. Pilih 1.3 jika selalu penuh penumpang atau kerap guna lebuh raya; pilih 1.0 jika mahu jimat minyak dan roadtax (RM20 vs RM70).",
+   "new": "Minta dua sebut harga dengan NCD dan perlindungan tambahan yang sama. Contohnya, jika jumlah diinsuranskan berbeza RM4,000–RM6,000 dan beza premium RM50–RM150 setahun, tambah pula beza roadtax dalam jadual mengikut wilayah anda. Angka premium ini contoh perbandingan sahaja."
+  },
+  {
+   "url": "/car-insurance/perodua-bezza/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Bezza ialah antara kereta Grab paling popular. Isytiharkan penggunaan e-hailing dan ambil endorsement. Tanpa pengisytiharan, claim boleh ditolak. Kos endorsement jauh lebih murah daripada satu claim yang ditolak.",
+   "new": "Semak tempoh perlindungan untuk setiap hari memandu. Minta syarikat insurans jelaskan bila perlindungan e-hailing bermula dan tamat, termasuk waktu menunggu tempahan. Pastikan jenis penggunaan dicatat dalam dokumen polisi."
+  },
+  {
+   "url": "/car-insurance/perodua-bezza/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Bumper dan lampu belakang Bezza murah (alat ganti dikongsi dengan Axia). Jika kos baiki bawah RM800 dan NCD anda 45–55% (diskaun bernilai kira-kira RM420–RM980 setahun mengikut anggaran di halaman ini), bayar tunai biasanya lebih jimat. Selepas satu tuntutan yang menjejaskan NCD, NCD kembali ke 0% dan premium tahun depan naik sebanyak nilai diskaun itu.",
+   "new": "Semak dahulu dengan syarikat insurans sama ada tuntutan tanpa kesalahan anda layak mengekalkan NCD. Jika tuntutan akan menurunkan NCD 45–55% kepada 0%, bandingkan contohnya bil RM800 dengan excess dan diskaun yang mungkin hilang (anggaran RM420–RM980 untuk setahun). Premium asas juga boleh berubah semasa renew."
+  },
+  {
+   "url": "/car-insurance/perodua-myvi/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Windscreen cover membayar gantian cermin, tetapi penentukuran sensor ASA 3.0 (kamera di cermin) tidak semestinya termasuk. Kosnya boleh mencecah beberapa ratus ringgit. Tanya panel bengkel sama ada penentukuran termasuk dalam claim cermin, atau ambil ADAS calibration cover jika syarikat menawarkannya. Claim cermin tidak menjejaskan NCD.",
+   "new": "Semak sama ada perlindungan cermin termasuk kerja penentukuran. Minta bengkel asingkan kos penentukuran daripada harga kaca dan upah. Dapatkan pengesahan syarikat insurans sebelum bersetuju dengan kerja tambahan."
+  },
+  {
+   "url": "/car-insurance/perodua-myvi/",
+   "path": "FAQPage.mainEntity[0].name",
+   "old": "Myvi 1.5 AV ada ASA 3.0, cermin retak, insurans cover penentukuran sensor?",
+   "new": "Cermin Myvi 1.5 AV retak. Adakah insurans meliputi penentukuran kamera?"
+  },
+  {
+   "url": "/car-insurance/perodua-myvi/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Tidak. Polisi persendirian standard tidak melindungi penggunaan e-hailing. Anda perlu isytiharkan penggunaan e-hailing dan ambil endorsement e-hailing. Jika tidak diisytiharkan, claim boleh ditolak walaupun kemalangan kecil berlaku semasa tidak membawa penumpang, kerana rekod e-hailing dikesan.",
+   "new": "Semak kegunaan yang dibenarkan dalam polisi. Jika Myvi digunakan untuk membawa penumpang berbayar, isytiharkan kepada syarikat insurans dan sahkan perlindungan e-hailing bagi setiap platform yang digunakan."
+  },
+  {
+   "url": "/car-insurance/perodua-myvi/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Jika nilai masih atas RM15,000, ya. Tukar ke pihak ketiga hanya bila nilai bawah RM10,000–RM12,000 dan anda sanggup tanggung kos baiki sendiri. Bumper + lampu Myvi pun sudah RM1,500–RM2,000.",
+   "new": "Bandingkan nilai pasaran Myvi dengan simpanan anda. Andaikan kereta bernilai RM15,000 dan anggaran bengkel RM1,500–RM2,000. Bolehkah anda membayar sendiri jika kemalangan berpunca daripada anda? Ulang kiraan walaupun nilai kereta sudah turun ke RM10,000–RM12,000. Contoh ini tidak menetapkan had nilai untuk memilih polisi."
+  },
+  {
+   "url": "/car-insurance/toyota-hilux/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Tidak. Aksesori tidak termasuk dalam sum insured standard. Anda perlu isytiharkan nilai aksesori dan ambil accessories cover (RM100–RM250/tahun). Simpan resit pemasangan; semasa claim, adjuster hanya membayar apa yang diisytiharkan dalam polisi.",
+   "new": "Semak senarai aksesori dalam jadual polisi. Jika kanopi dibeli selepas anda menerima polisi, hantar invois dan gambar kepada syarikat. Minta pengesahan bertulis tentang tarikh perlindungan bermula. RM100–RM250 setahun ialah anggaran premium tambahan sahaja."
+  },
+  {
+   "url": "/car-insurance/toyota-hilux/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Roadtax ikut kapasiti enjin. Mengikut jadual JPJ untuk kenderaan bukan salun persendirian di Semenanjung, 2.4 (2,393cc) dikenakan RM754.40 setahun dan 2.8 (2,755cc) RM1,248 setahun. Premium pula ikut sum insured: Rogue (RM150,000+) boleh RM500–RM800/tahun lebih mahal daripada 2.4 E. Beza enjin bukan faktor utama. Beza nilai kereta yang menentukan premium.",
+   "new": "Bagi pikap persendirian bukan saloon di Semenanjung, kadar 2,393cc ialah RM754.40 dan 2,755cc ialah RM1,248 setahun. Untuk insurans, bandingkan nilai yang dicadangkan bagi setiap varian. Jika sebut harga Rogue menggunakan nilai RM150,000 dan premium berbeza RM500–RM800, semak juga NCD dan aksesori. Angka insurans ini contoh perbandingan."
+  },
+  {
+   "url": "/car-insurance/toyota-hilux/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Hanya jika didaftarkan dan diinsuranskan ikut penggunaan sebenar. Jika Hilux didaftarkan sebagai kenderaan persendirian tetapi digunakan untuk niaga atau disewa, claim boleh dipertikaikan. Isytiharkan penggunaan komersial dan ambil polisi yang betul. Mahal sedikit, tetapi claim selamat.",
+   "new": "Nyatakan penggunaan di tapak bina dan jenis barang sebelum membeli polisi. Minta syarikat sahkan kelas pendaftaran dan polisi yang sesuai. Semak sama ada barangan pelanggan memerlukan perlindungan berasingan."
+  },
+  {
+   "url": "/car-insurance/toyota-veloz/",
+   "path": "FAQPage.mainEntity[0].acceptedAnswer.text",
+   "old": "Sum insured Veloz lebih tinggi (RM85,000–RM98,000 vs Alza RM50,000–RM72,000) dan lencana Toyota membawa kos alat ganti dan sensor yang lebih mahal. Bezanya sekitar RM300–RM500/tahun pada NCD yang sama. Itulah harga nilai jenama dan nilai jualan semula Toyota.",
+   "new": "Bandingkan dahulu nilai yang digunakan. Dalam contoh Veloz RM85,000–RM98,000 dan Alza RM50,000–RM72,000, asas penilaiannya berbeza. Jika anda melihat beza premium RM300–RM500 setahun, semak juga NCD dan tambahan sebelum membandingkan."
+  },
+  {
+   "url": "/car-insurance/toyota-veloz/",
+   "path": "FAQPage.mainEntity[1].acceptedAnswer.text",
+   "old": "Bergantung pada siapa penumpangnya. Polisi asas tidak meliputi liabiliti anda terhadap penumpang kereta sendiri. Add-on passenger liability (RM35–RM60/tahun) meliputi tuntutan penumpang seperti kawan, jiran atau rakan sekerja, tetapi tidak meliputi ahli keluarga yang tinggal sebumbung dengan anda (pasangan, anak, ibu bapa, adik-beradik). Untuk keluarga sendiri, tanya tentang perlindungan kemalangan diri (PA) pemandu dan penumpang.",
+   "new": "Tanya syarikat sama ada tuntutan daripada ahli isi rumah, saudara atau rakan termasuk dalam liabiliti penumpang. RM35–RM60 setahun ialah anggaran bagi tambahan itu. Semak manfaat kemalangan diri secara berasingan."
+  },
+  {
+   "url": "/car-insurance/toyota-veloz/",
+   "path": "FAQPage.mainEntity[2].acceptedAnswer.text",
+   "old": "Ya: syarikat yang kurang data sejarah cenderung mengenakan harga yang lebih selamat (lebih tinggi). Bandingkan 2–3 quotation kerana harga antara insurer boleh berbeza banyak untuk model baru seperti Veloz.",
+   "new": "Anda tidak boleh menentukan harga daripada usia model sahaja. Minta setiap syarikat menggunakan nilai Veloz yang sama dan tunjukkan berapa banyak premium berubah apabila anda menambah perlindungan cermin."
+  },
+  {
+   "url": "/tools/kalkulator-roadtax/",
+   "path": "FAQPage.mainEntity[3].acceptedAnswer.text",
+   "old": "Tidak. Wilayah duty-free bukan cabang kiraan dalam alat ini. Langkawi, Pangkor dan Labuan mempunyai aturan kadar khas; semak portal JPJ untuk pengesahan sebelum renew.",
+   "new": "Ya, untuk kereta persendirian milik individu. Pilih Langkawi dan Pangkor atau Labuan. Sahkan kelayakan kadar pulau dengan JPJ sebelum renew."
+  }
+ ]
 }

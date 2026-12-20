@@ -93,6 +93,15 @@ export function getStaticPaths() {
   }));
 }
 
+// Reviewed on 2026-12-20. New slugs stay off until the built-page audit and editorial review.
+const adsEnabledSlugs = new Set([
+  'bjak',
+  'fwd',
+  'kaotim',
+  'myeg',
+  'policystreet',
+  'shopee',
+]);
 const { platform } = Astro.props as { platform: Platform };
 const seo = pageMeta[platform.slug] ?? {
   title: `${platform.name} — banding & beli insurans online | Insurans.co`,
@@ -179,7 +188,7 @@ const answerFacts = [
   ogType="article"
   publishedTime={platform.asAt}
   modifiedTime={platform.asAt}
-  ads={false}
+  ads={adsEnabledSlugs.has(platform.slug)}
 >
   <Hero title={seo.h1}>
     {/* No licensed logo is on file for these platforms (company-logos.json): a plain wordmark of the platform name. */}
@@ -243,14 +252,39 @@ const answerFacts = [
               MediBooster; room &amp; board RM100/RM150/RM200 sehari, tiada lifetime limit. Untuk terma penuh dan pengecualian,
               buka PDS dalam browser sebelum beli.
             </p>
-            <h3>Pertimbangan utama</h3>
+            <h3>Bandingkan MediKad dengan dan tanpa MediBooster</h3>
             <p>
-              Model tanpa ejen untuk bajet takaful asas. Semak PDS MediKad semasa.
+              Dapatkan dua sebut harga bagi orang yang sama. Kekalkan tahap MediKad dan pilihan lain,
+              kemudian tambah MediBooster pada sebut harga kedua. Catat beza sumbangan untuk setahun.
+              Di sebelah angka itu, tulis had tahunan, kadar bilik dan jumlah yang perlu anda tanggung
+              sendiri bagi setiap pilihan. Jika had bilik tidak berubah, kenaikan had tahunan sahaja
+              mungkin tidak menyelesaikan masalah yang anda cuba elakkan.
             </p>
-            <h3>Perkara kena hadam</h3>
             <p>
-              Premium naik ikut age band; pre-existing tetap kena declare; rawatan GP rutin tidak dilindungi: medical card bayar
-              inpatient/day surgery dan outpatient tersenarai saja. Semak PDS MediKad semasa untuk terma dan pengecualian.
+              Contohnya, cari kadar bilik di hospital panel yang paling mudah anda kunjungi.
+              Jika bilik dalam had pelan penuh pada hari kemasukan, berapakah bahagian bil yang anda
+              perlu bayar untuk bilik yang lebih mahal? Minta Takaful Malaysia menjelaskan sama ada
+              perbezaan itu melibatkan caj bilik sahaja atau turut menjejaskan caj rawatan lain.
+            </p>
+            <p>
+              Jika anda juga mempunyai kad perubatan majikan, bawa kedua-dua jadual manfaat kepada
+              bahagian kemasukan hospital. Tanya cara menggunakan kedua-dua kemudahan untuk satu bil,
+              dokumen yang diperlukan bagi baki caj dan pihak yang akan menyimpan resit asal.
+              Catat jawapannya sebelum memilih had tambahan.
+            </p>
+            <h3>Semak jenis rawatan yang anda perlukan</h3>
+            <ul>
+              <li>Jika kerap ke klinik untuk rawatan biasa, semak senarai manfaat pesakit luar.
+                Cari nama rawatan dan syarat rujukan. Jangan anggap kad perubatan membayar semua lawatan klinik.</li>
+              <li>Untuk prosedur tanpa bermalam, tanya sama ada ia dikategorikan sebagai pembedahan harian
+                dan apa yang perlu disahkan oleh hospital sebelum prosedur.</li>
+              <li>Jika pernah menerima rawatan, sediakan tarikh, nama ubat dan keputusan pemeriksaan untuk
+                menjawab soalan kesihatan. Minta penjelasan jika anda tidak pasti cara melaporkan sesuatu keadaan.</li>
+            </ul>
+            <p>
+              Lihat jadual sumbangan untuk kumpulan umur anda sekarang dan kumpulan seterusnya. Simpan kedua-dua
+              sebut harga. Apabila sijil elektronik diterima, padankan nama peserta, tahap pelan, tarikh kuat kuasa
+              dan sebarang rider dengan pilihan yang anda bayar.
             </p>
           </>
         )}
@@ -289,6 +323,34 @@ const answerFacts = [
               Kami tiada hubungan berbayar dengan FWD. Semak PDS FWD (had, waiting, exclusion, COI tidak dijamin) dan quotation
               semasa sebelum bayar kerana terma menentukan perlindungan sebenar.
             </p>
+            <h3>Bagaimana membaca dua sebut harga FWD</h3>
+            <p>
+              Katakan anda membuka i-Protect dan i-Protect Plus dalam dua tab. Salin nama penuh setiap produk
+              dan nama penerbit daripada Helaian Pendedahan Produk (PDS). Semak bahawa anda menggunakan umur,
+              jumlah perlindungan dan tempoh yang sama sebelum menilai beza bayaran. Jika satu sebut harga
+              memaparkan kos bulanan dan satu lagi tahunan, minta jumlah yang perlu dibayar untuk setahun
+              mengikut kaedah bayaran pilihan anda.
+            </p>
+            <p>
+              Untuk setiap manfaat yang anda perlukan, cari peristiwa yang mencetuskan bayaran.
+              Catat sama ada bayaran itu mengurangkan manfaat lain, bila perlindungan bermula dan
+              dalam keadaan apa perlindungan berakhir. Jika tiada jawapan dalam ringkasan, minta FWD
+              menunjukkan klausa berkenaan dalam dokumen penuh sebelum membuat keputusan.
+            </p>
+            <h3>Contoh pembelian untuk pasangan melalui i-Lindung</h3>
+            <ol>
+              <li>Sahkan kelayakan pasangan dalam brosur pelan yang dipilih. Bezakan butiran ahli KWSP
+                yang membuat bayaran daripada butiran pasangan yang hendak dilindungi.</li>
+              <li>Semak soalan kesihatan bersama pasangan. Jika tarikh rawatan tidak pasti, rujuk rekod klinik
+                dan tanya penyedia cara melengkapkan jawapan tersebut.</li>
+              <li>Padankan jumlah perlindungan dan tarikh kuat kuasa pada sijil dengan permohonan. Catat
+                cara menghubungi pengendali dan kongsi salinan sijil dengan pasangan secara selamat.</li>
+            </ol>
+            <p>
+              Jika mahu membandingkan pelan ini dengan pilihan pengendali lain, mulakan dengan
+              <a href="/i-lindung/">panduan i-Lindung KWSP</a>. Semak definisi penyakit dan tahap yang
+              dilindungi bagi setiap pelan walaupun nama penyakit pada kedua-dua ringkasan kelihatan sama.
+            </p>
           </>
         )}
 
@@ -308,7 +370,7 @@ const answerFacts = [
             </p>
             <h3>Perkara penting sebelum beli</h3>
             <p>
-              Perlindungan COVID pada pelan Allianz tertakluk kepada syarat vaksinasi penuh dan bukti diagnosis.
+              Semak syarat diagnosis dan sebarang syarat vaksinasi dalam polisi perjalanan yang ditawarkan di aplikasi. Terma saluran jualan lain mungkin berbeza.
               Zurich Travel Takaful domestik meliputi perjalanan sekurang-kurangnya 50 km dari rumah; bayaran balik
               pembatalan sijil tahunan bergantung pada tempoh berkuat kuasa. Rujuk
               <a href="https://help.shopee.com.my/portal/4/article/145752" target="_blank" rel="noopener" class="text-hijau-700 underline decoration-hijau-300 underline-offset-2">maklumat rasmi travel insurance/takaful Shopee</a>
@@ -319,6 +381,34 @@ const answerFacts = [
               Model ini menggunakan self-service dan pilihan ansuran. Marketplace tidak menggantikan ejen atau penasihat untuk
               struktur cover atau kes claim kompleks. Kami bukan ejen dan tiada affiliate dengan Shopee. Semak had perubatan,
               status COVID (add-on vs standard) dan threshold delay dalam PDS atau laman insurer sebelum bayar.
+            </p>
+            <h3>Jika membeli perlindungan perjalanan untuk sekeluarga</h3>
+            <p>
+              Katakan anda membeli tiket penerbangan untuk empat orang dengan satu akaun Shopee.
+              Sebelum membayar perlindungan, lihat nama setiap pengembara dalam permohonan.
+              Semak ejaan mengikut dokumen perjalanan, umur anak dan pilihan pelan keluarga atau individu.
+              Tanya sama ada had yang dipaparkan boleh digunakan oleh setiap orang atau dikongsi oleh semua
+              ahli keluarga. Perbezaan itu penting jika dua orang memerlukan rawatan pada perjalanan yang sama.
+            </p>
+            <p>
+              Padankan tarikh perlindungan dengan waktu pulang ke Malaysia. Penerbangan yang berlepas pada
+              waktu malam mungkin tiba pada hari berikutnya. Jika penerbangan sambungan menggunakan tiket
+              berasingan, tunjukkan kedua-dua jadual kepada penyedia dan tanya syarat bagi sambungan yang
+              terlepas. Semak juga destinasi transit dalam kawasan perlindungan pelan.
+            </p>
+            <h3>Simpan dua rekod berasingan selepas membayar</h3>
+            <ul>
+              <li><strong>Rekod pesanan.</strong> Simpan nombor transaksi, tarikh dan amaun bayaran. Jika anda
+                memilih ansuran, catat jumlah semua bayaran termasuk caj yang dinyatakan di skrin. Gunakan
+                nombor pesanan apabila bertanya tentang status bayaran dalam aplikasi.</li>
+              <li><strong>Rekod perlindungan.</strong> Muat turun polisi atau sijil dan simpan nombor bantuan
+                penyedia di telefon. Pastikan ahli keluarga lain boleh mendapatkan nombor itu jika pemilik
+                akaun tidak dapat membuka aplikasi semasa kecemasan.</li>
+            </ul>
+            <p>
+              Jika bayaran berjaya tetapi sijil belum diterima, minta pengesahan bertulis tentang status
+              perlindungan sebelum membeli sekali lagi. Rujuk juga <a href="/panduan/checklist-travel/">senarai
+              semak sebelum perjalanan</a> untuk menyemak dokumen yang perlu dibawa.
             </p>
           </>
         )}
@@ -371,6 +461,18 @@ const answerFacts = [
               insurer atau pengendali takaful menerbitkan perlindungan. Sebelum membayar, sahkan panel dan quotation untuk
               kenderaan anda, jumlah kos Drive+ jika dipilih, syarat roadtax serta PDS polisi yang mengeluarkan cover. Insurans.co
               tiada hubungan berbayar atau affiliate dengan PolicyStreet; pautan ini sumber untuk semakan, bukan pengesyoran.
+            </p>
+            <h3>Cara menyemak beza jumlah di skrin akhir</h3>
+            <p>
+              Buka semula sebut harga asal dan padankan dengan ringkasan bayaran. Jika ada keahlian Drive+,
+              asingkan yuran dan semak syarat menggunakan baucar. Catat berapa banyak yang perlu dibayar hari
+              ini dan berapa banyak penjimatan yang bergantung pada pembelian akan datang.
+            </p>
+            <p>
+              Untuk pakej yang termasuk cukai jalan, semak bahagian LKM dengan
+              <a href="/tools/kalkulator-roadtax/">kalkulator roadtax kereta</a>.
+              Jika angka berbeza, sahkan wilayah, kategori kenderaan dan tempoh pembaharuan dengan PolicyStreet.
+              Minta pecahan bertulis bagi sebarang caj perkhidmatan yang belum jelas.
             </p>
           </>
         )}
@@ -465,6 +567,27 @@ const answerFacts = [
               Sebelum membayar, pastikan nama insurer dan produk polisi dalam quotation, semak had/exclusions dalam PDS, dan
               asingkan premium insurans daripada yuran MyEG serta caj penghantaran. Untuk e-LKM, semak rekod terus melalui
               MyJPJ. Insurans.co tiada hubungan berbayar atau affiliate dengan MyEG; huraian ini bukan ranking atau pengesyoran.
+            </p>
+            <h3>Jika hanya satu urusan kelihatan selesai</h3>
+            <p>
+              Anda mungkin menerima polisi melalui e-mel tetapi masih melihat tarikh lama pada rekod LKM.
+              Buka resit MyEG dan pastikan pesanan itu termasuk pembaharuan cukai jalan. Bandingkan
+              nombor pendaftaran pada resit dengan nombor pada polisi. Catat nombor rujukan bagi
+              setiap transaksi jika anda membuat dua bayaran berasingan.
+            </p>
+            <ol>
+              <li>Semak tarikh mula dan tamat insurans pada jadual polisi. Jika terdapat kesilapan pada
+                tarikh atau butiran kenderaan, hubungi pengeluar polisi untuk mendapatkan arahan pembetulan.</li>
+              <li>Jika maklumat polisi betul, minta MyEG menyemak status permohonan LKM menggunakan
+                rujukan pesanan. Tanya sama ada permohonan sedang diproses atau memerlukan tindakan anda.</li>
+              <li>Jika wang sudah ditolak, simpan bukti transaksi dan semak status dengan MyEG sebelum
+                cuba membayar semula. Jangan hantar kata laluan atau kod pengesahan bank kepada sesiapa.</li>
+            </ol>
+            <p>
+              Untuk urusan penghantaran, bezakan nombor penjejakan bungkusan daripada rujukan pembaharuan.
+              Sahkan tarikh kuat kuasa cukai jalan melalui rekod JPJ. Jika ragu tentang status kenderaan,
+              dapatkan pengesahan sebelum memandu. Lihat <a href="/panduan/renew-insurans-roadtax/">senarai
+              semak pembaharuan insurans dan roadtax</a> untuk menyimpan dokumen tahun ini bersama rekod lama.
             </p>
           </>
         )}

@@ -61,6 +61,7 @@ const schema = {
 ---
 
 <Base
+  ads={true}
   title={title}
   description={description}
   canonical={canonicalUrl}
@@ -116,9 +117,11 @@ const schema = {
 
       <h2 id="ncd">Langkah 1: Semak NCD anda dahulu</h2>
       <p>
-        NCD (diskaun tanpa tuntutan) menentukan harga premium: 0% hingga 55% ikut rekod tanpa claim. Semak di MyEG atau tanya
-        syarikat insurans semasa, dan simpan tangkapan skrin angkanya. Jika NCD salah, quotation juga salah: anda mungkin bayar lebih atau polisinya bermasalah. Jika
-        baru mengalami kemalangan, kira dulu “patut ke claim?” dengan kalkulator sebelum NCD yang anda kumpul bertahun-tahun ditetapkan semula.
+        NCD (diskaun tanpa tuntutan) kereta persendirian berkisar antara 0% hingga 55%.
+        Ikut <a href="/guides/cara-semak-ncd/">panduan semakan NCD</a> atau tanya syarikat insurans semasa.
+        Bandingkan kadar pada rekod dengan sebut harga. Jika baru mengalami kemalangan, maklumkan kepada
+        syarikat insurans segera. Tanya sama ada jenis tuntutan anda menjejaskan NCD sebelum menggunakan
+        kalkulator untuk membandingkan kos tuntutan dan kos membayar sendiri.
       </p>
 
       <h2 id="sum-insured">Langkah 2: Semak sum insured (nilai pasaran, bukan harga beli)</h2>
@@ -143,6 +146,32 @@ const schema = {
         <li>Renew roadtax: MyEG (ada yuran servis RM2.50 + SST 8% + pos kurier), Pos Malaysia, JPJ atau MyJPJ untuk kes khas.</li>
         <li>Buat folder “Renew 2027”: PDF polisi + e-cover note + resit roadtax + tangkapan skrin NCD. Set peringatan kalendar 3 minggu sebelum tamat tahun depan. Jumlah belanja tahun ini = premium (selepas NCD) + roadtax.</li>
       </ol>
+
+      <h2 id="kalendar">Kalendar empat minggu</h2>
+      <div class="overflow-x-auto my-8" role="region" tabindex="0" aria-labelledby="jadual-kalendar-renew">
+        <table class="table-editorial">
+          <caption id="jadual-kalendar-renew" class="text-left text-sm text-stone-600 mb-3">Urusan renew mengikut minggu sebelum tarikh tamat</caption>
+          <thead>
+            <tr><th scope="col">Bila</th><th scope="col">Buat ini</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">4 minggu sebelum</th><td>Semak tarikh tamat insurans dan roadtax. Semak NCD dan simpan tangkapan skrin.</td></tr>
+            <tr><th scope="row">3 minggu sebelum</th><td>Minta dua atau tiga sebut harga dengan perlindungan dan jumlah diinsuranskan yang sama.</td></tr>
+            <tr><th scope="row">2 minggu sebelum</th><td>Baca Helaian Pendedahan Produk atau PDS, kemudian bandingkan perlindungan tambahan dan putuskan yang perlu sahaja.</td></tr>
+            <tr><th scope="row">1 minggu sebelum</th><td>Bayar, simpan e-cover note, renew roadtax dan masukkan salinan dalam folder tahunan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="semak-cover-note">Semak e-cover note sebelum failkan</h2>
+      <p>
+        Buka PDF e-cover note dan semak lima perkara. Nama pemilik dan nombor pendaftaran mesti sama dengan rekod kenderaan. Tarikh mula dan tamat mesti menyambung polisi lama tanpa jurang. Kadar NCD mesti sepadan dengan angka yang anda semak sebelum meminta sebut harga. Jumlah diinsuranskan mesti sama dengan angka pada sebut harga. Akhir sekali, pastikan nama syarikat insurans dan nombor polisi tertera dengan jelas.
+      </p>
+
+      <h2 id="pinjaman">Jika kereta masih dibiayai bank</h2>
+      <p>
+        Tanya bank atau syarikat pembiayaan sama ada mereka mempunyai syarat pada polisi tahun ini. Contohnya, tanya sama ada nama pembiaya perlu dicatatkan atau jumlah diinsuranskan perlu kekal pada paras tertentu. Dapatkan jawapan itu sebelum meminta sebut harga supaya anda tidak membeli polisi yang perlu dipinda kemudian.
+      </p>
     </article>
 
     <nav class="mt-8 border-t border-stone-200 pt-6" aria-label="Bacaan berkaitan">

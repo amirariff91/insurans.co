@@ -1,10 +1,13 @@
 // Static checks 1–5 (no browser). Each returns { id, name, fails: [], warns: [], passes: n }.
 import fs from 'node:fs';
 import path from 'node:path';
-import { walkHtml, loadPage, meta, jsonLd, norm, decode, snapshot, loadsAds, isRedirect, rmFigures } from './lib.mjs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { walkHtml, loadPage, meta, jsonLd, norm, decode, snapshot, ADS_JS, loadsAds, isRedirect, rmFigures } from './lib.mjs';
 import { siteHelpers, derivedTexts } from './site-helpers.mjs';
 
 const mk = (id, name) => ({ id, name, fails: [], warns: [], passes: 0 });
+const adChanges = JSON.parse(fs.readFileSync(new URL('./ads-changes.json', import.meta.url), 'utf8'));
 
 // ---------- allowlist ----------
 // An entry matches a difference when every field it gives matches. Regex fields: url, path, value. Exact fields:
@@ -79,6 +82,12 @@ export async function contract(dist, baseline, allow, repo, faq, pending = null)
   const derived = await derivedSets(repo);
   const auto = { derived: 0, faqApproved: 0 };
   const push = (d) => {
+    // Checks 1 and 2 use the same exact, directional list. It cannot waive the content gate.
+    if (d.field === 'ads' && d.kind === 'changed' && d.old === !d.new &&
+        adChanges[d.new ? 'added' : 'removed'].some(e => e.url === d.page && e.reason?.trim())) {
+      r.allowed = (r.allowed || 0) + 1;
+      return;
+    }
     if (allow.allowed(d)) { r.allowed = (r.allowed || 0) + 1; return; }
     // A figure the page's NCD control or derived display prints, computed from the data with the site's helpers.
     if (d.kind === 'added' && d.field === 'rm' && derived.get(d.page)?.has(d.value)) { auto.derived++; r.allowed = (r.allowed || 0) + 1; return; }
@@ -209,6 +218,9 @@ async function contextual(dist, cur, repo, r) {
 // ---------- 2. ads and indexing ----------
 export function adsIndexing(dist, baseline, pages) {
   const r = mk(2, 'Ads and indexing');
+  const script = fileURLToPath(new URL('../ads-gate-audit.py', import.meta.url));
+  const report = JSON.parse(execFileSync('python3', [script, dist, '-'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 }));
+  const audited = new Map(Object.values(report).flat().map(row => [row.url, row]));
   const baseAds = new Set(Object.entries(baseline.pages).filter(([, p]) => p.ads).map(([u]) => u));
   const curAds = new Set();
   const sitemap = new Set();
@@ -227,17 +239,35 @@ export function adsIndexing(dist, baseline, pages) {
     if (/^\/negeri\/[^/]+\/$/.test(url)) {
       if (norm(robots) === 'noindex, follow') r.passes++; else r.fails.push({ page: url, check: 'state page robots', value: robots, source: 'src/pages/negeri/[state].astro' });
     }
-    const noindex = /noindex/.test(robots) || !content;
+    const noindex = /noindex/i.test(robots) || !content;
+    const audit = audited.get(url);
+    if (!audit || audit.ads !== curAds.has(url)) {
+      r.fails.push({ page: url, check: 'missing or inconsistent ad audit result', source: 'scripts/ads-gate-audit.py' });
+    } else if (audit.ads && (audit.gatefail || noindex)) {
+      r.fails.push({ page: url, check: 'AdSense eligibility', words: audit.words, jmax: audit.jmax, nearest: audit.nearestUrl, noindex });
+    } else if (audit.ads) r.passes++;
+    if (root.querySelector('ins.adsbygoogle')) r.fails.push({ page: url, check: 'manual ad unit on Auto ads site' });
+    if (curAds.has(url)) {
+      const source = html.replace(/<!--[\s\S]*?-->/g, '');
+      const loader = source.indexOf(ADS_JS);
+      if (source.lastIndexOf(ADS_JS) !== loader) r.fails.push({ page: url, check: 'duplicate AdSense loader' });
+      if (!/gtag\(\s*['"]consent['"]\s*,\s*['"]default['"]/.test(source.slice(0, loader))) {
+        r.fails.push({ page: url, check: 'consent defaults must precede the AdSense loader' });
+      }
+    }
     if (noindex && sitemap.has(url)) r.fails.push({ page: url, check: 'noindex page in sitemap', source: 'astro.config.mjs (sitemap filter)' });
     if (!noindex && !sitemap.has(url)) r.fails.push({ page: url, check: 'indexable page missing from sitemap', source: 'astro.config.mjs (sitemap filter)' });
   }
-  // Pages where ads were switched off on purpose since the baseline (exact URLs, each with a reason).
-  const adsOffFile = new URL('./ads-changes.json', import.meta.url);
-  const adsOff = new Map((fs.existsSync(adsOffFile) ? JSON.parse(fs.readFileSync(adsOffFile, 'utf8')).removed : []).map((e) => [e.url, e]));
-  for (const u of baseAds) if (!curAds.has(u) && !adsOff.has(u)) r.fails.push({ page: u, check: 'AdSense no longer loads (baseline loads it)', source: 'src/layouts/Base.astro / ads gate' });
-  for (const u of adsOff.keys()) if (curAds.has(u) || !baseAds.has(u)) r.fails.push({ page: u, check: 'stale entry in ads-changes.json (page loads ads, or never did)', source: 'scripts/checks/ads-changes.json' });
-  for (const u of curAds) if (!baseAds.has(u)) r.fails.push({ page: u, check: 'AdSense now loads (baseline does not)', source: 'src/layouts/Base.astro / ads gate' });
-  r.info = `AdSense pages: baseline ${baseAds.size}, current ${curAds.size}; sitemap URLs ${sitemap.size}`;
+  for (const [direction, from, to] of [['added', baseAds, curAds], ['removed', curAds, baseAds]]) {
+    const changes = new Set([...to].filter(url => !from.has(url)));
+    for (const { url, reason } of adChanges[direction]) {
+      if (!reason?.trim() || !changes.delete(url)) {
+        r.fails.push({ page: url, check: `stale, duplicate or unexplained ad change (${direction})`, source: 'scripts/checks/ads-changes.json' });
+      }
+    }
+    for (const url of changes) r.fails.push({ page: url, check: `unreviewed AdSense change (${direction})`, source: 'scripts/checks/ads-changes.json' });
+  }
+  r.info = `AdSense pages: baseline ${baseAds.size}, current ${curAds.size}, audited ${audited.size}; sitemap URLs ${sitemap.size}`;
   return r;
 }
 

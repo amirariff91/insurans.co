@@ -20,8 +20,9 @@ interface Props {
   nameWithEngine: string;
   totalSign: string;
   calculatorUrl: string;
+  verified?: boolean;
 }
-const { model, h1, nameWithEngine, totalSign, calculatorUrl } = Astro.props;
+const { model, h1, nameWithEngine, totalSign, calculatorUrl, verified } = Astro.props;
 const s = carSteps(model);
 const reviewed: string | undefined = model.premiumReviewed;
 const reviewedText = reviewed
@@ -55,7 +56,7 @@ const rmSen = (n: number) => `RM${n.toLocaleString('ms-MY', { minimumFractionDig
     <span class="ea-fit">
       <span class="ea-price" style={priceVars} data-price><span class="ea-cur">RM</span><Px v={s.price} class="ea-pnum" data-tick /></span>
     </span>
-    <span class="ea-sub">setahun, NCD <Px v={s.pct} /> (<Px v={s.long} class="px-w" />). Anggaran{reviewedText && <>, disemak <time datetime={reviewed}>{reviewedText}</time></>}.</span>
+    <span class="ea-sub">{verified && 'Premium komprehensif '}setahun, NCD <Px v={s.pct} /> (<Px v={s.long} class="px-w" />). Anggaran{reviewedText && <>, disemak <time datetime={reviewed}>{reviewedText}</time></>}.</span>
     {model.estimateScope && <span class="ea-sub ea-scope" data-estimate-scope>{model.estimateScope}</span>}
     {s.hasRt && (
       <span class="ea-sum">
@@ -89,6 +90,7 @@ const rmSen = (n: number) => `RM${n.toLocaleString('ms-MY', { minimumFractionDig
       <a href="/insurans-online/#beli-terus" data-cta="direct-insurer-list" class="ea-btn ea-btn-p">Lihat senarai beli online <Ikon name="i-kanan" size={20} /></a>
       <a data-calculator-link data-cta="ncd-calculator" href={calculatorUrl} class="ea-btn ea-btn-o">Kira NCD saya <Ikon name="i-kalkulator" size={20} /></a>
     </div>
+    {verified && <a class="inline-flex min-h-11 items-center underline underline-offset-2" href="#roadtax-varian">Semak roadtax {model.model} ikut varian dan wilayah →</a>}
     <p class="ea-quote">
       Untuk sebut harga sebenar, minta terus daripada syarikat insurans.
       Tiada hubungan berbayar atau affiliate dengan mana-mana syarikat.
@@ -119,7 +121,8 @@ const rmSen = (n: number) => `RM${n.toLocaleString('ms-MY', { minimumFractionDig
           {totalSign} <strong class="numeric">{formatRange(model.premiumNCD55Min + model.roadtaxMin, model.premiumNCD55Max + model.roadtaxMax, rm)}</strong>.
         </p>
       )}
-      {model.roadtaxNote && <p class="ix-src">{model.roadtaxNote.replace(/\.?\s*$/, '.')} Sumber roadtax: <a href={jpjUrl}>Garis Panduan Pengiraan LKM, JPJ</a>. Anggaran polisi komprehensif + roadtax sahaja. Tidak termasuk add-on.{s.rtSen && ' Jumlah dibundarkan kepada ringgit terdekat.'}</p>}
+      {verified && <p class="ix-src">Kadar <a href={jpjUrl}>JPJ</a> untuk kereta milik individu di Semenanjung mengikut kelas dalam jadual varian. Anggaran premium komprehensif di atas meliputi beberapa nilai kereta. Jumlah ini tidak termasuk perlindungan tambahan. <a href="#roadtax-varian">Lihat kadar setiap varian</a>.</p>}
+      {!verified && model.roadtaxNote && <p class="ix-src">{model.roadtaxNote.replace(/\.?\s*$/, '.')} Sumber roadtax: <a href={jpjUrl}>Garis Panduan Pengiraan LKM, JPJ</a>. Anggaran polisi komprehensif + roadtax sahaja. Tidak termasuk add-on.{s.rtSen && ' Jumlah dibundarkan kepada ringgit terdekat.'}</p>}
       <details class="baca">
         <summary><Ikon name="i-bawah" size={20} class="baca-i" /><span>Baca penuh: jadual {model.fullName} ikut tahap NCD</span></summary>
         <div class="baca-in">
@@ -134,9 +137,8 @@ const rmSen = (n: number) => `RM${n.toLocaleString('ms-MY', { minimumFractionDig
         </div>
       </details>
       <div class="ix-src" data-sumber>
-        <p><b>Sumber dan cara kira.</b> Premium: kiraan kami daripada Jadual Tarif Motor 2015, sebagai julat, untuk sum insured yang kami andaikan (<a href="#cara-kira">cara kira</a>). Tangga NCD 0% hingga 55%: {piamNcd ? <a href={piamNcd.url}>PIAM</a> : 'PIAM'}.{s.hasRt && <> Roadtax: <a href={jpjUrl}>jadual LKM JPJ</a>.</>}</p>
-        <p>Sejak 1 Julai 2017, harga polisi komprehensif dan pihak ketiga, kebakaran &amp; kecurian ditentukan sendiri oleh setiap syarikat insurans dan pengendali takaful (<a href={bnm.release}>Bank Negara Malaysia</a>). Jadi angka berasaskan tarif ini titik permulaan, dan sebut harga sebenar boleh berbeza antara syarikat. Polisi pihak ketiga masih ikut kadar tarif, dan struktur NCD tidak berubah (<a href={bnm.faq}>Soalan lazim BNM</a>).</p>
-        <p>Anggaran editorial, bukan quotation. <a href="/about/">Kaedah &amp; sumber</a></p>
+        <p>Anggaran {model.model} berpandukan <a href="#cara-kira">Tarif Motor 2015 dan nilai andaian</a>. NCD 0% hingga 55% ikut {piamNcd ? <a href={piamNcd.url}>PIAM</a> : 'PIAM'}. <a href="/about/">Kaedah editorial</a>.</p>
+        <p>Sejak <a href={bnm.release}>1 Julai 2017</a>, syarikat menentukan premium komprehensif sendiri. Harga {model.model} sebenar boleh berbeza. <a href={bnm.faq}>Soalan lazim BNM</a>.</p>
       </div>
     </div>
   </section>

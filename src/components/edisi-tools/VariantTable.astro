@@ -1,0 +1,151 @@
+---
+import { readerDate, readerDateEn } from './labels';
+import { places, regionKeys, type VariantRow } from '../../lib/vehicle-roadtax';
+import { rates, cc, rm, rmRange } from '../../lib/roadtax-tables';
+
+interface Props { rows: VariantRow[]; model?: string; en?: boolean }
+const { rows, model, en = false } = Astro.props;
+const heading = model ? 'roadtax-varian' : en ? 'verified-models' : 'contoh-model';
+const date = en ? readerDateEn : readerDate;
+const brands = [...new Set(rows.map(r => r.brand))];
+const models = [...new Map(rows.map(r => [r.slug, r])).values()];
+const peninsular = (slug: string) => {
+  const values = rows.filter(r => r.slug === slug).map(r => r.annual.semenanjung!);
+  return rmRange(Math.min(...values), Math.max(...values));
+};
+const engines = [...new Set(rows.map(r => r.cc))].sort((a,b) => a-b);
+const sources = [...new Map(rows.map(r => [r.source, r])).values()];
+const trim = (r: VariantRow) => r.label.replace('−PSDA', en ? 'without PSDA' : 'tanpa PSDA');
+const body = (r: VariantRow) => r.body === 'saloon' ? 'Saloon' : en ? 'Non-saloon' : 'Bukan saloon';
+---
+<section class:list={['rt-list', model ? 'mod' : 'mt-8']} aria-labelledby={heading} data-list>
+  <h2 id={heading} class={model ? 'mod-bar' : 'rt-title'}>{model ? `Roadtax ${model} ikut varian` : en ? 'Car road tax by model and variant' : 'Senarai harga roadtax kereta mengikut model'}</h2>
+  <div class:list={[model && 'mod-in']}>
+    <slot />
+    {!model && <p>{en ? 'Peninsular Malaysia' : 'Semenanjung Malaysia'} · {models.map((m,i) =>
+      <>{i > 0 && ' · '}<strong>{m.name} {peninsular(m.slug)}</strong></>)}</p>}
+    {!model && <p>{en ? 'Annual rates for individual owners. Match the launch series, cc and body class to your registration document (VOC). If they differ, enter your own cc.' : 'Kadar setahun untuk kereta persendirian milik individu. Semak siri pelancaran, cc dan kelas pada geran (VOC). Jika berbeza, masukkan cc sendiri.'}</p>}
+    <div data-filters hidden>
+      {!model && <>
+        <label>{en ? 'Make' : 'Jenama'}<select name="brand"><option value="">{en ? 'All makes' : 'Semua jenama'}</option>{brands.map(b => <option>{b}</option>)}</select></label>
+        <label>Model<select name="model"><option value="">{en ? 'All models' : 'Semua model'}</option>{models.map(m => <option value={m.slug}>{m.name}</option>)}</select></label>
+        <label>{en ? 'Engine' : 'Enjin'}<select name="cc"><option value="">{en ? 'All sizes' : 'Semua cc'}</option>{engines.map(c => <option value={c}>{cc(c)}cc</option>)}</select></label>
+      </>}
+      <label>{en ? 'Region' : 'Wilayah'}<select name="place">
+        <option value="">{en ? 'Compare regions' : 'Banding wilayah'}</option>
+        {regionKeys.map(p => <option value={p}>{places[p][en ? 1 : 0]}</option>)}
+      </select></label>
+      {!model && <label>{en ? 'Sort by' : 'Susun ikut'}<select name="order">
+        <option value="model">Model A–Z</option>
+        <option value="cc">{en ? 'Smallest engine' : 'CC terendah'}</option>
+        <option value="annual">{en ? 'Lowest tax' : 'Roadtax terendah'}</option>
+        <option value="high">{en ? 'Highest tax' : 'Roadtax tertinggi'}</option>
+      </select></label>}
+      <button type="button" data-clear>{en ? 'Reset' : 'Set semula'}</button>
+    </div>
+    <p role="status" data-count></p>
+    <p class="rt-scroll-note">{en ? 'Swipe across to compare regions.' : 'Leret ke kiri untuk bandingkan wilayah.'}</p>
+    <div class="rt-scroll" tabindex="0" role="region" aria-labelledby={heading}>
+      <table>
+        <caption class="sr-only">{en ? 'Annual road tax in RM' : 'Roadtax setahun dalam RM'}</caption>
+        <thead><tr>
+          <th scope="col">{model ? 'Varian' : en ? 'Model / variant' : 'Model / varian'}</th>
+          <th scope="col">cc</th>
+          {regionKeys.map(p => <th scope="col" data-place={p}>{places[p][en ? 1 : 0]}</th>)}
+        </tr></thead>
+        <tbody>
+          {rows.map(r => (
+            <tr id={model ? undefined : 'rt-' + r.id} data-id={r.id} data-cc={r.cc} data-brand={r.brand} data-model={r.slug}>
+              <th scope="row">
+                {!model && <a class="rt-car" data-cta="roadtax-model" href={`/car-insurance/${r.slug}/`} hreflang="ms">{r.brand} {r.name}{en && ' (BM)'}</a>}
+                <span>{trim(r)}</span>
+                <span class="rt-sub">{r.generation} · {body(r)}</span>
+                <a class="rt-go" data-calculate href={`${model ? '/tools/kalkulator-roadtax/' : ''}#rt-${r.id}`} aria-label={`${en ? 'Calculate' : 'Kira sendiri'} ${r.name} ${trim(r)} ${r.generation}`}>{en ? 'Calculate' : 'Kira sendiri'} →</a>
+              </th>
+              <td>{cc(r.cc)}</td>
+              {regionKeys.map(p => <td data-place={p} data-rate={r.annual[p]}>{r.annual[p] == null ? '—' : rm(r.annual[p]!)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="rt-source">{en ? 'Checked against ' : 'Semakan '}{sources.map(r => <><a href={r.source}>{r.brand} {r.name}</a> ({date(r.checked)}) · </>)}<a href={rates.sources[0]}>{en ? 'JPJ rate table' : 'Jadual JPJ'}</a> ({date(rates.asAt)}).</p>
+  </div>
+</section>
+<script>
+  import { track } from '../../lib/track';
+  for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
+    const controls = list.querySelector<HTMLElement>('[data-filters]')!;
+    const tbody = list.querySelector('tbody')!;
+    const rows = Array.from(tbody.rows);
+    const en = document.documentElement.lang === 'en';
+    const value = (name: string) => controls.querySelector<HTMLSelectElement>(`[name="${name}"]`)?.value || '';
+    const update = () => {
+      const place = value('place');
+      const order = value('order');
+      const price = (r: HTMLTableRowElement) => Number(r.querySelector<HTMLElement>(`[data-place="${place || 'semenanjung'}"]`)?.dataset.rate ?? Infinity);
+      const ordered = rows.slice();
+      if (order === 'cc') ordered.sort((a,b) => Number(a.dataset.cc) - Number(b.dataset.cc));
+      if (order === 'annual' || order === 'high') ordered.sort((a,b) => (price(a) - price(b)) * (order === 'high' ? -1 : 1));
+      let count = 0;
+      for (const r of ordered) {
+        r.hidden = (!!place && !Number.isFinite(price(r))) || ['brand', 'model', 'cc'].some(k => value(k) && value(k) !== r.dataset[k]);
+        if (!r.hidden) count++;
+        const link = r.querySelector<HTMLAnchorElement>('[data-calculate]')!;
+        link.hash = 'rt-' + r.dataset.id + (place ? ':' + place : '');
+        tbody.append(r);
+      }
+      list.querySelectorAll<HTMLElement>('[data-place]').forEach(cell => cell.hidden = !!place && cell.dataset.place !== place);
+      const sortNote = !place && ['annual','high'].includes(order) ? (en ? ' · Sorted by Peninsular rate' : ' · Susunan ikut kadar Semenanjung') : '';
+      list.querySelector('[data-count]')!.textContent = count
+        ? count + (en ? (count === 1 ? ' variant' : ' variants') : ' varian') + sortNote
+        : en ? 'No matching variants. Reset the filters.' : 'Tiada varian sepadan. Set semula pilihan.';
+    };
+    controls.addEventListener('change', update);
+    controls.querySelector('button')!.addEventListener('click', () => {
+      controls.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
+      update();
+    });
+    controls.hidden = false;
+    if (Array.from(controls.querySelectorAll('select')).some(s => s.selectedIndex > 0)) update();
+    list.addEventListener('click', e => {
+      const link = (e.target as Element).closest('a');
+      if (link?.matches('.rt-car')) track('roadtax_related_model_clicked', { model: link.closest('tr')?.dataset.model });
+    });
+  }
+</script>
+<style>
+  .rt-list .rt-scroll-note {font-size:.875rem;color:var(--ink-2)}
+  .rt-list:has([name="place"] option:checked:not([value=""])) .rt-scroll-note {display:none}
+  @media(min-width:46rem) {.rt-scroll-note {display:none}}
+  .rt-list [hidden] {display:none!important}
+  .rt-list {color:var(--ink); min-width:0; max-width:100%}
+  .rt-title {scroll-margin-top:5rem;font:800 1.5rem/1.16 var(--fd);text-wrap:balance}
+  .rt-list p {font-size:1rem;line-height:1.5;margin:.7rem 0}
+  .rt-list [data-filters]:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.25rem),1fr));align-items:end;gap:.7rem;margin:1rem 0}
+  .rt-list :is(label,button) {font-size:.94rem;font-weight:600}
+  .rt-list select,.rt-list button {display:block;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:var(--r-1);width:100%;min-height:44px;padding:.45rem;margin-top:.25rem;font-size:1rem;font-weight:500}
+  .rt-list button {cursor:pointer;background:var(--ink);color:var(--paper)}
+  .rt-list :is(button,select,a,.rt-scroll):focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+  .rt-scroll {overflow:auto;max-width:100%;border-block:1px solid var(--rule)}
+  table {width:100%;font-size:1rem;line-height:1.35;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td {padding:.6rem .5rem;vertical-align:top;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child {text-align:left;min-width:8.6rem}
+  thead th {font-size:.875rem;vertical-align:bottom;background:var(--tint-sky)}
+  tbody tr:target,tbody tr:target th {background:var(--mark)}
+  td {white-space:nowrap}
+  tbody th {font-weight:600}
+  th span,.rt-car {display:block}
+  .rt-list a {text-decoration:underline;text-underline-offset:.18em;color:inherit}
+  .rt-car,.rt-go {display:inline-flex;align-items:center;min-height:44px}
+  .rt-car {display:flex}
+  .rt-sub,caption,.rt-list .rt-source,.rt-list [data-count] {font-size:.875rem;font-weight:400;color:var(--ink-2)}
+  .rt-go {font-size:.9rem}
+  .rt-list [data-count]:empty {display:none}
+  @media(max-width:34rem) {
+    th,td {padding:.55rem .32rem}
+    th:first-child {min-width:7rem;max-width:9rem;position:sticky;left:0;background:var(--card);box-shadow:1px 0 var(--line)}
+    .rt-list [data-filters]:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rt-list select {padding-inline:.25rem}
+  }
+</style>

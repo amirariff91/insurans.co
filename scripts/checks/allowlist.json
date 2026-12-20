@@ -1,4 +1,201 @@
 {
   "_doc": "Allowed differences from the baseline (check 1), each exact. An entry matches a difference when every field it gives matches: check, kind (pageAdded|pageRemoved|changed|added|removed), field (page|title|h1|description|canonical|robots|ads|rm|pct|phones|jsonld), url and path (regex), value (regex on the difference text), old/new (exact sides of a change; null = absent), values (exact list of added/removed values). Figures are compared by value (ranges keep both ends; K/ribu/juta/bilion expanded). Not listed here because the check derives them: NCD figures computed from car-models.json with the site helpers, and FAQ wording edits that equal the visible FAQ and carry the same figures. Every entry needs a reason. See docs/checks.md.",
-  "entries": []
+  "entries": [
+    {
+      "url": "^/car-insurance/(bmw-3-series|bmw-x1|honda-brv|honda-city|honda-civic|honda-crv|honda-hrv|honda-jazz|hyundai-elantra|hyundai-tucson|kia-sportage|mazda-2|mazda-3|mazda-cx5|mercedes-c-class|mercedes-glb|mitsubishi-triton|mitsubishi-xpander|nissan-almera|nissan-navara|perodua-alza|perodua-ativa|perodua-axia|perodua-bezza|perodua-myvi|proton-exora|proton-iriz|proton-persona|proton-saga|proton-x50|proton-x70|suzuki-swift|toyota-corolla|toyota-corolla-cross|toyota-hilux|toyota-raize|toyota-veloz|toyota-vios|toyota-yaris)/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^Article\\.dateModified$",
+      "old": "2026-11-15",
+      "new": "2026-12-20",
+      "reason": "Model guide revision date matches the visible editorial update."
+    },
+    {
+      "url": "^/travel-insurance/generali-smarttraveller-enhanced/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^Article\\.dateModified$",
+      "old": "2026-10-10",
+      "new": "2026-12-20",
+      "reason": "Reviewed both disclosure sheets and corrected the annual plan and cancellation wording."
+    },
+    {
+      "url": "^/car-insurance/perodua-bezza/$",
+      "field": "rm",
+      "kind": "added",
+      "values": [
+        "RM28",
+        "RM35",
+        "RM50",
+        "RM56"
+      ],
+      "reason": "JPJ rates for the verified variants, including island rates, range or regional comparisons."
+    },
+    {
+      "url": "^/car-insurance/perodua-myvi/$",
+      "field": "rm",
+      "kind": "added",
+      "values": [
+        "RM20",
+        "RM28",
+        "RM35",
+        "RM36",
+        "RM45",
+        "RM56",
+        "RM72"
+      ],
+      "reason": "JPJ rates for the verified variants, including island rates, range or regional comparisons."
+    },
+    {
+      "url": "^/en/tools/road-tax-calculator/$",
+      "field": "title",
+      "kind": "changed",
+      "old": "Road Tax Calculator Malaysia: Car Road Tax Price by CC",
+      "new": "Road Tax Calculator Malaysia by Car Model or Engine CC",
+      "reason": "Describe both supported ways to calculate annual car road tax on the existing URL."
+    },
+    {
+      "url": "^/en/tools/road-tax-calculator/$",
+      "field": "h1",
+      "kind": "changed",
+      "old": "Road tax calculator: car road tax price by engine cc",
+      "new": "Car road tax calculator by model or cc",
+      "reason": "Describe both supported ways to calculate annual car road tax on the existing URL."
+    },
+    {
+      "url": "^/en/tools/road-tax-calculator/$",
+      "field": "description",
+      "kind": "changed",
+      "old": "Work out your car's yearly road tax by engine cc, body type and region from JPJ's rate table. See the working, the cc band table and road tax for common models.",
+      "new": "Calculate Malaysian car road tax by model or engine cc. Compare Axia, Bezza and Myvi variants across regions and check the calculation against JPJ rates.",
+      "reason": "Describe both supported ways to calculate annual car road tax on the existing URL."
+    },
+    {
+      "url": "^/en/tools/road-tax-calculator/$",
+      "field": "rm",
+      "kind": "added",
+      "values": [
+        "RM28",
+        "RM35",
+        "RM36",
+        "RM45"
+      ],
+      "reason": "JPJ rates for the verified variants, including island rates, range or regional comparisons."
+    },
+    {
+      "url": "^/en/tools/road-tax-calculator/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^WebApplication\\.dateModified$",
+      "old": "2026-11-27",
+      "new": "2026-12-20",
+      "reason": "Match the visible specification review date."
+    },
+    {
+      "url": "^/en/tools/road-tax-calculator/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^WebApplication\\.description$",
+      "old": "Work out your car's yearly road tax by engine cc, body type and region from JPJ's rate table. See the working, the cc band table and road tax for common models.",
+      "new": "Calculate Malaysian car road tax by model or engine cc. Compare Axia, Bezza and Myvi variants across regions and check the calculation against JPJ rates.",
+      "reason": "Match the bilingual calculator description."
+    },
+    {
+      "url": "^/tools/kalkulator-roadtax/$",
+      "field": "title",
+      "kind": "changed",
+      "old": "Harga roadtax kereta ikut cc 2026 + kalkulator JPJ",
+      "new": "Harga roadtax kereta ikut cc dan model | Kalkulator",
+      "reason": "Describe both supported ways to calculate annual car road tax on the existing URL."
+    },
+    {
+      "url": "^/tools/kalkulator-roadtax/$",
+      "field": "h1",
+      "kind": "changed",
+      "old": "Harga roadtax kereta ikut cc 2026 dan kalkulator",
+      "new": "Harga roadtax kereta ikut cc dan model",
+      "reason": "Describe both supported ways to calculate annual car road tax on the existing URL."
+    },
+    {
+      "url": "^/tools/kalkulator-roadtax/$",
+      "field": "description",
+      "kind": "changed",
+      "old": "Jadual harga roadtax kereta ikut cc daripada JPJ untuk Semenanjung, Sabah dan Sarawak. Semenanjung: saloon 1.5L RM90, 1,800cc RM280; bukan saloon (MPV/SUV) RM120 dan RM360. Kalkulator percuma.",
+      "new": "Kira harga roadtax kereta ikut cc atau varian Axia, Bezza dan Myvi. Bandingkan kadar JPJ di Semenanjung, Sabah, Sarawak dan pulau bebas cukai.",
+      "reason": "Describe both supported ways to calculate annual car road tax on the existing URL."
+    },
+    {
+      "url": "^/tools/kalkulator-roadtax/$",
+      "field": "rm",
+      "kind": "added",
+      "values": [
+        "RM20–70",
+        "RM28",
+        "RM35",
+        "RM70–90"
+      ],
+      "reason": "JPJ rates for the verified variants, including island rates, range or regional comparisons."
+    },
+    {
+      "url": "^/tools/kalkulator-roadtax/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^WebApplication\\.dateModified$",
+      "old": "2026-11-27",
+      "new": "2026-12-20",
+      "reason": "Match the visible specification review date."
+    },
+    {
+      "url": "^/tools/kalkulator-roadtax/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^WebApplication\\.description$",
+      "old": "Jadual harga roadtax kereta ikut cc daripada JPJ untuk Semenanjung, Sabah dan Sarawak. Semenanjung: saloon 1.5L RM90, 1,800cc RM280; bukan saloon (MPV/SUV) RM120 dan RM360. Kalkulator percuma.",
+      "new": "Kira harga roadtax kereta ikut cc atau varian Axia, Bezza dan Myvi. Bandingkan kadar JPJ di Semenanjung, Sabah, Sarawak dan pulau bebas cukai.",
+      "reason": "Match the bilingual calculator description."
+    },
+    {
+      "url": "^/bantuan-insurans/perlindungan-tenang/$",
+      "field": "title",
+      "kind": "changed",
+      "old": "Perlindungan Tenang 2026: Produk & Baucar RM30 | Insurans.co",
+      "new": "Perlindungan Tenang dan status baucar RM30 | Insurans.co",
+      "reason": "Distinguish the closed 2025 voucher round from current cover. Match the article revision."
+    },
+    {
+      "url": "^/bantuan-insurans/perlindungan-tenang/$",
+      "field": "description",
+      "kind": "changed",
+      "old": "Perlindungan Tenang ialah insurans mikro BNM dari beberapa ringgit sebulan. Ketahui PTV 3.0 RM30, cara semak myptv.my dan tebus di mycoverage.my.",
+      "new": "Semak pilihan Perlindungan Tenang, sijil dan kos pembaharuan. Pusingan baucar PTV 3.0 RM30 tamat pada 2025. Rujuk myptv.my untuk pengumuman baharu.",
+      "reason": "Distinguish the closed 2025 voucher round from current cover. Match the article revision."
+    },
+    {
+      "url": "^/bantuan-insurans/perlindungan-tenang/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^Article\\.headline$",
+      "old": "Perlindungan Tenang 2026: Produk & Baucar RM30",
+      "new": "Perlindungan Tenang dan status baucar RM30",
+      "reason": "Distinguish the closed 2025 voucher round from current cover. Match the article revision."
+    },
+    {
+      "url": "^/bantuan-insurans/perlindungan-tenang/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^Article\\.description$",
+      "old": "Perlindungan Tenang ialah insurans mikro BNM dari beberapa ringgit sebulan. Ketahui PTV 3.0 RM30, cara semak myptv.my dan tebus di mycoverage.my.",
+      "new": "Semak pilihan Perlindungan Tenang, sijil dan kos pembaharuan. Pusingan baucar PTV 3.0 RM30 tamat pada 2025. Rujuk myptv.my untuk pengumuman baharu.",
+      "reason": "Distinguish the closed 2025 voucher round from current cover. Match the article revision."
+    },
+    {
+      "url": "^/bantuan-insurans/perlindungan-tenang/$",
+      "field": "jsonld",
+      "kind": "changed",
+      "path": "^Article\\.dateModified$",
+      "old": "2026-09-12",
+      "new": "2026-12-20",
+      "reason": "Distinguish the closed 2025 voucher round from current cover. Match the article revision."
+    }
+  ]
 }

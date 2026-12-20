@@ -1,0 +1,141 @@
+---
+import { readerDate, readerDateEn } from './labels';
+import { places, regionKeys, vehicleRows } from '../../lib/vehicle-roadtax';
+import { rates } from '../../lib/roadtax-tables';
+
+interface Props { en?: boolean }
+const { en = false } = Astro.props;
+const t = (ms: string, english: string) => en ? english : ms;
+const date = en ? readerDateEn : readerDate;
+const brands = [...new Set(vehicleRows.map(v => v.brand))];
+const variants = vehicleRows.map(v => ({
+  id: v.id, slug: v.slug, brand: v.brand, model: v.name, generation: v.generation,
+  label: v.label.replace('−PSDA', t('tanpa PSDA','without PSDA')),
+  cc: v.cc, body: v.body, source: v.source, checked: date(v.checked),
+  places: Object.keys(v.annual),
+}));
+const directory = en ? '#verified-models' : '#contoh-model';
+---
+<section id="calculator" aria-labelledby="calculator-heading" class="et-panel et-calc roadtax">
+  <div class="et-bar"><h2 id="calculator-heading" class="et-bar-t">{t('Kira roadtax setahun','Calculate annual road tax')}</h2></div>
+  <noscript><style is:inline>#roadtax-form {display:none!important}</style><p>{t('Kiraan interaktif memerlukan JavaScript. Semak','The calculator needs JavaScript. Use the')} <a href={directory}>{t('jadual model','model table')}</a> {t('atau','or')} <a href={en ? '#rates' : '#harga-ikut-cc'}>{t('jadual cc','cc rates')}</a>.</p></noscript>
+  <form id="roadtax-form" method="dialog" novalidate data-variants={JSON.stringify(variants)}>
+    <fieldset class="modes">
+      <legend class="sr-only">{t('Cara mengira','Calculation method')}</legend>
+      <div class="pair">
+        <label><input type="radio" name="mode" value="model" />{t('Pilih model kereta','Choose a model')}</label>
+        <label><input type="radio" name="mode" value="manual" checked />{t('Masukkan cc sendiri','Enter engine cc')}</label>
+      </div>
+    </fieldset>
+    <p id="roadtax-handoff-note" hidden role="alert"></p>
+    <div id="rt-vehicle" hidden>
+      <div class="pair">
+        <label>{t('Jenama kereta', 'Make')}<select id="rt-brand">{brands.map(b => <option>{b}</option>)}</select></label>
+        <label>{t('Model kereta', 'Model')}<select aria-describedby="roadtax-error" id="rt-model"></select></label>
+      </div>
+      <label>{t('Varian dan siri pelancaran', 'Variant and launch series')}<select aria-describedby="roadtax-error" id="rt-variant"></select></label>
+      <p class="hint">{t('Model lama atau varian tiada? Pilih “Masukkan cc sendiri” dan ikut geran.', 'Older or missing trim? Enter the cc on your registration document.')}</p>
+    </div>
+    <div id="rt-engine">
+      <label for="engine-cc">{t('Kapasiti enjin', 'Engine size')}</label>
+      <div class="engine"><input type="text" name="cc" id="engine-cc" autocomplete="off" inputmode="decimal" enterkeyhint="go" required
+        aria-describedby="engine-cc-help engine-cc-understood roadtax-error" placeholder={t('Contoh 1496', 'e.g. 1496')}/><span>cc</span></div>
+      <p id="engine-cc-help" class="hint">{t('Ikut geran atau VOC. Nilai dalam liter seperti 1.5L hanya anggaran.', 'Use your geran or VOC. Litres such as 1.5L give an estimate.')}</p>
+      <p id="engine-cc-understood" class="hint" role="status"></p>
+    </div>
+    <fieldset>
+      <legend>{t('Wilayah pendaftaran','Registration region')}</legend>
+      <div class="pair">{regionKeys.map(p =>
+        <label><input type="radio" name="region" value={p} checked={p === 'semenanjung'}/>{places[p][en ? 1 : 0]}</label>
+      )}</div>
+    </fieldset>
+    <fieldset id="rt-class">
+      <legend>{t('Jenis badan dalam geran','Body type on registration')}</legend>
+      <div class="pair">
+        <label><input type="radio" name="body" value="saloon" checked/><span>Saloon<small>Sedan / hatchback</small></span></label>
+        <label><input type="radio" name="body" value="nonSaloon"/><span>{t('Bukan saloon', 'Non-saloon')}<small>MPV / SUV / {t('pikap', 'pickup')}</small></span></label>
+      </div>
+    </fieldset>
+    <p class="hint" id="rt-override" hidden>{t('Semak dengan VOC. Ubah cc atau kelas untuk beralih ke kiraan manual.', 'Check your VOC. Changing cc or class switches to manual entry.')}</p>
+    <label id="rt-diesel" hidden><input type="checkbox" id="rt-4wd" aria-describedby="roadtax-error"/> {t('Pacuan empat roda diesel di Sabah atau Labuan', 'Diesel 4WD in Sabah or Labuan')}</label>
+    <p class="hint">{t('Kereta persendirian milik individu sahaja. Untuk kereta syarikat, rujuk', 'Individually owned private cars only. For company cars, see the')} <a href={en ? '#other-rules' : '#jadual-penuh'}>{t('jadual JPJ','other rules')}</a>.</p>
+    <p id="roadtax-error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="submit">{t('Kira roadtax saya','Calculate my road tax')}</button>
+      <button type="reset">{t('Set semula','Reset')}</button>
+    </div>
+  </form>
+  <div class="et-out" hidden id="rt-output">
+    <div id="roadtax-result" tabindex="-1">
+      <p class="annual">{t('Anggaran roadtax setahun','Estimated annual road tax')}</p>
+      <p id="roadtax-value" role="status" aria-atomic="true"></p>
+      <p id="rt-summary"></p>
+      <p id="rt-comparison" hidden></p>
+      <details>
+        <summary>{t('Cara kira dan andaian','Working and assumptions')}</summary>
+        <p id="roadtax-breakdown"></p>
+        <p>{t('Untuk pemilik individu. Sahkan kelas, kelayakan kadar pulau dan jumlah akhir dengan JPJ. Premium insurans tidak termasuk.', 'Individual registration. Confirm class, island eligibility and final charge with JPJ. Insurance is separate.')}</p>
+      </details>
+      <p class="hint"><a href={rates.sources[0]}>{t('Jadual JPJ','JPJ rates')} ({date(rates.asAt)})</a> <a id="rt-spec" hidden></a></p>
+      <a id="rt-car" data-cta="roadtax-insurance" hidden hreflang="ms"></a>
+      <div class="actions">
+        <button type="button" id="rt-copy">{t('Salin keputusan','Copy result')}</button>
+        <button type="button" id="rt-share">{t('Kongsi keputusan','Share result')}</button>
+        <button type="button" id="rt-again">{t('Kira semula','Recalculate')}</button>
+        <button type="button" id="rt-switch">{t('Tukar model','Change model')}</button>
+      </div>
+      <p id="rt-feedback" role="status"></p>
+      <textarea hidden id="rt-text" readonly aria-label={t('Salin teks ini','Copy this text')}></textarea>
+    </div>
+  </div>
+  <div class="next">
+    <a id="rt-ncd" href={en ? '/en/tools/ncd-calculator/' : '/tools/ncd-calculator/'}>{t('Kira premium selepas NCD','Calculate premium after NCD')} →</a>
+    <a href="/panduan/renew-insurans-roadtax/" hreflang="ms">{t('Panduan renew insurans dan roadtax', 'Renewal steps (BM)')} →</a>
+  </div>
+</section>
+<script>
+  import { initRoadtax } from '../../scripts/car-roadtax';
+  initRoadtax();
+</script>
+<style>
+  .roadtax {font-size:1rem;color:var(--ink);line-height:1.4}
+  .roadtax [hidden] {display:none!important}
+  form {margin-top:1rem}
+  form, #rt-vehicle:not([hidden]) {display:grid;gap:.9rem}
+  fieldset {min-width:0;margin:0;padding:0}
+  legend,label {font-weight:650}
+  legend {margin-bottom:.4rem}
+  form,form label,form > *,#rt-vehicle {min-width:0}
+  .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .pair label:has(input),#rt-diesel {display:flex;align-items:center;gap:.5rem;min-height:46px;font-weight:500;cursor:pointer;font-size:.95rem;background:var(--card);border:1px solid var(--rule);border-radius:var(--r-1);padding:.5rem .65rem}
+  .pair label:has(input:checked) {border-color:var(--kick);box-shadow:inset 0 0 0 1px var(--kick);font-weight:700}
+  .modes .pair {gap:.25rem;border:1px solid var(--ink);padding:.25rem;background:var(--tint-pink);border-radius:var(--r-2)}
+  .modes label:has(input) {position:relative;justify-content:center;text-align:center;background:transparent;border-color:transparent;font-weight:650}
+  .modes input {position:absolute;opacity:0}
+  .modes label:has(input:checked) {background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+  .pair input,#rt-diesel input {width:1rem;height:1rem;flex:none;accent-color:var(--kick)}
+  .pair label:has(input:focus-visible),.roadtax :is(button,a,summary):focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+  .roadtax a {color:inherit;text-decoration:underline;text-underline-offset:.18em}
+  .hint,small {display:block;font-size:.875rem;line-height:1.4;font-weight:400;color:var(--ink-2)}
+  .hint:not(:empty) {margin-top:.25rem}
+  .engine {position:relative}
+  .engine span {position:absolute;top:50%;right:1rem;transform:translateY(-50%);font-weight:650}
+  .engine input,.roadtax select {display:block;width:100%;margin-top:.3rem;min-width:0;padding:.65rem;font-size:1rem}
+  .engine input {font-size:1.25rem;font-weight:650;padding-right:3rem}
+  .actions,.next {display:flex;flex-wrap:wrap;gap:.5rem}
+  .actions button {cursor:pointer;flex:1 1 7rem;min-height:44px;border:1px solid var(--rule);border-radius:var(--r-1);font-weight:650;padding:.55rem .4rem}
+  .actions button:not([type=submit]) {background:var(--card);color:var(--ink)}
+  .actions button[type=submit] {flex-grow:3;border:0}
+  .next {margin-top:1rem;justify-content:space-between;font-size:.94rem}
+  .next a,#rt-car,summary {display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+  summary {display:list-item;cursor:pointer;padding:.65rem 0}
+  #rt-output {margin-top:1rem}
+  #roadtax-result .hint a {display:inline-flex;min-height:44px;align-items:center;margin-right:.65rem}
+  #roadtax-result {padding:1rem;scroll-margin-top:5rem}
+  .annual {font-weight:650}
+  #roadtax-value {font:800 clamp(2rem,7vw,3rem)/1.2 var(--fd);font-variant-numeric:tabular-nums;margin:.3rem 0}
+  #rt-comparison,details p,#rt-feedback:not(:empty),#roadtax-result .actions {margin-top:.65rem}
+  #rt-text {margin-top:.5rem;width:100%;min-height:8rem;background:var(--card)}
+  #roadtax-error,#roadtax-handoff-note {padding:.6rem;border-left:4px solid var(--kick);background:var(--tint-pink);font-weight:600}
+  @media(max-width:27rem){.pair label:has(input) {padding:.45rem;gap:.35rem;font-size:.875rem}}
+</style>

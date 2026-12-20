@@ -8,12 +8,12 @@ import { createRequire } from 'node:module';
 import { siteHelpers } from './site-helpers.mjs';
 
 const BLOCK = /googletagmanager\.com|google-analytics\.com|googlesyndication\.com|fundingchoicesmessages\.google\.com|doubleclick\.net/;
-const DEFAULT_CHROME = '/home/dev/.cache/ms-playwright/chromium-1247/chrome-linux64/chrome';
+export const DEFAULT_CHROME = '/home/dev/.cache/ms-playwright/chromium-1247/chrome-linux64/chrome';
 const FALLBACK_PW = '/home/dev/.local/lib/node_modules/@playwright/cli/node_modules/playwright-core';
 const mk = (id, name) => ({ id, name, fails: [], warns: [], passes: 0 });
 const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
 
-function loadPlaywright(repo) {
+export function loadPlaywright(repo) {
   const req = createRequire(path.join(repo, 'package.json'));
   try { return req('playwright-core'); } catch {}
   if (process.env.PLAYWRIGHT_CORE) { try { return createRequire(import.meta.url)(path.resolve(process.env.PLAYWRIGHT_CORE)); } catch {} }
@@ -22,7 +22,7 @@ function loadPlaywright(repo) {
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain', '.jpg': 'image/jpeg' };
-function serve(dist) {
+export function serve(dist) {
   const srv = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     let f = path.join(dist, p);

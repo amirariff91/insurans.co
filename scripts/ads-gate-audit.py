@@ -1,45 +1,93 @@
-import os,re,sys,json,html
-from collections import Counter
-S=sys.argv[1]
-FAM=["car-insurance","negeri","perbandingan","companies","medical-cards","critical-illness","travel-insurance","home-insurance","personal-accident","motorcycle-insurance","insurans-online"]
-def text_of(h):
-    m=re.search(r'<main\b.*?</main>',h,re.S)
-    b=m.group(0) if m else h
-    for t in ['script','style','nav','header','footer','noscript','svg']:
-        b=re.sub(r'<%s\b.*?</%s>'%(t,t),' ',b,flags=re.S|re.I)
-    b=re.sub(r'<[^>]+>',' ',b); b=html.unescape(b)
-    return re.findall(r"[a-z0-9À-ɏ]+(?:[-'][a-z0-9]+)*",b.lower())
-def grams(w,n=5): return set(tuple(w[i:i+n]) for i in range(len(w)-n+1))
-out={}
-for f in FAM:
-    d=os.path.join(S,f); pages={}
-    for s in sorted(os.listdir(d)):
-        p=os.path.join(d,s,'index.html')
-        if not os.path.isfile(p): continue
-        h=open(p,encoding='utf-8').read()
-        w=text_of(h)
-        m=re.search(r'<main\b.*?</main>',h,re.S); mh=m.group(0) if m else h
-        links=set(re.findall(r'href="(https?://[^"]+)"',mh))
-        ext=[l for l in links if 'insurans.co' not in l]
-        ads=('googlesyndication.com/pagead/js/adsbygoogle.js' in h)
-        ins=len(re.findall(r'<ins[^>]*adsbygoogle',h))
-        noidx=bool(re.search(r'<meta[^>]+robots[^>]+noindex',h))
-        pages[s]=dict(words=len(w),g=grams(w),ext=len(ext),ads=ads,ins=ins,noindex=noidx)
-    # boilerplate: gram present in >=50% of siblings
-    cnt=Counter(); 
-    for v in pages.values(): cnt.update(v['g'])
-    N=len(pages); thr=max(2,N//2)
-    res=[]
-    for s,v in pages.items():
-        js=[len(v['g']&o['g'])/max(1,len(v['g']|o['g'])) for t,o in pages.items() if t!=s]
-        bp=sum(1 for g in v['g'] if cnt[g]>=thr)/max(1,len(v['g']))
-        mx=max(js) if js else 0; mn=sum(js)/len(js) if js else 0
-        best=[t for t,o in pages.items() if t!=s and len(v['g']&o['g'])/max(1,len(v['g']|o['g']))==mx]
-        res.append(dict(slug=s,words=v['words'],boiler=round(bp,2),jmax=round(mx,3),jmean=round(mn,3),nearest=best[0] if best else '',ext=v['ext'],ads=v['ads'],ins=v['ins'],noindex=v['noindex'],gatefail=(v['words']<700 or mx>=0.35)))
-    out[f]=res
-json.dump(out,open(sys.argv[2],'w'),indent=1)
-for f,res in out.items():
-    n=len(res); import statistics as st
-    print(f"\n## {f} n={n} words med={st.median(r['words'] for r in res)} min={min(r['words'] for r in res)} boiler med={st.median(r['boiler'] for r in res)} jmax med={st.median(r['jmax'] for r in res)} max={max(r['jmax'] for r in res)} ext med={st.median(r['ext'] for r in res)} ads={sum(r['ads'] for r in res)} noindex={sum(r['noindex'] for r in res)} adsOnGateFail={sum(r['ads'] and r['gatefail'] for r in res)}")
-    for r in sorted(res,key=lambda r:-r['jmax']):
-        print(f"  {r['slug'][:42]:42} w={r['words']:5} bp={r['boiler']:.2f} jmax={r['jmax']:.3f} jmean={r['jmean']:.3f} ext={r['ext']:2} ads={int(r['ads'])} ni={int(r['noindex'])} near={r['nearest'][:30]}")
+"""Audit the built site. Pass '-' for JSON on stdout (used by check:site)."""
+import html
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+def text_of(main):
+    for tag in ('script', 'style', 'nav', 'header', 'footer', 'noscript', 'svg', 'template'):
+        main = re.sub(r'<%s\b.*?</%s>' % (tag, tag), ' ', main, flags=re.S | re.I)
+    body = html.unescape(re.sub(r'<[^>]+>', ' ', main))
+    return re.findall(r"[a-z0-9À-ɏ]+(?:[-'][a-z0-9]+)*", body.lower())
+
+
+def family(url):
+    # Compare language counterparts in the same family. Top-level pages are peers.
+    parts = url.strip('/').split('/')
+    if parts[0] == 'en':
+        parts = parts[1:]
+    return parts[0] if len(parts) > 1 else 'hubs'
+
+
+def read_page(file, url):
+    source = re.sub(r'<!--.*?-->', '', file.read_text(encoding='utf-8'), flags=re.S)
+    match = re.search(r'<main\b.*?</main>', source, re.S | re.I)
+    main = match.group(0) if match else ''
+    words = text_of(main)
+    links = set(re.findall(r'href="(https?://[^"]+)"', main))
+    return dict(
+        url=url, slug=url.strip('/').split('/')[-1] or '/',
+        words=len(words), grams={tuple(words[i:i+5]) for i in range(len(words)-4)},
+        ext=sum('insurans.co' not in link for link in links),
+        ads='googlesyndication.com/pagead/js/adsbygoogle.js' in source,
+        ins=len(re.findall(r'<ins\b[^>]*adsbygoogle', source, re.I)),
+        noindex=bool(re.search(r'<meta\b(?=[^>]*robots)[^>]*noindex', source, re.I)),
+        redirect=bool(re.search(r'<meta\b[^>]*http-equiv=["\']?refresh', source, re.I)),
+    )
+
+
+def compare(pages):
+    counts = Counter(gram for page in pages for gram in page['grams'])
+    threshold = max(2, len(pages) // 2)
+    for page in pages:
+        grams = page['grams']
+        scores = []
+        for sibling in pages:
+            if sibling is page:
+                continue
+            other = sibling['grams']
+            common = len(grams & other)
+            scores.append((common / max(1, len(grams) + len(other) - common), sibling))
+        maximum, nearest = max(scores, key=lambda pair: pair[0], default=(0, None))
+        page.update(
+            boiler=round(sum(counts[g] >= threshold for g in grams) / max(1, len(grams)), 2),
+            jmax=round(maximum, 6),
+            jmean=round(sum(score for score, _ in scores) / max(1, len(scores)), 3),
+            nearest=nearest['slug'] if nearest else '',
+            nearestUrl=nearest['url'] if nearest else '',
+            # Never round the Jaccard score before deciding eligibility.
+            gatefail=(page['words'] < 700 or maximum >= 0.35 or page['noindex']
+                      or page['redirect'] or page['url'] == '/404.html'),
+        )
+    for page in pages:
+        del page['grams']
+
+
+def audit(dist):
+    groups = defaultdict(list)
+    for file in sorted(dist.rglob('*.html')):
+        relative = file.relative_to(dist).as_posix()
+        url = '/' + (relative[:-len('index.html')] if relative.endswith('index.html') else relative)
+        groups[family(url)].append(read_page(file, url))
+    if not groups:
+        raise SystemExit('No built HTML to audit')
+    for pages in groups.values():
+        compare(pages)
+    return groups
+
+
+if __name__ == '__main__':
+    report = audit(Path(sys.argv[1]))
+    if sys.argv[2] == '-':
+        json.dump(report, sys.stdout)
+    else:
+        Path(sys.argv[2]).write_text(json.dumps(report, indent=1) + '\n', encoding='utf-8')
+        for name, rows in report.items():
+            failures = sum(row['ads'] and row['gatefail'] for row in rows)
+            print(f"## {name} n={len(rows)} ads={sum(r['ads'] for r in rows)} adsOnGateFail={failures}")
+            for row in sorted(rows, key=lambda r: -r['jmax']):
+                print(f"  {row['url']} w={row['words']} jmax={row['jmax']:.4f} "
+                      f"ads={int(row['ads'])} near={row['nearestUrl']}")

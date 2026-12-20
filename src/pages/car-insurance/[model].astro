@@ -6,13 +6,14 @@ import LogoTile from '../../components/LogoTile.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import EditorialStamp from '../../components/EditorialStamp.astro';
 import Ikon from '../../components/Ikon.astro';
+import VariantTable from '../../components/edisi-tools/VariantTable.astro';
+import { vehicleRows } from '../../lib/vehicle-roadtax';
 import ModelAnswer from '../../components/edisi/ModelAnswer.astro';
 import ModelRail from '../../components/edisi/ModelRail.astro';
 import ToolsRail from '../../components/edisi/ToolsRail.astro';
 import TerkiniRail from '../../components/edisi/TerkiniRail.astro';
 import '../../styles/edisi-answer.css';
 import carModels from '../../data/car-models.json';
-import companies from '../../data/companies.json';
 import { monthly, rm } from '../../lib/ncd';
 import { modelPhotoPreload } from '../../components/edisi/photo';
 import Dock from '../../components/edisi/Dock.astro';
@@ -25,26 +26,34 @@ export function getStaticPaths() {
   }));
 }
 
-// Ads opt-in (Base defaults to ads off). Generated from the programmatic audit on 2026-11-15:
-// a model is listed only if it has at least 700 words in <main> and a 5-gram Jaccard below 0.35
-// against every sibling. Re-checked on the final build: perodua-alza (0.355), bmw-3-series and mercedes-c-class (0.351) are over the limit and left out. Re-run scripts/ads-gate-audit.py (word-token 5-grams on <main> text)
-// on a fresh build before adding a model.
+// Reviewed on 2026-12-20. New slugs stay off until the built-page audit and editorial review.
 const adsEnabledSlugs = new Set([
+  'bmw-3-series',
   'bmw-x1',
   'honda-brv',
+  'honda-city',
   'honda-civic',
   'honda-crv',
   'honda-hrv',
+  'honda-jazz',
   'hyundai-elantra',
+  'hyundai-tucson',
+  'kia-sportage',
   'mazda-2',
   'mazda-3',
   'mazda-cx5',
+  'mercedes-c-class',
   'mercedes-glb',
+  'mitsubishi-triton',
+  'mitsubishi-xpander',
   'nissan-almera',
+  'nissan-navara',
+  'perodua-alza',
   'perodua-ativa',
   'perodua-axia',
   'perodua-bezza',
   'perodua-myvi',
+  'proton-exora',
   'proton-iriz',
   'proton-persona',
   'proton-saga',
@@ -53,23 +62,36 @@ const adsEnabledSlugs = new Set([
   'suzuki-swift',
   'toyota-corolla',
   'toyota-corolla-cross',
+  'toyota-hilux',
   'toyota-raize',
+  'toyota-veloz',
   'toyota-vios',
   'toyota-yaris',
 ]);
 const { car } = Astro.props;
-const model = car as any;
+const variants = vehicleRows.filter(row => row.slug === car.slug);
+const charges = variants.map(row => row.annual.semenanjung!);
+const model = (variants.length ? {
+  ...car,
+  roadtaxMin: Math.min(...charges),
+  roadtaxMax: Math.max(...charges),
+  variants: variants.map(row => row.label.replace('−PSDA', 'tanpa PSDA')),
+} : car) as any;
+const launch = (year: number, generation?: string) =>
+  variants.find(row => row.launchYear === year && (!generation || row.generation.startsWith(generation)))?.launchSource;
+const bodyClasses = [...new Set(variants.map(row => row.body === 'saloon' ? 'saloon (AB)' : 'bukan saloon (AD)'))].join(' atau ');
+const variantSources = [...new Set(variants.flatMap(row => [row.source, row.launchSource]))].map(url => ({ url }));
+const changeInTax = model.roadtaxMax - model.roadtaxMin;
 const passesUniqueness = adsEnabledSlugs.has(model.slug);
 const isEnriched = model.enriched === true;
-const carInsurers = companies.filter((company) => company.products.includes('car')).slice(0, 5);
 const relatedCars = model.relatedModels
   .map((slug: string) => carModels.find((candidate) => candidate.slug === slug))
   .filter(Boolean)
   .slice(0, 4);
 const initialArticleDate = '2026-02-14';
-// Last content revision across all model pages (no-"wajib" verdicts, special-perils estimate).
-const contentRevised = '2026-11-15';
-const articleDate = [initialArticleDate, model.premiumReviewed, contentRevised].filter(Boolean).sort().at(-1);
+// Last editorial revision across all model pages, independent of price review dates.
+const contentRevised = '2026-12-20';
+const articleDate = [initialArticleDate, model.premiumReviewed, contentRevised, ...variants.map(row => row.checked)].filter(Boolean).sort().at(-1);
 // Market value through the one range format (RM22,000–38,000); the raw marketValueRange string only when min/max are missing.
 const marketValueText = Number.isFinite(model.marketValueMin) && Number.isFinite(model.marketValueMax)
   ? rmRange(model.marketValueMin, model.marketValueMax)
@@ -218,7 +240,7 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
         <LogoTile brand={model.brand} eager />
         </div>
       </div>
-      <ModelAnswer model={model} h1={`Harga insurans & roadtax ${searchName} 2026`} nameWithEngine={nameWithEngine} totalSign={totalSign} calculatorUrl={primaryCalculatorUrl}><TrustStrip slot="trust" date={articleDate} sources={model.sources} /></ModelAnswer>
+      <ModelAnswer model={model} h1={`Harga insurans & roadtax ${searchName} 2026`} nameWithEngine={nameWithEngine} totalSign={totalSign} calculatorUrl={primaryCalculatorUrl} verified={!!variants.length}><TrustStrip slot="trust" date={articleDate} sources={[...model.sources, ...variantSources]} /></ModelAnswer>
       <div class="mt-4">
           <EditorialStamp
             articleDate={schema.dateModified}
@@ -227,27 +249,38 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
           />
       </div>
 
+      {variants.length > 0 && (
+        <VariantTable rows={variants} model={model.model}>
+          {model.slug === 'perodua-axia' && <>
+            <p>Axia E manual dan empat varian D-CVT mempunyai kapasiti enjin yang sama. Jika geran anda menunjukkan {variants[0].cc}cc, pilihan transmisi tidak mengubah kadar saloon di wilayah yang sama.</p>
+            <p>Tahun 2023 sahaja tidak cukup untuk mengenal pasti Axia. <a href={launch(2023, 'E Manual')}>Axia E manual</a> menggunakan reka bentuk 2017. <a href={launch(2023, 'D-CVT')}>Axia D-CVT</a> pula datang dalam versi G, X, SE dan AV. Jika anda memandu GXtra, guna cc pada geran.</p>
+          </>}
+          {model.slug === 'perodua-bezza' && <>
+            <p>Untuk <a href={launch(2020)}>Bezza keluaran 2020</a>, menukar pilihan G manual kepada G automatik tidak mengubah roadtax. Kedua-duanya menggunakan enjin 1.0. Varian X dan AV pula menggunakan enjin 1.3.</p>
+            <p>Di Semenanjung, beza antara kedua-dua saiz enjin itu ialah <strong>{rmExact(changeInTax)} setahun</strong>. Jika anda membandingkan dua sebut harga Bezza, asingkan beza roadtax ini dahulu. Kemudian semak jumlah diinsuranskan, NCD dan perlindungan tambahan pada setiap sebut harga.</p>
+          </>}
+          {model.slug === 'perodua-myvi' && <>
+            <p>Varian X dalam <a href={launch(2021)}>siri Myvi D-CVT 2021</a> menggunakan enjin 1.5. Jika anda memandu Myvi 1.3 X lama, gunakan cc pada geran.</p>
+            <p>Dengan atau tanpa bantuan pemanduan Perodua (PSDA), roadtax G di Semenanjung lebih rendah sebanyak <strong>{rmExact(changeInTax)} setahun</strong> berbanding X, H dan AV. Untuk enjin 1.3, bandingkan juga dengan <a href="/car-insurance/perodua-bezza/">Bezza X dan AV</a>.</p>
+          </>}
+          <p>Kadar untuk kereta {bodyClasses} milik individu. Jika cc atau kelas pada geran (VOC) berbeza, ikut geran. <a href="/tools/kalkulator-roadtax/#calculator" class="inline-flex min-h-11 items-center">Masukkan cc sendiri →</a></p>
+        </VariantTable>
+      )}
+
       <!-- Apa yang termasuk? -->
       <section class="mod" aria-labelledby="harga">
         <h2 class="mod-bar" id="harga">Apa yang termasuk dalam anggaran komprehensif {model.model}</h2>
         <div class="mod-in">
-          <p class="ix-s">{model.description}</p>
-          <h3 class="rows-h">Biasanya dilindungi</h3>
-          <ul class="rows">
-            <li><div><b>Kerosakan kereta sendiri</b></div></li>
-            <li><div><b>Liabiliti pihak ketiga</b></div></li>
-            <li><div><b>Kecurian</b><p>Semak had, pengecualian dan syarat perlindungan kecurian dalam polisi anda.</p></div></li>
-            <li><div><b>Kebakaran</b></div></li>
-          </ul>
-          <p class="ix-s">Butiran sebenar bergantung pada polisi dan syarikat.</p>
-          <h3 class="rows-h">Kena tambah, setahun (anggaran)</h3>
+          {variants.length ? (
+            <p class="ix-s">Julat ini untuk polisi komprehensif. Nilai pasaran dan umur kereta, rekod tuntutan pemandu serta cara syarikat menilai risiko boleh mengubah premium. NCD mengurangkan premium asas. Kadar roadtax kekal sama. Semak <a href="https://www.allianz.com.my/personal/help-and-services/how-to-and-faqs/faqs/liberalisation-faq.html">faktor harga yang diterangkan oleh Allianz</a>.</p>
+          ) : <p class="ix-s">{model.description}</p>}
+          <p>Polisi komprehensif biasanya meliputi kerosakan {model.model} sendiri akibat kemalangan, kebakaran, kecurian dan liabiliti pihak ketiga. Semak pengecualian polisi.</p>
+          {variants.length > 0 && <p class="ix-s">Polisi pihak ketiga sahaja tidak membayar kos membaiki {model.model} anda sendiri selepas kemalangan. Semak <a href="https://piam.org.my/insurance-101/individual/motor/">jenis perlindungan menurut PIAM</a> dan <a href="/guides/insurans-komprehensif-vs-pihak-ketiga/">bandingkan kedua-dua polisi</a> sebelum renew.</p>}
+          <h3 class="rows-h">Perlindungan banjir tambahan</h3>
           <ul class="rows">
             <li id="nota-banjir"><div><b>Banjir (special perils)</b><p>{model.floodRiskNote || model.riskProfile.notes}{specialPerilsEstimate && <> Anggaran{specialPerilsEstimate}.</>}</p></div></li>
           </ul>
-          <h3 class="rows-h">Kos gantian cermin</h3>
-          <ul class="rows">
-            <li><div><b>Cermin depan</b><p>Kami tidak meletakkan harga gantian cermin {model.model} kerana tiada senarai harga rasmi untuk dirujuk. Minta harga dan keperluan penentukuran (calibration) daripada bengkel panel sebelum memilih windscreen cover. Premium windscreen cover pula dikira sebagai peratus jumlah diinsuranskan cermin: <a href="#nota-addon">lihat kadar dalam PDS</a>.</p></div></li>
-          </ul>
+          <p class="ix-s">Untuk cermin {model.model}, minta bengkel pecahkan harga kaca, pemasangan dan penentukuran jika perlu. <a href="#nota-addon">Semak cara kira premium cermin</a>.</p>
         </div>
       </section>
 
@@ -258,15 +291,15 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
           {makerSi && (
             <p class="ix-s" data-maker-si>Untuk {model.model} <strong>baharu</strong>, {makerSi.maker} menyenaraikan "{makerSi.label}" <strong class="numeric">{rmRange(makerSi.min, makerSi.max)}</strong> ({makerSi.scope}). Sumber: <a href={makerSi.url}>{makerSi.docLabel}</a>, dibaca <time datetime={makerSi.retrieved}>{fmtDate(makerSi.retrieved)}</time>. Ini angka pengilang untuk kereta baharu, bukan nilai kereta terpakai.</p>
           )}
-          <p class="ix-s" data-value-check>Kereta terpakai: semak nilai pasaran (market value) kereta anda sendiri di MyCarInfo, laman awam <a href={valueSources.ism}>ISM (Insurance Services Malaysia)</a>. <a href={valueSources.bnm}>Garis panduan Bank Negara</a> menetapkan nasihat nilai pasaran kepada pengguna mesti berasaskan sistem ISM-ABI atau pangkalan data penilaian kenderaan lain yang boleh dipercayai. <a href={valueSources.piam}>PIAM</a> mengesyorkan semakan nilai MyCarInfo supaya sum insured tidak terlalu rendah atau terlalu tinggi semasa renew.</p>
+          <p class="ix-s" data-value-check>Semak nilai {model.model} terpakai di MyCarInfo (<a href={valueSources.ism}>ISM</a>) seperti disarankan <a href={valueSources.piam}>PIAM</a>. <a href={valueSources.bnm}>Bank Negara</a> menetapkan penilaian berdasarkan ISM-ABI atau pangkalan data lain yang boleh dipercayai.</p>
           <dl class="facts">
             <div><dt>Enjin / kapasiti</dt><dd>{model.engineCC}</dd></div>
-            <div><dt>Varian</dt><dd>{model.variants.join(', ')}</dd></div>
+            <div><dt>{variants.length ? 'Varian dalam jadual roadtax' : 'Varian'}</dt><dd>{model.variants.join(', ')}</dd></div>
             <div><dt>Tahun model</dt><dd>{model.yearRange}</dd></div>
             <div><dt>Segmen</dt><dd>{model.segment}</dd></div>
             <div><dt>Sum insured untuk anggaran (andaian kami)</dt><dd>{marketValueText}</dd></div>
           </dl>
-          <p class="ix-s">Anggaran premium di atas menganggap sum insured {marketValueText}. Julat ini andaian kami untuk kiraan, bukan nilai pasaran rasmi kereta anda.</p>
+          <p>Nilai {marketValueText} ialah andaian untuk anggaran premium {model.model}. Semak nilai semasa kereta anda.</p>
           <details class="baca" id="cara-kira">
             <summary><Ikon name="i-bawah" size={20} class="baca-i" /><span>Baca penuh: cara harga dianggar{modelYearNotes.length > 0 && ' & nota mengikut tahun'}</span></summary>
             <div class="baca-in">
@@ -286,29 +319,20 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
         </div>
       </section>
 
-      <!-- NCD Section -->
-      <section id="ncd" class="mod" data-tint="sky" aria-labelledby="ncd-h">
-        <h2 class="mod-bar" id="ncd-h">Diskaun NCD ikut berapa tahun anda tidak claim</h2>
-        <div class="mod-in">
-          <p class="ix-s">Tangga NCD yang sama ada pada <a href="#ncd-kawalan">pemilih NCD di atas</a>. Pilih tahap anda untuk melihat harganya.</p>
-          <p class="ix-s">Sesetengah tuntutan boleh menjejaskan NCD. Semak jenis tuntutan dan syarat polisi sebelum membuat keputusan.</p>
-          <p><a href="/guides/ncd-explained/" class="inline-flex min-h-11 items-center">Panduan NCD →</a></p>
-        </div>
-      </section>
+      <p id="ncd"><a href="#ncd-kawalan" class="inline-flex min-h-11 items-center">Tukar NCD {model.model}</a> · <a href="/guides/ncd-explained/" class="inline-flex min-h-11 items-center">Tuntutan yang menjejaskan NCD →</a></p>
 
       <!-- Add-ons Section -->
       <section id="addons" class="mod" aria-labelledby="addons-h">
-        <h2 class="mod-bar" id="addons-h">Perlindungan tambahan bukan automatik untuk semua polisi</h2>
+        <h2 class="mod-bar" id="addons-h">Anggaran tambahan untuk {model.model}</h2>
         <div class="mod-in">
-          <p class="ix-s">Pilih berdasarkan penggunaan kereta, lokasi dan kos yang anda sanggup tanggung sendiri.</p>
-          <p class="ix-s" id="nota-addon">Sumber kadar: <a href={addOnRateSources.zurich}>PDS Zurich Z-Driver bertarikh 15 Nov 2025</a> menyenaraikan kadar berikut untuk risiko standard. Windscreen cover: 15% daripada jumlah diinsuranskan cermin {model.model}. Special perils: 0.2% daripada jumlah diinsuranskan {model.model}. <a href={addOnRateSources.hsbc}>Contoh PDS HSBC/Allianz</a>, sah pada 1 Jan 2026, menghasilkan peratus yang sama melalui kiraan. Kadar sebenar bergantung pada penilaian risiko syarikat.</p>
+          <p class="ix-s" id="nota-addon"><a href={addOnRateSources.zurich}>PDS Zurich Z-Driver (15 Nov 2025)</a> menyenaraikan kadar risiko standard. Premium cermin ialah 15% daripada nilai cermin, manakala banjir 0.2% daripada nilai kereta. Bandingkan dengan <a href={addOnRateSources.hsbc}>contoh HSBC/Allianz (1 Jan 2026)</a>.</p>
           {addOnsDetail.length > 0 ? (
             <ul class="rows">
               {addOnsDetail.map((addon: any) => (
                 <li>
                   <div>
                     <b>{addon.name}: {addon.verdict}</b>
-                    <p>Anggaran: {addon.priceBM}.{/special perils/i.test(addon.name) && specialPerilsEstimate && <> <a href="#nota-banjir">Anggaran untuk {model.model}: lihat nota banjir di atas</a>.</>} Perlindungan tertakluk pada had, pengecualian dan syarat tuntutan dalam polisi.</p>
+                    <p>{addon.priceBM}.{/special perils/i.test(addon.name) && specialPerilsEstimate && <> <a href="#nota-banjir">Anggaran banjir {model.model} →</a></>}</p>
                     <details class="baca" open={/special perils/i.test(addon.name)}><summary><Ikon name="i-bawah" size={20} class="baca-i" /><span>Baca penuh</span></summary><div class="baca-in"><p>{addon.whyBM}</p></div></details>
                   </div>
                 </li>
@@ -326,7 +350,7 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
               ))}
             </ul>
           )}
-          <p class="ix-s">Harga perlindungan tambahan {model.model} dalam senarai ini ialah anggaran kami, bukan quotation (sebut harga). Semak quotation {model.model} anda.</p>
+          <p class="ix-s">Anggaran editorial sahaja. Semak sebut harga {model.model}, had, pengecualian dan syarat tuntutan dalam polisi.</p>
         </div>
       </section>
 
@@ -340,7 +364,6 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
             <li><div><b>Contoh risiko kerosakan</b><p>{model.claimFrequencyNote || model.riskProfile.claimFrequency}</p></div></li>
             {!model.floodRiskNote && model.riskProfile.notes && <li><div><b>Nota</b><p>{model.riskProfile.notes}</p></div></li>}
           </ul>
-          <p class="ix-s">Lokasi, cara penggunaan, umur kereta dan syarat syarikat juga mempengaruhi premium.</p>
         </div>
       </section>
 
@@ -357,19 +380,7 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
         </div>
       </section>
 
-      <!-- Neutral company directory -->
-      <section class="mod" aria-labelledby="syarikat-h">
-        <h2 class="mod-bar" id="syarikat-h">Syarikat insurans kereta untuk quotation {model.model}</h2>
-        <div class="mod-in">
-          <p class="ix-s">Harga dan ciri polisi boleh berbeza antara syarikat, jadi semak syarat dan quotation sebenar setiap satu.</p>
-          <ul class="grid gap-x-8 sm:grid-cols-2">
-            {carInsurers.map((company) => (
-              <li><a href={`/companies/${company.slug}/`} class="inline-flex min-h-11 items-center font-semibold">{company.name}</a></li>
-            ))}
-          </ul>
-          <p><a href="/perbandingan/" class="inline-flex min-h-11 items-center">Lihat perbandingan syarikat →</a></p>
-        </div>
-      </section>
+      <p id="syarikat-h">Untuk sebut harga {model.model}, <a href="/perbandingan/">bandingkan syarikat</a> atau semak <a href="/companies/">direktori syarikat insurans</a>.</p>
 
       <nav aria-label="Panduan berkaitan" class="text-base">
         <p class="font-semibold">Panduan berkaitan</p>
@@ -442,10 +453,10 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
       <CtaBand
         quiet
         heading={`Kira NCD dan semak quotation ${model.fullName}`}
-        body="Masukkan premium asal daripada polisi anda. Kalkulator ini tidak menganggap julat editorial sebagai quotation sebenar."
+        body="Masukkan premium sebelum NCD pada sebut harga anda."
         primary={{ label: 'Kira NCD saya →', href: primaryCalculatorUrl }}
       >
-        <Fragment slot="disclosure">Untuk sebut harga sebenar, minta terus daripada syarikat insurans (lihat <a href="/insurans-online/">senarai beli online</a>). Tiada hubungan berbayar atau affiliate; pembelian dibuat di laman syarikat, bukan di sini.</Fragment>
+        <Fragment slot="disclosure">Minta sebut harga {model.model} terus daripada <a href="/insurans-online/">syarikat insurans</a>. Kami tidak menerima komisen.</Fragment>
       </CtaBand>
       <Dock answer="[data-ea]" control=".ea-ncd" car={model.model} />
     </div>

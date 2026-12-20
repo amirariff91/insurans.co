@@ -1,0 +1,24 @@
+# Malaysian motor search map • 20 December 2026
+
+Search Console Web, all countries, 20 Nov–17 Dec. C/I are clicks/impressions for the exact primary query on the indicated ranking page. A dash means no visible row. Query data omits anonymous searches. MY is Ahrefs' Malaysian monthly estimate, independent of site performance. Paths are both the current result and preferred destination unless noted.
+
+| Priority · primary (MY) | Related searches | Ranking page · C/I | Intent and missing value | Overlap and decision |
+|---|---|---|---|---|
+| 1 · harga roadtax kereta (3,700) | roadtax kereta (7,500), semak harga roadtax, kalkulator roadtax, kira roadtax kereta, roadtax mengikut cc | /tools/kalkulator-roadtax/ · 0/18 | Find annual LKM. Put cc or model before the worked example. | Low. EV page 0/1. Keep petrol and diesel here. |
+| 1 · roadtax sabah (100) | roadtax sarawak, harga roadtax sabah, roadtax sabah vs semenanjung | /tools/kalkulator-roadtax/ · 0/9 | Check regional differences and island eligibility side by side. | Low. Use #wilayah, no state pages. |
+| 1 · road tax calculator malaysia | roadtax calculator (800), roadtax calculator malaysia, road tax malaysia (3,200), car road tax calculator malaysia | /en/tools/road-tax-calculator/ · 0/25 | Calculate in English with exact trims and shareable working. | Medium. BM 0/6. Keep reciprocal alternates and natural local wording. |
+| 1 · insurans kereta axia (30) | roadtax axia (200), harga roadtax axia, axia insurance price (1/51) | /car-insurance/perodua-axia/ · 4/45 | Estimate renewal. Distinguish E manual from D-CVT despite identical cc. | Low. Hub 0/2. Keep the existing price lead. |
+| 1 · roadtax bezza 1.3 (200) | roadtax bezza, harga insurans dan roadtax bezza, bezza road tax and insurance price (0/50) | /car-insurance/perodua-bezza/ · 0/2 | Compare G transmissions with X/AV and separate NCD from LKM. | Low. Link from directory rows. |
+| 1 · roadtax myvi 1.5 (200) | roadtax myvi, roadtax myvi 1.3 (90), harga insurans myvi, myvi road tax and insurance price (0/8) | /car-insurance/perodua-myvi/ · 0/1 | Compare 1.3 G and 1.5 X/H/AV without rounding engine cc. | Medium. Hub appears for combined searches. Link to the model. |
+| 2 · cara kira ncd kereta (80) | kadar ncd kereta, jadual ncd | /tools/ncd-calculator/ · 3/53 | Calculate premium after discount, then budget for tax. | Medium. /guides/ncd-explained/ 0/3 keeps claims and transfers. |
+| 2 · ncd calculator (300) | car no-claim discount | /en/tools/ncd-calculator/ · 1/11 | English discount arithmetic with link to road tax. | Medium. BM 0/1. Keep the two languages. |
+| 2 · semak ncd (250) | check ncd | — → /guides/cara-semak-ncd/ | Find an actual record via MyCarInfo. | Medium. Distinguish lookup from estimation. |
+| 2 · renew insurans kereta (1,500) | cara renew insurans kereta | /panduan/renew-insurans-roadtax/ · 0/52, /guides/renew-car-insurance/ · 0/46, /literasi-kewangan/renew-tanpa-panik/ · 0/6 | Make the insurance guide the destination for comparing cover and buying a policy. | High. Reserve the combined guide for the full sequence and literacy article for planning. |
+| 2 · renew roadtax (8,300) | renew insurans dan roadtax | — → /panduan/renew-insurans-roadtax/ | Check insurance dates and payment steps. | Medium. Calculator covers amounts. |
+| 3 · kalkulator insurans kereta (150) | anggaran premium kereta | /tools/kalkulator-coverage-nyawa/ · 0/1 → /car-insurance/ | Select a model for an estimate or use the NCD tool with a known premium. | Low. One mismatched result does not justify a new quote tool. |
+
+## Results reviewed
+
+[PanduKereta](https://pandukereta.com/kalkulator-roadtax/) exposes vehicle, region and owner inputs. [Paul Tan](https://paultan.org/research/tools/road-tax/) combines a calculator with schedules. [KiraRoadtax](https://kiraroadtax.my/harga-roadtax-kereta/) offers a quick table. Pair those tasks with manufacturer-backed variant selection. [Paul Tan's Myvi example](https://paultan.org/2026/06/22/perodua-myvi-service-cost-price-by-mileage-insurance-road-tax-and-tyre-replacement-costs/) illustrates ownership costs. The model pages should keep the editable NCD comparison and show exactly which engine the road tax covers. [Carlist](https://www.carlist.my/news/ncd-kereta-kadar-cara-semak-online-cara-pindah-ke-kereta-baru-2027-153930/153930/) combines NCD lookup and transfer guidance. Renewal results include transactional providers, so direct readers to official payment routes. Search results vary by location and date.
+
+Revisit the renewal overlap after two full 28-day periods. If both guides alternate for the same queries and combined clicks stagnate, review a merged guide preserving unique insurance and LKM steps and all inbound anchors. Require separate review before any redirect. No evidence yet for a separate /roadtax/ page.

@@ -34,7 +34,7 @@ owner decision (`docs/handoffs/EDISI_2026-11-15.md`). Requests to
 googletagmanager.com, google-analytics.com, googlesyndication.com, fundingchoicesmessages.google.com and
 doubleclick.net are always aborted, so no test run reaches analytics or ads.
 
-The static checks parse HTML with `node-html-parser`, which Astro installs as a dependency. If an Astro upgrade drops
+Check 2 also needs Python 3 (standard library only). The static checks parse HTML with `node-html-parser`, which Astro installs as a dependency. If an Astro upgrade drops
 it, add it as a devDependency.
 
 ## What each check guards
@@ -42,7 +42,7 @@ it, add it as a devDependency.
 | # | Check | Guards | Fails when |
 | --- | --- | --- | --- |
 | 1 | Contract against live | The redesign must not change facts, prices, titles, structured data, ad gating or indexing. | Compared with `baseline-25831c7.json`, per URL: title, H1, meta description, canonical, robots meta, every JSON-LD value (flattened to `Type.path = value`), the set of RM figures and percentages in visible text (compared by value), phone numbers, and whether AdSense loads. Any difference not explained fails. Explained means: an exact `allowlist.json` entry; an added RM figure on `/`, `/car-insurance/` or a model page that is in the set the NCD control and its derived displays print (computed from `src/data/car-models.json` with the site's own `steps.ts`/`lib/ncd.ts`: six steps' ranges, totals with roadtax, monthly figures, savings, roadtax, special-perils estimate; model pages also list related models' premiums); or a changed FAQ question/answer whose old and new text both equal an entry in `faq-approved.json` for that page and JSON-LD path, and whose new text is the visible FAQ text (see "Approving FAQ wording" below). **Contextual assertions:** every model page and the homepage show, in HTML (what a reader sees without JavaScript) and in the `data-p*` attributes, the six steps' price, total and saving computed from the data; each medical-card and critical-illness plan page's lead equals its record (`annualLimit`; the count that starts "Penyakit yang dilindungi"); the `/insurans-online/` buy-direct table has one row per `direct-online.json` record linking its official URL; on every page with a bar figure (`figure.bf`), each bar's printed figure and spoken phrase equal the value recomputed from that page's data source (`steps.ts` STEPS, `roadtax-rates.json`, `car-models.json`, `medical-cards.json` `annualLimit`), and a bar figure on a page the check has no expectation for fails. |
-| 2 | Ads and indexing | AdSense review and indexing. | The set of pages loading `adsbygoogle.js` differs from the baseline (95 pages); a content page lacks the `google-adsense-account` meta; a `negeri/<state>/` page is not `noindex, follow`; the sitemap lists a noindex page or misses an indexable one. |
+| 2 | Ads and indexing | AdSense review and indexing. | A loader change lacks exact approval, an enabled page fails the content or indexing gate, consent defaults are missing or late, a loader repeats, a manual ad unit appears, a content page lacks the `google-adsense-account` meta; a `negeri/<state>/` page is not `noindex, follow`; the sitemap lists a noindex page or misses an indexable one. |
 | 3 | Structure | Accessibility and SEO basics. | Not exactly one `h1`; a skipped heading level; `lang` is not `ms` (pages under `/en/` must say `en`, and only they may); a page with `hreflang` alternates (`link rel=alternate hreflang`) lacks a self-reference or an `x-default`, names a URL that is not absolute `https://insurans.co` or not built, or its partner does not name the same set back (reciprocal pairs, as on `/tools/kalkulator-roadtax/` and `/en/tools/road-tax-calculator/`, and `/tools/ncd-calculator/` and `/en/tools/ncd-calculator/`); an `img` without `alt`, `width` or `height`; duplicate ids; an internal link to a file that is not built, or a `#fragment` with no matching id; JSON-LD that does not parse; FAQPage question or answer text that is not visible verbatim on the page (whitespace-normalised, case-insensitive); a `/terkini/<item>/` page without an outbound https source link (`a[data-source]`, off-site) or without an internal "updates" link (`a[data-updates]`) to a built page. |
 | 4 | Copy hygiene | Leaks from templates and data. | Visible "TODO", "TBD", "lorem", "undefined", "NaN", "[object", "RM —", a raw `{` or `}`, a doubled full stop, "asAt", "figureVerified"; a bjak.my, policystreet.com or fincrew link outside `/insurans-online/`. **Warnings:** English leftovers ("Free Tool", "Related tools", "Flow:", "Rule of thumb"; not on `/en/` pages) and ISO dates in visible text. The credits page /kredit-foto/ is exempt from the aggregator-link rule, because it links each logo's source file. |
 | 5 | Photo credits | Licence compliance for `/images/kereta/*.webp`. | A used photo has no author/licence/source record in `src/data/car-photos.json`; a page shows a photo without a credit linking the licence; `/kredit-foto/` does not list a used photo (by its source URL); a file in `/images/ilustrasi/` has no `illustration` record in `src/data/illustrations.json`, is not linked from `/kredit-foto/`, or is shown without the caption in its record. |
@@ -65,7 +65,7 @@ git rm scripts/checks/baseline-<old>.json   # the runner uses the one baseline-*
 git worktree remove --force "$W" || git worktree prune
 ```
 
-After a new baseline, remove allowlist entries that no longer match anything (the runner prints "Unused allowlist
+After a new baseline, remove stale ad changes and allowlist entries that no longer match anything (the runner prints "Unused allowlist
 entries").
 
 ## Updating the allowlist
@@ -125,3 +125,15 @@ the file; they need an exact `allowlist.json` entry, as do FAQ changes the allow
   purpose, update `CALC` in `scripts/checks/browser.mjs`.
 - Pre-existing problems that are also in live (25831c7) are reported as failures; `report.json` does not mark which
   ones are new. Run with `DIST=<baseline build>` to compare.
+
+## Vehicle road tax pilot
+
+After a fresh build, run `bun run check:roadtax` with the same Chromium and Playwright environment as the site checks. It runs Bun unit fixtures and an offline browser suite at 360, 390, 768 and 1440 px. Set `SHOTS` to an existing local directory for optional screenshots. `bun test` runs the data and calculation tests independently of a build.
+
+## Ad gate for every page
+
+Both site checks invoke `scripts/ads-gate-audit.py` on the selected build. To inspect every row run `python3 scripts/ads-gate-audit.py dist /tmp/ads-gate.json`. The two-argument report command is diagnostic. Check 2 enforces the result. Run `bun test tests/ads-gate.test.js` for boundary cases.
+
+- Count words inside main, excluding comments, scripts, styles, inert templates, nav, header, footer, noscript and SVG. Every enabled page needs at least 700 words and maximum sibling Jaccard below 0.35 on sets of five consecutive words. Compare before rounding. Include ad-free siblings. Group by first section, pooling the English and BM tools. Compare top-level pages with each other.
+- New content defaults to ads off. After checking eligibility and reviewing sources, opt in explicitly via the Astro page or its slug set. Record exact changes from the baseline under `added` or `removed` in `scripts/checks/ads-changes.json` with a reason for each URL. Both checks use these exact paths. Check 2 rejects stale, duplicate or unreviewed changes and independently enforces the gate even for previously approved pages.
+- Keep the account metadata and existing consent order. Use Auto ads only. See the [release review](seo/ad-eligibility.md) for exclusions.

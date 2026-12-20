@@ -37,9 +37,10 @@ const { record } = Astro.props as { record: PersonalAccidentRecord };
 const canonicalUrl = `https://insurans.co/personal-accident/${record.slug}/`;
 const typeLabel = typeLabels[record.type] ?? record.type;
 const { analysis } = record;
-// Measured on built <main> text, excluding collapsed FAQ answers: >=700 words and Jaccard <0.35.
-// Ads stay off where official sources could not be independently fetched for verification (Allianz 403, Generali renamed PDS).
+// Reviewed on 2026-12-20. New slugs stay off until the built-page audit and editorial review.
+// Previously unavailable insurer documents are linked in docs/seo/ad-eligibility.md.
 const adsEnabledSlugs = new Set([
+  'allianz-personal-accident',
   'etiqa-buddy-pa-weekend-warrior',
   'tune-protect-pa-easy',
   'tune-protect-pa-shield',

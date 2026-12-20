@@ -12,10 +12,11 @@ import { buildDescription, buildTitle } from '../../../lib/seo';
 const scheme = schemes.records.find((record) => record.slug === 'perlindungan-tenang')!;
 const voucher = schemes.records.find((record) => record.slug === 'baucar-perlindungan-tenang')!;
 const asAt = '2026-09-12';
-const pageTitle = 'Perlindungan Tenang 2026: Produk & Baucar RM30';
+const updated = '2026-12-20';
+const pageTitle = 'Perlindungan Tenang dan status baucar RM30';
 const title = buildTitle(pageTitle);
 const description = buildDescription(
-  'Perlindungan Tenang ialah insurans mikro BNM dari beberapa ringgit sebulan. Ketahui PTV 3.0 RM30, cara semak myptv.my dan tebus di mycoverage.my.',
+  'Semak pilihan Perlindungan Tenang, sijil dan kos pembaharuan. Pusingan baucar PTV 3.0 RM30 tamat pada 2025. Rujuk myptv.my untuk pengumuman baharu.',
 );
 const canonicalUrl = 'https://insurans.co/bantuan-insurans/perlindungan-tenang/';
 const sourceLinks = Array.from(new Set([...scheme.sources, ...voucher.sources])).map((url) => ({
@@ -51,7 +52,7 @@ const schema = {
   description,
   url: canonicalUrl,
   datePublished: asAt,
-  dateModified: asAt,
+  dateModified: updated,
   inLanguage: 'ms',
   publisher: {
     '@type': 'Organization',
@@ -70,13 +71,14 @@ const schema = {
 ---
 
 <Base
+  ads={true}
   title={title}
   description={description}
   canonical={canonicalUrl}
   schema={schema}
   ogType="article"
   publishedTime={asAt}
-  modifiedTime={asAt}
+  modifiedTime={updated}
 >
   <Hero title="Perlindungan Tenang & Baucar PTV — Insurans Mikro Mampu Milik">
     <TrustStrip slot="trust" date={asAt} sources={sourceLinks} />
@@ -89,7 +91,7 @@ const schema = {
       ]}
     />
     <p slot="description" class="max-w-2xl text-lg leading-7 text-stone-900">
-      Produk mikroinsurans dan mikrotakaful di bawah inisiatif Bank Negara sejak 2017. Baucar Perlindungan Tenang (PTV) 3.0 bernilai RM30 untuk penerima STR; pusingan 2026 belum diumumkan.
+      Produk mikroinsurans dan mikrotakaful di bawah inisiatif Bank Negara sejak 2017. Baucar Perlindungan Tenang (PTV) 3.0 bernilai RM30 untuk penerima STR telah tamat pada 2025. Rujuk portal rasmi untuk pengumuman baharu.
     </p>
 
     <PageAnswer
@@ -97,14 +99,14 @@ const schema = {
       finding="Insurans mikro, bukan skim percuma"
       facts={[
         { label: 'Inisiatif', value: 'BNM sejak 2017' },
-        { label: 'PTV 3.0', value: 'RM30 mulai 1 September 2025', role: 'term' },
+        { label: 'PTV 3.0', value: 'RM30, pusingan 2025 telah tamat', role: 'term' },
         { label: 'PTV 2026', value: `Belum diumumkan setakat ${tarikh(asAt)}` },
       ]}
     />
 
     <div class="mt-4 mr-2">
       <EditorialStamp
-        articleDate={asAt}
+        articleDate={updated}
         sources={sourceLinks}
         sourcesLabel="Sumber"
         showReviewed={false}
@@ -139,12 +141,25 @@ const schema = {
           <li>Baucar PTV 3.0 boleh ditebus walaupun pernah menuntut PTV RM50 atau RM75 dahulu, selagi syarat penerima STR dipenuhi.</li>
         </ul>
 
-        <h2 id="tebus">Cara semak dan tebus</h2>
+        <h2 id="tebus">Cara penebusan PTV 3.0 pada tahun 2025</h2>
+        <p>Langkah ini menerangkan pusingan yang telah tamat. Semak pengumuman rasmi sebelum membuat permohonan baharu.</p>
         <ol>
           <li>Semak kelayakan di <a href="https://www.myptv.my" target="_blank" rel="noopener" class="text-hijau-700 underline decoration-hijau-300 underline-offset-2">myptv.my</a> menggunakan nombor MyKad dan dapatkan nombor baucar.</li>
           <li>Tebus semasa membeli di <a href="https://www.mycoverage.my" target="_blank" rel="noopener" class="text-hijau-700 underline decoration-hijau-300 underline-offset-2">mycoverage.my</a> atau kaunter panel.</li>
           <li>Bayar baki premium sendiri selepas baucar menanggung RM30.</li>
         </ol>
+
+        <h3>Jika anda pernah menebus baucar</h3>
+        <p>
+          Cari polisi atau sijil yang dikeluarkan selepas pembelian. Nombor baucar sahaja tidak menunjukkan sama
+          ada perlindungan anda masih aktif. Padankan nama orang yang dilindungi, tarikh mula, tarikh tamat dan
+          nama penyedia dengan resit pembelian. Jika hanya ada resit, minta salinan dokumen daripada penyedia.
+        </p>
+        <p>
+          Sebelum memperbaharui, minta harga penuh tanpa baucar. Bandingkan amaun itu dengan bajet anda dan semak
+          sama ada manfaat atau pengecualian berubah. Jangan gunakan nilai baucar tahun lalu sebagai diskaun
+          dalam bajet sehingga kelayakan semasa disahkan.
+        </p>
 
         <h2 id="banding">Tenang vs mySalam vs i-Lindung</h2>
         <p>
@@ -167,7 +182,7 @@ const schema = {
       </section>
 
       <p class="text-sm leading-5 text-stone-600">Kami bukan ejen atau broker dan tidak menjual produk Tenang.</p>
-      <p class="border-t border-stone-200 pt-4 text-sm leading-5 text-stone-600">Maklumat dikemaskini 12 Sep 2026. Semak portal rasmi untuk status terkini</p>
+      <p class="border-t border-stone-200 pt-4 text-sm leading-5 text-stone-600">Panduan dikemas kini pada {tarikh(updated)}. Semak portal rasmi untuk status terkini.</p>
     </div>
   </div>
 
