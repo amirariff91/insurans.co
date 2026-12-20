@@ -36,3 +36,18 @@ The manual field moved from y=857 to 576 on BM and 733 to 572 on EN. Model pages
 ## Final local verification
 
 Astro check completed with zero errors and warnings and 20 hints. The build, register validation, five static checks and ten full site checks passed. The full suite retained 27 grouped touch-target warnings and seven pages without answer boxes, the same counts as the starting build. Four ad gate tests passed. The separate road tax suite passed 37 unit tests, 112 browser comparisons against server-rendered rates and interactive checks at 360, 390, 768 and 1440 px. Chromium used the installed browser via `CHROME_PATH`. Clipboard and native sharing were simulated. Accessibility checks covered labels, keyboard operation and the script-free fallback. Live assistive technology and field performance remain unmeasured.
+
+## Visual follow-up to 38d3725
+
+The model shortcuts use three existing credited thumbnails. With scripting off they lead to the corresponding variant tables. With scripting on they select a model and focus the variant selector. On phones the directory opens on Semenanjung. Select “Banding wilayah” to show all four prices. The charts use the same JPJ results as the table. The coverage illustration follows [PIAM's policy comparison](https://piam.org.my/insurance-101/individual/motor/) checked on 20 December 2026.
+
+Local Chromium, 390 × 844, initial state with scripts enabled and third parties blocked. Payloads estimate gzip bytes, excluding fonts and images.
+
+| Page | Height before → after (px) | HTML before → after | External JS before → after |
+|---|---:|---:|---:|
+| BM calculator | 18,786 → 14,805 | 35,562 → 39,412 | 5,891 → 6,262 |
+| English calculator | 14,862 → 10,740 | 32,942 → 35,970 | 5,891 → 6,262 |
+| Myvi | 10,895 → 11,049 | 39,826 → 42,700 | 2,478 → 2,563 |
+| Home | 9,611 → 9,093 | 41,258 → 41,949 | 2,535 → 2,535 |
+
+The new thumbnails add about 6.8 KB to calculator startup. No startup layout shift was observed locally. The model shortcuts move the manual input lower on the first screen. Compare mobile model selection and manual completion separately after release. The Myvi guide gains 154 px with the added comparisons. Check keyboard shortcuts, chart values, short-screen result visibility and script-free disclosures with `bun run check:roadtax`. The independent ad audit still passes all 159 enabled URLs, including 39 vehicle guides. No ad settings changed.

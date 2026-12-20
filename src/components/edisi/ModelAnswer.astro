@@ -113,19 +113,28 @@ const rmSen = (n: number) => `RM${n.toLocaleString('ms-MY', { minimumFractionDig
         {s.hasRt && <div class="kb-r kb-tot"><dt>Jumlah setahun</dt><dd>{totalSign === '≈' && '≈ '}<Px v={s.total} /></dd></div>}
       </dl>
       <p class="kb-m"><Px v={s.monthly} /> <span class="kb-note">Setara tahunan ÷ 12; bukan pelan ansuran.</span></p>
-      <p class="ix-s">NCD ialah diskaun kerana tidak claim. Anda bayar <Px v={s.pay} /> daripada harga penuh.</p>
-      {s.hasRt && (
-        <p class="ix-s">
-          Anggaran setahun (Semenanjung) untuk {nameWithEngine}: insurans <span class="numeric">{formatRange(model.premiumNCD55Min, model.premiumNCD55Max, rm)}</span> (NCD 55%)
-          + roadtax <span class="numeric">{formatRange(model.roadtaxMin, model.roadtaxMax, rmExact)}</span>
-          {totalSign} <strong class="numeric">{formatRange(model.premiumNCD55Min + model.roadtaxMin, model.premiumNCD55Max + model.roadtaxMax, rm)}</strong>.
-        </p>
-      )}
+      <figure class="discount">
+        <figcaption>NCD ialah diskaun pada premium asas kerana tidak membuat tuntutan.</figcaption>
+        <div class="discount-labels">
+          <strong>Anda bayar <Px v={s.pay} /></strong>
+          <strong>Diskaun <Px v={s.pct} /></strong>
+        </div>
+        <div aria-hidden="true" class="discount-bar" style={STEPS.map(step => `--pay${step.k}:${step.pay}%`).join(';')}>
+          <span></span>
+        </div>
+      </figure>
       {verified && <p class="ix-src">Kadar <a href={jpjUrl}>JPJ</a> untuk kereta milik individu di Semenanjung mengikut kelas dalam jadual varian. Anggaran premium komprehensif di atas meliputi beberapa nilai kereta. Jumlah ini tidak termasuk perlindungan tambahan. <a href="#roadtax-varian">Lihat kadar setiap varian</a>.</p>}
       {!verified && model.roadtaxNote && <p class="ix-src">{model.roadtaxNote.replace(/\.?\s*$/, '.')} Sumber roadtax: <a href={jpjUrl}>Garis Panduan Pengiraan LKM, JPJ</a>. Anggaran polisi komprehensif + roadtax sahaja. Tidak termasuk add-on.{s.rtSen && ' Jumlah dibundarkan kepada ringgit terdekat.'}</p>}
       <details class="baca">
-        <summary><Ikon name="i-bawah" size={20} class="baca-i" /><span>Baca penuh: jadual {model.fullName} ikut tahap NCD</span></summary>
+        <summary><Ikon name="i-bawah" size={20} class="baca-i" /><span>Jadual {model.fullName} ikut tahap NCD</span></summary>
         <div class="baca-in">
+          {s.hasRt && (
+            <p class="ix-s">
+              Contoh pada NCD 55% untuk {nameWithEngine} di Semenanjung. Anggaran insurans <span class="numeric">{formatRange(model.premiumNCD55Min, model.premiumNCD55Max, rm)}</span>
+              + roadtax <span class="numeric">{formatRange(model.roadtaxMin, model.roadtaxMax, rmExact)}</span>
+              {totalSign} <strong class="numeric">{formatRange(model.premiumNCD55Min + model.roadtaxMin, model.premiumNCD55Max + model.roadtaxMax, rm)}</strong>.
+            </p>
+          )}
           <div class="tbl"><table class="work"><caption>Premium {model.fullName} ikut tahap NCD (anggaran, setahun)</caption>
             <thead><tr><th scope="col">NCD</th><th scope="col">Baki</th><th scope="col">Anda bayar</th>{s.hasRt && <th scope="col">Dengan roadtax</th>}</tr></thead>
             <tbody>
@@ -136,10 +145,13 @@ const rmSen = (n: number) => `RM${n.toLocaleString('ms-MY', { minimumFractionDig
           </table></div>
         </div>
       </details>
-      <div class="ix-src" data-sumber>
-        <p>Anggaran {model.model} berpandukan <a href="#cara-kira">Tarif Motor 2015 dan nilai andaian</a>. NCD 0% hingga 55% ikut {piamNcd ? <a href={piamNcd.url}>PIAM</a> : 'PIAM'}. <a href="/about/">Kaedah editorial</a>.</p>
-        <p>Sejak <a href={bnm.release}>1 Julai 2017</a>, syarikat menentukan premium komprehensif sendiri. Harga {model.model} sebenar boleh berbeza. <a href={bnm.faq}>Soalan lazim BNM</a>.</p>
-      </div>
+      <details class="baca">
+        <summary><Ikon name="i-bawah" size={20} class="baca-i" /><span>Kaedah dan sumber anggaran</span></summary>
+        <div class="ix-src" data-sumber>
+          <p>Anggaran {model.model} berpandukan <a href="#cara-kira">Tarif Motor 2015 dan nilai andaian</a>. NCD 0% hingga 55% ikut {piamNcd ? <a href={piamNcd.url}>PIAM</a> : 'PIAM'}. <a href="/about/">Kaedah editorial</a>.</p>
+          <p>Sejak <a href={bnm.release}>1 Julai 2017</a>, syarikat menentukan premium komprehensif sendiri. Harga {model.model} sebenar boleh berbeza. <a href={bnm.faq}>Soalan lazim BNM</a>.</p>
+        </div>
+      </details>
     </div>
   </section>
   {examples.length > 0 && (

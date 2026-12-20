@@ -1,0 +1,46 @@
+---
+import VehicleProfile from './VehicleProfile.astro';
+interface Props { model: string }
+const { model } = Astro.props;
+---
+<figure class="accident">
+  <figcaption>Jika anda terlanggar kereta lain</figcaption>
+  <div class="scene" aria-hidden="true">
+    <VehicleProfile />
+    <svg viewBox="0 0 32 70" fill="none" stroke="var(--kick)" stroke-linecap="round" stroke-width="5">
+      <path d="M16 20V4m-6 21L3 15m19 10 7-10M10 50 3 60m19-10 7 10"/>
+    </svg>
+    <VehicleProfile suv />
+  </div>
+  <dl>
+    <div>
+      <dt>Kereta anda</dt>
+      <dd>Polisi <strong>komprehensif</strong> biasanya menanggung kos membaiki kereta anda. Polisi pihak ketiga sahaja tidak menanggungnya.</dd>
+    </div>
+    <div>
+      <dt>Kereta pihak ketiga</dt>
+      <dd><strong>Kedua-dua polisi</strong> biasanya melindungi liabiliti anda atas kerosakan kereta pihak ketiga.</dd>
+    </div>
+  </dl>
+  <p>Polisi komprehensif biasanya turut meliputi kebakaran dan kecurian {model} anda. Semak had dan pengecualian polisi.</p>
+  <div class="links">
+    <a href="/guides/insurans-komprehensif-vs-pihak-ketiga/">Bandingkan kedua-dua polisi →</a>
+    <a href="https://piam.org.my/insurance-101/individual/motor/">Panduan PIAM</a>
+  </div>
+</figure>
+<style>
+  .accident {margin:1rem 0 0;padding-top:1rem;border-block:1px solid var(--line);line-height:1.45}
+  .accident figcaption {font:800 1.15rem/1.2 var(--fd)}
+  .scene {display:grid;grid-template-columns:1fr 7% 1fr;align-items:end;max-width:31rem;margin:1rem auto .3rem}
+  .scene svg:last-child {transform:scaleX(-1)}
+  .accident dl {display:grid;grid-template-columns:1fr 1fr}
+  .accident dl div {padding-right:.8rem}
+  .accident dl div+div {padding:0 0 0 .8rem;border-left:1px solid var(--line)}
+  .accident dt {font:800 1.05rem/1.2 var(--fd);margin-bottom:.4rem}
+  .accident dd {margin:0;font-size:.95rem}
+  .accident p {margin-top:1rem}
+  .links {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:1rem}
+  .links a {display:inline-flex;align-items:center;min-height:44px;font-size:.875rem}
+  @media(min-width:40rem){.accident dl div {padding-right:1.5rem}.accident dl div+div {padding-left:1.5rem}.accident dd {font-size:1rem}}
+  @media(max-width:21rem){.accident dl {grid-template-columns:1fr;gap:1rem}.accident dl div+div {padding:0;border:0}}
+</style>

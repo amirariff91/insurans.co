@@ -1,0 +1,54 @@
+---
+import { places, regionKeys, type VariantRow } from '../../lib/vehicle-roadtax';
+import { cc, rm } from '../../lib/roadtax-tables';
+
+// A fixed comparison on the insurance guide, or a single live column in the calculator.
+interface Props { rows?: VariantRow[]; en?: boolean }
+const { rows, en = false } = Astro.props;
+const engines = [...new Set(rows?.map(v => v.cc))].sort((a,b) => a-b);
+const columns = engines.map(size => rows!.find(v => v.cc === size)!);
+const max = Math.max(1, ...columns.flatMap(v => Object.values(v.annual)));
+// Do not collapse different classes or incompatible series into a single cc column.
+const comparable = rows && engines.length <= 2 && rows.every(v => {
+  const match = columns.find(c => c.cc === v.cc)!;
+  return v.body === match.body && regionKeys.every(p => v.annual[p] === match.annual[p]);
+});
+---
+{(!rows || comparable) && (
+  <figure class="regional" hidden={!rows} data-regional style={`--cols:${columns.length || 1}`}>
+    <figcaption>{en ? 'Annual road tax by region' : 'Roadtax setahun mengikut wilayah'}</figcaption>
+    {rows && <div class="line key" aria-hidden="true">
+      <span></span>{engines.map(size => <strong>{cc(size)}cc</strong>)}
+    </div>}
+    <dl>
+      {regionKeys.map(p => (
+        <div class="line" data-region={p}>
+          <dt>{places[p][en ? 1 : 0]}</dt>
+          {rows ? columns.map(v => (
+            <dd>
+              <span class="sr-only">{cc(v.cc)}cc </span>
+              {v.annual[p] == null ? '—' : rm(v.annual[p]!)}
+              <span class="track" aria-hidden="true"><i style={`width:${100 * (v.annual[p] ?? 0) / max}%`}></i></span>
+            </dd>
+          )) : <dd><span class="track" aria-hidden="true"><i></i></span><strong></strong></dd>}
+        </div>
+      ))}
+    </dl>
+  </figure>
+)}
+<style>
+  .regional {margin:1rem 0;padding-block:.85rem 1rem;border-block:1px solid var(--line);font-size:.875rem;line-height:1.3}
+  .regional figcaption {font:800 1.1rem/1.2 var(--fd);margin-bottom:.65rem}
+  .line {display:grid;grid-template-columns:min(44%,10rem) repeat(var(--cols),minmax(0,1fr));align-items:center;gap:.9rem}
+  .key {color:var(--ink-2);font-weight:500;text-align:right}
+  .line+.line,.key+dl {margin-top:.65rem}
+  .line dd {margin:0;text-align:right;font-size:1rem;font-variant-numeric:tabular-nums;font-weight:700}
+  .track {display:block;background:color-mix(in srgb,var(--ink) 10%,transparent);margin-top:.18rem}
+  .track i {display:block;background:var(--ink);height:.43rem}
+  .line dd+dd i {background:var(--kick)}
+  .regional:not(:has(.key)) dd {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.55rem}
+  .regional:not(:has(.key)) .track {margin:0}
+  .line[aria-current] dt {font-weight:800;text-decoration:underline;text-underline-offset:.2em}
+  .line[aria-current] i {background:var(--kick)}
+  @media(max-width:30rem){.line {gap:.55rem;grid-template-columns:40% repeat(var(--cols),minmax(0,1fr))}}
+</style>

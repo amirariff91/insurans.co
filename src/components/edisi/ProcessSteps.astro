@@ -1,0 +1,11 @@
+<ol class="process" role="list">
+  <slot />
+</ol>
+<style>
+  ol.process {list-style:none;padding:0;counter-reset:step}
+  .process :global(> li) {counter-increment:step;position:relative;padding:0 0 1.5rem 2.85rem;margin:0}
+  .process :global(> li:last-child) {padding-bottom:0}
+  .process :global(> li::before) {content:counter(step);position:absolute;inset:0 auto auto 0;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--paper);font:800 1.05rem/1 var(--fd)}
+  .process :global(> li:not(:last-child)::after) {content:"";position:absolute;inset:2.25rem auto .25rem 1rem;border-left:1px solid var(--line)}
+  .process :global(> li > strong:first-child) {display:block;margin-bottom:.3rem;font:800 1.15rem/1.45 var(--fd)}
+</style>

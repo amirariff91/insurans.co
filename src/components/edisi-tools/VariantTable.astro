@@ -1,7 +1,8 @@
 ---
+import RegionalRates from './RegionalRates.astro';
 import { readerDate, readerDateEn } from './labels';
 import { places, regionKeys, type VariantRow } from '../../lib/vehicle-roadtax';
-import { rates, cc, rm, rmRange } from '../../lib/roadtax-tables';
+import { rates, cc, rm } from '../../lib/roadtax-tables';
 
 interface Props { rows: VariantRow[]; model?: string; en?: boolean }
 const { rows, model, en = false } = Astro.props;
@@ -9,10 +10,6 @@ const heading = model ? 'roadtax-varian' : en ? 'verified-models' : 'contoh-mode
 const date = en ? readerDateEn : readerDate;
 const brands = [...new Set(rows.map(r => r.brand))];
 const models = [...new Map(rows.map(r => [r.slug, r])).values()];
-const peninsular = (slug: string) => {
-  const values = rows.filter(r => r.slug === slug).map(r => r.annual.semenanjung!);
-  return rmRange(Math.min(...values), Math.max(...values));
-};
 const engines = [...new Set(rows.map(r => r.cc))].sort((a,b) => a-b);
 const sources = [...new Map(rows.map(r => [r.source, r])).values()];
 const trim = (r: VariantRow) => r.label.replace('−PSDA', en ? 'without PSDA' : 'tanpa PSDA');
@@ -21,9 +18,8 @@ const body = (r: VariantRow) => r.body === 'saloon' ? 'Saloon' : en ? 'Non-saloo
 <section class:list={['rt-list', model ? 'mod' : 'mt-8']} aria-labelledby={heading} data-list>
   <h2 id={heading} class={model ? 'mod-bar' : 'rt-title'}>{model ? `Roadtax ${model} ikut varian` : en ? 'Car road tax by model and variant' : 'Senarai harga roadtax kereta mengikut model'}</h2>
   <div class:list={[model && 'mod-in']}>
+    {model && <RegionalRates rows={rows} />}
     <slot />
-    {!model && <p>{en ? 'Peninsular Malaysia' : 'Semenanjung Malaysia'} · {models.map((m,i) =>
-      <>{i > 0 && ' · '}<strong>{m.name} {peninsular(m.slug)}</strong></>)}</p>}
     {!model && <p>{en ? 'Annual rates for individual owners. Match the launch series, cc and body class to your registration document (VOC). If they differ, enter your own cc.' : 'Kadar setahun untuk kereta persendirian milik individu. Semak siri pelancaran, cc dan kelas pada geran (VOC). Jika berbeza, masukkan cc sendiri.'}</p>}
     <div data-filters hidden>
       {!model && <>
@@ -44,26 +40,29 @@ const body = (r: VariantRow) => r.body === 'saloon' ? 'Saloon' : en ? 'Non-saloo
       <button type="button" data-clear>{en ? 'Reset' : 'Set semula'}</button>
     </div>
     <p role="status" data-count></p>
-    <p class="rt-scroll-note">{en ? 'Swipe across to compare regions.' : 'Leret ke kiri untuk bandingkan wilayah.'}</p>
     <div class="rt-scroll" tabindex="0" role="region" aria-labelledby={heading}>
-      <table>
+      <table role="table">
         <caption class="sr-only">{en ? 'Annual road tax in RM' : 'Roadtax setahun dalam RM'}</caption>
-        <thead><tr>
-          <th scope="col">{model ? 'Varian' : en ? 'Model / variant' : 'Model / varian'}</th>
-          <th scope="col">cc</th>
-          {regionKeys.map(p => <th scope="col" data-place={p}>{places[p][en ? 1 : 0]}</th>)}
+        <thead role="rowgroup"><tr role="row">
+          <th role="columnheader" scope="col">{model ? 'Varian' : en ? 'Model / variant' : 'Model / varian'}</th>
+          <th role="columnheader" scope="col">cc</th>
+          {regionKeys.map(p => <th role="columnheader" scope="col" data-place={p}>{places[p][en ? 1 : 0]}</th>)}
         </tr></thead>
-        <tbody>
+        <tbody role="rowgroup">
           {rows.map(r => (
-            <tr id={model ? undefined : 'rt-' + r.id} data-id={r.id} data-cc={r.cc} data-brand={r.brand} data-model={r.slug}>
-              <th scope="row">
-                {!model && <a class="rt-car" data-cta="roadtax-model" href={`/car-insurance/${r.slug}/`} hreflang="ms">{r.brand} {r.name}{en && ' (BM)'}</a>}
-                <span>{trim(r)}</span>
-                <span class="rt-sub">{r.generation} · {body(r)}</span>
-                <a class="rt-go" data-calculate href={`${model ? '/tools/kalkulator-roadtax/' : ''}#rt-${r.id}`} aria-label={`${en ? 'Calculate' : 'Kira sendiri'} ${r.name} ${trim(r)} ${r.generation}`}>{en ? 'Calculate' : 'Kira sendiri'} →</a>
+            <tr role="row" id={model ? undefined : 'rt-' + r.id} data-id={r.id} data-cc={r.cc} data-brand={r.brand} data-model={r.slug}>
+              <th role="rowheader" scope="row">
+                <div class="identity">
+                  <div>
+                    {!model && <a class="rt-car" data-cta="roadtax-model" href={`/car-insurance/${r.slug}/`} hreflang="ms">{r.brand} {r.name}{en && ' (BM)'}</a>}
+                    <span>{trim(r)}</span>
+                    <span class="rt-sub">{r.generation} · {body(r)}</span>
+                  </div>
+                  <a class="rt-go" data-calculate href={`${model ? '/tools/kalkulator-roadtax/' : ''}#rt-${r.id}`} aria-label={`${en ? 'Calculate' : 'Kira sendiri'} ${r.name} ${trim(r)} ${r.generation}`}>{en ? 'Calculate' : 'Kira sendiri'} →</a>
+                </div>
               </th>
-              <td>{cc(r.cc)}</td>
-              {regionKeys.map(p => <td data-place={p} data-rate={r.annual[p]}>{r.annual[p] == null ? '—' : rm(r.annual[p]!)}</td>)}
+              <td role="cell" class="capacity">{cc(r.cc)}</td>
+              {regionKeys.map(p => <td role="cell" data-place={p} data-rate={r.annual[p]}><span class="where" aria-hidden="true" data-label={places[p][en ? 1 : 0]}></span>{r.annual[p] == null ? '—' : rm(r.annual[p]!)}</td>)}
             </tr>
           ))}
         </tbody>
@@ -92,7 +91,9 @@ const body = (r: VariantRow) => r.body === 'saloon' ? 'Saloon' : en ? 'Non-saloo
         r.hidden = (!!place && !Number.isFinite(price(r))) || ['brand', 'model', 'cc'].some(k => value(k) && value(k) !== r.dataset[k]);
         if (!r.hidden) count++;
         const link = r.querySelector<HTMLAnchorElement>('[data-calculate]')!;
-        link.hash = 'rt-' + r.dataset.id + (place ? ':' + place : '');
+        // Keep the original, relative fragment for the default region.
+        const path = link.getAttribute('href')!.split('#')[0];
+        link.setAttribute('href', path + '#rt-' + r.dataset.id + (place && place !== 'semenanjung' ? ':' + place : ''));
         tbody.append(r);
       }
       list.querySelectorAll<HTMLElement>('[data-place]').forEach(cell => cell.hidden = !!place && cell.dataset.place !== place);
@@ -106,6 +107,10 @@ const body = (r: VariantRow) => r.body === 'saloon' ? 'Saloon' : en ? 'Non-saloo
       controls.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
       update();
     });
+    // A compact first view on phones. Compare regions and all no-script
+    // visits still expose every supported annual rate for each trim.
+    const place = controls.querySelector<HTMLSelectElement>('[name="place"]')!;
+    if (matchMedia('(max-width: 39rem)').matches && !place.value) place.value = 'semenanjung';
     controls.hidden = false;
     if (Array.from(controls.querySelectorAll('select')).some(s => s.selectedIndex > 0)) update();
     list.addEventListener('click', e => {
@@ -115,36 +120,62 @@ const body = (r: VariantRow) => r.body === 'saloon' ? 'Saloon' : en ? 'Non-saloo
   }
 </script>
 <style>
-  .rt-list .rt-scroll-note {font-size:.875rem;color:var(--ink-2)}
-  .rt-list:has([name="place"] option:checked:not([value=""])) .rt-scroll-note {display:none}
-  @media(min-width:46rem) {.rt-scroll-note {display:none}}
   .rt-list [hidden] {display:none!important}
   .rt-list {color:var(--ink); min-width:0; max-width:100%}
   .rt-title {scroll-margin-top:5rem;font:800 1.5rem/1.16 var(--fd);text-wrap:balance}
   .rt-list p {font-size:1rem;line-height:1.5;margin:.7rem 0}
   .rt-list [data-filters]:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.25rem),1fr));align-items:end;gap:.7rem;margin:1rem 0}
+  .rt-list [data-filters]:not(:has([name="model"])) {grid-template-columns: minmax(0,1fr) auto}
   .rt-list :is(label,button) {font-size:.94rem;font-weight:600}
   .rt-list select,.rt-list button {display:block;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:var(--r-1);width:100%;min-height:44px;padding:.45rem;margin-top:.25rem;font-size:1rem;font-weight:500}
   .rt-list button {cursor:pointer;background:var(--ink);color:var(--paper)}
   .rt-list :is(button,select,a,.rt-scroll):focus-visible {outline:3px solid var(--focus);outline-offset:2px}
-  .rt-scroll {overflow:auto;max-width:100%;border-block:1px solid var(--rule)}
+  .rt-scroll {container-type:inline-size;overflow:auto;max-width:100%;border-block:1px solid var(--rule)}
   table {width:100%;font-size:1rem;line-height:1.35;border-collapse:collapse;font-variant-numeric:tabular-nums}
   th,td {padding:.6rem .5rem;vertical-align:top;text-align:right;border-bottom:1px solid var(--line)}
-  th:first-child {text-align:left;min-width:8.6rem}
+  th:first-child {text-align:left;min-width:9rem}
   thead th {font-size:.875rem;vertical-align:bottom;background:var(--tint-sky)}
   tbody tr:target,tbody tr:target th {background:var(--mark)}
   td {white-space:nowrap}
   tbody th {font-weight:600}
-  th span,.rt-car {display:block}
+  th span {display:block}
+  .where {display:none}
   .rt-list a {text-decoration:underline;text-underline-offset:.18em;color:inherit}
   .rt-car,.rt-go {display:inline-flex;align-items:center;min-height:44px}
-  .rt-car {display:flex}
+  .rt-go {white-space:nowrap}
+  .rt-car {display:flex;width:fit-content}
+  @container (min-width: 39rem) {
+    .identity {display:flex;align-items:center;gap:.45rem;justify-content:space-between}
+    td {vertical-align:middle}
+    tbody th {padding-block:.25rem}
+  }
   .rt-sub,caption,.rt-list .rt-source,.rt-list [data-count] {font-size:.875rem;font-weight:400;color:var(--ink-2)}
   .rt-go {font-size:.9rem}
   .rt-list [data-count]:empty {display:none}
+  /* Keep the same table and labels for assistive tech. On phones the two
+     pairs of rates sit underneath each trim, with no sideways scrolling. */
+  @container (max-width: 38.99rem) {
+    table,tbody {display:block}
+    thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    tbody tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .7rem;padding:.5rem .1rem .9rem;border-bottom:1px solid var(--rule)}
+    tbody th,tbody td {padding:0;border:0;text-align:left}
+    tbody th {grid-column:1/-1}
+    .identity {display:flex;align-items:center;justify-content:space-between;gap:.3rem}
+    .rt-car {min-height:44px}
+    .capacity {grid-column:1/-1;font-size:.875rem;margin-top:-.25rem}
+    .capacity::after {content:"cc"}
+    td[data-place] {border-left:2px solid var(--line);padding-left:.4rem;font-weight:700}
+    .where {display:block;white-space:normal;color:var(--ink-2);font-weight:400;font-size:.875rem}
+    .where::before {content:attr(data-label)}
+    tr:has(td[hidden]) {grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;gap:0 .4rem;position:relative;padding:.55rem .1rem}
+    tr:has(td[hidden]) th {grid-column:1;grid-row:1;min-width:0}
+    tr:has(td[hidden]) .identity {display:block}
+    tr:has(td[hidden]) .rt-go {position:absolute;bottom:.3rem;right:.1rem}
+    tr:has(td[hidden]) .capacity {grid-column:1;margin:0;color:var(--ink-2)}
+    tr:has(td[hidden]) td[data-place] {grid-row:1/3;grid-column:2;min-width:6.25rem;border:0;text-align:right;font-size:1.15rem;padding-bottom:2.5rem}
+    tr:has(td[hidden]) .where {max-width:7rem;margin-left:auto}
+  }
   @media(max-width:34rem) {
-    th,td {padding:.55rem .32rem}
-    th:first-child {min-width:7rem;max-width:9rem;position:sticky;left:0;background:var(--card);box-shadow:1px 0 var(--line)}
     .rt-list [data-filters]:not([hidden]) {grid-template-columns:repeat(2,minmax(0,1fr))}
     .rt-list select {padding-inline:.25rem}
   }

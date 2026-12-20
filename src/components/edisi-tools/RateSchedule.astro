@@ -1,0 +1,33 @@
+---
+interface Props { title: string; id: string }
+const { title, id } = Astro.props;
+---
+<details class="schedule" id={id}>
+  <summary><h3 id={id + '-title'}>{title}</h3></summary>
+  <slot />
+</details>
+<script>
+  // Preserve inbound links to schedules that were previously always expanded.
+  const revealSchedule = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement && target.matches('.schedule')) {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  };
+  revealSchedule();
+  window.addEventListener('hashchange', revealSchedule);
+</script>
+<style>
+  .schedule {border-top:1px solid var(--rule);scroll-margin-top:5rem}
+  .schedule:first-of-type {margin-top:1.25rem}
+  .schedule:last-of-type {border-bottom:1px solid var(--rule)}
+  .schedule[open] {padding-bottom:1rem}
+  .schedule summary {display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;min-height:52px;padding:.8rem 0}
+  .schedule summary::-webkit-details-marker {display:none}
+  .schedule summary::after {content:"";flex:none;width:.65rem;height:.65rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 .45rem .25rem}
+  .schedule[open] summary::after {transform:rotate(225deg);margin-block:.25rem 0}
+  .schedule summary:hover {background:var(--mark)}
+  .schedule summary:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+  .schedule summary h3 {margin:0;padding:0;font:700 1.05rem/1.35 var(--f);color:var(--ink)}
+</style>

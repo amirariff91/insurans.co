@@ -1,0 +1,37 @@
+---
+/** Illustrative body profiles. The adjacent text carries the meaning, including for screen readers. */
+interface Props { suv?: boolean }
+const { suv = false } = Astro.props;
+---
+<svg viewBox="0 0 240 102" fill="none" aria-hidden="true" focusable="false" stroke="currentColor"
+  stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="1.5" d="M7 95h223" opacity=".4"/>
+  {suv ? <>
+    <path d="M41 14l4-5h83l8 6M52 9v5m68-5v5" />
+    <path fill="var(--card)" d="M10 60l3-20 12-24-5-3 72-1q43 0 56 7l34 23 37 7q9 2 11 14l3 9-4 9-29 2H36L7 78l-2-9z"/>
+    <path fill="currentColor" d="M17 44l12-24 63-1q39 0 50 6l30 19z"/>
+    <path stroke="var(--card)" stroke-width="3.5" d="M60 18l-9 27m54-27v27"/>
+    <path d="M55 46v13l14 18m37-30v29m54-31 6 8v22M5 69l14 1q8-21 25-21t26 23h97q8-23 27-23 17 0 26 21h11"/>
+    <path stroke-width="5" d="M11 50h14l-6 7h-8m215 1h-10l7 5h6"/>
+    <path stroke-width="1.5" d="M72 65h88m-61-12h-9m53 0h-9"/>
+  </> : <>
+    <path fill="var(--card)" d="M8 67l3-19 31-4 30-16q9-5 41-5c17 0 25 1 36 7l33 18c27 2 43 7 47 15l4 14q-1 6-16 7H36L8 80l-3-7z"/>
+    <path fill="currentColor" d="M51 46l25-14q11-4 36-4 21 0 32 6l27 14z"/>
+    <path stroke="var(--card)" stroke-width="3.5" d="M107 27l-3 21"/>
+    <path d="M56 48l-1 6q14 6 16 24h94l1-20-4-10M105 49l2 28"/>
+    <path stroke-width="1.5" d="M11 50l27 2m25 1 134 2m-123 17h87M7 73l11 1m205 2h9"/>
+    <path d="M74 58h9m38 0h9"/>
+    <path fill="currentColor" d="M12 54l17 1-7 6H10m217 2-17-4 8 8h11"/>
+  </>}
+  <path d={suv ? 'M74 25l-9 13m21-13-9 13' : 'M88 33l-7 9m18-9-7 9'} stroke="var(--card)" opacity=".55" stroke-width="4"/>
+  <rect x="155" y={suv ? 39 : 43} width="12" height="7" rx="3" fill="var(--card)"/>
+  {[44,194].map(cx => (
+    <g transform={`translate(${cx} 76)`}>
+      <path d="M-21 5a21 21 0 1 1 42 0" fill="var(--card)"/>
+      <circle r="17" fill="currentColor"/>
+      <circle r="12" fill="var(--card)"/>
+      <path stroke-width="2" d="M0-10v20M-9-5 9 5M-9 5 9-5"/>
+      <circle r="2" fill="currentColor"/>
+    </g>
+  ))}
+</svg>

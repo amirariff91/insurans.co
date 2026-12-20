@@ -10,7 +10,18 @@ const { title } = Astro.props;
 
 <div class="container-wide et-open">
   <slot name="breadcrumbs" />
-  <h1 class="et-h1">{title}</h1>
-  <slot name="trust" />
-  <slot />
+  <div class:list={[Astro.slots.has("visual") && "with-visual"]}>
+    <div>
+      <h1 class="et-h1">{title}</h1>
+      <slot name="trust" />
+      <slot />
+    </div>
+    <slot name="visual" />
+  </div>
 </div>
+
+<style>
+  @media (min-width: 62rem) {
+    .with-visual { display:grid; grid-template-columns:1.15fr 1fr; gap:2.5rem; align-items:center }
+  }
+</style>

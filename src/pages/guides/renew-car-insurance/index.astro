@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Base from '../../../layouts/Base.astro';
+import ProcessSteps from '../../../components/edisi/ProcessSteps.astro';
 import TrustStrip from '../../../components/edisi/TrustStrip.astro';
 import PageAnswer from '../../../components/edisi/PageAnswer.astro';
 
@@ -131,7 +132,7 @@ const schema = {
       </p>
 
       <h2 class="h2-quiet">Langkah pembaharuan insurans</h2>
-      <ol class="list-decimal pl-5 space-y-4">
+      <ProcessSteps>
         <li>
           <strong>Semak NCD rasmi.</strong> Zurich menyatakan kadar boleh disemak melalui pangkalan data NCD di MyCarInfo atau dengan menghubungi syarikat insurans. Bandingkan kadar itu dengan sebut harga, terutama jika ada tuntutan atau pemindahan NCD baru-baru ini. Tempoh anda memegang lesen tidak menentukan NCD. <a href="#rujukan-ncd">[7]</a>
         </li>
@@ -147,7 +148,7 @@ const schema = {
         <li>
           <strong>Semak tarikh kuat kuasa sebelum bayar.</strong> Pastikan tarikh mula baharu menyambung perlindungan lama seperti yang dikehendaki. PDS Etiqa menyatakan premium perlu dibayar sebelum perlindungan berkuat kuasa. Kontraknya menetapkan tempoh perlindungan pada jadual polisi. Simpan resit sebagai bukti pembayaran. Paparan pembayaran berjaya sahaja tidak mencukupi. <a href="#rujukan-pds">[9]</a> <a href="#rujukan-kontrak">[4]</a>
         </li>
-      </ol>
+      </ProcessSteps>
       <p>
         Baca <a href="/car-insurance/">panduan insurans kereta</a> untuk memilih jenis polisi. Rujuk <a href="/guides/insurans-kereta-banjir/">panduan perlindungan banjir</a> jika special perils menjadi pertimbangan. Untuk kadar diskaun, rujuk <a href="/guides/ncd-explained/">panduan NCD</a> sebelum membuat pengiraan.
       </p>

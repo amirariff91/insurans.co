@@ -6,6 +6,7 @@ import LogoTile from '../../components/LogoTile.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import EditorialStamp from '../../components/EditorialStamp.astro';
 import Ikon from '../../components/Ikon.astro';
+import AccidentCover from '../../components/edisi/AccidentCover.astro';
 import VariantTable from '../../components/edisi-tools/VariantTable.astro';
 import { vehicleRows } from '../../lib/vehicle-roadtax';
 import ModelAnswer from '../../components/edisi/ModelAnswer.astro';
@@ -274,8 +275,7 @@ const primaryCalculatorUrl = `/tools/ncd-calculator/?model=${model.slug}`;
           {variants.length ? (
             <p class="ix-s">Julat ini untuk polisi komprehensif. Nilai pasaran dan umur kereta, rekod tuntutan pemandu serta cara syarikat menilai risiko boleh mengubah premium. NCD mengurangkan premium asas. Kadar roadtax kekal sama. Semak <a href="https://www.allianz.com.my/personal/help-and-services/how-to-and-faqs/faqs/liberalisation-faq.html">faktor harga yang diterangkan oleh Allianz</a>.</p>
           ) : <p class="ix-s">{model.description}</p>}
-          <p>Polisi komprehensif biasanya meliputi kerosakan {model.model} sendiri akibat kemalangan, kebakaran, kecurian dan liabiliti pihak ketiga. Semak pengecualian polisi.</p>
-          {variants.length > 0 && <p class="ix-s">Polisi pihak ketiga sahaja tidak membayar kos membaiki {model.model} anda sendiri selepas kemalangan. Semak <a href="https://piam.org.my/insurance-101/individual/motor/">jenis perlindungan menurut PIAM</a> dan <a href="/guides/insurans-komprehensif-vs-pihak-ketiga/">bandingkan kedua-dua polisi</a> sebelum renew.</p>}
+          <AccidentCover model={model.model} />
           <h3 class="rows-h">Perlindungan banjir tambahan</h3>
           <ul class="rows">
             <li id="nota-banjir"><div><b>Banjir (special perils)</b><p>{model.floodRiskNote || model.riskProfile.notes}{specialPerilsEstimate && <> Anggaran{specialPerilsEstimate}.</>}</p></div></li>

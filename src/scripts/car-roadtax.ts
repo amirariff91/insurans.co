@@ -21,6 +21,7 @@ export function initRoadtax() {
   const note = el('roadtax-handoff-note');
   const amount = el('roadtax-value');
   const output = el('rt-output');
+  const chart = output.querySelector<HTMLElement>('[data-regional]')!;
   const fallback = el<HTMLTextAreaElement>('rt-text');
   const modes = form.elements.namedItem('mode') as RadioNodeList;
   const bodies = form.elements.namedItem('body') as RadioNodeList;
@@ -76,6 +77,24 @@ export function initRoadtax() {
     field.focus();
   }
 
+  function showRegions(vehicle: Choice | undefined, selected: string) {
+    chart.hidden = !vehicle;
+    if (!vehicle) return;
+    const rates = new Map(vehicle.places.filter(isRoadtaxPlace).map(region =>
+      [region, calcCarRoadtax(region, vehicle.body, vehicle.cc).rate] as const));
+    const max = Math.max(1, ...rates.values());
+    for (const row of chart.querySelectorAll<HTMLElement>('[data-region]')) {
+      const region = row.dataset.region!;
+      const rate = isRoadtaxPlace(region) ? rates.get(region) : undefined;
+      row.hidden = rate == null;
+      if (rate == null) continue;
+      if (region === selected) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+      row.querySelector('strong')!.textContent = money(rate);
+      row.querySelector('i')!.style.width = 100 * rate / max + '%';
+    }
+  }
+
   function calculate(intent: 'submit' | 'prefill' | 'region') {
     clearResult();
     const v = current();
@@ -112,6 +131,7 @@ export function initRoadtax() {
     if (w.rounded) detail += t(' Setengah sen dibundarkan ke atas.', ' Half a sen is rounded up.');
     el('roadtax-breakdown').textContent = detail;
     el('rt-summary').textContent = summary;
+    showRegions(v, place);
     const link = el<HTMLAnchorElement>('rt-car');
     const spec = el<HTMLAnchorElement>('rt-spec');
     link.hidden = spec.hidden = !v;
@@ -135,8 +155,9 @@ export function initRoadtax() {
     output.hidden = false;
     amount.textContent = money(w.rate);
     if (intent !== 'region') {
-      el('roadtax-result').focus({ preventScroll: true });
-      el('roadtax-result').scrollIntoView({ block: 'center' });
+      const result = el('roadtax-result');
+      result.focus({ preventScroll: true });
+      result.scrollIntoView({ block: 'start' });
     }
     if (intent === 'submit') log('calculate', { region: place, body, model: v?.slug ?? null, variant: v?.id ?? null,
       band_min_cc: band.minCc, band_max_cc: band.maxCc });
@@ -144,6 +165,25 @@ export function initRoadtax() {
 
   function cleanHash() {
     if (/^#(rt|cc)-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  }
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-rt-pick]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      const car = variants.find(v => v.slug === link.dataset.rtPick);
+      if (!car) return;
+      event.preventDefault();
+      cleanHash();
+      clearResult();
+      modes.value = 'model';
+      brand.value = car.brand;
+      chooseModel();
+      model.value = car.slug;
+      chooseVariant();
+      fillEngine();
+      log('model_selected', { model: car.slug });
+      variant.focus({ preventScroll: true });
+      el('calculator').scrollIntoView({ block: 'start' });
+    });
   }
   form.addEventListener('submit', event => { event.preventDefault(); calculate('submit'); });
   form.addEventListener('reset', () => {

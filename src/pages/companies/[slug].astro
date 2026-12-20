@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ProcessSteps from '../../components/edisi/ProcessSteps.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import TrustStrip from '../../components/edisi/TrustStrip.astro';
 import Hero from '../../components/Hero.astro';
@@ -217,9 +218,9 @@ const schema = {
         <article class="prose-editorial prose-bars">
 
           <h2 id="tuntutan">Cara buat tuntutan</h2>
-          <ol>
+          <ProcessSteps>
             {company.claims.steps.map((step) => <li>{step}</li>)}
-          </ol>
+          </ProcessSteps>
           <p>
             Talian tuntutan dan bantuan:
           </p>

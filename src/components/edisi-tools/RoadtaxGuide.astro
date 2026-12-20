@@ -1,0 +1,55 @@
+---
+import { vehicleRows } from '../../lib/vehicle-roadtax';
+import { cc } from '../../lib/roadtax-tables';
+
+interface Props { en?: boolean }
+const { en = false } = Astro.props;
+const example = vehicleRows.find(v => v.id === 'perodua-myvi-2021-av-cvt');
+const links = en ? [
+  ['calculator', 'Calculate road tax'],
+  ['verified-models', 'Compare variants'],
+  ['rates', 'Check the cc bands'],
+  ['other-rules', 'Exceptions and island rates'],
+  ['renew', 'Renewal checklist'],
+] : [
+  ['calculator', 'Kira roadtax'],
+  ['contoh-model', 'Bandingkan varian'],
+  ['jadual-penuh', 'Jadual penuh JPJ'],
+  ['wilayah', 'Kadar wilayah dan pulau'],
+  ['cara-renew', 'Syarat renew roadtax'],
+];
+---
+<aside class="guide">
+  <div class="rail">
+    {example && <>
+      <h2>{en ? 'Which number do I enter?' : 'Nombor mana pada geran?'}</h2>
+      <figure>
+        <figcaption>{en ? 'Example' : 'Contoh'} · {example.name} {example.label}</figcaption>
+        <div>
+          <span>{en ? 'Engine capacity' : 'Kapasiti enjin'}</span>
+          <strong>{cc(example.cc)} cc</strong>
+        </div>
+      </figure>
+      <p>{en ? 'Use the exact cc on your registration document (VOC). Check the region and body class before calculating.' : 'Gunakan cc sebenar pada geran (VOC). Semak wilayah dan jenis badan sebelum mengira.'}</p>
+    </>}
+    <nav aria-label={en ? 'Road tax sections' : 'Bahagian kalkulator roadtax'}>
+      {links.map(([id,label]) => <a href={'#'+id}>{label}<span aria-hidden="true">→</span></a>)}
+    </nav>
+    <p>{en ? 'Confirm the final amount with JPJ or MyEG before paying.' : 'Sahkan jumlah akhir dengan JPJ atau MyEG sebelum membayar.'}</p>
+  </div>
+</aside>
+<style>
+  .rail {max-width:28rem}
+  @media(min-width:64rem) and (min-height:40rem) {.rail {position:sticky;top:5rem}}
+  .guide h2 {font:800 1.25rem/1.2 var(--fd)}
+  .guide p {font-size:.94rem;line-height:1.45;color:var(--ink-2)}
+  .guide figure {border:1.5px solid var(--ink);border-radius:var(--r-1);margin:1rem 0;padding:.85rem 1rem}
+  .guide figcaption {font-size:.875rem;line-height:1.4;border-bottom:1px dashed var(--line);padding-bottom:.65rem}
+  .guide figure div {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem;margin-top:.7rem;font-weight:600}
+  .guide figure strong {position:relative;font:800 1.4rem/1.25 var(--fd);padding:.25rem .6rem}
+  .guide figure strong::after {content:"";position:absolute;inset:0 -.15rem;border:2px solid var(--kick);border-radius:48% 52% 55% 45%;transform:rotate(-5deg)}
+  .guide nav {margin:1rem 0;border-top:1px solid var(--rule)}
+  .guide a {display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:650;border-bottom:1px solid var(--line);font-size:1rem;color:var(--ink)}
+  .guide a:hover {background:var(--mark)}
+  .guide a:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+</style>

@@ -1,4 +1,6 @@
 ---
+import VehicleProfile from '../edisi/VehicleProfile.astro';
+import RegionalRates from './RegionalRates.astro';
 import { readerDate, readerDateEn } from './labels';
 import { places, regionKeys, vehicleRows } from '../../lib/vehicle-roadtax';
 import { rates } from '../../lib/roadtax-tables';
@@ -52,8 +54,8 @@ const directory = en ? '#verified-models' : '#contoh-model';
     <fieldset id="rt-class">
       <legend>{t('Jenis badan dalam geran','Body type on registration')}</legend>
       <div class="pair">
-        <label><input type="radio" name="body" value="saloon" checked/><span>Saloon<small>Sedan / hatchback</small></span></label>
-        <label><input type="radio" name="body" value="nonSaloon"/><span>{t('Bukan saloon', 'Non-saloon')}<small>MPV / SUV / {t('pikap', 'pickup')}</small></span></label>
+        <label><input type="radio" name="body" value="saloon" checked/><span><VehicleProfile />Saloon<small>Sedan / hatchback</small></span></label>
+        <label><input type="radio" name="body" value="nonSaloon"/><span><VehicleProfile suv />{t('Bukan saloon', 'Non-saloon')}<small>MPV / SUV / {t('pikap', 'pickup')}</small></span></label>
       </div>
     </fieldset>
     <p class="hint" id="rt-override" hidden>{t('Semak dengan VOC. Ubah cc atau kelas untuk beralih ke kiraan manual.', 'Check your VOC. Changing cc or class switches to manual entry.')}</p>
@@ -71,6 +73,7 @@ const directory = en ? '#verified-models' : '#contoh-model';
       <p id="roadtax-value" role="status" aria-atomic="true"></p>
       <p id="rt-summary"></p>
       <p id="rt-comparison" hidden></p>
+      <RegionalRates en={en} />
       <details>
         <summary>{t('Cara kira dan andaian','Working and assumptions')}</summary>
         <p id="roadtax-breakdown"></p>
@@ -129,6 +132,8 @@ const directory = en ? '#verified-models' : '#contoh-model';
   .next {margin-top:1rem;justify-content:space-between;font-size:.94rem}
   .next a,#rt-car,summary {display:inline-flex;align-items:center;min-height:44px;font-weight:650}
   summary {display:list-item;cursor:pointer;padding:.65rem 0}
+  #rt-class label span {flex:1}
+  #rt-class label :global(svg) {display:block;width:min(100%,8.5rem);margin-bottom:.4rem}
   #rt-output {margin-top:1rem}
   #roadtax-result .hint a {display:inline-flex;min-height:44px;align-items:center;margin-right:.65rem}
   #roadtax-result {padding:1rem;scroll-margin-top:5rem}

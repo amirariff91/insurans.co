@@ -76,9 +76,33 @@ async function staticChecks() {
       reference ??= rows;
       assert.deepEqual(rows,reference);
       assert(await p.locator('#rt-ncd[href]').count());
+      for (const model of pilots) {
+        const shortcut = p.locator('[data-rt-pick][href="'+model+'#roadtax-varian"]');
+        assert(await shortcut.locator('img').evaluate(img=>img.naturalWidth>0));
+      }
+      const schedules = p.locator('details.schedule');
+      assert.equal(await schedules.count(),path === en ? 1 : 5);
+      for (const schedule of await schedules.all()) {
+        await schedule.locator('summary').click();
+        assert(await schedule.locator('table').isVisible(), 'Native disclosure works without JS');
+      }
     } else {
       assert.deepEqual(rows,reference.filter(r=>path.endsWith('/'+r.slug+'/')));
       assert.equal(await p.locator('[data-calculate][href^="'+bm+'#rt-"]').count(),rows.length);
+      assert.equal(await p.locator('.accident .scene[aria-hidden="true"] svg').count(),3);
+      const engines = [...new Set(rows.map(r=>r.cc))].sort((a,b)=>a-b);
+      const chart = await p.locator('[data-regional] dl > div').evaluateAll(lines=>
+        lines.map(line=>[...line.querySelectorAll('dd')].map(d=>d.textContent.split('cc').at(-1).trim())));
+      assert.deepEqual(chart,rows[0].rates.map((_,i)=>engines.map(cc=>rows.find(r=>r.cc===cc).rates[i])));
+      const portions = await p.evaluate(() => {
+        const bar = document.querySelector('.discount-bar');
+        return [...document.querySelectorAll('input[name=ncd]')].map(input=>{
+          input.click();
+          const paid = 100 * bar.firstElementChild.getBoundingClientRect().width / bar.getBoundingClientRect().width;
+          return Math.abs(paid + Number(input.dataset.tier) - 100);
+        });
+      });
+      assert(portions.length===6 && portions.every(error=>error < .01),'Premium and NCD shares add up without JS');
     }
     await checkWidth(p);
   }
@@ -100,7 +124,12 @@ async function checkAllPrefills(page) {
         history.replaceState(null, '', hash);
         window.dispatchEvent(new HashChangeEvent('hashchange'));
         const value = Number(document.querySelector('#roadtax-value').innerText.replace(/[^\d.]/g,''));
-        if (value !== Number(td.dataset.rate) ||
+        const current = document.querySelector('[data-regional] [aria-current="true"]');
+        const chartValue = Number(current?.querySelector('strong').innerText.replace(/[^\d.]/g,''));
+        const max = Math.max(...[...tr.querySelectorAll('[data-rate]')].map(c=>Number(c.dataset.rate)));
+        const length = parseFloat(current?.querySelector('i').style.width);
+        if (value !== Number(td.dataset.rate) || current?.dataset.region !== td.dataset.place ||
+            chartValue !== value || !(Math.abs(length - 100 * value / max) < .001) ||
             document.querySelector('#engine-cc').value !== tr.dataset.cc ||
             document.querySelector('#rt-car').pathname !== '/car-insurance/'+tr.dataset.model+'/') {
           errors.push({ hash, value, expected:td.dataset.rate });
@@ -123,6 +152,13 @@ async function interactive(width) {
     Object.defineProperty(navigator,'share',{value:async data=>{window.shared=data;},configurable:true});
   });
   const p = await ctx.newPage();
+  if (width === 360) {
+    await p.setViewportSize({width,height:640});
+    await p.goto(base+bm+'#rt-'+myvi);
+    await p.locator('#roadtax-value').waitFor();
+    assert(await p.locator('.annual').evaluate(e=>e.getBoundingClientRect().top>=0),'Short screen clips result');
+    await p.setViewportSize({width,height:844});
+  }
   const submit = p.locator('#roadtax-form button[type=submit]');
   const reset = p.locator('#roadtax-form button[type=reset]');
   const filter = name=>p.locator('[data-filters] select[name='+name+']');
@@ -159,6 +195,15 @@ async function interactive(width) {
   await money(36);
   for (const path of [bm,en]) {
     const english = path===en;
+    await p.goto(base+path+(english?'#other-models':'#jadual-semenanjung-saloon'));
+    await p.locator('.schedule[open] table').waitFor();
+    const pick = p.locator('[data-rt-pick="perodua-myvi"]');
+    await pick.focus();
+    await p.keyboard.press('Enter');
+    assert.equal(await model.inputValue(),'perodua-myvi');
+    assert.equal(await variant.inputValue(),'');
+    assert(await variant.evaluate(e=>document.activeElement===e));
+    assert(await result.isHidden());
     await p.goto(base+path+'?utm_source=private');
     await checkWidth(p);
     assert(await submit.evaluate(el=>{
@@ -194,6 +239,7 @@ async function interactive(width) {
     }
     await radio('sabahSarawak').check();
     await money(72);
+    assert.equal(await p.locator('[data-regional] [aria-current]').getAttribute('data-region'),'sabahSarawak');
     await p.click('#rt-copy');
     await p.click('#rt-share');
     const {copied,shared,events} = await p.evaluate(()=>({copied:window.copied,shared:window.shared,events:window.dataLayer.filter(x=>x.event?.startsWith('roadtax_'))}));
@@ -206,6 +252,7 @@ async function interactive(width) {
     assert(await radio('manual').isChecked() && await result.isHidden());
     await submit.click();
     await money(160.32);
+    assert(await p.locator('[data-regional]').isHidden());
     assert(await p.locator('#rt-car').isHidden() && await p.locator('#rt-spec').isHidden());
     await radio('nonSaloon').check();
     await p.check('#rt-4wd');

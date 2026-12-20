@@ -17,6 +17,10 @@ import comparisons from '../data/comparisons.json';
 
 const topMotorInsurers = companies.filter(c => c.products.includes('car')).slice(0, 6);
 const popularCars = carModels.filter(car => ['perodua-axia', 'perodua-myvi', 'proton-saga', 'toyota-vios', 'honda-city', 'honda-civic'].includes(car.slug));
+// Both ends of every premium interval share one scale across all six cars.
+const premiumMax = Math.max(...popularCars.map(car => car.premiumNCD0Max));
+const rangeStyle = (low: number, high: number) =>
+  `margin-left:${100 * low / premiumMax}%; width:${100 * (high - low) / premiumMax}%`;
 const exampleModel = carModels.find((car) => car.slug === 'perodua-axia') ?? carModels[0];
 const companyCount = companies.length;
 // Hero lead figures read from the same data as the Axia and Myvi model pages.
@@ -175,19 +179,28 @@ const faqSchema = {
         <h3 class="mod-bar" id="harga-sebenar">Anggaran polisi komprehensif setahun</h3>
         <div class="mod-in">
           <p class="ix-s">
-            Harga ikut nilai pasaran dan NCD untuk model di bawah.
+            Bandingkan julat premium dengan dan tanpa NCD. Setiap garis tebal menunjukkan anggaran terendah hingga tertinggi pada skala yang sama.
           </p>
           <ul class="hp-cars numeric">
             {popularCars.map(car => (
               <li>
                 <a href={`/car-insurance/${car.slug}/`}>
-                  <CarThumb slug={car.slug} />
-                  <span class="hp-car-n">{car.fullName}</span>
-                  <span class="hp-car-m">Sum insured andaian: {car.marketValueRange}</span>
-                  <span class="hp-car-l">NCD 55%</span>
-                  <span class="hp-car-p">{car.premiumNCD55}</span>
-                  <span class="hp-car-z">NCD 0%: {car.premiumNCD0}</span>
-                  <span class="hp-car-go">Bandingkan syarikat <Ikon name="i-kanan" size={18} /></span>
+                  <span class="hp-car-name">
+                    <CarThumb slug={car.slug} />
+                    <span><strong>{car.fullName} <Ikon name="i-kanan" size={18} /></strong>
+                      <small>Sum insured andaian {car.marketValueRange}</small>
+                    </span>
+                  </span>
+                  <span class="hp-range">
+                    <span>NCD 55%</span>
+                    <span class="scale" aria-hidden="true"><i style={rangeStyle(car.premiumNCD55Min, car.premiumNCD55Max)}></i></span>
+                    <strong>{car.premiumNCD55}</strong>
+                  </span>
+                  <span class="hp-range">
+                    <span>NCD 0%</span>
+                    <span class="scale" aria-hidden="true"><i style={rangeStyle(car.premiumNCD0Min, car.premiumNCD0Max)}></i></span>
+                    <strong>{car.premiumNCD0}</strong>
+                  </span>
                 </a>
               </li>
             ))}
@@ -353,7 +366,7 @@ const faqSchema = {
   .hp-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
   .hp-mini li { display: grid; gap: 2px; padding: 0.5rem 0.75rem; background: var(--tray); border-radius: var(--r-1); }
   .hp-mini-n { font-weight: 600; }
-  .hp-mini-l, .hp-car-l { font-size: 0.875rem; color: var(--ink-2); }
+  .hp-mini-l { font-size: 0.875rem; color: var(--ink-2); }
   .hp-mini-p { font: 800 1.375rem/1.15 var(--fd); }
   .hp-links { list-style: none; margin: 0; padding: 0; display: grid; }
   .hp-links li + li { border-top: 1px solid var(--line); }
@@ -372,16 +385,26 @@ const faqSchema = {
   .hp-co p { font-size: 1rem; line-height: 1.5; }
   .hp-co .hp-co-c { font-size: 0.875rem; color: var(--ink-2); margin-top: 0.25rem; }
   .hp-tag { font: 600 0.875rem/1 var(--f); padding: 0.25rem 0.5rem; border-radius: var(--r-pill); background: var(--tint-yellow); box-shadow: inset 0 0 0 1px var(--mute); }
-  .hp-cars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
-  @media (min-width: 48rem) { .hp-cars { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } }
-  .hp-cars a { display: grid; align-content: start; gap: 2px; height: 100%; padding: 0.75rem 0.75rem; border-radius: var(--r-2); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); text-decoration: none !important; }
-  .hp-cars a:hover { box-shadow: inset 0 0 0 2px var(--ink); }
-  .hp-cars { --ct-w: 4.5rem; }
-  .hp-car-n { font: 800 1.125rem/1.2 var(--fd); }
-  .hp-car-m { font-size: 0.875rem; color: var(--ink-2); padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); margin-bottom: 0.25rem; }
-  .hp-car-p { font: 800 1.375rem/1.1 var(--fd); overflow-wrap: anywhere; }
-  .hp-car-z { font-size: 1rem; }
-  .hp-car-go { display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+  .hp-cars { list-style:none; margin:0; padding:0; container-type:inline-size }
+  .hp-cars li { border-top:1px solid var(--line) }
+  .hp-cars a { display:grid; gap:.3rem; padding:1rem 0; color:var(--ink); text-decoration:none !important }
+  .hp-cars a:hover { background:var(--mark) }
+  .hp-car-name { display:flex; align-items:center; gap:.75rem; margin-bottom:.4rem }
+  .hp-car-name strong { display:flex; align-items:center; gap:.25rem; font:800 1.15rem/1.2 var(--fd); text-decoration:underline; text-underline-offset:.18em }
+  .hp-car-name small { display:block; font-size:.875rem; line-height:1.35; color:var(--ink-2); margin-top:.2rem }
+  .hp-range { display:grid; grid-template-columns:4.2rem minmax(0,1fr) 8.6rem; align-items:center; gap:.35rem; font-size:.875rem }
+  .hp-range strong { text-align:right; font-size:.94rem }
+  .scale { display:flex; align-items:center; height:2px; background:var(--line) }
+  .scale i { height:.65rem; background:var(--kick) }
+  .hp-range+.hp-range i { background:var(--ink) }
+  @container (min-width:40rem) {
+    .hp-cars a { grid-template-columns:43% 1fr; column-gap:1rem }
+    .hp-car-name { grid-row:span 2; margin-bottom:0 }
+  }
+  @container (max-width:18rem) {
+    .hp-range { grid-template-columns:auto 1fr }
+    .scale { grid-area:2/1/3/-1; margin-block:.3rem .6rem }
+  }
   .hp-faq { gap: 0; }
   .hp-faq :global(.faq-item p) { font-size: 1rem; line-height: 1.55; }
   .hp-sec { display: grid; gap: 1rem; }
